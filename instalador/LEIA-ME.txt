@@ -1,0 +1,46 @@
+CONSOLE WARONE
+Console e painel na tela do jogo, para a equipe do servidor.
+
+
+PARA INSTALAR
+
+  1. Extraia esta pasta inteira para qualquer lugar.
+  2. Feche o jogo.
+  3. Dois cliques em INSTALAR.bat.
+
+O instalador procura a pasta do jogo. Se não achar, abre uma janela para você
+escolher a pasta que tem a Bin32Release dentro. Antes de gravar ele mostra o
+que vai fazer e pede confirmação.
+
+
+PARA USAR
+
+  Abra o jogo com a sua conta da equipe.
+  A tecla das aspas (embaixo do Esc) ou F1 abre e fecha o console.
+  Na aba Ajuda está o resto.
+
+
+PARA REMOVER
+
+  Dois cliques em REMOVER.bat. A pasta do jogo volta a ser o que era antes.
+
+
+IMPORTANTE
+
+  Este arquivo é da equipe. Não passe o d3d9.dll para os jogadores.
+  O console só liga nas contas da equipe: em outra conta ele fica desligado.
+  Serve para o cliente 1.11700.452.21500, de 32 bits.
+
+
+O QUE ENTRA NA PASTA DO JOGO
+
+  Bin32Release\d3d9.dll
+  Bin32Release\ConsoleWarOne\      (configuração, painel, dados e registro)
+
+Nenhum arquivo do jogo é alterado.
+
+
+LICENÇAS
+
+  O console é software livre, sob a licença MIT. Ele usa a Dear ImGui,
+  também MIT. Os textos das duas licenças estão na pasta licencas.
