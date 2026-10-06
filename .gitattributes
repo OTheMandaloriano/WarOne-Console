@@ -1,0 +1,37 @@
+# Fim de linha
+#
+# O ambiente é Windows. Aqui fica escrito o que cada tipo de arquivo usa,
+# para isso não depender da configuração do Git de cada máquina.
+
+# Por padrão, o Git decide o que é texto e normaliza no repositório.
+* text=auto
+
+# Ferramentas do Windows. O PowerShell lê sem CRLF, mas o .bat não: um
+# arquivo de lote com LF quebra em rótulos e em blocos de várias linhas.
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+
+# Arquivos que vão para a pasta do jogo exatamente como a DLL os cria. O
+# instalador compara o SHA-256 deles para saber se alguém editou, então os
+# bytes têm de ser sempre os mesmos, em qualquer máquina: sem conversão.
+dll/dados/*.txt  -text
+
+# Planilha: o Excel espera CRLF.
+*.csv  text eol=crlf
+
+# Binários, que não passam por conversão nenhuma.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.dll  binary
+*.exe  binary
+*.zip  binary
+
+# Arquivos gerados por servidor/ferramentas/gerar_lista_de_itens.py com fim de linha LF. A conferência
+# (--conferir) compara byte a byte: eles saem do repositório como entraram, em qualquer máquina.
+docs/ITENS.md   text eol=lf
+docs/WARBOX.md  text eol=lf
+servidor/emulador/scripts/admin_nomes.json  text eol=lf

@@ -1,0 +1,39 @@
+# ---------------------------------------------------------------------
+#  Saída da compilação
+#
+#  A DLL, o programa de teste, os objetos e as fotos do roteiro de teste
+#  nascem em dll/saida. Nada disso é fonte: a DLL pronta sai nos pacotes
+#  de versão (Releases), e não no histórico.
+# ---------------------------------------------------------------------
+dll/saida/
+
+# ---------------------------------------------------------------------
+#  Pacotes de versão montados por ferramentas/empacotar.ps1
+# ---------------------------------------------------------------------
+pacotes/
+
+# ---------------------------------------------------------------------
+#  Python
+# ---------------------------------------------------------------------
+__pycache__/
+*.pyc
+
+# ---------------------------------------------------------------------
+#  Coisas de uma máquina só
+#
+#  O painel guardado pelo REMOVER.bat -GuardarPainel é de quem guardou.
+#  O conferir.local.txt traz os termos pessoais que a conferência de
+#  higiene procura (um nome de pessoa, por exemplo): ele existe justamente
+#  para esses termos nunca ficarem escritos no repositório.
+# ---------------------------------------------------------------------
+painel_guardado.txt
+ferramentas/conferir.local.txt
+
+# ---------------------------------------------------------------------
+#  Editor e sistema
+# ---------------------------------------------------------------------
+.vs/
+.vscode/
+*.user
+Thumbs.db
+desktop.ini

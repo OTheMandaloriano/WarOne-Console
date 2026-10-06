@@ -1,0 +1,42 @@
+# Avisos de terceiros
+
+O código deste repositório é do projeto WarOne e está sob a licença MIT (arquivo [LICENSE](LICENSE)).
+Ele usa e cita material de terceiros, listado aqui.
+
+## Dear ImGui
+
+A interface do console é desenhada com a [Dear ImGui](https://github.com/ocornut/imgui), versão 1.89.9,
+de Omar Cornut e colaboradores, sob a licença MIT. Os arquivos estão em `dll/terceiros/imgui`, sem
+alteração, com a licença original em `dll/terceiros/imgui/LICENSE.txt`.
+
+## Fontes
+
+O console não distribui fonte nenhuma. Ele carrega, da pasta de fontes do Windows de quem usa, a
+Segoe UI e a Consolas, que são da Microsoft e já vêm no sistema. Se elas não existirem, vale a fonte
+embutida da Dear ImGui.
+
+## O jogo e o emulador
+
+Este repositório não traz arquivo do jogo nem do emulador.
+
+- **Warface** é da Crytek e dos seus publicadores. O console é uma ferramenta para a equipe de um
+  servidor privado, feita para o cliente de 2015 (versão `1.11700.452.21500`).
+- **IgEmulator** é o emulador de servidor em que os comandos de administrador são instalados. O
+  instalador de `servidor/` altera arquivos dele no lugar onde já estão: o que fica aqui são as trocas
+  (o trecho novo e a impressão digital da linha antiga), não os arquivos.
+
+## Nomes tirados dos textos do jogo
+
+As listas de escolha e a documentação usam o nome que o jogo dá a cada item, caixa, conquista e
+missão. Esses nomes vêm dos textos do próprio jogo e pertencem aos donos dele. Estão em:
+
+| Arquivo | O que traz |
+|---|---|
+| `dll/dados/dados.txt` | itens, caixas e conquistas das listas do painel |
+| `servidor/emulador/scripts/admin_nomes.json` | os mesmos nomes, para os comandos do chat |
+| `servidor/dados/*.json` | itens, conquistas e ofertas da loja como o emulador os conhece |
+| `docs/ITENS.md`, `docs/itens.csv`, `docs/WARBOX.md` | os guias gerados a partir deles |
+
+> [!IMPORTANT]
+> Este repositório é privado. Antes de torná-lo público, decida o que fazer com esses arquivos:
+> eles são derivados de material do jogo, e a licença MIT do código não se estende a eles.
