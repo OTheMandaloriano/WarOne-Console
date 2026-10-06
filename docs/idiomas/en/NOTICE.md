@@ -1,0 +1,42 @@
+# Third-party notices
+
+The code in this repository belongs to the WarOne project and is under the MIT license (the
+[LICENSE](../../../LICENSE) file). It uses and mentions third-party material, listed here.
+
+## Dear ImGui
+
+The console interface is drawn with [Dear ImGui](https://github.com/ocornut/imgui), version 1.89.9, by
+Omar Cornut and contributors, under the MIT license. The files are in `dll/terceiros/imgui`, unmodified,
+with the original license in `dll/terceiros/imgui/LICENSE.txt`.
+
+## Fonts
+
+The console distributes no font at all. It loads Segoe UI and Consolas from the Windows fonts folder of
+whoever uses it; they belong to Microsoft and already ship with the system. If they are missing, the font
+built into Dear ImGui is used.
+
+## The game and the emulator
+
+This repository has no file from the game or from the emulator.
+
+- **Warface** belongs to Crytek and its publishers. The console is a tool for the staff of a private
+  server, made for the 2015 client (version `1.11700.452.21500`).
+- **IgEmulator** is the server emulator in which the admin commands are installed. The installer in
+  `servidor/` changes its files in the place where they already are: what is kept here are the changes
+  (the new text and the fingerprint of the old line), not the files.
+
+## Names taken from the game's texts
+
+The pick lists and the documentation use the name the game gives each item, box, achievement and mission.
+Those names come from the game's own texts and belong to its owners. They are in:
+
+| File | What it has |
+|---|---|
+| `dll/dados/dados.txt` | items, boxes and achievements for the panel lists |
+| `servidor/emulador/scripts/admin_nomes.json` | the same names, for the chat commands |
+| `servidor/dados/*.json` | items, achievements and shop offers as the emulator knows them |
+| `docs/ITENS.md`, `docs/itens.csv`, `docs/WARBOX.md` | the guides generated from them |
+
+> [!IMPORTANT]
+> This repository is private. Before making it public, decide what to do with these files: they are
+> derived from game material, and the MIT license of the code does not extend to them.

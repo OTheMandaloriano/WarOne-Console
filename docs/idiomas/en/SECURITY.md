@@ -1,0 +1,57 @@
+# Security
+
+## What this project is
+
+Console WarOne is a tool for the staff of a private server. It runs inside the game of each staff member
+and sends admin commands to the server. This page says what protects the server, what does not, and what
+to do if something goes wrong.
+
+## Who can use what
+
+| Layer | What it checks | Where |
+|---|---|---|
+| **Server** | The account that sent the command. Only the administrator logins get through; any other is disconnected | `modules/admin_cmd.js`, in the emulator |
+| **DLL** | The account the game was started with. Outside the staff accounts it stays off | `CONTAS_DA_EQUIPE`, in `dll/src/comum.h` |
+| **Distribution** | The DLL and the console folder do not go into the manifest or into the players' package | Marked blocks in the kit scripts |
+
+The real protection is the first one. The other two avoid noise and mistakes, and must not be treated as
+a barrier: a DLL can be modified by someone with technical knowledge.
+
+## If `d3d9.dll` reaches a player
+
+Nothing changes for the server.
+
+- The admin commands are refused, and the account is disconnected, because the server checks the logged-in
+  account.
+- The game's protected variables stay protected: the console uses the game's normal function to change a
+  variable, and it refuses the protected ones.
+- The variables the console can change are the ones the game already lets any player change.
+
+Even so, remove the file from wherever it leaked and check the kit scripts: `d3d9.dll` and the
+`ConsoleWarOne` folder must be in the block of what never goes to the players.
+
+## What never to do
+
+> [!WARNING]
+> - Do not expose the game's API port to the internet. It has no authentication.
+> - Do not put a password, token or server address in this repository. The console and the installers do
+>   not need any.
+> - Do not distribute `d3d9.dll` together with the players' client.
+
+## What the console writes on the computer
+
+Only inside the `ConsoleWarOne` folder, next to the game executable: the settings, the panel, the list
+data, the install record and `registro.log`. The log has what the console recognized in the game and has
+no command line, account or password. What was typed only shows up in it if the game fails while running
+the line.
+
+The console opens no connection at all. The admin commands leave through the path the game itself already
+uses for chat.
+
+## Reporting a problem
+
+This repository is private. If you found a flaw, talk directly to whoever maintains the project, through
+the staff channel, and do not open an issue with the details.
+
+Say what happens, how to reproduce it and the console version (it shows at the top of the Console tab and
+in the properties of `d3d9.dll`). If it applies, send `registro.log`.

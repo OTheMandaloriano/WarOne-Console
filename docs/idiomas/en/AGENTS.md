@@ -1,0 +1,115 @@
+# Guide for AI agents and for newcomers
+
+Read this before changing anything. It says what the project is, where each thing lives, how to check a
+change and what never to do.
+
+## The project in one sentence
+
+An in-game console and control panel for the staff of a Warface private server (2015 client, version
+`1.11700.452.21500`, 32-bit), plus the admin commands in Portuguese in the emulator.
+
+## Where each thing lives
+
+| You want to change | Go to |
+|---|---|
+| What shows on screen (tabs, controls, texts) | `dll/src/interface.cpp` |
+| Keys, blocking the game, the mouse pointer | `dll/src/entrada.cpp` |
+| The conversation with the game (variables, commands, replies) | `dll/src/motor.cpp` |
+| The default panel and the reading of `painel.txt` | `dll/src/painel.cpp` |
+| The default settings and the log | `dll/src/registro.cpp` |
+| Which accounts turn the console on | `CONTAS_DA_EQUIPE`, in `dll/src/comum.h` |
+| The version | `dll/src/versao.h` (only there) |
+| The description and the examples of a command | `servidor/emulador/scripts/admin_ajuda.js` |
+| The replies of the emulator's commands | `TROCAS_CMD`, in `servidor/instalar_ponte.py` |
+| A new match command | [SERVIDOR.md](SERVIDOR.md), section "Adding a match command" |
+| The lists of items, boxes and achievements | Do not edit them: generate with `servidor/ferramentas/gerar_lista_de_itens.py` |
+| Installing and uninstalling the console | `instalador/Instalar-Console.ps1` |
+
+How the pieces fit together is explained in [ARQUITETURA.md](ARQUITETURA.md).
+
+## How to check a change
+
+```
+powershell -File dll\testes\rodar_teste.ps1                   builds the DLL and tests outside the game
+powershell -File instalador\testes\testar_instalador.ps1      installs and uninstalls in a fake folder
+python servidor\testes\teste_instalador.py                    the commands, on a copy of the kit files
+python servidor\testes\teste_ponte.py                         the bridge to the dedicated server
+python ferramentas\conferir.py                                personal data, secrets and encoding
+python ferramentas\idiomas.py                                 the translations keep up with the originals
+```
+
+All of them end with `RESULTADO: tudo certo` or say what failed. Run the ones your change touches, and
+`conferir.py` always. What each one checks, and how to test inside the game, is in [TESTES.md](TESTES.md).
+
+## Rules that are not negotiable
+
+1. **No personal data in the repository.** A person's name, the computer user name, the machine name, a
+   path inside the user folder, an e-mail address. This applies to code, comments, documentation, images
+   and commit messages. `conferir.py` looks for it.
+2. **No secrets.** Password, token, key, server address. Never show the game's command line or the
+   contents of the kit's login files: they carry the account password.
+3. **Nothing is called done without checking.** Say what was tested, where, and what was not. A test
+   outside the game is not a test in the game.
+4. **No game file is modified by the console.** The DLL follows function tables and swaps an address stored
+   in an object. Do not write into game code.
+5. **Touch the kit only with a dry run first, a backup, and an uninstall that puts back what was there.**
+   The two installers already work that way: keep it.
+6. **Faithful to the original game.** Do not change a chance, a price or a game rule without an explicit
+   request from whoever runs the server.
+7. **The console belongs to the staff.** `d3d9.dll` and the `ConsoleWarOne` folder never go to the players.
+
+## Writing
+
+- Brazilian Portuguese **with accents**, everywhere: code, comments, messages and the original documentation.
+- **No em dashes and no en dashes.** Use a comma, parentheses or a colon.
+- Say what the thing is and why. No construction diary in the documentation: what changed goes into
+  `CHANGELOG.md`.
+- Measured numbers in place of adjectives.
+
+## The documentation in five languages
+
+The original of each document is in Brazilian Portuguese and stays where it always was. The translations
+into English, Spanish, Russian and Simplified Chinese live in `docs/idiomas/`:
+
+```
+docs/idiomas/README.en.md, README.es.md, README.ru.md, README.zh.md    the README
+docs/idiomas/en/, es/, ru/, zh/                                         the other documents, with the same name in all four
+```
+
+- **If you change one document, change all five, in the same commit.** An outdated translation is worse
+  than no translation: each reader trusts the one they read.
+- `python ferramentas\idiomas.py` checks that each translation has the structure of the original
+  (headings, code blocks, tables, lists) and that the links exist. With `--atualizar` it rewrites the flag
+  row of each document and the document table of the READMEs: those two are not written by hand.
+- Write as a native speaker would, not word for word. The dash rule applies in all five languages.
+- Command, file and folder names are not translated. Explain what they mean.
+- `docs/ITENS.md` and `docs/WARBOX.md` are lists generated with the names the game shows, in Portuguese:
+  they have no translation.
+- The issue and pull request templates in `.github/` exist only in Portuguese: GitHub uses a single one.
+
+## Traps already stepped on
+
+| Trap | What to do |
+|---|---|
+| In a bash `heredoc` the backslash disappears (`\n`, `\r`, `\\`, Windows paths) | Write the file with a file tool, or build the backslash with `chr(92)` |
+| A `.ps1` with accented letters and no UTF-8 mark | Windows PowerShell 5.1 reads it as ANSI and breaks the accents. `conferir.py --corrigir` adds the mark |
+| A `.bat` with an accented letter | `cmd` breaks it. A `.bat` file stays in ASCII: pick words without accents |
+| The kit scripts (`_scripts\*.ps1`) are ASCII, with no mark and with CRLF | Whatever goes into them follows the same. The installers write byte by byte |
+| The game chat does not decode the apostrophe or the quotation mark | Text that goes to chat does not use those characters and does not go past 110 characters |
+| The interface library rounds the mouse pointer size down when applying the scale | With the scale below 1 it becomes zero and the pointer disappears. `interface.cpp` fixes the minimum; do not remove it |
+| Pushing the title font before opening the window and popping it after opening | The text turns into solid rectangles. Each window has its own font stack |
+| Copying the Direct3D function table with only the 119 public entries | The game crashes on the first present. There are 320 |
+| The game asks "There is already an application running" when the dedicated servers are on the same machine | It comes from the game itself. The answer is Yes |
+| A dedicated server may not register again after the Masterservers are restarted | Restart the dedicated servers too |
+| The development machine is short on memory | Do not build or run heavy analysis with a match open |
+
+## What stays out of the repository
+
+- `dll/saida/`: everything the build produces, including the DLL. It ships in the release packages.
+- `pacotes/`: the packages built by `ferramentas/empacotar.ps1`.
+- Any file from the game, the emulator or the kit.
+
+## Commits
+
+The title in the form `[category] description`, in Portuguese, with no tool signature. The categories and
+an example are in [CONTRIBUTING.md](CONTRIBUTING.md).

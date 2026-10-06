@@ -1,0 +1,95 @@
+# Changelog
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the versions follow
+[semantic versioning](https://semver.org/).
+
+## [1.1.0] - 2026-10-06
+
+First version published in this repository. It brings together the console (the DLL) and the server's
+admin commands, which used to be two separate projects.
+
+### Added
+
+**Console**
+
+- Panel with **searchable pick lists**: 350 weapons, 171 pieces of gear, 922 items in total, 27 boxes and
+  432 achievements are picked by name. Only the player's nickname and the values are typed.
+- **Mission list from the server**, requested silently when the list is opened: nothing shows in chat.
+- An `entrega` control in the panel, which builds the four fields of `giveitem` and already suggests the
+  delivery form the shop uses for the item.
+- Fields between braces in a button's line: `{apelido}` to type, `{caixa:caixas}` to pick from a ready-made
+  list and `{modo:a=Fácil,b=Difícil}` to pick among options written right there.
+- The DLL **only turns on for staff accounts**. On any other account, and on the dedicated servers, it only
+  forwards Direct3D: it does not draw, does not read the keyboard and does not write files.
+- Settings `seta_do_mouse` (`auto`, `console`, `sistema`) and `aviso_segundos`.
+- The DLL identifies itself in the file properties (product Console WarOne, with the version).
+
+**Server commands**
+
+- The `premios` command: the prizes of any box and the chance of each one, from the weights the draw uses.
+- The bridge's requests folder stays out of the manifest and of the players' package.
+
+**Installation and tools**
+
+- `INSTALAR.bat` and `REMOVER.bat`: install and uninstall with two clicks. Uninstalling returns the game
+  folder to what it was, byte for byte.
+- The installer keeps a `d3d9.dll` from another program and puts it back on uninstall, does not replace an
+  edited panel or edited settings, and refuses a running game and a 64-bit game.
+- Installer tests (37 checks) and a repository hygiene check.
+- README and guides in five languages: Portuguese, English, Spanish, Russian and Chinese.
+- A test script that runs inside the game, with the game locked for keyboard and mouse while it runs.
+
+### Changed
+
+- The console's files in the game folder all live in a single folder, `ConsoleWarOne`, next to the
+  executable. They used to be loose.
+- The **key hint** shows at the top of the screen when the game starts and **goes away by itself** after 5
+  seconds. It used to stay on screen the whole time.
+- The game's lists are only copied when they change, not on every frame.
+- The two installers write to the kit scripts with marked blocks, and neither depends on the other.
+
+### Fixed
+
+- **The mouse pointer disappeared with the console open.** The size of the pointer drawn by the console
+  follows the interface scale, and the library rounds that size down: with a screen under 1000 pixels tall
+  the scale is below 1 and the size became zero. The pointer was drawn, but with no size at all. Now it is
+  never smaller than normal, and in the lobby the one that shows is the Windows pointer itself.
+- The mouse movement that moves the console's pointer did not arrive: the game reads the mouse from the
+  device state, and the console only looked at the queue. With the Windows pointer hidden, the console's
+  did not move.
+- The mission picked in the panel was lost while the new list was arriving from the server.
+- The login file of account 1 in the kit had the password from before the passwords were changed, and the
+  game closed with "incorrect account or password".
+- Game texts with an en dash become a hyphen in the lists: the panel font and the chat do not have that
+  character.
+
+### Security
+
+- `d3d9.dll` and the `ConsoleWarOne` folder go into the list of what never goes to the players, in the
+  manifest and in the client package.
+- No command is sent to the server just because the panel is on screen: the mission list is requested when
+  the person opens the list.
+
+### Known
+
+- The mouse pointer inside a real match has not been checked. The equivalent case was checked inside the
+  game, with the pointer hidden by simulation.
+- The full list is in the [README](../README.en.md#limitations).
+
+## [1.0.0] - 2026-10-06
+
+Working version, not published.
+
+### Added
+
+- Console on the game screen, opened with the key below Esc or with F1, in four tabs: Console, Painel,
+  Variáveis and Ajuda.
+- Reading the 1,749 variables of the game console, with the current value and a mark on the 231 protected
+  ones.
+- Admin commands through the console, by the same path as chat, with the server's reply on screen.
+- Panel defined in a text file, with button, checkbox, slider, list and text field.
+- On the server: `pausar` and `soltar` (the bridge to the dedicated server), `ajuda` with a description and
+  examples for each command, `item`, `caixas`, the command replies translated from Russian and the
+  Portuguese names of items, achievements and missions.
+
+[1.1.0]: https://github.com/OTheMandaloriano/WarOne-Console/releases/tag/v1.1.0
