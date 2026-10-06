@@ -1,0 +1,161 @@
+# Instalação
+
+O projeto tem duas partes, instaladas em lugares diferentes:
+
+| Parte | Quem instala | Onde |
+|---|---|---|
+| O console (`d3d9.dll`) | Cada pessoa da equipe | Na pasta do jogo dela |
+| Os comandos de administrador | Quem cuida do servidor, uma vez | No kit do servidor |
+
+O console funciona sem os comandos novos, mas aí só valem os comandos que o emulador já tinha, com as
+respostas em russo.
+
+## O console
+
+### Com o instalador
+
+1. Baixe o pacote da versão e extraia a pasta inteira. Rodar o `INSTALAR.bat` de dentro do arquivo
+   compactado não funciona: ele precisa dos arquivos que estão ao lado.
+2. Feche o jogo.
+3. Dois cliques em `INSTALAR.bat`.
+
+O instalador procura a pasta do jogo nesta ordem: as pastas acima de onde o pacote foi extraído (se
+você extraiu dentro da pasta do jogo, ele acha), depois `Level Up Local 3`, `WarOne`, `Jogos\WarOne` e
+`Games\WarOne` em cada disco. Se achar mais de uma, pergunta qual. Se não achar nenhuma, abre uma janela
+para você escolher a pasta que tem a `Bin32Release` dentro.
+
+Antes de gravar ele mostra o que vai fazer e pede confirmação:
+
+```
+Console WarOne
+Pasta do jogo: D:\Jogo\Bin32Release
+
+A instalação da versão 1.1.0 vai:
+  copiar d3d9.dll (arquivo novo)
+  copiar ConsoleWarOne\dados.txt (itens, caixas e conquistas das listas de escolha)
+  copiar ConsoleWarOne\painel.txt (o painel padrão)
+  copiar ConsoleWarOne\config.txt (a configuração padrão)
+
+Instalar o console nesta pasta? Digite S e Enter para continuar, ou só Enter para desistir
+```
+
+| Opção | O que faz |
+|---|---|
+| `INSTALAR.bat -Simular` | Mostra o que seria feito e não grava nada |
+| `INSTALAR.bat -Jogo "D:\Pasta"` | Instala na pasta indicada, sem procurar |
+| `REMOVER.bat` | Remove e devolve a pasta do jogo ao que era |
+| `REMOVER.bat -Simular` | Mostra o que seria apagado e não apaga nada |
+| `REMOVER.bat -GuardarPainel` | Antes de apagar, guarda o seu `painel.txt` ao lado do `REMOVER.bat` |
+
+### O que o instalador confere
+
+| Situação | O que ele faz |
+|---|---|
+| O jogo está aberto | Para e pede para fechar. Com o jogo aberto o Windows não deixa trocar a DLL |
+| O `Game.exe` não é de 32 bits | Para. Uma DLL de 32 bits numa pasta de jogo de 64 bits impediria o jogo de abrir |
+| O `Game.exe` não é o da versão conferida | Avisa e instala. O console vai abrir e dizer que não reconheceu o jogo |
+| Já existe um `d3d9.dll` de outro programa | Guarda em `ConsoleWarOne\original` e devolve na remoção |
+| Já existe o console de outra versão | Troca a DLL e os dados |
+| Você editou o `painel.txt` ou o `config.txt` | Mantém o seu e deixa o padrão novo ao lado, em `painel.padrao.txt` ou `config.padrao.txt`, para comparar |
+| O painel ou a configuração são os padrões da versão anterior, sem edição | Troca pelos da versão nova |
+| Falta permissão para gravar | Para e diz para rodar como administrador |
+
+### À mão
+
+A instalação é só uma cópia. Do pacote, copie para a pasta do executável do jogo (`Bin32Release`):
+
+```
+arquivos\d3d9.dll            ->  Bin32Release\d3d9.dll
+arquivos\ConsoleWarOne\      ->  Bin32Release\ConsoleWarOne\
+```
+
+Para remover, apague o `d3d9.dll` e a pasta `ConsoleWarOne`. O console não grava nada fora dela.
+
+### No kit do servidor
+
+Quando a pasta do jogo faz parte do kit do servidor (a pasta dois níveis acima tem
+`_scripts\GERAR-MANIFESTO.ps1` e `_scripts\EMPACOTAR.ps1`), o instalador acrescenta a cada um desses dois
+roteiros um bloco marcado:
+
+```powershell
+# >>> Console WarOne: ferramenta da equipe, nunca vai para os jogadores
+$forasDeSerie += 'd3d9.dll'
+$pastasDeFora += 'ConsoleWarOne'
+# <<< Console WarOne
+```
+
+Com isso a DLL e a pasta do console nunca entram no manifesto que o launcher confere nem no pacote do
+cliente. A remoção tira o bloco e confere pelo SHA-256 que o roteiro voltou a ser o de antes.
+
+> [!WARNING]
+> Se você monta o pacote dos jogadores de outro jeito, deixe o `d3d9.dll` e a pasta `ConsoleWarOne` de
+> fora à mão. O console é ferramenta da equipe.
+
+## Os comandos de administrador
+
+Precisa de Python 3.8 ou mais novo na máquina do servidor. Na pasta `servidor`:
+
+```
+python instalar_ponte.py                      simula a instalação (não grava nada)
+python instalar_ponte.py --aplicar            instala, com cópia de segurança em <kit>\_backups
+python instalar_ponte.py --remover            simula a remoção
+python instalar_ponte.py --remover --aplicar  desfaz a instalação
+python instalar_ponte.py --kit "D:\Outra pasta" ...
+```
+
+Sem `--kit`, o kit é `D:\Level Up Local 3`. Para trocar uma versão instalada por outra:
+`--remover --aplicar` e depois `--aplicar`.
+
+### O que a instalação faz, tudo dentro do kit
+
+| Passo | Arquivos |
+|---|---|
+| Copia 5 arquivos novos | `admin_ponte.lua` em `Warface\Game\Scripts`; `admin_ponte.js`, `admin_ajuda.js`, `admin_nomes.js` e `admin_nomes.json` em `IgEmulator\Masterserver\scripts` |
+| Cria a pasta dos pedidos | `Warface\Game\Scripts\admin_ponte` |
+| Liga o script no jogo | Uma linha a mais no `main.lua` |
+| Traduz e amplia os comandos | `modules\admin_cmd.js`: respostas em português, 6 comandos novos, proteção contra erro |
+| Traduz o russo que sobrava | 9 arquivos do emulador, quase tudo comentário ou código desligado. Nenhuma regra muda |
+| Deixa a pasta dos pedidos fora do pacote dos jogadores | Um bloco marcado em `_scripts\GERAR-MANIFESTO.ps1` e `_scripts\EMPACOTAR.ps1`, quando o kit os tem |
+
+A remoção devolve cada arquivo ao que era. Se alguém editou um deles depois da instalação, ela desfaz só
+os trechos dela e mantém a edição; no `main.lua` e no `admin_cmd.js`, que receberam trechos novos, ela
+para e avisa.
+
+### Depois de instalar ou remover
+
+É preciso reiniciar os Masterservers e, em seguida, os servidores de partida (um servidor de partida pode
+não se registrar de novo sozinho):
+
+```
+powershell -File ferramentas\reiniciar_masterservers.ps1 -Aplicar
+powershell -File ferramentas\reiniciar_servidores_de_partida.ps1 -Aplicar
+```
+
+Os dois reiniciam cada processo com os mesmos argumentos de antes e se recusam se houver jogo aberto.
+
+## Configuração do console
+
+O arquivo `ConsoleWarOne\config.txt` vale na próxima vez que o jogo abrir.
+
+| Chave | Padrão | O que é |
+|---|---|---|
+| `tecla_abrir` | `aspas` | Tecla que abre e fecha. Nomes: `aspas` (a tecla embaixo do Esc), `F1` a `F12`, `insert`, `home`, `end`, `pause`, `delete`, `nenhuma`, ou o número da tecla |
+| `tecla_abrir_2` | `F1` | Uma segunda tecla |
+| `aviso_segundos` | `5` | Por quantos segundos o aviso das teclas aparece no alto da tela quando o jogo abre. Com `0` ele não aparece |
+| `escala` | `auto` | Tamanho das letras: `auto` (pela altura da tela) ou um número de 0.8 a 2.0 |
+| `opacidade` | `0.94` | Opacidade da janela, de 0.3 a 1 |
+| `seta_do_mouse` | `auto` | `auto` usa a seta do Windows quando o jogo a deixa à mostra e desenha a do console quando o jogo a esconde. `console` desenha sempre. `sistema` usa sempre a do Windows |
+
+## Se alguma coisa não funcionar
+
+| O que acontece | O que olhar |
+|---|---|
+| O aviso das teclas não aparece quando o jogo abre | O jogo foi aberto com uma conta da equipe? Em outra conta a DLL fica desligada de propósito. Depois, veja se existe `ConsoleWarOne\registro.log`: se não existe, a DLL não foi carregada |
+| O console abre e diz que não reconheceu o jogo | O `Game.exe` não é o da versão `1.11700.452.21500` |
+| Um comando de administrador fica sem resposta | Você está no saguão, com a conta de administrador? Os comandos novos foram instalados no servidor e os servidores reiniciados? |
+| `pausar` responde que o servidor de partida não confirmou | O servidor de partida não foi reiniciado depois da instalação dos comandos |
+| A seta do mouse some com o console aberto | Escreva `seta_do_mouse = console` no `config.txt` e conte o caso, com o `registro.log` |
+| O jogo fecha sozinho com erro de memória | Olhe a memória do computador. O cliente é de 32 bits e fecha quando o Windows fica sem memória para entregar |
+
+O `registro.log` é reescrito cada vez que o jogo abre e diz o que o console reconheceu, que teclas valem
+e quem está desenhando a seta do mouse.

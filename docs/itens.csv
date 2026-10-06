@@ -1,0 +1,1178 @@
+﻿nome_interno;nome_no_jogo;grupo;classes;entrega_sugerida;observacao;na_loja;pasta;categoria;tipo_de_loja
+mission_access_token_04;Acesso para (Sobrevivência);Acesso a missão;todas;q 5;;não;ShopItems;MissionAccessToken;mission_access
+ugl01;Acessório lançador de granadas;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+ugl01_tutor;Acessório lançador de granadas;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+ugl02;Acessório lançador de granadas;Acessório de arma;;u 0;;não;Accessories;;
+rds03;Aimpoint CompM4s;Acessório de arma;Médico;u 0;;não;Accessories;attachment;
+rds03_gold01;Aimpoint CompM4s;Acessório de arma;Médico;u 0;;não;Accessories;attachment;
+rds05_camo02;Aimpoint CompM4s Camuflagem Inverno;Acessório de arma;Fuzileiro, Médico, Engenheiro;u 0;;não;Accessories;attachment;
+bn02_camo02;Baioneta de Assalto Camuflagem Inverno;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+bn02;Baioneta de combate;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+bn02_gold01;Baioneta de combate;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+bn01;Baioneta de escopeta;Acessório de arma;Médico;u 0;;não;Accessories;attachment;
+bn01_camo02;Baioneta de Escopeta Camuflagem Inverno;Acessório de arma;Médico;u 0;;não;Accessories;attachment;
+bn04;Baioneta de metralhadora;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+bn05;Baioneta de pistola;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+bn05_camo02;Baioneta de pistola;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+bn05_gold01;Baioneta de pistola;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+bn03;Baioneta de SMG;Acessório de arma;Engenheiro;u 0;;não;Accessories;attachment;
+bn03_gold01;Baioneta de SMG;Acessório de arma;Engenheiro;u 0;;não;Accessories;attachment;
+bn03_camo02;Baioneta de SMG Camuflagem Inverno;Acessório de arma;Engenheiro;u 0;;não;Accessories;attachment;
+shg31_bn_d;Baioneta Trenchgun M97;Acessório de arma;Médico;u 0;;não;Accessories;attachment;
+gp03;Cabo compartilhado;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+gp02;Cabo de combate;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+gp02_gold01;Cabo de combate;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+gp01;Cabo de SMG;Acessório de arma;Engenheiro;u 0;;não;Accessories;attachment;
+gp01_gold01;Cabo de SMG;Acessório de arma;Engenheiro;u 0;;não;Accessories;attachment;
+ar02_camo02_gp_d;Cabo padrão;Acessório de arma;;u 0;;não;Accessories;;
+ar02_camo07_gp_d;Cabo padrão;Acessório de arma;;u 0;;não;Accessories;;
+ar02_eua01_gp_d;Cabo padrão;Acessório de arma;;u 0;;não;Accessories;;
+ar02_gp_d;Cabo padrão;Acessório de arma;;u 0;;não;Accessories;;
+smg31_gold01_gp_d;Cabo Tático SCAR-L PDW;Acessório de arma;;u 0;;não;Accessories;;
+smg31_gp_d;Cabo Tático SCAR-L PDW;Acessório de arma;;u 0;;não;Accessories;;
+gpp01;Cabo-suporte de combate;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+gpp01_gold01;Cabo-suporte de combate;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+gpp02;Cabo-suporte de SMG;Acessório de arma;Engenheiro;u 0;;não;Accessories;attachment;
+gpp02_gold01;Cabo-suporte de SMG;Acessório de arma;Engenheiro;u 0;;não;Accessories;attachment;
+as02;ELCAN SpecterOS;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+as02_gold01;ELCAN SpecterOS;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+as02_pve01;ELCAN SpecterOS;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+as02_camo02;ELCAN SpecterOS Camuflagem Inverno;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+rds01;EOTech 553;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+rds01_gold01;EOTech 553;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+rds01_pve01;EOTech 553;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+rds01_camo02;EOTech 553 Camuflagem Inverno;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+gl_is_01;Medidor de granadas;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+as01;Mira avançada de combate;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+as01_gold01;Mira avançada de combate;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+as01_pve01;Mira avançada de combate;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+as05;Mira avançada de SMG;Acessório de arma;Engenheiro;u 0;;não;Accessories;attachment;
+as05_gold01;Mira avançada de SMG;Acessório de arma;Engenheiro;u 0;;não;Accessories;attachment;
+as05_camo02;Mira Avançada SMG Camuflagem Inverno;Acessório de arma;Engenheiro;u 0;;não;Accessories;attachment;
+as06;Mira básica de SMG;Acessório de arma;Engenheiro;u 0;;não;Accessories;attachment;
+as06_gold01;Mira básica de SMG;Acessório de arma;Engenheiro;u 0;;não;Accessories;attachment;
+as06_camo02;Mira básica SMG Camuflagem Inverno;Acessório de arma;Engenheiro;u 0;;não;Accessories;attachment;
+as01_camo02;Mira de Assalto Avançado Camuflagem Inverno;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+ss02_camo02;Mira de curto Alcance Sniper 4X Camuflagem Inverno;Acessório de arma;Sniper;u 0;;não;Accessories;attachment;
+ar01_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+ar02_camo02_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+ar02_camo07_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+ar02_eua01_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+ar02_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+ar02_is_d_set01;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+ar02_set01_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+ar03_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+ar05_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+ar07_camo02_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+ar07_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+ar10_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+ar10_set02_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+ar11_bra02_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+ar11_crown02_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+ar11_gc01_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+ar11_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+ar11_rua01_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+ar12_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+ar13_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+ar15_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+ar17_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+ar19_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+ar20_crown02_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+ar20_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+ar20_xmas_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+arl01_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+mg02_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+mg03_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+mg05_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+mg07_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+mg08_camo02_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+mg08_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+mg10_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+mg12_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+mg21_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+shg01_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+shg06_crown02_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+shg06_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+shg06_xmas_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+shg07_crown02_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+shg07_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+shg08_crown02_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+shg08_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+shg09_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+shg12_camo04_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+shg12_camo06_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+shg12_clr01_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+shg12_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+shg13_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+shg15_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+shg18_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+shg20_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+shg26_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+shg27_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+shg30_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+shg32_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+shg35_gold01_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+shg35_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg01_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg03_camo04_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg03_crown02_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg03_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg03_set01_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg03_xmas_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg05_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg08_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg10_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg11_camo02_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg11_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg13_camo01_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg13_camo07_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg13_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg13_set02_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg13_set03_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg13_set04_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg14_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg15_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg18_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg21_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg24_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg25_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg30_camo06_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg30_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg31_gold01_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+smg31_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+sr05_is_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+sr41_ss_d;Mira de ferro;Acessório de arma;;u 0;;não;Accessories;;
+ss04_camo02;Mira de Médio Alcance Sniper 4.5X Camuflagem Inverno;Acessório de arma;Sniper;u 0;;não;Accessories;attachment;
+ps01;Mira de pistola 1.5X;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+ps01_gold01;Mira de pistola 1.5X;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+ss06_camo02;Mira Padrão Sniper 5.5X Camuflagem Inverno;Acessório de arma;Sniper;u 0;;não;Accessories;attachment;
+ss01;Mira rápida de alcance médio 5X;Acessório de arma;Sniper;u 0;;não;Accessories;attachment;
+ss01_gold01;Mira rápida de alcance médio 5X;Acessório de arma;Sniper;u 0;;não;Accessories;attachment;
+ss03_camo02;Mira rápida de médio alcance 5X Camuflagem Inverno;Acessório de arma;Sniper;u 0;;não;Accessories;attachment;
+sr31_gold01_ss_d;Mira Schmidt & Bender H2CMR;Acessório de arma;Sniper;u 0;;não;Accessories;attachment;
+sr31_ss_d;Mira Schmidt & Bender H2CMR;Acessório de arma;Sniper;u 0;;não;Accessories;attachment;
+ss04;Mira sniper de alcance médio 4.5X;Acessório de arma;Sniper;u 0;;não;Accessories;attachment;
+ss04_gold01;Mira sniper de alcance médio 4.5X;Acessório de arma;Sniper;u 0;;não;Accessories;attachment;
+ss02;Mira sniper de curto alcance 4X;Acessório de arma;Sniper;u 0;;não;Accessories;attachment;
+ss02_gold01;Mira sniper de curto alcance 4X;Acessório de arma;Sniper;u 0;;não;Accessories;attachment;
+ss06;Mira sniper padrão 5.5X;Acessório de arma;Sniper;u 0;;não;Accessories;attachment;
+ss07;Mira sniper padrão 5.5X;Acessório de arma;Sniper;u 0;;não;Accessories;attachment;
+as03;Mira Ultra Rara de SMG;Acessório de arma;Engenheiro;u 0;;não;Accessories;attachment;
+as03_gold01;Mira Ultra Rara de SMG;Acessório de arma;Engenheiro;u 0;;não;Accessories;attachment;
+as03_camo02;Mira Ultra Rara SMG Camuflagem Inverno;Acessório de arma;Engenheiro;u 0;;não;Accessories;attachment;
+rds04;Mojji Zero;Acessório de arma;Médico;u 0;;não;Accessories;attachment;
+rds04_gold01;Mojji Zero;Acessório de arma;Médico;u 0;;não;Accessories;attachment;
+rds04_camo02;Mojji Zero Camuflagem Inverno;Acessório de arma;Médico;u 0;;não;Accessories;attachment;
+pt24_sc_d;Silenciador BraMit;Acessório de arma;;u 0;;não;Accessories;;
+sr41_sc_d;Silenciador BraMit;Acessório de arma;;u 0;;não;Accessories;;
+sc02;Silenciador compartilhado;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+sc02_pve01;Silenciador compartilhado;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+sc02_camo02;Silenciador Compartilhado Camuflagem Inverno;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+sc05_camo02;Silenciador de Assalto Camuflagem Inverno;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+sc05;Silenciador de combate;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+sc05_gold01;Silenciador de combate;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+sc05_pve01;Silenciador de combate;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+sc04;Silenciador de escopeta;Acessório de arma;Médico;u 0;;não;Accessories;attachment;
+sc04_gold01;Silenciador de escopeta;Acessório de arma;Médico;u 0;;não;Accessories;attachment;
+sc04_camo02;Silenciador de Escopeta Camuflagem Inverno;Acessório de arma;Médico;u 0;;não;Accessories;attachment;
+sc03_camo02;Silenciador de Pistola customizada Camuflagem Inverno;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+sc03;Silenciador de pistola personalizado;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+sc03_gold01;Silenciador de pistola personalizado;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+sc06;Silenciador de rifle sniper;Acessório de arma;Sniper;u 0;;não;Accessories;attachment;
+sc01;Silenciador de SMG;Acessório de arma;Engenheiro;u 0;;não;Accessories;attachment;
+sc01_gold01;Silenciador de SMG;Acessório de arma;Engenheiro;u 0;;não;Accessories;attachment;
+sc01_camo02;Silenciador de SMG Camuflagem Inverno;Acessório de arma;Engenheiro;u 0;;não;Accessories;attachment;
+sc06_camo02;Silenciador de Sniper Camuflagem Inverno;Acessório de arma;Sniper;u 0;;não;Accessories;attachment;
+sr09_sc_d;Silenciador McMillan CS5;Acessório de arma;;u 0;;não;Accessories;;
+sr31_sc_d;Silenciador Tático AX 308 Custom;Acessório de arma;;u 0;;não;Accessories;;
+pt14_sc_d;Silenciador tático customizado;Acessório de arma;;u 0;;não;Accessories;;
+bp02;Suporte de metralhadora;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+bp02_gold01;Suporte de metralhadora;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+bp01;Suporte de rifle sniper;Acessório de arma;Sniper;u 0;;não;Accessories;attachment;
+bp01_gold01;Suporte de rifle sniper;Acessório de arma;Sniper;u 0;;não;Accessories;attachment;
+bp03;Suporte especial de Sniper;Acessório de arma;Sniper;u 0;;não;Accessories;attachment;
+bp03_gold01;Suporte especial de Sniper;Acessório de arma;Sniper;u 0;;não;Accessories;attachment;
+sp03_camo02;Supressor de Assalto Camuflagem Inverno;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+sp03;Supressor de combate;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+sp03_gold01;Supressor de combate;Acessório de arma;Sniper;u 0;;não;Accessories;attachment;
+sp03_pve01;Supressor de combate;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+sp06;Supressor de escopeta;Acessório de arma;Médico;u 0;;não;Accessories;attachment;
+sp06_gold01;Supressor de escopeta;Acessório de arma;Médico;u 0;;não;Accessories;attachment;
+sp06_camo02;Supressor de Escopeta Camuflagem Inverno;Acessório de arma;Médico;u 0;;não;Accessories;attachment;
+sp01;Supressor de metralhadora;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+sp05;Supressor de pistola;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+sp05_gold01;Supressor de pistola;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+sp05_camo02;Supressor de Pistola Camuflagem Inverno;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+sp04;Supressor de rifle sniper;Acessório de arma;Sniper;u 0;;não;Accessories;attachment;
+sp04_gold01;Supressor de rifle sniper;Acessório de arma;Sniper;u 0;;não;Accessories;attachment;
+sp02;Supressor de SMG;Acessório de arma;Engenheiro;u 0;;não;Accessories;attachment;
+sp02_gold01;Supressor de SMG;Acessório de arma;Engenheiro;u 0;;não;Accessories;attachment;
+sp02_camo02;Supressor de SMG Camuflagem Inverno;Acessório de arma;Engenheiro;u 0;;não;Accessories;attachment;
+sp04_camo02;Supressor de Sniper Camuflagem Inverno;Acessório de arma;Sniper;u 0;;não;Accessories;attachment;
+ar02_camo02_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+ar02_camo07_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+ar02_eua01_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+ar02_set01_gp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+ar02_set01_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+ar02_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+ar05_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+ar06_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+ar09_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+ar12_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+ar13_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+ar15_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+ar16_camo06_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+ar16_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+ar17_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+ar23_sc_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+mg01_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+mg01_xmas_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+mg02_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+mg03_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+mg05_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+mg06_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+mg07_gold01_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+mg07_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+mg12_sa01;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+mg12_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+pt16_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+shg07_sa01;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+shg26_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+shg35_gold01_gp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+shg35_gold01_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+shg35_gp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+shg35_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+smg06_camo05_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+smg06_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+smg07_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+smg08_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+smg13_set02_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+smg13_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+smg14_sc_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+smg18_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+smg25_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+smg26_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+smg30_sa01;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+smg31_gold01_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+smg31_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+sr01_sc_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+sr05_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+sr13_sa01;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+sr13_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+sr15_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+sr16_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+sr17_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+sr26_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+sr30_camo06_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+sr30_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+sr32_sp_d;Supressor padrão;Acessório de arma;;u 0;;não;Accessories;;
+as04;Trijicon ACOG;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+as04_gold01;Trijicon ACOG;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+as04_pve01;Trijicon ACOG;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+as04_camo02;Trijicon ACOG Camuflagem Inverno;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+pt14_rds_d;Trijicon RMR LED Ajustável;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+shg33_rds_d;Trijicon RMR LED Ajustável;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+rds02;TRUGLO Mira de ponto vermelho;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+rds02_gold01;TRUGLO Mira de ponto vermelho;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+rds02_pve01;TRUGLO Mira de ponto vermelho;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+rds02_camo02;TRUGLO Mira de ponto vermelho Camuflagem Inverno;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+ar41_ss_d;ZF4 Scope;Acessório de arma;Fuzileiro;u 0;;não;Accessories;attachment;
+pt30_pink01_sc_d;;Acessório de arma;;u 0;;não;Accessories;;
+pt30_pink01_sp_d;;Acessório de arma;;u 0;;não;Accessories;;
+rg01_rds;;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+sc07;;Acessório de arma;todas;u 0;;não;Accessories;attachment;
+ar03_test_pve_shop;Arma teste;Arma especial de missão;todas;d 0;;não;Weapons;PveOnlyShared;
+mg08_zsd01_shop;AUG A3 H_bar Forças Especiais;Arma especial de missão;todas;d 0;;não;Weapons;PveOnlyShared;
+rg01_zsd01_shop;FCG-R3;Arma especial de missão;todas;d 0;;não;Weapons;PveOnlyShared;
+rg01_shop;FCG-R3 K1;Arma especial de missão;todas;d 0;;não;Weapons;PveOnlyShared;
+mg06_zsd01_shop;H&K MG36 Forças Especiais;Arma especial de missão;todas;d 0;;não;Weapons;PveOnlyShared;
+shg02_zsd01_shop;Jackhammer Forças Especiais;Arma especial de missão;todas;d 0;;não;Weapons;PveOnlyShared;
+kn13_zsd02;Katana Mk.60 Mod;Arma especial de missão;todas;d 0;;não;Weapons;PveOnlyShared;
+gl01_shop;M32A1;Arma especial de missão;todas;d 0;;não;Weapons;PveOnlyShared;
+mg12_zsd01_shop;M60E4 Mk.60 Mod;Arma especial de missão;todas;d 0;;não;Weapons;PveOnlyShared;
+shg05_zsd01_shop;USAS-12 Forças Especiais;Arma especial de missão;todas;d 0;;não;Weapons;PveOnlyShared;
+shg04_zsd01_shop;VEPR Forças Especiais;Arma especial de missão;todas;d 0;;não;Weapons;PveOnlyShared;
+sr01_zsd01_shop;VSS Vintorez Forças Especiais;Arma especial de missão;todas;d 0;;não;Weapons;PveOnlyShared;
+booster_bonus_04;Booster de Bônus Permanente;Booster;todas;e 7d;;não;ShopItems;booster;booster
+booster_01;Booster de GP;Booster;todas;e 7d;;sim;ShopItems;booster;booster
+booster_04;Booster de PF;Booster;todas;e 7d;;sim;ShopItems;booster;booster
+booster_07;Booster de PF;Booster;todas;e 7d;;não;ShopItems;booster;booster
+booster_03;Booster de XP;Booster;todas;e 7d;;sim;ShopItems;booster;booster
+booster_08;Booster de XP;Booster;todas;e 7d;;não;ShopItems;booster;booster
+booster_test_premium_03;Booster Premium (Bronze);Booster;todas;e 7d;;não;ShopItems;booster;booster
+booster_test_premium_01;Booster Premium (Ouro);Booster;todas;e 7d;;não;ShopItems;booster;booster
+booster_test_premium_02;Booster Premium (Prata);Booster;todas;e 7d;;não;ShopItems;booster;booster
+booster_02;Mega Booster 1;Booster;todas;e 7d;;sim;ShopItems;booster;booster
+booster_05;Mega Booster 2;Booster;todas;e 7d;;não;ShopItems;booster;booster
+booster_06;Super Mega Booster;Booster;todas;e 7d;;não;ShopItems;booster;booster
+booster_11;Super Mega Booster;Booster;todas;e 7d;;sim;ShopItems;booster;booster
+shared_shoes_xmas_01;Botas de Natal;Calçados;todas;d 0;;não;Armor;Boots;
+engineer_shoes_01;Calçados Anticlaymore;Calçados;Engenheiro;d 0;;sim;Armor;Boots;
+soldier_shoes_02;Calçados anticlaymore;Calçados;todas;e 90d;;sim;Armor;Boots;
+shared_shoes_crown_01;Calçados Crown;Calçados;todas;d 0;;não;Armor;Boots;
+shared_shoes_crown_02;Calçados Crown;Calçados;todas;e 7d;;sim;Armor;Boots;
+shared_shoes_ww2_01;Calçados da II Guerra Mundial;Calçados;todas;d 0;;não;Armor;Boots;
+shared_shoes_04;Calçados de Corrida;Calçados;todas;d 0;;sim;Armor;Boots;
+shared_shoes_07;Calçados de Espião;Calçados;Sniper;d 0;;sim;Armor;Boots;
+sniper_shoes_01;Calçados de Sapador;Calçados;Fuzileiro;d 0;;sim;Armor;Boots;
+shared_shoes_08;Calçados Deslizantes;Calçados;todas;e 90d;;sim;Armor;Boots;
+shared_shoes_05;Calçados Leves;Calçados;todas;e 90d;;sim;Armor;Boots;
+shared_shoes_01;Calçados Padrão;Calçados;todas;d 0;;não;Armor;Boots;
+shared_shoes_03;Calçados Protetores;Calçados;todas;d 0;;sim;Armor;Boots;
+shared_shoes_02;Calçados Rápidos;Calçados;todas;d 0;;sim;Armor;Boots;
+shared_shoes_06;Calçados Silenciosos;Calçados;todas;d 0;;sim;Armor;Boots;
+shared_shoes_09;Calçados Warchief;Calçados;todas;d 0;;sim;Armor;Boots;
+engineer_shoes_03;Calçados Warchief de Engenheiro;Calçados;Engenheiro;d 0;;não;Armor;Boots;
+soldier_shoes_03;Calçados Warchief de Fuzileiro;Calçados;Fuzileiro;d 0;;não;Armor;Boots;
+medic_shoes_03;Calçados Warchief de Médico;Calçados;Médico;d 0;;não;Armor;Boots;
+sniper_shoes_03;Calçados Warchief de Sniper;Calçados;Sniper;d 0;;não;Armor;Boots;
+medic_shoes_02;Galochas;Calçados;Médico;d 0;;sim;Armor;Boots;
+sniper_helmet_1may_01;Boina;Capacete;Sniper;d 0;;não;Armor;Helmet;
+shared_helmet_vdv_01;Boina Azul;Capacete;todas;d 0;;não;Armor;Helmet;
+sniper_helmet_ww2_01;Boina de Garrison;Capacete;Sniper;d 0;;não;Armor;Helmet;
+sniper_helmet_1may_01_ns;Boina NS;Capacete;Sniper;d 0;;não;Armor;Helmet;
+engineer_helmet_02;Capacete Avançado;Capacete;Engenheiro;d 0;;sim;Armor;Helmet;
+medic_helmet_03;Capacete Avançado;Capacete;Médico;d 0;;sim;Armor;Helmet;
+sniper_helmet_03;Capacete Avançado;Capacete;Sniper;d 0;;sim;Armor;Helmet;
+soldier_helmet_01;Capacete Avançado;Capacete;Fuzileiro;d 0;;sim;Armor;Helmet;
+engineer_helmet_crown_01;Capacete Crown;Capacete;Engenheiro;d 0;;não;Armor;Helmet;
+engineer_helmet_crown_02;Capacete Crown;Capacete;Engenheiro;e 7d;;sim;Armor;Helmet;
+medic_helmet_crown_01;Capacete Crown;Capacete;Médico;d 0;;não;Armor;Helmet;
+medic_helmet_crown_02;Capacete Crown;Capacete;Médico;e 7d;;sim;Armor;Helmet;
+sniper_helmet_crown_01;Capacete Crown;Capacete;Sniper;d 0;;não;Armor;Helmet;
+sniper_helmet_crown_02;Capacete Crown;Capacete;Sniper;e 7d;;sim;Armor;Helmet;
+soldier_helmet_crown_01;Capacete Crown;Capacete;Fuzileiro;d 0;;não;Armor;Helmet;
+soldier_helmet_crown_02;Capacete Crown;Capacete;Fuzileiro;e 7d;;sim;Armor;Helmet;
+shared_helmet_hlw_01;Capacete de Halloween;Capacete;todas;d 0;;não;Armor;Helmet;
+shared_helmet_hlw_02;Capacete de Halloween Ver.2;Capacete;todas;d 0;;não;Armor;Helmet;
+soldier_helmet_1may_01;Capacete de Minerador;Capacete;Fuzileiro;d 0;;não;Armor;Helmet;
+engineer_helmet_ww2_01;Capacete de Municiador;Capacete;Engenheiro;d 0;;não;Armor;Helmet;
+engineer_helmet_xmas_01;Capacete de Natal;Capacete;Engenheiro;d 0;;não;Armor;Helmet;
+medic_helmet_xmas_01;Capacete de Natal;Capacete;Médico;d 0;;não;Armor;Helmet;
+sniper_helmet_xmas_01;Capacete de Natal;Capacete;Sniper;d 0;;não;Armor;Helmet;
+soldier_helmet_xmas_01;Capacete de Natal;Capacete;Fuzileiro;d 0;;não;Armor;Helmet;
+engineer_helmet_04;Capacete de Sapador;Capacete;Engenheiro;d 0;;sim;Armor;Helmet;
+medic_helmet_05;Capacete de Sapador;Capacete;Médico;d 0;;sim;Armor;Helmet;
+sniper_helmet_02;Capacete de Sapador;Capacete;Sniper;d 0;;sim;Armor;Helmet;
+soldier_helmet_04;Capacete de Sapador;Capacete;Fuzileiro;d 0;;sim;Armor;Helmet;
+medic_helmet_1may_01;Capacete de Tripulante;Capacete;Médico;d 0;;não;Armor;Helmet;
+soldier_helmet_ww2_01;Capacete do Exército Vermelho;Capacete;Fuzileiro;d 0;;não;Armor;Helmet;
+engineer_helmet_xmas_02;Capacete do Natal Tenebroso;Capacete;Engenheiro;d 0;;não;Armor;Helmet;
+medic_helmet_xmas_02;Capacete do Natal Tenebroso;Capacete;Médico;d 0;;não;Armor;Helmet;
+sniper_helmet_xmas_02;Capacete do Natal Tenebroso;Capacete;Sniper;d 0;;não;Armor;Helmet;
+soldier_helmet_xmas_02;Capacete do Natal Tenebroso;Capacete;Fuzileiro;d 0;;não;Armor;Helmet;
+engineer_helmet_01;Capacete Padrão;Capacete;Engenheiro;d 0;;não;Armor;Helmet;
+medic_helmet_01;Capacete Padrão;Capacete;Médico;d 0;;não;Armor;Helmet;
+sniper_helmet_01;Capacete Padrão;Capacete;Sniper;d 0;;não;Armor;Helmet;
+soldier_helmet_05;Capacete Padrão;Capacete;Fuzileiro;d 0;;não;Armor;Helmet;
+engineer_helmet_05;Capacete Superior;Capacete;Engenheiro;d 0;;não;Armor;Helmet;
+medic_helmet_04;Capacete Superior;Capacete;Médico;d 0;;não;Armor;Helmet;
+sniper_helmet_04;Capacete Superior;Capacete;Sniper;d 0;;não;Armor;Helmet;
+soldier_helmet_06;Capacete Superior;Capacete;Fuzileiro;d 0;;não;Armor;Helmet;
+engineer_helmet_03;Capacete Tático;Capacete;Engenheiro;d 0;;sim;Armor;Helmet;
+medic_helmet_02;Capacete Tático;Capacete;Médico;d 0;;sim;Armor;Helmet;
+soldier_helmet_02;Capacete Tático;Capacete;Fuzileiro;d 0;;sim;Armor;Helmet;
+engineer_helmet_07;Capacete Warchief de Engenheiro;Capacete;Engenheiro;d 0;;sim;Armor;Helmet;
+soldier_helmet_07;Capacete Warchief de Fuzileiro;Capacete;Fuzileiro;d 0;;sim;Armor;Helmet;
+medic_helmet_07;Capacete Warchief de Médico;Capacete;Médico;d 0;;sim;Armor;Helmet;
+sniper_helmet_07;Capacete Warchief de Sniper;Capacete;Sniper;d 0;;sim;Armor;Helmet;
+engineer_helmet_1may_01;Headphones de Minerador;Capacete;Engenheiro;d 0;;não;Armor;Helmet;
+shared_helmet_zsd_01;Máscara de Ciborgue;Capacete;todas;d 0;;não;Armor;Helmet;
+shared_helmet_hlw_03;Máscara Dread;Capacete;todas;d 0;;não;Armor;Helmet;
+medic_helmet_ww2_01;Ushanka;Capacete;Médico;d 0;;não;Armor;Helmet;
+soldier_helmet_04_test;;Capacete;Fuzileiro;d 0;;não;Armor;Helmet;
+key_zsd01_bronze_01;Bronze Case Key;Chave de caixa;todas;;o emulador não tem tratamento para este tipo;não;ShopItems;Misc;key
+warcase_key_test_01;Chave Teste;Chave de caixa;todas;;o emulador não tem tratamento para este tipo;não;ShopItems;Misc;key
+key_zsd01_gold_01;Gold Case Key;Chave de caixa;todas;;o emulador não tem tratamento para este tipo;não;ShopItems;Misc;key
+key_zsd01_silver_01;Silver Case key;Chave de caixa;todas;;o emulador não tem tratamento para este tipo;não;ShopItems;Misc;key
+shared_vest_02;"Colete ""Arma""";Colete;todas;e 90d;;sim;Armor;Vest;
+medic_vest_01;"Colete ""Arma-II""";Colete;Médico;d 0;;sim;Armor;Vest;
+sniper_vest_01;"Colete ""Atlant""";Colete;Sniper;d 0;;sim;Armor;Vest;
+shared_vest_04;"Colete ""Corundum""";Colete;todas;d 0;;sim;Armor;Vest;
+engineer_vest_02;"Colete ""Diamon-II""";Colete;Engenheiro;d 0;;sim;Armor;Vest;
+soldier_vest_02;"Colete ""Gidra-II""";Colete;todas;d 0;;não;Armor;Vest;
+soldier_vest_01;"Colete ""Gladiator-II""";Colete;Fuzileiro;d 0;;sim;Armor;Vest;
+sniper_vest_03;"Colete ""Hawk""";Colete;Sniper;d 0;;sim;Armor;Vest;
+engineer_vest_03;"Colete ""Komodo""";Colete;Engenheiro;d 0;;sim;Armor;Vest;
+soldier_vest_03;"Colete ""Python""";Colete;Fuzileiro;d 0;;sim;Armor;Vest;
+medic_vest_03;"Colete ""Rhino""";Colete;Médico;d 0;;sim;Armor;Vest;
+shared_vest_07;"Colete ""Titan-II""";Colete;todas;e 90d;;sim;Armor;Vest;
+shared_vest_05;Colete anticorpo a corpo;Colete;todas;d 0;;não;Armor;Vest;
+shared_vest_03;Colete Antiexplosivo;Colete;todas;d 0;;não;Armor;Vest;
+engineer_vest_01;Colete Antisniper;Colete;Engenheiro;d 0;;sim;Armor;Vest;
+shared_vest_crown_01;Colete Crown;Colete;todas;d 0;;não;Armor;Vest;
+shared_vest_crown_02;Colete Crown;Colete;todas;e 7d;;sim;Armor;Vest;
+shared_vest_ww2_01;Colete da II Guerra Mundial;Colete;todas;d 0;;não;Armor;Vest;
+shared_vest_hlw_01;Colete de Halloween;Colete;todas;d 0;;não;Armor;Vest;
+shared_vest_hlw_02;Colete de Halloween Ver.2;Colete;todas;d 0;;não;Armor;Vest;
+shared_vest_xmas_01;Colete de Natal;Colete;todas;d 0;;não;Armor;Vest;
+shared_vest_1may_01;Colete de Trabalhador;Colete;todas;d 0;;não;Armor;Vest;
+medic_vest_02;Colete Especial;Colete;Médico;d 0;;sim;Armor;Vest;
+shared_vest_08;Colete Especial;Colete;Fuzileiro;d 0;;sim;Armor;Vest;
+sniper_vest_02;Colete Especial;Colete;Sniper;d 0;;sim;Armor;Vest;
+shared_vest_06;Colete Extraforte;Colete;todas;d 0;;sim;Armor;Vest;
+shared_vest_rua_01;"Colete Multiuso ""Raid""";Colete;todas;d 0;;não;Armor;Vest;
+shared_vest_01;Colete Padrão;Colete;todas;d 0;;não;Armor;Vest;
+engineer_vest_04;Colete Warchief de Engenheiro;Colete;Engenheiro;d 0;;sim;Armor;Vest;
+soldier_vest_04;Colete Warchief de Fuzileiro;Colete;Fuzileiro;d 0;;sim;Armor;Vest;
+medic_vest_04;Colete Warchief de Médico;Colete;Médico;d 0;;sim;Armor;Vest;
+sniper_vest_04;Colete Warchief de Sniper;Colete;Sniper;d 0;;sim;Armor;Vest;
+shared_vest_bra_01;Colete “Runner” de Aniversário;Colete;todas;d 0;;não;Armor;Vest;
+shared_vest_vdv_01;Paraquedas D-6;Colete;todas;d 0;;não;Armor;Vest;
+shared_vest_test_premium_01;Test premium armor Item;Colete;todas;d 0;;não;Armor;Vest;
+achievement_unlock_item_05;Bandeira Alemã;Conquista liberada por item;todas;u 0;libera a conquista ligada ao item;sim;ShopItems;Misc;meta_game
+achievement_unlock_item_11;Bandeira Argentina;Conquista liberada por item;todas;u 0;libera a conquista ligada ao item;sim;ShopItems;Misc;meta_game
+achievement_unlock_item_09;Bandeira Australiana;Conquista liberada por item;todas;u 0;libera a conquista ligada ao item;sim;ShopItems;Misc;meta_game
+achievement_unlock_item_13;Bandeira Brasileira;Conquista liberada por item;todas;u 0;libera a conquista ligada ao item;sim;ShopItems;Misc;meta_game
+achievement_unlock_item_04;Bandeira Britânica;Conquista liberada por item;todas;u 0;libera a conquista ligada ao item;sim;ShopItems;Misc;meta_game
+achievement_unlock_item_14;Bandeira Espanhola;Conquista liberada por item;todas;u 0;libera a conquista ligada ao item;sim;ShopItems;Misc;meta_game
+achievement_unlock_item_02;Bandeira Francesa;Conquista liberada por item;todas;u 0;libera a conquista ligada ao item;sim;ShopItems;Misc;meta_game
+achievement_unlock_item_15;Bandeira Italiana;Conquista liberada por item;todas;u 0;libera a conquista ligada ao item;sim;ShopItems;Misc;meta_game
+achievement_unlock_item_01;Bandeira Norte-Americana;Conquista liberada por item;todas;u 0;libera a conquista ligada ao item;sim;ShopItems;Misc;meta_game
+achievement_unlock_item_03;Bandeira Polonesa;Conquista liberada por item;todas;u 0;libera a conquista ligada ao item;sim;ShopItems;Misc;meta_game
+achievement_unlock_item_12;Bandeira Portuguesa;Conquista liberada por item;todas;u 0;libera a conquista ligada ao item;sim;ShopItems;Misc;meta_game
+achievement_unlock_item_10;Bandeira Sueca;Conquista liberada por item;todas;u 0;libera a conquista ligada ao item;sim;ShopItems;Misc;meta_game
+achievement_unlock_item_06;Bandeira Turca;Conquista liberada por item;todas;u 0;libera a conquista ligada ao item;sim;ShopItems;Misc;meta_game
+meta_game_item_01;Reset de estatísticas do PvP;Conquista liberada por item;todas;u 0;libera a conquista ligada ao item;não;ShopItems;Misc;meta_game
+meta_game_item_02;Reseta o K/D;Conquista liberada por item;todas;u 0;libera a conquista ligada ao item;não;ShopItems;Misc;meta_game
+meta_game_item_03;Reseta o Vitória/Derrota;Conquista liberada por item;todas;u 0;libera a conquista ligada ao item;não;ShopItems;Misc;meta_game
+achievement_unlock_item_07;;Conquista liberada por item;todas;u 0;libera a conquista ligada ao item;não;ShopItems;Misc;meta_game
+achievement_unlock_item_08;;Conquista liberada por item;todas;u 0;libera a conquista ligada ao item;não;ShopItems;Misc;meta_game
+meta_game_item_test_01;;Conquista liberada por item;todas;u 0;libera a conquista ligada ao item;não;ShopItems;Misc;meta_game
+contract_00_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_00_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_00_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_01_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_01_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_01_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_02_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_02_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_02_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_03_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_03_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_03_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_04_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_04_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_04_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_05_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_05_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_05_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_06_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_06_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_06_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_07_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_07_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_07_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_08_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_08_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_08_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_09_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_09_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_09_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_10_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_10_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_10_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_11_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_11_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_11_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_12_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_12_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_12_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_13_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_13_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_13_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_14_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_14_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_14_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_15_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_15_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_15_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_16_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_16_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_16_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_17_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_17_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_17_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_18_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_18_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_18_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_19_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_19_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_19_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_20_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_20_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_20_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_21_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_21_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_21_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_22_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_22_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_22_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_23_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_23_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_23_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_24_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_24_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_24_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_25_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_25_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_25_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_26_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_26_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_26_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_27_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_27_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_27_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_28_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_28_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_28_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_29_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_29_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_29_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_30_easy;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_30_hard;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+contract_30_normal;;Contrato;todas;;"contrato se aceita pela tela de contratos; não entregue por comando";sim;ShopItems;contract;contract
+kn04;Army Knife;Corpo a corpo;todas;e 90d;;sim;Weapons;Melee;
+kn04_hlw01;Army Knife Anti-Ciborgue;Corpo a corpo;todas;d 0;;não;Weapons;Melee;
+kn03;Black Hawk;Corpo a corpo;todas;d 0;;não;Weapons;Melee;
+kn03_zsd01;Black Hawk Spec Ops Mk01;Corpo a corpo;todas;d 0;;não;Weapons;Melee;
+kn15;Cleaver;Corpo a corpo;todas;d 0;;não;Weapons;Melee;
+kn15_hlw01;Dreadful Cleaver;Corpo a corpo;todas;d 0;;não;Weapons;Melee;
+kn44_fld01;Espada Justiceira;Corpo a corpo;todas;d 0;;não;Weapons;Melee;
+kn01;Executor Knife;Corpo a corpo;todas;d 0;;não;Weapons;Melee;
+kn43_vdv;Faca Clássica Soviética;Corpo a corpo;todas;d 0;;não;Weapons;Melee;
+kn02_xmas;Faca de Gelo;Corpo a corpo;todas;d 0;;não;Weapons;Melee;
+kn03_xmas;Faca Doce;Corpo a corpo;todas;d 0;;não;Weapons;Melee;
+kn41_ww2;Foice;Corpo a corpo;todas;d 0;;não;Weapons;Melee;
+kn14;ICE-AXE;Corpo a corpo;todas;d 0;;não;Weapons;Melee;
+kn07;KA-BAR Kukri Machete;Corpo a corpo;todas;d 0;;não;Weapons;Melee;
+kn08;KA-BAR TDI LEK;Corpo a corpo;todas;d 0;;não;Weapons;Melee;
+kn06;KA-BAR Utility Knife;Corpo a corpo;todas;d 0;;não;Weapons;Melee;
+kn13;Katana;Corpo a corpo;todas;d 0;;não;Weapons;Melee;
+kn13_zsd01;Katana Anti-Ciborgue;Corpo a corpo;todas;d 0;;não;Weapons;Melee;
+kn16;Machado Tático;Corpo a corpo;todas;d 0;;não;Weapons;Melee;
+kn16_gold01;Machado Tático Gold;Corpo a corpo;todas;d 0;;não;Weapons;Melee;
+kn42_ww2;Martelo;Corpo a corpo;todas;d 0;;não;Weapons;Melee;
+kn42_viet;Martelo de Madeira;Corpo a corpo;todas;d 0;;não;Weapons;Melee;
+kn10;S&W Survival Tanto Blade;Corpo a corpo;todas;e 90d;;sim;Weapons;Melee;
+kn05;Sapper Shovel;Corpo a corpo;todas;d 0;;sim;Weapons;Melee;
+kn05_camo02;Sapper shovel de Inverno;Corpo a corpo;todas;d 0;;não;Weapons;Melee;
+kn02;Ultra Marine;Corpo a corpo;todas;d 0;;sim;Weapons;Melee;
+kn02_cny01;Ultra Marine de Ano Novo;Corpo a corpo;todas;d 0;;não;Weapons;Melee;
+kn02_skin_test;;Corpo a corpo;todas;d 0;;não;Weapons;Melee;
+kn02_test;;Corpo a corpo;todas;d 0;;não;Weapons;Melee;
+clan_creation_item_01;;Criação de clã;todas;q 1;;sim;ShopItems;ClanCreation;clan
+df01;Desfibrilador Básico;Desfibrilador;Médico;d 0;;não;Weapons;defibrillator;
+df02;Desfibrilador da Ressurreição;Desfibrilador;Médico;e 7d;;sim;Weapons;defibrillator;
+df03;Desfibrilador Portátil;Desfibrilador;Médico;e 7d;;sim;Weapons;defibrillator;
+Decal001;;Emblema;todas;;uso interno do jogo;não;Decals;decal;
+Decal002;;Emblema;todas;;uso interno do jogo;não;Decals;decal;
+Decal003;;Emblema;todas;;uso interno do jogo;não;Decals;decal;
+Decal004;;Emblema;todas;;uso interno do jogo;não;Decals;decal;
+Decal005;;Emblema;todas;;uso interno do jogo;não;Decals;decal;
+Decal006;;Emblema;todas;;uso interno do jogo;não;Decals;decal;
+Decal007;;Emblema;todas;;uso interno do jogo;não;Decals;decal;
+Decal008;;Emblema;todas;;uso interno do jogo;não;Decals;decal;
+Decal009;;Emblema;todas;;uso interno do jogo;não;Decals;decal;
+Decal010;;Emblema;todas;;uso interno do jogo;não;Decals;decal;
+shg21_shop;AA-12;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg21_bra01_shop;AA-12 do Campeão;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg21_zsd01_shop;AA-12 Spec Ops Mk01;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg30_bundle_shop;Anakon Semi-Auto shotgun;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg30_shop;Anakon Semi-Auto shotgun;Escopeta;Médico;e 90d;;sim;Weapons;Shotgun;
+shg22_shop;Benelli M4 Super 90;Escopeta;Médico;d 0;;sim;Weapons;Shotgun;
+shg22_bra02_shop;Benelli M4 Super 90 de Aniversário;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg15_shop;Benelli Nova tactical;Escopeta;Médico;d 0;;sim;Weapons;Shotgun;
+shg15_camo02_shop;Benelli Nova tactical de Inverno;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg11_shop;Cobray Striker;Escopeta;Médico;e 90d;;sim;Weapons;Shotgun;
+shg11_set01_shop;Cobray Striker de Aniversário;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg11_cny01_shop;Cobray Striker de Ano Novo;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg11_xmas_shop;Cobray Striker de Natal;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg11_camo03_shop;Cobray Striker Jungle;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg32_shop;Crye Precision SIX12;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg35_shop;Fabarm S.A.T. 8 Pro;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg35_gold01_shop;Fabarm S.A.T. 8 Pro Gold;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg28_shop;Franchi SPAS-15;Escopeta;Médico;e 90d;;sim;Weapons;Shotgun;
+shg12_shop;Hawk Pump;Escopeta;Médico;d 0;;sim;Weapons;Shotgun;
+shg12_camo06_shop;Hawk Pump China set;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg12_camo04_shop;Hawk Pump City;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg12_clr01_shop;Hawk Pump Navy Blue;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+gl01_zsd01_shop;"HMGL32A7 ""Oblivion""";Escopeta;todas;d 0;;não;Weapons;Shotgun;
+shg02_shop;Jackhammer;Escopeta;Médico;d 0;;sim;Weapons;Shotgun;
+shg02_set03_shop;Jackhammer Dragão de Jade;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg02_set04_shop;Jackhammer Dragão Escarlate;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg02_set02_shop;Jackhammer Dragão Negro;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg13_shop;Kel-Tec Shotgun;Escopeta;Médico;e 90d;;sim;Weapons;Shotgun;
+shg10_shop;MC 255 12;Escopeta;Médico;d 0;;sim;Weapons;Shotgun;
+shg10_camo02_shop;MC 255 12 de Inverno;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg08_shop;Mossberg 500 C;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg08_crown02_shop;Mossberg 500 Custom Crown;Escopeta;Médico;e 7d;;sim;Weapons;Shotgun;
+shg09_shop;Remington 870 CB;Escopeta;Médico;d 0;;sim;Weapons;Shotgun;
+shg09_eua01_shop;Remington 870 CB de Aniversário;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg09_steam01_shop;Remington 870 CB Steam set;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg33_shop;Remington 870 R.A.S.;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg01_default;Remington Model 870;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg01_camo07_shop;Remington Model 870 U.S. set;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg20_shop;RMB-93 combat shotgun;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg03_shop;Saiga;Escopeta;Médico;d 0;;sim;Weapons;Shotgun;
+shg07_zsd01_shop;Saiga Bullpap Mk.60 Mod;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg07_shop;Saiga Bullpup;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg07_crown02_shop;Saiga Bullpup Crown;Escopeta;Médico;e 7d;;sim;Weapons;Shotgun;
+shg07_crown_shop;Saiga Bullpup Crown;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg03_camo02_shop;Saiga de Inverno;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg03_camo05_shop;Saiga Shiny metal set;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg06_shop;SPAS-12;Escopeta;Médico;d 0;;sim;Weapons;Shotgun;
+shg18_shop;SPAS-12;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg06_hlw01_shop;SPAS-12 Anti-Ciborgue;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg06_crown02_shop;SPAS-12 Crown;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg06_crown_shop;SPAS-12 Crown;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg06_xmas_shop;SPAS-12 de Natal;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg27_shop;SRM 1216;Escopeta;Médico;d 0;;sim;Weapons;Shotgun;
+shg05_shop;USAS-12;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg05_kra01_shop;USAS-12 Korea Anniversary;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg26_shop;UTAS UTS-15;Escopeta;Médico;e 7d;;sim;Weapons;Shotgun;
+shg04_shop;VEPR;Escopeta;Médico;d 0;;sim;Weapons;Shotgun;
+shg04_set01_shop;VEPR Básica;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg31_shop;Win 1897 Trench Gun;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg22_gc01_shop;;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+shg22_rua01_shop;;Escopeta;Médico;d 0;;não;Weapons;Shotgun;
+crown_money_item_01;"Moeda ""Crown""";Experiência e moedas;todas;q 100;o número é o valor em Crown;não;ShopItems;;crown_money
+game_money_item_01;"MOEDA ""GP""";Experiência e moedas;todas;q 1000;o número é o valor em GP;não;ShopItems;Misc;game_money
+game_money_item_test_01;"MOEDA ""GP""";Experiência e moedas;todas;q 1000;o número é o valor em GP;não;ShopItems;Misc;game_money
+cry_money_item_01;"MOEDA ""WAR CASH""";Experiência e moedas;todas;;"o emulador não tem tratamento para este tipo; o Cash não é entregue por item";não;ShopItems;;cry_money
+exp_item_01;Pontos de Experiência;Experiência e moedas;todas;q 1000;o número é a experiência entregue;não;ShopItems;;exp
+box_token_cry_money_01;Ficha para Warbox;Ficha de Warbox;todas;;"o emulador não tem tratamento para este tipo; a garantia é contada por dentro";não;ShopItems;TopPrizeToken;top_prize_token
+box_token_cry_money_02;Ficha para Warbox;Ficha de Warbox;todas;;"o emulador não tem tratamento para este tipo; a garantia é contada por dentro";não;ShopItems;TopPrizeToken;top_prize_token
+box_token_cry_money_29;;Ficha de Warbox;todas;;"o emulador não tem tratamento para este tipo; a garantia é contada por dentro";não;ShopItems;TopPrizeToken;top_prize_token
+box_token_cry_money_30;;Ficha de Warbox;todas;;"o emulador não tem tratamento para este tipo; a garantia é contada por dentro";não;ShopItems;TopPrizeToken;top_prize_token
+box_token_cry_money_35;;Ficha de Warbox;todas;;"o emulador não tem tratamento para este tipo; a garantia é contada por dentro";não;ShopItems;TopPrizeToken;top_prize_token
+box_token_cry_money_37;;Ficha de Warbox;todas;;"o emulador não tem tratamento para este tipo; a garantia é contada por dentro";não;ShopItems;TopPrizeToken;top_prize_token
+ar19_shop;ACR;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar20_shop;ACR;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar20_crown02_shop;ACR Crown;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar20_crown_shop;ACR Crown;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar20_cny01_shop;ACR de Ano Novo;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar20_xmas_shop;ACR de Natal;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar04_default;AK-103;Fuzil de assalto;Fuzileiro;d 0;;sim;Weapons;AssaultRifle;
+ar04_set01_shop;AK-103 Básica;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar04_camo04_shop;AK-103 City;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar04_camo05_shop;AK-103 Shiny metal set;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar04_rstest_shop;AK-103 Teste de Recoil & Spread;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar22_shop;AK-47;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar03_auto_test_shop;Arma de Auto teste;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar03_test_locked_shop;Arma teste;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar03_test_shop;Arma teste;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar03_test_unrepairable_shop;Arma Teste irreparável;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar23_shop;"AS-""VAL""";Fuzil de assalto;Fuzileiro;e 7d;;sim;Weapons;AssaultRifle;
+ar03_bundle_shop;AUG A3;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar03_shop;AUG A3;Fuzil de assalto;Fuzileiro;e 90d;;sim;Weapons;AssaultRifle;
+ar07_camo02_shop;CALICO M9551 de Inverno;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar07_shop;CALICO M955A;Fuzil de assalto;Fuzileiro;d 0;;sim;Weapons;AssaultRifle;
+ar09_shop;Daewoo K2;Fuzil de assalto;Fuzileiro;d 0;;sim;Weapons;AssaultRifle;
+ar09_kra01_shop;Daewoo K2 Korea Anniversary;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar13_shop;Famas F1;Fuzil de assalto;Fuzileiro;e 90d;;sim;Weapons;AssaultRifle;
+ar10_shop;FN F2000;Fuzil de assalto;Fuzileiro;e 90d;;sim;Weapons;AssaultRifle;
+ar10_set03_shop;FN F2000 Dragão de Jade;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar10_set04_shop;FN F2000 Dragão Escarlate;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar10_set02_shop;FN F2000 Dragão Negro;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar11_shop;FN SCAR-H;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar11_crown02_shop;FN SCAR-H Crown;Fuzil de assalto;Fuzileiro;e 7d;;sim;Weapons;AssaultRifle;
+ar11_crown_shop;FN SCAR-H Crown;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar11_bra02_shop;FN-SCAR-H de Aniversário;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar17_shop;Galil AR;Fuzil de assalto;Fuzileiro;d 0;;sim;Weapons;AssaultRifle;
+ar06_shop;H&K G36K;Fuzil de assalto;Fuzileiro;d 0;;sim;Weapons;AssaultRifle;
+ar06_hlw01_shop;H&K G36K Anti-Ciborgue;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar06_camo03_shop;H&K G36K Jungle;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar03_test_premium_shop;Item de teste de Arma;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar12_shop;M16A4;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar02_shop;M4A1;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar02_tutor;M4A1;Fuzil de assalto;todas;d 0;;não;Weapons;AssaultRifle;
+ar02_eua01_shop;M4A1 de Aniversário;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar02_set01_shop;M4A1 de Aniversário;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar02_camo02_shop;M4A1 de Inverno;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar02_camo07_shop;M4A1 U.S. set;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar08_shop;SIG 551;Fuzil de assalto;Fuzileiro;e 90d;;sim;Weapons;AssaultRifle;
+ar41_shop;Sturmgewehr 44;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar01_bra01_shop;TAR-21 do Campeão;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar01_shop;Tavor TAR-21;Fuzil de assalto;Fuzileiro;d 0;;sim;Weapons;AssaultRifle;
+ar01_steam01_shop;Tavor TAR-21 Steam set;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar13_test_autoburst_shop;Test Autobusrt Item;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar16_shop;Type 97;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar16_camo06_shop;Type 97 China set;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar16_crown02_shop;Type 97 Crown;Fuzil de assalto;Fuzileiro;e 7d;;sim;Weapons;AssaultRifle;
+ar15_shop;Type 97B;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar05_shop;XM8;Fuzil de assalto;Fuzileiro;e 7d;;sim;Weapons;AssaultRifle;
+ar07_skin_test_shop;;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar10_skin_test_shop;;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar11_gc01_shop;;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+ar11_rua01_shop;;Fuzil de assalto;Fuzileiro;d 0;;não;Weapons;AssaultRifle;
+sr31_shop;Accuracy International AX308;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr25_shop;ACR SPR;Fuzil de precisão;Sniper;d 0;;sim;Weapons;SniperRifle;
+sr03_shop;ALPINE;Fuzil de precisão;Sniper;d 0;;sim;Weapons;SniperRifle;
+sr03_xmas_shop;Alpine de Natal;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr03_steam01_shop;ALPINE Steam set;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr17_shop;AMP DSR-1;Fuzil de precisão;Sniper;d 0;;sim;Weapons;SniperRifle;
+sr04_shop;AS50;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr04_crown02_shop;AS50 Crown;Fuzil de precisão;Sniper;e 7d;;sim;Weapons;SniperRifle;
+sr04_crown_shop;AS50 Crown;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr20_shop;AS50 Crown;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr04_cny01_shop;AS50 de Ano Novo;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr04_xmas_shop;AS50 de Natal;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr14_shop;AWM;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr14_set01_shop;AWM Básica;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr14_eua01_shop;AWM de Aniversário;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr14_camo02_shop;AWM de Inverno;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr14_bra01_shop;AWM do Campeão;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr14_kra01_shop;AWM Korea Anniversary;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr31_gold01_shop;AX308 Gold;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr15_shop;Barrett M107;Fuzil de precisão;Sniper;d 0;;sim;Weapons;SniperRifle;
+sr15_bra02_shop;Barrett M107 de Aniversário;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr16_shop;Barrett M98B;Fuzil de precisão;Sniper;e 90d;;sim;Weapons;SniperRifle;
+sr07_shop;Calico M951S;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr08_bundle_shop;CheyTac M200;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr08_shop;CheyTac M200;Fuzil de precisão;Sniper;e 90d;;sim;Weapons;SniperRifle;
+sr08_camo02_shop;CheyTac M200 de Inverno;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr08_set03_shop;CheyTac M200 Dragão de Jade;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr08_set04_shop;CheyTac M200 Dragão Escarlate;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr08_set02_shop;CheyTac M200 Dragão Negro;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr02_default;Dragunov SR;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr02_camo03_shop;Dragunov SR Jungle;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr02_camo05_shop;Dragunov SR Shiny metal set;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr32_shop;DSA sa58 spr;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr06_shop;H&K SL8;Fuzil de precisão;Sniper;d 0;;sim;Weapons;SniperRifle;
+sr06_hlw01_shop;H&K SL8 Anti-Ciborgue;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr23_shop;M16 SPR Custom;Fuzil de precisão;Sniper;d 0;;sim;Weapons;SniperRifle;
+sr23_camo07_shop;M16 SPR Custom U.S. set;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr09_shop;McMillan CS5;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr13_shop;MK 14 EBR;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr13_crown02_shop;Mk14 EBR Crown;Fuzil de precisão;Sniper;e 7d;;sim;Weapons;SniperRifle;
+sr13_zsd01_shop;MK14 EBR Mk.60 Mod;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr41_shop;Mosin Model 1891/30;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr30_shop;QBU-88;Fuzil de precisão;Sniper;e 7d;;sim;Weapons;SniperRifle;
+sr30_camo06_shop;QBU-88 China set;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr10_shop;Rifle de sniper 10;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr24_shop;Rifle de sniper 24;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr22_shop;SIG 550;Fuzil de precisão;Sniper;d 0;;sim;Weapons;SniperRifle;
+sr22_camo04_shop;SIG 550 City;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr12_shop;Tavor STAR-21;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr12_clr01_shop;Tavor STAR-21 Navy Blue;Fuzil de precisão;Sniper;d 0;;sim;Weapons;SniperRifle;
+sr11_shop;TBD;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr01_shop;VSS Vintorez;Fuzil de precisão;Sniper;e 90d;;sim;Weapons;SniperRifle;
+sr01_set01_shop;VSS Vintorez de Aniversário;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr26_shop;Walther WA 2000;Fuzil de precisão;Sniper;d 0;;sim;Weapons;SniperRifle;
+sr05_shop;XM8 Sharpshooter;Fuzil de precisão;Sniper;d 0;;sim;Weapons;SniperRifle;
+sr05_camo02_shop;XM8 Sharpshooter de Inverno;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr15_gc01_shop;;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+sr15_rua01_shop;;Fuzil de precisão;Sniper;d 0;;não;Weapons;SniperRifle;
+claymoreexplosive05;Claymore de Natal;Granada e explosivo;todas;d 0;;não;Ammo;explosive;
+explosivegrenade01_hlw01;Granada Anti-Ciborgue;Granada e explosivo;todas;d 0;;não;Ammo;Grenade;
+explosivegrenade02;Granada Crywar;Granada e explosivo;todas;d 0;;não;Ammo;Grenade;
+smokegrenade;Granada de Fumaça;Granada e explosivo;todas;e 90d;;sim;Ammo;Grenade;
+smokegrenade_c;Granada de Fumaça;Granada e explosivo;todas;q 5;;não;Ammo;Grenade;
+smokegrenade_hlw01;Granada de Fumaça Anti-Ciborgue;Granada e explosivo;todas;d 0;;não;Ammo;Grenade;
+smokegrenade_hlw01_c;Granada de Fumaça Anti-Ciborgue;Granada e explosivo;todas;q 5;;não;Ammo;Grenade;
+smokegrenade_bra01;Granada de Fumaça do Campeão;Granada e explosivo;todas;d 0;;não;Ammo;Grenade;
+smokegrenade02;Granada de Fumaça II;Granada e explosivo;todas;e 90d;;sim;Ammo;Grenade;
+smokegrenade02_c;Granada de Fumaça II;Granada e explosivo;todas;q 5;;não;Ammo;Grenade;
+smokegrenade03;Granada de Fumaça III;Granada e explosivo;todas;d 0;;não;Ammo;Grenade;
+smokegrenade03_c;Granada de Fumaça III;Granada e explosivo;todas;q 5;;não;Ammo;Grenade;
+smokegrenade04;Granada de Fumaça IV;Granada e explosivo;todas;d 0;;não;Ammo;Grenade;
+smokegrenade04_c;Granada de Fumaça IV;Granada e explosivo;todas;q 5;;não;Ammo;Grenade;
+smokegrenade01_md;Granada de Fumaça Verde;Granada e explosivo;todas;d 0;;não;Ammo;Grenade;
+smokegrenade01_md_c;Granada de Fumaça Verde;Granada e explosivo;todas;q 5;;não;Ammo;Grenade;
+explosivegrenade_xmas_c;Granada de Natal;Granada e explosivo;todas;q 5;;não;Ammo;Grenade;
+explosivegrenade02_c;Granada de Nocaute;Granada e explosivo;todas;q 5;;sim;Ammo;Grenade;
+explosivegrenade04;Granada Defensiva;Granada e explosivo;todas;d 0;;não;Ammo;Grenade;
+explosivegrenade05;Granada Ofensiva;Granada e explosivo;todas;d 0;;não;Ammo;Grenade;
+explosivegrenade02_auto_test;Item consumível de Auto teste;Granada e explosivo;todas;d 0;;não;Ammo;Grenade;
+explosiveGrenade02_test_premium;Item de teste Consumível;Granada e explosivo;todas;d 0;;não;Ammo;Grenade;
+explosivegrenade02_test;Item de teste consumível;Granada e explosivo;todas;d 0;;não;Ammo;Grenade;
+explosivegrenade_tutorial;M26;Granada e explosivo;todas;d 0;;não;Ammo;Grenade;
+flashbang;M84;Granada e explosivo;todas;e 90d;;sim;Ammo;Grenade;
+flashbang02;M84 II;Granada e explosivo;todas;d 0;;não;Ammo;Grenade;
+claymoreexplosive02;Mina Terrestre;Granada e explosivo;Engenheiro;d 0;;não;Ammo;explosive;
+claymoreexplosive04;Mina Terrestre;Granada e explosivo;Engenheiro;d 0;;não;Ammo;explosive;
+claymoreexplosive04_c;Mina Terrestre;Granada e explosivo;Engenheiro, Sniper;q 5;;sim;Ammo;Grenade;
+ak01;Kit Básico de Proteção;Kit de colete;Engenheiro;d 0;;não;Weapons;armorkit;
+ak03;Kit de Colete Composto;Kit de colete;Engenheiro;e 7d;;sim;Weapons;armorkit;
+ak02;Kit de Colete Laminado;Kit de colete;Engenheiro;e 7d;;sim;Weapons;armorkit;
+ak01_xmas;Kit de Proteção de Natal;Kit de colete;Engenheiro;d 0;;não;Weapons;armorkit;
+shared_hands_crown_01;Luvas Crown;Luvas;todas;d 0;;não;Armor;Gloves;
+shared_hands_crown_02;Luvas Crown;Luvas;todas;e 7d;;sim;Armor;Gloves;
+shared_hands_06;Luvas de Assalto;Luvas;todas;d 0;;sim;Armor;Gloves;
+shared_hands_04;Luvas de Combate;Luvas;todas;e 90d;;sim;Armor;Gloves;
+shared_hands_03;Luvas de corpo a corpo;Luvas;todas;d 0;;sim;Armor;Gloves;
+soldier_hands_01;Luvas de Derrubada;Luvas;todas;d 0;;sim;Armor;Gloves;
+engineer_hands_01;Luvas de Engenheiro;Luvas;Engenheiro;d 0;;sim;Armor;Gloves;
+engineer_hands_crown_01;Luvas de Escalar Crown;Luvas;Sniper;d 0;;não;Armor;Gloves;
+soldier_hands_03;Luvas de Fuzileiro;Luvas;Fuzileiro;d 0;;sim;Armor;Gloves;
+shared_hands_05;Luvas de Kevlar;Luvas;todas;e 90d;;sim;Armor;Gloves;
+medic_hands_01;Luvas de Médico;Luvas;Médico;d 0;;sim;Armor;Gloves;
+shared_hands_xmas_01;Luvas de Natal;Luvas;todas;d 0;;não;Armor;Gloves;
+sniper_hands_01;Luvas Multiuso;Luvas;Sniper;d 0;;sim;Armor;Gloves;
+shared_hands_01;Luvas Padrão;Luvas;todas;d 0;;não;Armor;Gloves;
+shared_hands_02;Luvas Protetoras;Luvas;todas;d 0;;sim;Armor;Gloves;
+shared_hands_07;Luvas Warchief;Luvas;todas;d 0;;sim;Armor;Gloves;
+engineer_hands_02;;Luvas;Engenheiro;d 0;;não;Armor;Gloves;
+medic_hands_02;;Luvas;Médico;d 0;;não;Armor;Gloves;
+shared_hands_01_test;;Luvas;todas;d 0;;não;Armor;Gloves;
+sniper_hands_02;;Luvas;Sniper;d 0;;não;Armor;Gloves;
+soldier_hands_02;;Luvas;Fuzileiro;d 0;;não;Armor;Gloves;
+mk01;Medkit;Medkit;Médico;d 0;;não;Weapons;medkit;
+mk01_xmas;Medkit de Natal;Medkit;Médico;d 0;;não;Weapons;medkit;
+mk02;Medkit de Paramédico;Medkit;Médico;e 7d;;sim;Weapons;medkit;
+mk03;Medkit do Cirurgião;Medkit;Médico;e 7d;;sim;Weapons;medkit;
+mg08_shop;AUG A3 H_bar;Metralhadora;Fuzileiro;d 0;;não;Weapons;Machinegun;
+mg08_camo02_shop;AUG A3 H_bar de Inverno;Metralhadora;Fuzileiro;d 0;;não;Weapons;Machinegun;
+mg03_shop;Daewoo K3;Metralhadora;Fuzileiro;d 0;;sim;Weapons;Machinegun;
+mg06_hlw01_shop;H&K G36 MG Anti-Ciborgue;Metralhadora;Fuzileiro;d 0;;não;Weapons;Machinegun;
+mg06_shop;H&K MG36;Metralhadora;Fuzileiro;d 0;;sim;Weapons;Machinegun;
+mg10_shop;HK 23E;Metralhadora;Fuzileiro;d 0;;não;Weapons;Machinegun;
+mg21_shop;M16A2 LMG;Metralhadora;Fuzileiro;d 0;;sim;Weapons;Machinegun;
+mg01_shop;M240B;Metralhadora;Fuzileiro;d 0;;não;Weapons;Machinegun;
+mg01_tutorial;M240B;Metralhadora;todas;d 0;;não;Weapons;Machinegun;
+mg18_shop;M240B;Metralhadora;Fuzileiro;d 0;;não;Weapons;Machinegun;
+mg01_crown02_shop;M240B Crown;Metralhadora;Fuzileiro;d 0;;não;Weapons;Machinegun;
+mg01_xmas_shop;M240B de Natal;Metralhadora;Fuzileiro;d 0;;não;Weapons;Machinegun;
+mg07_shop;M249 Para;Metralhadora;Fuzileiro;d 0;;não;Weapons;Machinegun;
+mg07_gold01_shop;M249 Para Gold;Metralhadora;Fuzileiro;d 0;;não;Weapons;Machinegun;
+mg12_shop;M60E4;Metralhadora;Fuzileiro;e 7d;;sim;Weapons;Machinegun;
+mg11_shop;Metralhadora 11;Metralhadora;Fuzileiro;d 0;;não;Weapons;Machinegun;
+mg09_shop;MG3;Metralhadora;Fuzileiro;d 0;;não;Weapons;Machinegun;
+mg09_zsd01_shop;MG3 Spec Ops Mk01;Metralhadora;Fuzileiro;d 0;;não;Weapons;Machinegun;
+mg02_default;MG4;Metralhadora;Fuzileiro;d 0;;sim;Weapons;Machinegun;
+mg04_shop;RPK;Metralhadora;Fuzileiro;d 0;;sim;Weapons;Machinegun;
+mg04_set01_shop;RPK Básica;Metralhadora;Fuzileiro;d 0;;não;Weapons;Machinegun;
+arl01_tutor;SA-16;Metralhadora;todas;d 0;;não;Weapons;Machinegun;
+mg04_zsd01_shop;The RPK Spec Ops Mk01;Metralhadora;Fuzileiro;d 0;;não;Weapons;Machinegun;
+mg05_shop;XM8 LMG;Metralhadora;Fuzileiro;d 0;;sim;Weapons;Machinegun;
+coin_01;Moeda de ressurreição;Moeda de ressurreição;todas;q 5;;sim;ShopItems;ResurrectionCoins;coin
+coin_02;Moeda de ressurreição;Moeda de ressurreição;todas;q 5;;não;ShopItems;ResurrectionCoins;coin
+shg21_zsd01;AA-12 Spec Ops Mk01;Outros;;;uso interno do jogo;não;Weapons;;
+shared_pants_01;Calça Padrão;Outros;todas;;uso interno do jogo;não;Armor;;
+sniper_helmet_05;Capacete Tático;Outros;Sniper;d 0;;sim;Armor;;
+shared_vest_09;Colete de Assalto;Outros;todas;;uso interno do jogo;não;Armor;;
+rg01_zsd01;FCG-R3;Outros;;;uso interno do jogo;não;Weapons;;
+explosivegrenade_xmas;Granada de Natal;Outros;todas;;uso interno do jogo;não;Ammo;;
+knockbackgrenade;Granada de Nocaute;Outros;Fuzileiro;;uso interno do jogo;não;Ammo;;
+explosivegrenade_zong;Granada Zongzi;Outros;todas;;uso interno do jogo;não;Ammo;;
+gl01_zsd01;"HMGL32A7 ""Oblivion""";Outros;;;uso interno do jogo;não;Weapons;;
+shared_jacket_01;Jaqueta Padrão;Outros;todas;;uso interno do jogo;não;Armor;;
+claymoreexplosive;M18 Claymore;Outros;Engenheiro;;uso interno do jogo;não;Ammo;;
+claymoreexplosive_tutor;M18 Claymore;Outros;Engenheiro;;uso interno do jogo;não;Ammo;;
+explosivegrenade;M26;Outros;todas;;uso interno do jogo;não;Ammo;;
+mg09_zsd01;MG3 Spec Ops Mk01;Outros;;;uso interno do jogo;não;Weapons;;
+arl01;SA-16;Outros;;;uso interno do jogo;não;Weapons;;
+bullet_arl01;SA-16;Outros;todas;;uso interno do jogo;não;Ammo;;
+bullet_arl01_tutor;SA-16;Outros;todas;;uso interno do jogo;não;Ammo;;
+bullet_arl01_zsd01;SA-16;Outros;todas;;uso interno do jogo;não;Ammo;;
+mg04_zsd01;The RPK Spec Ops Mk01;Outros;;;uso interno do jogo;não;Weapons;;
+DefaultHead;;Outros;todas;;uso interno do jogo;não;Armor;;
+arl01_zsd01;;Outros;;;uso interno do jogo;não;Weapons;;
+claymoreexplosive03;;Outros;Engenheiro;;uso interno do jogo;não;Ammo;;
+engineer_kneepads_01;;Outros;Engenheiro;;uso interno do jogo;não;Armor;;
+flashbang03;;Outros;todas;;uso interno do jogo;não;Ammo;;
+knockbackgrenade02;;Outros;Fuzileiro;;uso interno do jogo;não;Ammo;;
+medic_kneepads_01;;Outros;Médico;;uso interno do jogo;não;Armor;;
+sniper_kneepads_01;;Outros;Sniper;;uso interno do jogo;não;Armor;;
+soldier_kneepads_01;;Outros;Fuzileiro;;uso interno do jogo;não;Armor;;
+bundle_item_07;Pacote Aurora;Pacote;todas;u 0;o pacote é aberto na hora e o jogador recebe tudo o que ele contém;não;ShopItems;Bundle;bundle
+bundle_item_15;Pacote Boosters;Pacote;todas;u 0;o pacote é aberto na hora e o jogador recebe tudo o que ele contém;sim;ShopItems;Bundle;bundle
+bundle_item_09;Pacote C.S.F.;Pacote;todas;u 0;o pacote é aberto na hora e o jogador recebe tudo o que ele contém;não;ShopItems;Bundle;bundle
+bundle_item_test_02;Pacote Crown;Pacote;todas;u 0;o pacote é aberto na hora e o jogador recebe tudo o que ele contém;não;ShopItems;Bundle;bundle
+bundle_item_10;Pacote Dominação;Pacote;todas;u 0;o pacote é aberto na hora e o jogador recebe tudo o que ele contém;não;ShopItems;Bundle;bundle
+bundle_item_02;Pacote Engenheiro;Pacote;todas;u 0;o pacote é aberto na hora e o jogador recebe tudo o que ele contém;sim;ShopItems;Bundle;bundle
+bundle_item_13;Pacote EXO;Pacote;todas;u 0;o pacote é aberto na hora e o jogador recebe tudo o que ele contém;sim;ShopItems;Bundle;bundle
+bundle_item_01;Pacote Fuzileiro;Pacote;todas;u 0;o pacote é aberto na hora e o jogador recebe tudo o que ele contém;sim;ShopItems;Bundle;bundle
+bundle_item_04;Pacote Médico;Pacote;todas;u 0;o pacote é aberto na hora e o jogador recebe tudo o que ele contém;sim;ShopItems;Bundle;bundle
+bundle_item_11;Pacote Paragon;Pacote;todas;u 0;o pacote é aberto na hora e o jogador recebe tudo o que ele contém;não;ShopItems;Bundle;bundle
+bundle_item_06;Pacote Resistência;Pacote;todas;u 0;o pacote é aberto na hora e o jogador recebe tudo o que ele contém;não;ShopItems;Bundle;bundle
+bundle_item_03;Pacote Sniper;Pacote;todas;u 0;o pacote é aberto na hora e o jogador recebe tudo o que ele contém;sim;ShopItems;Bundle;bundle
+bundle_item_05;Pacote Sobrevivência;Pacote;todas;u 0;o pacote é aberto na hora e o jogador recebe tudo o que ele contém;sim;ShopItems;Bundle;bundle
+bundle_item_test_01;Pacote Teste;Pacote;todas;u 0;o pacote é aberto na hora e o jogador recebe tudo o que ele contém;não;ShopItems;Bundle;bundle
+bundle_item_08;Pacote Trajes Especiais;Pacote;todas;u 0;o pacote é aberto na hora e o jogador recebe tudo o que ele contém;não;ShopItems;Bundle;bundle
+bundle_item_14;Pacote Widow Maker;Pacote;todas;u 0;o pacote é aberto na hora e o jogador recebe tudo o que ele contém;sim;ShopItems;Bundle;bundle
+bundle_item_12;Pacote Ártico;Pacote;todas;u 0;o pacote é aberto na hora e o jogador recebe tudo o que ele contém;não;ShopItems;Bundle;bundle
+bundle_item_giveaway_01;;Pacote;todas;u 0;o pacote é aberto na hora e o jogador recebe tudo o que ele contém;não;ShopItems;Bundle;bundle
+bundle_item_giveaway_02;;Pacote;todas;u 0;o pacote é aberto na hora e o jogador recebe tudo o que ele contém;não;ShopItems;Bundle;bundle
+bundle_item_giveaway_03;;Pacote;todas;u 0;o pacote é aberto na hora e o jogador recebe tudo o que ele contém;não;ShopItems;Bundle;bundle
+bundle_item_giveaway_04;;Pacote;todas;u 0;o pacote é aberto na hora e o jogador recebe tudo o que ele contém;não;ShopItems;Bundle;bundle
+bundle_item_giveaway_05;;Pacote;todas;u 0;o pacote é aberto na hora e o jogador recebe tudo o que ele contém;não;ShopItems;Bundle;bundle
+bundle_item_giveaway_06;;Pacote;todas;u 0;o pacote é aberto na hora e o jogador recebe tudo o que ele contém;não;ShopItems;Bundle;bundle
+bundle_item_test_03;;Pacote;todas;u 0;o pacote é aberto na hora e o jogador recebe tudo o que ele contém;não;ShopItems;Bundle;bundle
+ap01;Pacote Básico de Munição;Pacote de munição;Fuzileiro;d 0;;não;Weapons;ammopack;
+ap03;Pacote de Munição da Infantaria;Pacote de munição;Fuzileiro;e 7d;;sim;Weapons;ammopack;
+ap02;Pacote de Munição de Combate;Pacote de munição;Fuzileiro;e 7d;;sim;Weapons;ammopack;
+ap01_xmas;Pacote de Munição de Natal;Pacote de munição;Fuzileiro;d 0;;não;Weapons;ammopack;
+pt07_shop;Beretta M9;Pistola;todas;d 0;;sim;Weapons;Pistol;
+pt19_shop;Beretta M9;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt07_crown02_shop;Beretta M9 Crown;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt07_crown_shop;Beretta M9 Crown;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt07_eua01_shop;Beretta M9 de Aniversário;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt07_xmas_shop;Beretta M9 de Natal;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt07_camo07_shop;Beretta M9 U.S. set;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt15_shop;Beretta M93R;Pistola;todas;d 0;;sim;Weapons;Pistol;
+pt28_shop;Bombinha de Natal;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt17_shop;Browning 35 Hi-Power;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt05_shop;Browning High Power;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt04_shop;Calico M900;Pistola;todas;d 0;;sim;Weapons;Pistol;
+pt02_shop;COLT Python Elite;Pistola;todas;d 0;;sim;Weapons;Pistol;
+pt08_shop;Daewoo K5;Pistola;todas;d 0;;sim;Weapons;Pistol;
+pt08_kra01_shop;Daewoo K5 Korea Anniversary;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt01_default;Desert Eagle;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt18_shop;Desert Eagle;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt01_camo01_shop;Desert Eagle Camo;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt01_crown02_shop;Desert Eagle Crown;Pistola;todas;e 7d;;sim;Weapons;Pistol;
+pt01_crown_shop;Desert Eagle Crown;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt01_cny01_shop;Desert Eagle de Ano Novo;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt01_xmas_shop;Desert Eagle de Natal;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt01_bra01_shop;Desert Eagle do Campeão;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt01_gold01_shop;Desert Eagle Gold;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt22_shop;FN Five-seveN;Pistola;todas;d 0;;sim;Weapons;Pistol;
+pt21_shop;Glock 18C;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt21_crown02_shop;Glock 18c Crown;Pistola;todas;e 7d;;sim;Weapons;Pistol;
+pt21_camo01_shop;Glock 18C Platinum;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt66_shop;Gun-Glove!;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt03_bundle_shop;H&K USP;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt03_shop;H&K USP;Pistola;todas;e 90d;;sim;Weapons;Pistol;
+pt03_camo02_shop;H&K USP de Inverno;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt29_fld01_shop;Hidro-Desintegrador;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt41_ww2_shop;Luger;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt16_shop;M1911A1;Pistola;todas;e 7d;;sim;Weapons;Pistol;
+pt26_shop;Mateba Autorevolver;Pistola;todas;e 90d;;sim;Weapons;Pistol;
+pt26_set03_shop;Mateba Dragão de Jade;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt26_set04_shop;Mateba Dragão Escarlate;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt26_set02_shop;Mateba Dragão Negro;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt27_shop;MP-443 Grach;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt24_shop;Nagant M1895;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt09_shop;Pistola 09;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt13_shop;Pistola 13;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt23_shop;QSZ-92;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt23_camo06_shop;QSZ-92 China set;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt25_shop;RHINO 60DS;Pistola;todas;e 7d;;sim;Weapons;Pistol;
+pt14_shop;SIG Sauer P226 C;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt10_shop;Stechkin APS;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt10_hlw01_shop;Stechkin APS Anti-Ciborgue;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt10_camo05_shop;Stechkin APS Shiny metal set;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt06_shop;Steyr M9A1;Pistola;todas;d 0;;sim;Weapons;Pistol;
+pt06_camo02_shop;Steyr M9A1 de Inverno;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt11_shop;Taurus 4510 Judge;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt12_shop;Walther P99;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt01_tutor;;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt06_test_shop;;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt08_test_shop;;Pistola;todas;d 0;;não;Weapons;Pistol;
+pt30_pink01_shop;;Pistola;todas;d 0;;não;Weapons;Pistol;
+default_head_01;;Rosto do personagem;todas;;uso interno do jogo;não;Armor;Face;
+default_head_02;;Rosto do personagem;todas;;uso interno do jogo;não;Armor;Face;
+default_head_03;;Rosto do personagem;todas;;uso interno do jogo;não;Armor;Face;
+default_head_04;;Rosto do personagem;todas;;uso interno do jogo;não;Armor;Face;
+default_head_05;;Rosto do personagem;todas;;uso interno do jogo;não;Armor;Face;
+default_head_06;;Rosto do personagem;todas;;uso interno do jogo;não;Armor;Face;
+default_head_07;;Rosto do personagem;todas;;uso interno do jogo;não;Armor;Face;
+default_head_08;;Rosto do personagem;todas;;uso interno do jogo;não;Armor;Face;
+default_head_09;;Rosto do personagem;todas;;uso interno do jogo;não;Armor;Face;
+default_head_10;;Rosto do personagem;todas;;uso interno do jogo;não;Armor;Face;
+default_head_11;;Rosto do personagem;todas;;uso interno do jogo;não;Armor;Face;
+default_head_12;;Rosto do personagem;todas;;uso interno do jogo;não;Armor;Face;
+default_head_13;;Rosto do personagem;todas;;uso interno do jogo;não;Armor;Face;
+default_head_14;;Rosto do personagem;todas;;uso interno do jogo;não;Armor;Face;
+default_head_15;;Rosto do personagem;todas;;uso interno do jogo;não;Armor;Face;
+default_head_16;;Rosto do personagem;todas;;uso interno do jogo;não;Armor;Face;
+default_head_17;;Rosto do personagem;todas;;uso interno do jogo;não;Armor;Face;
+default_head_18;;Rosto do personagem;todas;;uso interno do jogo;não;Armor;Face;
+default_head_19;;Rosto do personagem;todas;;uso interno do jogo;não;Armor;Face;
+default_head_20;;Rosto do personagem;todas;;uso interno do jogo;não;Armor;Face;
+default_head_21;;Rosto do personagem;todas;;uso interno do jogo;não;Armor;Face;
+default_head_22;;Rosto do personagem;todas;;uso interno do jogo;não;Armor;Face;
+default_head_23;;Rosto do personagem;todas;;uso interno do jogo;não;Armor;Face;
+smg25_shop;ACR CQB;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg06_shop;AK-9;Submetralhadora;Engenheiro;d 0;;sim;Weapons;SMG;
+smg06_set01_shop;AK-9 de Aniversário;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg06_camo05_shop;AK-9 Shiny metal set;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg11_shop;AUG A3 9mm XS;Submetralhadora;Engenheiro;d 0;;sim;Weapons;SMG;
+smg11_camo02_shop;AUG A3 9mm XS de Inverno;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg11_steam01_shop;AUG A3 9mm XS Steam set;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg24_shop;B&T MP-9;Submetralhadora;Engenheiro;e 7d;;sim;Weapons;SMG;
+smg26_shop;Beretta MX4 Storm;Submetralhadora;Engenheiro;e 7d;;sim;Weapons;SMG;
+smg05_bundle_shop;Calico M960A;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg05_shop;Calico M960A;Submetralhadora;Engenheiro;e 90d;;sim;Weapons;SMG;
+smg12_shop;Daewoo K1;Submetralhadora;Engenheiro;d 0;;sim;Weapons;SMG;
+smg22_shop;Daewoo K1;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg12_crown_shop;Daewoo K1 Crown;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg12_cny01_shop;Daewoo K1 de Ano Novo;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg12_xmas_shop;Daewoo K1 de Natal;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg12_bra01_shop;Daewoo K1 do Campeão;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg14_shop;Daewoo K7;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg14_kra01_shop;Daewoo K7 Korea Anniversary;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg09_shop;FN P90;Submetralhadora;Engenheiro;d 0;;sim;Weapons;SMG;
+smg09_camo02_shop;FN P90 de Inverno;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg07_shop;H&K G36C;Submetralhadora;Engenheiro;d 0;;sim;Weapons;SMG;
+smg07_hlw01_shop;H&K G36C Anti-Ciborgue;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg04_shop;H&K MP5;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg04_camo02_shop;H&K MP5 de Inverno;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg01_shop;H&K MP7;Submetralhadora;Engenheiro;d 0;;sim;Weapons;SMG;
+smg01_camo03_shop;H&K MP7 Jungle;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg17_shop;H&K UMP;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg17_crown02_shop;H&K UMP Crown;Submetralhadora;Engenheiro;e 7d;;sim;Weapons;SMG;
+smg17_eua01_shop;H&K UMP de Aniversário;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg30_shop;JS 9mm;Submetralhadora;Engenheiro;e 90d;;sim;Weapons;SMG;
+smg30_camo06_shop;JS 9mm China set;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg30_zsd01_shop;JS 9mm Mk.60 Mod;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg03_default;Kriss super V;Submetralhadora;Engenheiro;d 0;;sim;Weapons;SMG;
+smg21_shop;Kriss super V;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg03_set01_shop;Kriss super V Básica;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg03_camo04_shop;Kriss super V City;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg03_crown02_shop;Kriss super V Crown;Submetralhadora;Engenheiro;e 7d;;sim;Weapons;SMG;
+smg03_crown_shop;Kriss super V Crown;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg03_xmas_shop;Kriss super V de Natal;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg13_shop;M4 CQB;Submetralhadora;Engenheiro;d 0;;sim;Weapons;SMG;
+smg13_set03_shop;M4 CQB Dragão de Jade;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg13_set04_shop;M4 CQB Dragão Escarlate;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg13_set02_shop;M4 CQB Dragão Negro;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg13_camo01_shop;M4 CQB Platinum;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg13_camo07_shop;M4 CQB U.S. set;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg02_shop;Mini Uzi;Submetralhadora;Engenheiro;d 0;;sim;Weapons;SMG;
+smg15_shop;MPA 10SST-X;Submetralhadora;Engenheiro;e 90d;;sim;Weapons;SMG;
+smg18_shop;PP-19 Bizon;Submetralhadora;Engenheiro;d 0;;sim;Weapons;SMG;
+smg31_shop;SCAR-L PDW;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg31_gold01_shop;SCAR-L PDW Gold;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg41_ww2_shop;Shpagin PPSh-41;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg23_shop;SIG 552;Submetralhadora;Engenheiro;e 90d;;sim;Weapons;SMG;
+smg16_shop;Skorpion vz. 83;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg10_shop;Tavor CTAR-21;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg10_crown_shop;Tavor CTAR-21 Crown;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg08_shop;XM8 Compact;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg08_bra02_shop;XM8 Compact de Aniversário;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg08_gc01_shop;;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg08_rua01_shop;;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+smg23_test_shop;;Submetralhadora;Engenheiro;d 0;;não;Weapons;SMG;
+engineer_fbs_cf_01;C.S.F. Engenheiro;Traje;Engenheiro;u 0;;não;Skins;skin;
+soldier_fbs_cf_01;C.S.F. Fuzileiro;Traje;Fuzileiro;u 0;;não;Skins;skin;
+medic_fbs_cf_01;C.S.F. Médico;Traje;Médico;u 0;;não;Skins;skin;
+sniper_fbs_cf_01;C.S.F. Sniper;Traje;Sniper;u 0;;não;Skins;skin;
+f_engineer_fbs_04;"Engenheira do Esquadrão ""Widow Maker""";Traje;Engenheiro;u 0;;sim;Skins;skin;
+f_engineer_fbs_02;"Engenheiro Esquadrão ""Aurora""";Traje;Engenheiro;u 0;;sim;Skins;skin;
+f_engineer_fbs_03;"Engenheiro Esquadrão ""Dominação""";Traje;Engenheiro;u 0;;sim;Skins;skin;
+engineer_fbs_usf_01;"Engenheiro Esquadrão ""Paragon""";Traje;Engenheiro;u 0;;não;Skins;skin;
+engineer_fbs_wntr_01;"Engenheiro Esquadrão ""Ártico""";Traje;Engenheiro;u 0;;não;Skins;skin;
+engineer_fbs_exo_01;"Exotraje ""AOS M2"" de Engenheiro";Traje;Engenheiro;u 0;;sim;Skins;skin;
+soldier_fbs_exo_01;"Exotraje ""AOS M2"" de Fuzileiro";Traje;Fuzileiro;u 0;;sim;Skins;skin;
+medic_fbs_exo_01;"Exotraje ""AOS M2"" de Médico";Traje;Médico;u 0;;sim;Skins;skin;
+sniper_fbs_exo_01;"Exotraje ""AOS M2"" de Sniper";Traje;Sniper;u 0;;sim;Skins;skin;
+f_soldier_fbs_04;"Fuzileira do Esquadrão ""Widow Maker""";Traje;Fuzileiro;u 0;;sim;Skins;skin;
+soldier_fbs_wntr_01;"Fuzileiro do Esquadrão ""Ártico""";Traje;Fuzileiro;u 0;;não;Skins;skin;
+f_soldier_fbs_02;"Fuzileiro Esquadrão ""Aurora""";Traje;Fuzileiro;u 0;;sim;Skins;skin;
+f_soldier_fbs_03;"Fuzileiro Esquadrão ""Dominação""";Traje;Fuzileiro;u 0;;sim;Skins;skin;
+soldier_fbs_usf_01;"Fuzileiro Esquadrão ""Paragon""";Traje;Fuzileiro;u 0;;não;Skins;skin;
+f_medic_fbs_04;"Médica do Esquadrão ""Widow Maker""";Traje;Médico;u 0;;sim;Skins;skin;
+f_medic_fbs_02;"Médico Esquadrão ""Aurora""";Traje;Médico;u 0;;sim;Skins;skin;
+f_medic_fbs_03;"Médico Esquadrão ""Dominação""";Traje;Médico;u 0;;sim;Skins;skin;
+medic_fbs_usf_01;"Médico Esquadrão ""Paragon""";Traje;Médico;u 0;;não;Skins;skin;
+medic_fbs_wntr_01;"Médico Esquadrão ""Ártico""";Traje;Médico;u 0;;não;Skins;skin;
+f_sniper_fbs_04;"Sniper do Esquadrão ""Widow Maker""";Traje;Sniper;u 0;;sim;Skins;skin;
+f_sniper_fbs_02;"Sniper Esquadrão ""Aurora""";Traje;Sniper;u 0;;sim;Skins;skin;
+f_sniper_fbs_03;"Sniper Esquadrão ""Dominação""";Traje;Sniper;u 0;;sim;Skins;skin;
+sniper_fbs_usf_01;"Sniper Esquadrão ""Paragon""";Traje;Sniper;u 0;;não;Skins;skin;
+sniper_fbs_wntr_01;"Sniper Esquadrão ""Ártico""";Traje;Sniper;u 0;;não;Skins;skin;
+engineer_fbs_23fb_01;Traje de Resistência de Engenheiro;Traje;Engenheiro;u 0;;não;Skins;skin;
+soldier_fbs_23fb_01;Traje de Resistência de Fuzileiro;Traje;Fuzileiro;u 0;;não;Skins;skin;
+medic_fbs_23fb_01;Traje de Resistência de Médico;Traje;Médico;u 0;;não;Skins;skin;
+sniper_fbs_23fb_01;Traje de Resistência de Sniper;Traje;Sniper;u 0;;não;Skins;skin;
+engineer_fbs_01;Traje Especial do Engenheiro;Traje;Engenheiro;u 0;;sim;Skins;skin;
+engineer_fbs_01_test;Traje Especial do Engenheiro;Traje;Engenheiro;u 0;;não;Skins;skin;
+soldier_fbs_01;Traje Especial do Fuzileiro;Traje;Fuzileiro;u 0;;sim;Skins;skin;
+soldier_fbs_01_test;Traje Especial do Fuzileiro;Traje;Fuzileiro;u 0;;não;Skins;skin;
+medic_fbs_01;Traje Especial do Médico;Traje;Médico;u 0;;sim;Skins;skin;
+medic_fbs_01_test;Traje Especial do Médico;Traje;Médico;u 0;;não;Skins;skin;
+sniper_fbs_01;Traje Especial do Sniper;Traje;Sniper;u 0;;sim;Skins;skin;
+sniper_fbs_01_test;Traje Especial do Sniper;Traje;Sniper;u 0;;não;Skins;skin;
+ar07_camo02_skin_test_shop;;Visual de arma;Fuzileiro;u 0;;não;Weapons;primarySkin;
+ar10_set02_skin_test_shop;;Visual de arma;Fuzileiro;u 0;;não;Weapons;primarySkin;
+ar10_set03_skin_test_shop;;Visual de arma;Fuzileiro;u 0;;não;Weapons;primarySkin;
+ar10_set04_skin_test_shop;;Visual de arma;Fuzileiro;u 0;;não;Weapons;primarySkin;
+kn02_cny01_skin_test_shop;;Visual de arma;Fuzileiro;u 0;;não;Weapons;meleeSkin;
+pt06_camo02_skin_test_shop;;Visual de arma;todas;u 0;;não;Weapons;secondarySkin;
+random_box_bonus_01;Bonus Warbox 1;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_bonus_10;Bonus Warbox 10;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_bonus_11;Bonus Warbox 11;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_bonus_12;Bonus Warbox 12;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_bonus_13;Bonus Warbox 13;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_bonus_02;Bonus Warbox 2;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_bonus_03;Bonus Warbox 3;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_bonus_04;Bonus Warbox 4;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_bonus_05;Bonus Warbox 5;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_bonus_06;Bonus Warbox 6;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_bonus_07;Bonus Warbox 7;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_bonus_08;Bonus Warbox 8;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_bonus_09;Bonus Warbox 9;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+warcase_zsd01_free_bronze_01;BRONZE CASE;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_rank_02;Bônus de Promoção para Experientes;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_rank_01;Bônus de Promoção para Novatos;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_rank_04;Bônus de Promoção para os Melhores;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_rank_03;Bônus de Promoção para Profissionais;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_sm_01;Caixa especial recompensa;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+warcase_zsd01_key_bronze_01;ELITE BRONZE CASE;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+warcase_zsd01_key_gold_01;ELITE GOLD CASE;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+warcase_zsd01_key_silver_01;ELITE SILVER CASE;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+warcase_zsd01_free_gold_01;GOLD CASE;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_zsd_03;Recompensa Especial Cibernética (Difícil);Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_zsd_01;Recompensa Especial Cibernética (Fácil);Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_zsd_02;Recompensa Especial Cibernética (Normal);Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_rw_02;Recompensa Especial da Missão Emboscada;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_rw_04;Recompensa Especial da Missão Maratona;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_rw_01;Recompensa Especial da Missão Ponta de Lança;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_vc_01;Recompensa Especial da Missão Ponta de Lança;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_vc_02;Recompensa Especial da Missão Ponta de Lança;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_vc_03;Recompensa Especial da Missão Ponta de Lança;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_rw_03;Recompensa Especial da Missão Zênite.;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+warcase_zsd01_free_silver_01;SILVER CASE;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_12;Warbox AA-12;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_08;Warbox ACR;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_28;Warbox ACR CQB;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_10;Warbox AK-47;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_04;Warbox AS50;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_14;Warbox AWM;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_29;Warbox AX-308;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_24;Warbox Crye Precision SIX12;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_16;Warbox Daewoo K7;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_daily_02;Warbox de Bônus Diário;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_17;Warbox de Consumíveis;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_daily_01;Warbox de Crown;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_hlw_01;Warbox de Halloween;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_hlw_02;Warbox de Halloween;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_test_02;Warbox de Teste (ITEM COM EXPIRAÇÃO);Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_test_03;Warbox de Teste (ITEM CONSUMÍVEL);Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_test_04;Warbox de Teste (ITEM DURÁVEL);Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_test_01;Warbox de Teste (ITEM PERMANENTE);Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_test_05;Warbox de Teste (RECOMPENSA GARANTIDA);Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_test_06;Warbox de Teste (RECOMPENSA GARANTIDA);Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_test_08;Warbox de Teste (RESTRIÇÃO DE PATENTE);Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_05;Warbox Desert Eagle;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_33;Warbox DSA sa58 spr;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_34;Warbox Fabarm S.A.T. 8 Pro;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_02;Warbox FN SCAR;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_20;Warbox Glock 18C;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_daily_03;Warbox Gold;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_09;Warbox H&K UMP;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_19;Warbox KA-BAR Kukri;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_22;Warbox Katana;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_30;Warbox M249 Para;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_07;Warbox M951S;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_37;Warbox Machado Tático;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_21;Warbox McMillan CS5;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_23;Warbox MG3;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_11;Warbox MK 14 EBR;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_18;Warbox Mossberg 500 C;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_26;"Warbox MP 443 ""Grach""";Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_27;Warbox Remington 870 RAS;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_01;Warbox Saiga Bullpup;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_35;Warbox SCAR-L PDW;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_32;Warbox SIG Sauer P226 C;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_31;Warbox Skorpion vz. 83;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_03;Warbox Tavor SMG;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_test_07;Warbox Teste (ITEM NORMAL);Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_13;Warbox Type 97;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;sim;ShopItems;RandomBox;random_box
+random_box_06;Warbox USAS-12;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_15;Warbox XM8 Compact;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_25;;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box
+random_box_br_01;;Warbox;todas;u 0;a caixa é aberta na hora e o jogador recebe os prêmios sorteados;não;ShopItems;RandomBox;random_box

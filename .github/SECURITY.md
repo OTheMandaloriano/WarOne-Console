@@ -1,0 +1,57 @@
+# Segurança
+
+## O que este projeto é
+
+O Console WarOne é uma ferramenta para a equipe de um servidor privado. Ele roda dentro do jogo de quem é
+da equipe e manda comandos de administrador ao servidor. Esta página diz o que protege o servidor, o que
+não protege e o que fazer se alguma coisa der errado.
+
+## Quem pode usar o quê
+
+| Camada | O que confere | Onde |
+|---|---|---|
+| **Servidor** | A conta que mandou o comando. Só os logins de administrador passam; qualquer outro é desconectado | `modules/admin_cmd.js`, no emulador |
+| **DLL** | A conta com que o jogo foi aberto. Fora das contas da equipe ela fica desligada | `CONTAS_DA_EQUIPE`, em `dll/src/comum.h` |
+| **Distribuição** | A DLL e a pasta do console não entram no manifesto nem no pacote dos jogadores | Blocos marcados nos roteiros do kit |
+
+A proteção de verdade é a primeira. As outras duas evitam ruído e engano, e não devem ser tratadas como
+barreira: uma DLL pode ser alterada por quem tem conhecimento técnico.
+
+## Se o `d3d9.dll` chegar a um jogador
+
+Nada muda para o servidor.
+
+- Os comandos de administrador são recusados, e a conta é desconectada, porque o servidor confere a conta
+  logada.
+- As variáveis protegidas do jogo continuam protegidas: o console usa a função normal do jogo para mudar
+  uma variável, e ela recusa as protegidas.
+- As variáveis que o console consegue mudar são as que o jogo já deixa qualquer jogador mudar.
+
+Mesmo assim, tire o arquivo de onde ele vazou e confira os roteiros do kit: o `d3d9.dll` e a pasta
+`ConsoleWarOne` têm de estar no bloco do que nunca vai para os jogadores.
+
+## O que nunca fazer
+
+> [!WARNING]
+> - Não exponha a porta da API do jogo à internet. Ela não tem autenticação.
+> - Não ponha senha, token ou endereço de servidor neste repositório. O console e os instaladores não
+>   precisam de nenhum.
+> - Não distribua o `d3d9.dll` junto com o cliente dos jogadores.
+
+## O que o console grava no computador
+
+Só dentro da pasta `ConsoleWarOne`, ao lado do executável do jogo: a configuração, o painel, os dados das
+listas, a ficha da instalação e o `registro.log`. O registro traz o que o console reconheceu no jogo e não
+traz linha de comando, conta nem senha. O que foi digitado só aparece nele se o jogo der erro ao executar a
+linha.
+
+O console não abre conexão nenhuma. Os comandos de administrador saem pelo caminho que o próprio jogo já
+usa para o chat.
+
+## Relatar um problema
+
+Este repositório é privado. Se você achou uma falha, fale direto com quem mantém o projeto, pelo canal da
+equipe, e não abra uma issue com os detalhes.
+
+Diga o que acontece, como reproduzir e a versão do console (aparece no alto da aba Console e nas
+propriedades do `d3d9.dll`). Se for o caso, mande o `registro.log`.

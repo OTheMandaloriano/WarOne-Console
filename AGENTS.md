@@ -1,0 +1,94 @@
+# Guia para agentes de IA e para quem chega agora
+
+Leia isto antes de mexer. Ele diz o que o projeto é, onde cada coisa mora, como conferir uma mudança e o
+que nunca fazer.
+
+## O projeto em uma frase
+
+Console e painel na tela do jogo para a equipe de um servidor privado de Warface (cliente de 2015, versão
+`1.11700.452.21500`, 32 bits), mais os comandos de administrador em português no emulador.
+
+## Onde cada coisa mora
+
+| Você quer mexer em | Vá para |
+|---|---|
+| O que aparece na tela (abas, controles, textos) | `dll/src/interface.cpp` |
+| Teclas, bloqueio do jogo, seta do mouse | `dll/src/entrada.cpp` |
+| A conversa com o jogo (variáveis, comandos, respostas) | `dll/src/motor.cpp` |
+| O painel padrão e a leitura do `painel.txt` | `dll/src/painel.cpp` |
+| A configuração padrão e o registro | `dll/src/registro.cpp` |
+| Quais contas ligam o console | `CONTAS_DA_EQUIPE`, em `dll/src/comum.h` |
+| A versão | `dll/src/versao.h` (só aí) |
+| A descrição e os exemplos de um comando | `servidor/emulador/scripts/admin_ajuda.js` |
+| As respostas dos comandos do emulador | `TROCAS_CMD`, em `servidor/instalar_ponte.py` |
+| Um comando de partida novo | `servidor/README.md`, seção "Acrescentar um comando de partida" |
+| As listas de itens, caixas e conquistas | Não edite: gere com `servidor/ferramentas/gerar_lista_de_itens.py` |
+| Instalar e remover o console | `instalador/Instalar-Console.ps1` |
+
+A explicação de como as peças se encaixam está em [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
+
+## Como conferir uma mudança
+
+```
+powershell -File dll\testes\rodar_teste.ps1                   compila a DLL e testa fora do jogo
+powershell -File instalador\testes\testar_instalador.ps1      instala e remove numa pasta de mentira
+python servidor\testes\teste_instalador.py                    os comandos, numa cópia dos arquivos do kit
+python servidor\testes\teste_ponte.py                         a ponte com o servidor de partida
+python ferramentas\conferir.py                                dado pessoal, segredo e codificação
+```
+
+Todos terminam com `RESULTADO: tudo certo` ou dizem o que falhou. Rode os que a sua mudança toca, e o
+`conferir.py` sempre. O que cada um confere, e como testar dentro do jogo, está em
+[docs/TESTES.md](docs/TESTES.md).
+
+## Regras que não se negociam
+
+1. **Nenhum dado pessoal no repositório.** Nome de pessoa, usuário do computador, nome da máquina, caminho
+   dentro da pasta de usuário, e-mail. Vale para código, comentário, documentação, imagem e mensagem de
+   commit. O `conferir.py` procura.
+2. **Nenhum segredo.** Senha, token, chave, endereço de servidor. Nunca mostre a linha de comando do jogo
+   nem o conteúdo dos arquivos de login do kit: eles trazem a senha da conta.
+3. **Nada é dado como pronto sem conferir.** Diga o que foi testado, onde, e o que não foi. Teste fora do
+   jogo não é teste no jogo.
+4. **Nenhum arquivo do jogo é alterado pelo console.** A DLL acompanha tabelas de funções e troca um
+   endereço guardado num objeto. Não escreva em código do jogo.
+5. **Mexer no kit só com simulação antes, cópia de segurança e remoção que devolve o que havia.** Os dois
+   instaladores já fazem assim: mantenha.
+6. **Fiel ao jogo original.** Não mude chance, preço nem regra do jogo sem pedido explícito de quem cuida
+   do servidor.
+7. **O console é da equipe.** O `d3d9.dll` e a pasta `ConsoleWarOne` nunca vão para os jogadores.
+
+## Escrita
+
+- Português do Brasil **com acentos**, em tudo: código, comentários, mensagens e documentação.
+- **Sem travessão e sem meia-risca.** Use vírgula, parênteses ou dois-pontos.
+- Diga o que a coisa é e por quê. Nada de diário de obra na documentação: o que mudou vai no
+  `CHANGELOG.md`.
+- Números medidos no lugar de adjetivos.
+
+## Armadilhas já pisadas
+
+| Armadilha | O que fazer |
+|---|---|
+| Num `heredoc` do bash a barra invertida some (`\n`, `\r`, `\\`, caminhos do Windows) | Escreva o arquivo com uma ferramenta de arquivo, ou monte a barra com `chr(92)` |
+| `.ps1` com acento e sem a marca de UTF-8 | O Windows PowerShell 5.1 lê como ANSI e estraga o acento. `conferir.py --corrigir` põe a marca |
+| `.bat` com letra acentuada | O `cmd` estraga. Arquivo `.bat` fica em ASCII: escolha palavras sem acento |
+| Os roteiros do kit (`_scripts\*.ps1`) são ASCII, sem marca e com CRLF | O que entra neles segue igual. Os instaladores escrevem byte a byte |
+| O chat do jogo não desfaz o código do apóstrofo nem o das aspas | Texto que vai para o chat não usa esses sinais e não passa de 110 letras |
+| A biblioteca da interface arredonda para baixo o tamanho da seta do mouse ao aplicar a escala | Com a escala menor que 1 ele vira zero e a seta some. `interface.cpp` fixa o mínimo; não tire |
+| Pôr a letra do título antes de abrir a janela e tirar depois de abrir | O texto vira retângulo cheio. Cada janela tem a própria pilha de letras |
+| A cópia da tabela de funções do Direct3D com só as 119 entradas públicas | O jogo quebra na primeira apresentação. São 320 |
+| O jogo pergunta "There is already an application running" quando os servidores de partida estão na mesma máquina | É do próprio jogo. A resposta é Sim |
+| Um servidor de partida pode não se registrar de novo depois de reiniciar os Masterservers | Reinicie os servidores de partida também |
+| A máquina de desenvolvimento tem pouca memória | Não compile nem rode análise pesada com uma partida aberta |
+
+## O que fica fora do repositório
+
+- `dll/saida/`: tudo o que a compilação gera, incluindo a DLL. Ela sai nos pacotes de versão.
+- `pacotes/`: os pacotes montados por `ferramentas/empacotar.ps1`.
+- Qualquer arquivo do jogo, do emulador ou do kit.
+
+## Commits
+
+Título no formato `[categoria] descrição`, em português, sem assinatura de ferramenta. As categorias e um
+exemplo estão em [CONTRIBUTING.md](.github/CONTRIBUTING.md).
