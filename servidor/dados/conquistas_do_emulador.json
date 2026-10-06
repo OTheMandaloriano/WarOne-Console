@@ -1,0 +1,2600 @@
+[
+ {
+  "id": 10,
+  "quantidade": 1,
+  "chaveDoNome": "@hidden_achievement_test1",
+  "chaveDaDescricao": "@hidden_achievement_test1_desc"
+ },
+ {
+  "id": 51,
+  "quantidade": 100000,
+  "chaveDoNome": "@destroyer1",
+  "chaveDaDescricao": "@destroyer1_desc"
+ },
+ {
+  "id": 52,
+  "quantidade": 1000000,
+  "chaveDoNome": "@destroyer2",
+  "chaveDaDescricao": "@destroyer2_desc"
+ },
+ {
+  "id": 53,
+  "quantidade": 20000000,
+  "chaveDoNome": "@destroyer3",
+  "chaveDaDescricao": "@destroyer3_desc"
+ },
+ {
+  "id": 54,
+  "quantidade": 10,
+  "chaveDoNome": "@ranking1",
+  "chaveDaDescricao": "@ranking1_desc"
+ },
+ {
+  "id": 55,
+  "quantidade": 30,
+  "chaveDoNome": "@ranking2",
+  "chaveDaDescricao": "@ranking2_desc"
+ },
+ {
+  "id": 56,
+  "quantidade": 100,
+  "chaveDoNome": "@silent_shot1",
+  "chaveDaDescricao": "@silent_shot1_desc"
+ },
+ {
+  "id": 57,
+  "quantidade": 1000,
+  "chaveDoNome": "@silent_shot2",
+  "chaveDaDescricao": "@silent_shot2_desc"
+ },
+ {
+  "id": 58,
+  "quantidade": 60,
+  "chaveDoNome": "@ranking3",
+  "chaveDaDescricao": "@ranking3_desc"
+ },
+ {
+  "id": 59,
+  "quantidade": 100,
+  "chaveDoNome": "@buttkiller",
+  "chaveDaDescricao": "@buttkiller_desc"
+ },
+ {
+  "id": 61,
+  "quantidade": 100,
+  "chaveDoNome": "@carryTheFlag",
+  "chaveDaDescricao": "@carryTheFlag_desc"
+ },
+ {
+  "id": 62,
+  "quantidade": 10,
+  "chaveDoNome": "@winCTF1",
+  "chaveDaDescricao": "@winCTF1_desc"
+ },
+ {
+  "id": 63,
+  "quantidade": 100,
+  "chaveDoNome": "@winCTF2",
+  "chaveDaDescricao": "@winCTF2_desc"
+ },
+ {
+  "id": 64,
+  "quantidade": 10,
+  "chaveDoNome": "@killWithFlag1",
+  "chaveDaDescricao": "@killWithFlag1_desc"
+ },
+ {
+  "id": 65,
+  "quantidade": 100,
+  "chaveDoNome": "@killWithFlag2",
+  "chaveDaDescricao": "@killWithFlag2_desc"
+ },
+ {
+  "id": 66,
+  "quantidade": 100,
+  "chaveDoNome": "@diversant",
+  "chaveDaDescricao": "@diversant_desc"
+ },
+ {
+  "id": 67,
+  "quantidade": 10,
+  "chaveDoNome": "@winDST1",
+  "chaveDaDescricao": "@winDST1_desc"
+ },
+ {
+  "id": 68,
+  "quantidade": 100,
+  "chaveDoNome": "@winDST2",
+  "chaveDaDescricao": "@winDST2_desc"
+ },
+ {
+  "id": 69,
+  "quantidade": 50,
+  "chaveDoNome": "@winFFA1",
+  "chaveDaDescricao": "@winFFA1_desc"
+ },
+ {
+  "id": 70,
+  "quantidade": 250,
+  "chaveDoNome": "@winFFA2",
+  "chaveDaDescricao": "@winFFA2_desc"
+ },
+ {
+  "id": 71,
+  "quantidade": 10,
+  "chaveDoNome": "@winSTM1",
+  "chaveDaDescricao": "@winSTM1_desc"
+ },
+ {
+  "id": 72,
+  "quantidade": 100,
+  "chaveDoNome": "@winSTM2",
+  "chaveDaDescricao": "@winSTM2_desc"
+ },
+ {
+  "id": 73,
+  "quantidade": 10,
+  "chaveDoNome": "@winTDM1",
+  "chaveDaDescricao": "@winTDM1_desc"
+ },
+ {
+  "id": 74,
+  "quantidade": 100,
+  "chaveDoNome": "@winTDM2",
+  "chaveDaDescricao": "@winTDM2_desc"
+ },
+ {
+  "id": 75,
+  "quantidade": 10,
+  "chaveDoNome": "@winPTB1",
+  "chaveDaDescricao": "@winPTB1_desc"
+ },
+ {
+  "id": 76,
+  "quantidade": 100,
+  "chaveDoNome": "@winPTB2",
+  "chaveDaDescricao": "@winPTB2_desc"
+ },
+ {
+  "id": 77,
+  "quantidade": 100,
+  "chaveDoNome": "@firstInPVP",
+  "chaveDaDescricao": "@firstInPVP_desc"
+ },
+ {
+  "id": 78,
+  "quantidade": 100,
+  "chaveDoNome": "@headSniper",
+  "chaveDaDescricao": "@headSniper_desc"
+ },
+ {
+  "id": 79,
+  "quantidade": 1000,
+  "chaveDoNome": "@massacre",
+  "chaveDaDescricao": "@massacre_desc"
+ },
+ {
+  "id": 80,
+  "quantidade": 10,
+  "chaveDoNome": "@meleeHead",
+  "chaveDaDescricao": "@meleeHead_desc"
+ },
+ {
+  "id": 81,
+  "quantidade": 100,
+  "chaveDoNome": "@proneKill",
+  "chaveDaDescricao": "@proneKill_desc"
+ },
+ {
+  "id": 82,
+  "quantidade": 10000,
+  "chaveDoNome": "@pt01Kill",
+  "chaveDaDescricao": "@pt01Kill_desc"
+ },
+ {
+  "id": 83,
+  "quantidade": 10000,
+  "chaveDoNome": "@pt02Kill",
+  "chaveDaDescricao": "@pt02Kill_desc"
+ },
+ {
+  "id": 84,
+  "quantidade": 10000,
+  "chaveDoNome": "@pt03Kill",
+  "chaveDaDescricao": "@pt03Kill_desc"
+ },
+ {
+  "id": 85,
+  "quantidade": 10000,
+  "chaveDoNome": "@pt04Kill",
+  "chaveDaDescricao": "@pt04Kill_desc"
+ },
+ {
+  "id": 86,
+  "quantidade": 10000,
+  "chaveDoNome": "@pt05Kill",
+  "chaveDaDescricao": "@pt05Kill_desc"
+ },
+ {
+  "id": 87,
+  "quantidade": 10000,
+  "chaveDoNome": "@pt06Kill",
+  "chaveDaDescricao": "@pt06Kill_desc"
+ },
+ {
+  "id": 88,
+  "quantidade": 10000,
+  "chaveDoNome": "@smg01Kill",
+  "chaveDaDescricao": "@smg01Kill_desc"
+ },
+ {
+  "id": 89,
+  "quantidade": 10000,
+  "chaveDoNome": "@smg02Kill",
+  "chaveDaDescricao": "@smg02Kill_desc"
+ },
+ {
+  "id": 90,
+  "quantidade": 10000,
+  "chaveDoNome": "@smg03Kill",
+  "chaveDaDescricao": "@smg03Kill_desc"
+ },
+ {
+  "id": 91,
+  "quantidade": 10000,
+  "chaveDoNome": "@smg06Kill",
+  "chaveDaDescricao": "@smg06Kill_desc"
+ },
+ {
+  "id": 92,
+  "quantidade": 10000,
+  "chaveDoNome": "@smg07Kill",
+  "chaveDaDescricao": "@smg07Kill_desc"
+ },
+ {
+  "id": 93,
+  "quantidade": 1,
+  "chaveDoNome": "@kingOfTheMission1",
+  "chaveDaDescricao": "@kingOfTheMission1_desc"
+ },
+ {
+  "id": 94,
+  "quantidade": 1,
+  "chaveDoNome": "@kingOfTheMission2",
+  "chaveDaDescricao": "@kingOfTheMission2_desc"
+ },
+ {
+  "id": 95,
+  "quantidade": 1,
+  "chaveDoNome": "@kingOfTheMission3",
+  "chaveDaDescricao": "@kingOfTheMission3_desc"
+ },
+ {
+  "id": 100,
+  "quantidade": 10000,
+  "chaveDoNome": "@shg02Kill",
+  "chaveDaDescricao": "@shg02Kill_desc"
+ },
+ {
+  "id": 101,
+  "quantidade": 10000,
+  "chaveDoNome": "@shg03Kill",
+  "chaveDaDescricao": "@shg03Kill_desc"
+ },
+ {
+  "id": 102,
+  "quantidade": 10000,
+  "chaveDoNome": "@shg04Kill",
+  "chaveDaDescricao": "@shg04Kill_desc"
+ },
+ {
+  "id": 103,
+  "quantidade": 10000,
+  "chaveDoNome": "@shg05Kill",
+  "chaveDaDescricao": "@shg05Kill_desc"
+ },
+ {
+  "id": 104,
+  "quantidade": 10000,
+  "chaveDoNome": "@shg06Kill",
+  "chaveDaDescricao": "@shg06Kill_desc"
+ },
+ {
+  "id": 106,
+  "quantidade": 10000,
+  "chaveDoNome": "@mg04Kill",
+  "chaveDaDescricao": "@mg04Kill_desc"
+ },
+ {
+  "id": 107,
+  "quantidade": 10000,
+  "chaveDoNome": "@mg05Kill",
+  "chaveDaDescricao": "@mg05Kill_desc"
+ },
+ {
+  "id": 108,
+  "quantidade": 10000,
+  "chaveDoNome": "@mg06Kill",
+  "chaveDaDescricao": "@mg06Kill_desc"
+ },
+ {
+  "id": 109,
+  "quantidade": 100,
+  "chaveDoNome": "@aiming1",
+  "chaveDaDescricao": "@aiming1_desc"
+ },
+ {
+  "id": 110,
+  "quantidade": 1000,
+  "chaveDoNome": "@aiming2",
+  "chaveDaDescricao": "@aiming2_desc"
+ },
+ {
+  "id": 111,
+  "quantidade": 100,
+  "chaveDoNome": "@crown1",
+  "chaveDaDescricao": "@crown1_desc"
+ },
+ {
+  "id": 112,
+  "quantidade": 1000,
+  "chaveDoNome": "@crown2",
+  "chaveDaDescricao": "@crown2_desc"
+ },
+ {
+  "id": 113,
+  "quantidade": 10000,
+  "chaveDoNome": "@crown3",
+  "chaveDaDescricao": "@crown3_desc"
+ },
+ {
+  "id": 114,
+  "quantidade": 100000,
+  "chaveDoNome": "@money1",
+  "chaveDaDescricao": "@money1_desc"
+ },
+ {
+  "id": 115,
+  "quantidade": 500000,
+  "chaveDoNome": "@money2",
+  "chaveDaDescricao": "@money2_desc"
+ },
+ {
+  "id": 116,
+  "quantidade": 10000,
+  "chaveDoNome": "@healer1",
+  "chaveDaDescricao": "@healer1_desc"
+ },
+ {
+  "id": 117,
+  "quantidade": 100000,
+  "chaveDoNome": "@healer2",
+  "chaveDaDescricao": "@healer2_desc"
+ },
+ {
+  "id": 118,
+  "quantidade": 1000000,
+  "chaveDoNome": "@healer3",
+  "chaveDaDescricao": "@healer3_desc"
+ },
+ {
+  "id": 119,
+  "quantidade": 100,
+  "chaveDoNome": "@luckyShot1",
+  "chaveDaDescricao": "@luckyShot1_desc"
+ },
+ {
+  "id": 120,
+  "quantidade": 100,
+  "chaveDoNome": "@shock2",
+  "chaveDaDescricao": "@shock2_desc"
+ },
+ {
+  "id": 121,
+  "quantidade": 500,
+  "chaveDoNome": "@shock3",
+  "chaveDaDescricao": "@shock3_desc"
+ },
+ {
+  "id": 122,
+  "quantidade": 10,
+  "chaveDoNome": "@shock1",
+  "chaveDaDescricao": "@shock1_desc"
+ },
+ {
+  "id": 123,
+  "quantidade": 50,
+  "chaveDoNome": "@brainsmasher1",
+  "chaveDaDescricao": "@brainsmasher1_desc"
+ },
+ {
+  "id": 124,
+  "quantidade": 500,
+  "chaveDoNome": "@brainsmasher2",
+  "chaveDaDescricao": "@brainsmasher2_desc"
+ },
+ {
+  "id": 125,
+  "quantidade": 2500,
+  "chaveDoNome": "@brainsmasher3",
+  "chaveDaDescricao": "@brainsmasher3_desc"
+ },
+ {
+  "id": 129,
+  "quantidade": 10,
+  "chaveDoNome": "@grenadier1",
+  "chaveDaDescricao": "@grenadier1_desc"
+ },
+ {
+  "id": 130,
+  "quantidade": 100,
+  "chaveDoNome": "@grenadier2",
+  "chaveDaDescricao": "@grenadier2_desc"
+ },
+ {
+  "id": 131,
+  "quantidade": 1000,
+  "chaveDoNome": "@grenadier3",
+  "chaveDaDescricao": "@grenadier3_desc"
+ },
+ {
+  "id": 132,
+  "quantidade": 10,
+  "chaveDoNome": "@groundShooter1",
+  "chaveDaDescricao": "@groundShooter1_desc"
+ },
+ {
+  "id": 133,
+  "quantidade": 50,
+  "chaveDoNome": "@groundShooter2",
+  "chaveDaDescricao": "@groundShooter2_desc"
+ },
+ {
+  "id": 134,
+  "quantidade": 500,
+  "chaveDoNome": "@groundShooter3",
+  "chaveDaDescricao": "@groundShooter3_desc"
+ },
+ {
+  "id": 135,
+  "quantidade": 500,
+  "chaveDoNome": "@luckyShot2",
+  "chaveDaDescricao": "@luckyShot2_desc"
+ },
+ {
+  "id": 136,
+  "quantidade": 100,
+  "chaveDoNome": "@sniperHunter1",
+  "chaveDaDescricao": "@sniperHunter1_desc"
+ },
+ {
+  "id": 137,
+  "quantidade": 1,
+  "chaveDoNome": "@sponsorUnlock1",
+  "chaveDaDescricao": "@sponsorUnlock1_desc"
+ },
+ {
+  "id": 138,
+  "quantidade": 3,
+  "chaveDoNome": "@sponsorUnlock3",
+  "chaveDaDescricao": "@sponsorUnlock3_desc"
+ },
+ {
+  "id": 139,
+  "quantidade": 10,
+  "chaveDoNome": "@heavyGunnerKiller01",
+  "chaveDaDescricao": "@heavyGunnerKiller01_desc"
+ },
+ {
+  "id": 140,
+  "quantidade": 10,
+  "chaveDoNome": "@heavyGunnerKiller02",
+  "chaveDaDescricao": "@heavyGunnerKiller02_desc"
+ },
+ {
+  "id": 141,
+  "quantidade": 10,
+  "chaveDoNome": "@heavyGunnerKiller03",
+  "chaveDaDescricao": "@heavyGunnerKiller03_desc"
+ },
+ {
+  "id": 142,
+  "quantidade": 1,
+  "chaveDoNome": "@3in1",
+  "chaveDaDescricao": "@3in1_desc"
+ },
+ {
+  "id": 200,
+  "quantidade": 10,
+  "chaveDoNome": "@assister1",
+  "chaveDaDescricao": "@assister1_desc"
+ },
+ {
+  "id": 201,
+  "quantidade": 100,
+  "chaveDoNome": "@assister2",
+  "chaveDaDescricao": "@assister2_desc"
+ },
+ {
+  "id": 202,
+  "quantidade": 1000,
+  "chaveDoNome": "@assister3",
+  "chaveDaDescricao": "@assister3_desc"
+ },
+ {
+  "id": 203,
+  "quantidade": 20,
+  "chaveDoNome": "@friesndship1",
+  "chaveDaDescricao": "@friesndship1_desc"
+ },
+ {
+  "id": 204,
+  "quantidade": 10000,
+  "chaveDoNome": "@sr01Kill",
+  "chaveDaDescricao": "@sr01Kill_desc"
+ },
+ {
+  "id": 205,
+  "quantidade": 10000,
+  "chaveDoNome": "@sr03Kill",
+  "chaveDaDescricao": "@sr03Kill_desc"
+ },
+ {
+  "id": 206,
+  "quantidade": 10000,
+  "chaveDoNome": "@sr04Kill",
+  "chaveDaDescricao": "@sr04Kill_desc"
+ },
+ {
+  "id": 207,
+  "quantidade": 10000,
+  "chaveDoNome": "@sr06Kill",
+  "chaveDaDescricao": "@sr06Kill_desc"
+ },
+ {
+  "id": 208,
+  "quantidade": 10000,
+  "chaveDoNome": "@sr07Kill",
+  "chaveDaDescricao": "@sr07Kill_desc"
+ },
+ {
+  "id": 209,
+  "quantidade": 10000,
+  "chaveDoNome": "@sr25Kill",
+  "chaveDaDescricao": "@sr25Kill_desc"
+ },
+ {
+  "id": 210,
+  "quantidade": 10000,
+  "chaveDoNome": "@ar02Kill",
+  "chaveDaDescricao": "@ar02Kill_desc"
+ },
+ {
+  "id": 211,
+  "quantidade": 10000,
+  "chaveDoNome": "@ar03Kill",
+  "chaveDaDescricao": "@ar03Kill_desc"
+ },
+ {
+  "id": 212,
+  "quantidade": 10000,
+  "chaveDoNome": "@ar07Kill",
+  "chaveDaDescricao": "@ar07Kill_desc"
+ },
+ {
+  "id": 213,
+  "quantidade": 50,
+  "chaveDoNome": "@miner1",
+  "chaveDaDescricao": "@miner1_desc"
+ },
+ {
+  "id": 214,
+  "quantidade": 200,
+  "chaveDoNome": "@miner2",
+  "chaveDaDescricao": "@miner2_desc"
+ },
+ {
+  "id": 215,
+  "quantidade": 1000,
+  "chaveDoNome": "@miner3",
+  "chaveDaDescricao": "@miner3_desc"
+ },
+ {
+  "id": 216,
+  "quantidade": 50,
+  "chaveDoNome": "@slideKiller1",
+  "chaveDaDescricao": "@slideKiller1_desc"
+ },
+ {
+  "id": 217,
+  "quantidade": 500,
+  "chaveDoNome": "@slideKiller2",
+  "chaveDaDescricao": "@slideKiller2_desc"
+ },
+ {
+  "id": 218,
+  "quantidade": 2500,
+  "chaveDoNome": "@slideKiller3",
+  "chaveDaDescricao": "@slideKiller3_desc"
+ },
+ {
+  "id": 219,
+  "quantidade": 20,
+  "chaveDoNome": "@ppes1",
+  "chaveDaDescricao": "@ppes1_desc"
+ },
+ {
+  "id": 220,
+  "quantidade": 20,
+  "chaveDoNome": "@ppes2",
+  "chaveDaDescricao": "@ppes2_desc"
+ },
+ {
+  "id": 221,
+  "quantidade": 20,
+  "chaveDoNome": "@ppes3",
+  "chaveDaDescricao": "@ppes3_desc"
+ },
+ {
+  "id": 222,
+  "quantidade": 10,
+  "chaveDoNome": "@heavyGunnerSniper1",
+  "chaveDaDescricao": "@heavyGunnerSniper1_desc"
+ },
+ {
+  "id": 223,
+  "quantidade": 100,
+  "chaveDoNome": "@heavyGunnerSniper2",
+  "chaveDaDescricao": "@heavyGunnerSniper2_desc"
+ },
+ {
+  "id": 224,
+  "quantidade": 5,
+  "chaveDoNome": "@heavyGunnerKnife",
+  "chaveDaDescricao": "@heavyGunnerKnife_desc"
+ },
+ {
+  "id": 226,
+  "quantidade": 50,
+  "chaveDoNome": "@shieldGuyKiller1",
+  "chaveDaDescricao": "@shieldGuyKiller1_desc"
+ },
+ {
+  "id": 227,
+  "quantidade": 500,
+  "chaveDoNome": "@shieldGuyKiller2",
+  "chaveDaDescricao": "@shieldGuyKiller2_desc"
+ },
+ {
+  "id": 228,
+  "quantidade": 1,
+  "chaveDoNome": "@immortal1",
+  "chaveDaDescricao": "@immortal1_desc"
+ },
+ {
+  "id": 229,
+  "quantidade": 1,
+  "chaveDoNome": "@immortal2",
+  "chaveDaDescricao": "@immortal2_desc"
+ },
+ {
+  "id": 230,
+  "quantidade": 1,
+  "chaveDoNome": "@immortal3",
+  "chaveDaDescricao": "@immortal3_desc"
+ },
+ {
+  "id": 232,
+  "quantidade": 5,
+  "chaveDoNome": "@heavyGunnerKn04",
+  "chaveDaDescricao": "@heavyGunnerKn04_desc"
+ },
+ {
+  "id": 234,
+  "quantidade": 10000,
+  "chaveDoNome": "@pt07Kill",
+  "chaveDaDescricao": "@pt07Kill_desc"
+ },
+ {
+  "id": 235,
+  "quantidade": 10000,
+  "chaveDoNome": "@ar04Kill",
+  "chaveDaDescricao": "@ar04Kill_desc"
+ },
+ {
+  "id": 236,
+  "quantidade": 10000,
+  "chaveDoNome": "@ar06Kill",
+  "chaveDaDescricao": "@ar06Kill_desc"
+ },
+ {
+  "id": 237,
+  "quantidade": 10000,
+  "chaveDoNome": "@ar09Kill",
+  "chaveDaDescricao": "@ar09Kill_desc"
+ },
+ {
+  "id": 238,
+  "quantidade": 10000,
+  "chaveDoNome": "@ar11Kill",
+  "chaveDaDescricao": "@ar11Kill_desc"
+ },
+ {
+  "id": 239,
+  "quantidade": 10000,
+  "chaveDoNome": "@ar20Kill",
+  "chaveDaDescricao": "@ar20Kill_desc"
+ },
+ {
+  "id": 240,
+  "quantidade": 10000,
+  "chaveDoNome": "@mg02Kill",
+  "chaveDaDescricao": "@mg02Kill_desc"
+ },
+ {
+  "id": 241,
+  "quantidade": 10000,
+  "chaveDoNome": "@mg21Kill",
+  "chaveDaDescricao": "@mg21Kill_desc"
+ },
+ {
+  "id": 242,
+  "quantidade": 10000,
+  "chaveDoNome": "@pt08Kill",
+  "chaveDaDescricao": "@pt08Kill_desc"
+ },
+ {
+  "id": 243,
+  "quantidade": 10000,
+  "chaveDoNome": "@shg01Kill",
+  "chaveDaDescricao": "@shg01Kill_desc"
+ },
+ {
+  "id": 244,
+  "quantidade": 10000,
+  "chaveDoNome": "@shg09Kill",
+  "chaveDaDescricao": "@shg09Kill_desc"
+ },
+ {
+  "id": 245,
+  "quantidade": 10000,
+  "chaveDoNome": "@shg10Kill",
+  "chaveDaDescricao": "@shg10Kill_desc"
+ },
+ {
+  "id": 246,
+  "quantidade": 10000,
+  "chaveDoNome": "@shg12Kill",
+  "chaveDaDescricao": "@shg12Kill_desc"
+ },
+ {
+  "id": 247,
+  "quantidade": 10000,
+  "chaveDoNome": "@shg13Kill",
+  "chaveDaDescricao": "@shg13Kill_desc"
+ },
+ {
+  "id": 248,
+  "quantidade": 10000,
+  "chaveDoNome": "@smg04Kill",
+  "chaveDaDescricao": "@smg04Kill_desc"
+ },
+ {
+  "id": 249,
+  "quantidade": 10000,
+  "chaveDoNome": "@smg05Kill",
+  "chaveDaDescricao": "@smg05Kill_desc"
+ },
+ {
+  "id": 250,
+  "quantidade": 10000,
+  "chaveDoNome": "@smg09Kill",
+  "chaveDaDescricao": "@smg09Kill_desc"
+ },
+ {
+  "id": 251,
+  "quantidade": 10000,
+  "chaveDoNome": "@smg10Kill",
+  "chaveDaDescricao": "@smg10Kill_desc"
+ },
+ {
+  "id": 252,
+  "quantidade": 10000,
+  "chaveDoNome": "@smg11Kill",
+  "chaveDaDescricao": "@smg11Kill_desc"
+ },
+ {
+  "id": 253,
+  "quantidade": 10000,
+  "chaveDoNome": "@smg12Kill",
+  "chaveDaDescricao": "@smg12Kill_desc"
+ },
+ {
+  "id": 254,
+  "quantidade": 10000,
+  "chaveDoNome": "@smg13Kill",
+  "chaveDaDescricao": "@smg13Kill_desc"
+ },
+ {
+  "id": 255,
+  "quantidade": 10000,
+  "chaveDoNome": "@sr02Kill",
+  "chaveDaDescricao": "@sr02Kill_desc"
+ },
+ {
+  "id": 256,
+  "quantidade": 10000,
+  "chaveDoNome": "@sr05Kill",
+  "chaveDaDescricao": "@sr05Kill_desc"
+ },
+ {
+  "id": 257,
+  "quantidade": 10000,
+  "chaveDoNome": "@sr08Kill",
+  "chaveDaDescricao": "@sr08Kill_desc"
+ },
+ {
+  "id": 258,
+  "quantidade": 10000,
+  "chaveDoNome": "@sr12Kill",
+  "chaveDaDescricao": "@sr12Kill_desc"
+ },
+ {
+  "id": 259,
+  "quantidade": 10000,
+  "chaveDoNome": "@sr22Kill",
+  "chaveDaDescricao": "@sr22Kill_desc"
+ },
+ {
+  "id": 260,
+  "quantidade": 10000,
+  "chaveDoNome": "@sr23Kill",
+  "chaveDaDescricao": "@sr23Kill_desc"
+ },
+ {
+  "id": 261,
+  "quantidade": 10000,
+  "chaveDoNome": "@kn01Kill",
+  "chaveDaDescricao": "@kn01Kill_desc"
+ },
+ {
+  "id": 262,
+  "quantidade": 10000,
+  "chaveDoNome": "@kn02Kill",
+  "chaveDaDescricao": "@kn02Kill_desc"
+ },
+ {
+  "id": 263,
+  "quantidade": 10000,
+  "chaveDoNome": "@kn04Kill",
+  "chaveDaDescricao": "@kn04Kill_desc"
+ },
+ {
+  "id": 264,
+  "quantidade": 10000,
+  "chaveDoNome": "@kn05Kill",
+  "chaveDaDescricao": "@kn05Kill_desc"
+ },
+ {
+  "id": 265,
+  "quantidade": 10000,
+  "chaveDoNome": "@cm01Kill",
+  "chaveDaDescricao": "@cm01Kill_desc"
+ },
+ {
+  "id": 267,
+  "quantidade": 10000,
+  "chaveDoNome": "@fg02Kill",
+  "chaveDaDescricao": "@fg02Kill_desc"
+ },
+ {
+  "id": 269,
+  "quantidade": 10000,
+  "chaveDoNome": "@shg07Kill",
+  "chaveDaDescricao": "@shg07Kill_desc"
+ },
+ {
+  "id": 270,
+  "quantidade": 10000,
+  "chaveDoNome": "@shg22Kill",
+  "chaveDaDescricao": "@shg22Kill_desc"
+ },
+ {
+  "id": 271,
+  "quantidade": 10000,
+  "chaveDoNome": "@ar22Kill",
+  "chaveDaDescricao": "@ar22Kill_desc"
+ },
+ {
+  "id": 272,
+  "quantidade": 10000,
+  "chaveDoNome": "@ar01Kill",
+  "chaveDaDescricao": "@ar01Kill_desc"
+ },
+ {
+  "id": 273,
+  "quantidade": 10000,
+  "chaveDoNome": "@smg17Kill",
+  "chaveDaDescricao": "@smg17Kill_desc"
+ },
+ {
+  "id": 274,
+  "quantidade": 5000,
+  "chaveDoNome": "@shg07_crownKill",
+  "chaveDaDescricao": "@shg07_crownKill_desc"
+ },
+ {
+  "id": 278,
+  "quantidade": 5000,
+  "chaveDoNome": "@pt18Kill",
+  "chaveDaDescricao": "@pt18Kill_desc"
+ },
+ {
+  "id": 280,
+  "quantidade": 5000,
+  "chaveDoNome": "@sr20Kill",
+  "chaveDaDescricao": "@sr20Kill_desc"
+ },
+ {
+  "id": 281,
+  "quantidade": 5000,
+  "chaveDoNome": "@mg18Kill",
+  "chaveDaDescricao": "@mg18Kill_desc"
+ },
+ {
+  "id": 283,
+  "quantidade": 5000,
+  "chaveDoNome": "@smg10_crownKill",
+  "chaveDaDescricao": "@smg10_crownKill_desc"
+ },
+ {
+  "id": 284,
+  "quantidade": 5000,
+  "chaveDoNome": "@ar11_crownKill",
+  "chaveDaDescricao": "@ar11_crownKill_desc"
+ },
+ {
+  "id": 287,
+  "quantidade": 10000,
+  "chaveDoNome": "@ar10Kill",
+  "chaveDaDescricao": "@ar10Kill_desc"
+ },
+ {
+  "id": 289,
+  "quantidade": 10000,
+  "chaveDoNome": "@ar13Kill",
+  "chaveDaDescricao": "@ar13Kill_desc"
+ },
+ {
+  "id": 290,
+  "quantidade": 10000,
+  "chaveDoNome": "@ar16Kill",
+  "chaveDaDescricao": "@ar16Kill_desc"
+ },
+ {
+  "id": 291,
+  "quantidade": 10000,
+  "chaveDoNome": "@ar17Kill",
+  "chaveDaDescricao": "@ar17Kill_desc"
+ },
+ {
+  "id": 292,
+  "quantidade": 10000,
+  "chaveDoNome": "@mg03Kill",
+  "chaveDaDescricao": "@mg03Kill_desc"
+ },
+ {
+  "id": 294,
+  "quantidade": 10000,
+  "chaveDoNome": "@pt21Kill",
+  "chaveDaDescricao": "@pt21Kill_desc"
+ },
+ {
+  "id": 296,
+  "quantidade": 10000,
+  "chaveDoNome": "@shg11Kill",
+  "chaveDaDescricao": "@shg11Kill_desc"
+ },
+ {
+  "id": 297,
+  "quantidade": 10000,
+  "chaveDoNome": "@shg15Kill",
+  "chaveDaDescricao": "@shg15Kill_desc"
+ },
+ {
+  "id": 298,
+  "quantidade": 10000,
+  "chaveDoNome": "@shg21Kill",
+  "chaveDaDescricao": "@shg21Kill_desc"
+ },
+ {
+  "id": 299,
+  "quantidade": 10000,
+  "chaveDoNome": "@smg23Kill",
+  "chaveDaDescricao": "@smg23Kill_desc"
+ },
+ {
+  "id": 300,
+  "quantidade": 10000,
+  "chaveDoNome": "@smg25Kill",
+  "chaveDaDescricao": "@smg25Kill_desc"
+ },
+ {
+  "id": 301,
+  "quantidade": 10000,
+  "chaveDoNome": "@sr14Kill",
+  "chaveDaDescricao": "@sr14Kill_desc"
+ },
+ {
+  "id": 303,
+  "quantidade": 10000,
+  "chaveDoNome": "@sr30Kill",
+  "chaveDaDescricao": "@sr30Kill_desc"
+ },
+ {
+  "id": 307,
+  "quantidade": 10000,
+  "chaveDoNome": "@smg14Kill",
+  "chaveDaDescricao": "@smg14Kill_desc"
+ },
+ {
+  "id": 308,
+  "quantidade": 10000,
+  "chaveDoNome": "@smg30Kill",
+  "chaveDaDescricao": "@smg30Kill_desc"
+ },
+ {
+  "id": 310,
+  "quantidade": 10000,
+  "chaveDoNome": "@ar08Kill",
+  "chaveDaDescricao": "@ar08Kill_desc"
+ },
+ {
+  "id": 400,
+  "quantidade": 1000,
+  "chaveDoNome": "@camo04",
+  "chaveDaDescricao": "@camo04_desc"
+ },
+ {
+  "id": 401,
+  "quantidade": 1000,
+  "chaveDoNome": "@camo03",
+  "chaveDaDescricao": "@camo03_desc"
+ },
+ {
+  "id": 396,
+  "quantidade": 1000,
+  "chaveDoNome": "@xmasKill",
+  "chaveDaDescricao": "@xmasKill_desc"
+ },
+ {
+  "id": 403,
+  "quantidade": 1000,
+  "chaveDoNome": "@snowKill",
+  "chaveDaDescricao": "@snowKill_desc"
+ },
+ {
+  "id": 398,
+  "quantidade": 500,
+  "chaveDoNome": "@kn02xmassKill",
+  "chaveDaDescricao": "@kn02xmassKill_desc"
+ },
+ {
+  "id": 800,
+  "quantidade": 10000,
+  "chaveDoNome": "@sr13Kill",
+  "chaveDaDescricao": "@sr13Kill_desc"
+ },
+ {
+  "id": 411,
+  "quantidade": 10000,
+  "chaveDoNome": "@shg30Kill",
+  "chaveDaDescricao": "@shg30Kill_desc"
+ },
+ {
+  "id": 412,
+  "quantidade": 10000,
+  "chaveDoNome": "@smg08Kill",
+  "chaveDaDescricao": "@smg08Kill_desc"
+ },
+ {
+  "id": 414,
+  "quantidade": 10000,
+  "chaveDoNome": "@silent_shot3",
+  "chaveDaDescricao": "@silent_shot3_desc"
+ },
+ {
+  "id": 415,
+  "quantidade": 1000,
+  "chaveDoNome": "@winSTM3",
+  "chaveDaDescricao": "@winSTM3_desc"
+ },
+ {
+  "id": 416,
+  "quantidade": 1000,
+  "chaveDoNome": "@winTDM3",
+  "chaveDaDescricao": "@winTDM3_desc"
+ },
+ {
+  "id": 417,
+  "quantidade": 1000,
+  "chaveDoNome": "@winFFA3",
+  "chaveDaDescricao": "@winFFA3_desc"
+ },
+ {
+  "id": 418,
+  "quantidade": 10000,
+  "chaveDoNome": "@aiming3",
+  "chaveDaDescricao": "@aiming3_desc"
+ },
+ {
+  "id": 419,
+  "quantidade": 500,
+  "chaveDoNome": "@ppes21",
+  "chaveDaDescricao": "@ppes21_desc"
+ },
+ {
+  "id": 420,
+  "quantidade": 500,
+  "chaveDoNome": "@ppes22",
+  "chaveDaDescricao": "@ppes22_desc"
+ },
+ {
+  "id": 421,
+  "quantidade": 500,
+  "chaveDoNome": "@ppes23",
+  "chaveDaDescricao": "@ppes23_desc"
+ },
+ {
+  "id": 422,
+  "quantidade": 1000,
+  "chaveDoNome": "@ppes31",
+  "chaveDaDescricao": "@ppes31_desc"
+ },
+ {
+  "id": 423,
+  "quantidade": 1000,
+  "chaveDoNome": "@ppes32",
+  "chaveDaDescricao": "@ppes32_desc"
+ },
+ {
+  "id": 424,
+  "quantidade": 1000,
+  "chaveDoNome": "@ppes33",
+  "chaveDaDescricao": "@ppes33_desc"
+ },
+ {
+  "id": 425,
+  "quantidade": 10000,
+  "chaveDoNome": "@grenadier4",
+  "chaveDaDescricao": "@grenadier4_desc"
+ },
+ {
+  "id": 426,
+  "quantidade": 50,
+  "chaveDoNome": "@butcher1",
+  "chaveDaDescricao": "@butcher1_desc"
+ },
+ {
+  "id": 427,
+  "quantidade": 250,
+  "chaveDoNome": "@butcher2",
+  "chaveDaDescricao": "@butcher2_desc"
+ },
+ {
+  "id": 428,
+  "quantidade": 1000,
+  "chaveDoNome": "@butcher3",
+  "chaveDaDescricao": "@butcher3_desc"
+ },
+ {
+  "id": 429,
+  "quantidade": 10,
+  "chaveDoNome": "@mine_doublekill1",
+  "chaveDaDescricao": "@mine_doublekill1_desc"
+ },
+ {
+  "id": 430,
+  "quantidade": 100,
+  "chaveDoNome": "@mine_doublekill2",
+  "chaveDaDescricao": "@mine_doublekill2_desc"
+ },
+ {
+  "id": 431,
+  "quantidade": 1000,
+  "chaveDoNome": "@mine_doublekill3",
+  "chaveDaDescricao": "@mine_doublekill3_desc"
+ },
+ {
+  "id": 432,
+  "quantidade": 10,
+  "chaveDoNome": "@immortal21",
+  "chaveDaDescricao": "@immortal21_desc"
+ },
+ {
+  "id": 433,
+  "quantidade": 10,
+  "chaveDoNome": "@immortal22",
+  "chaveDaDescricao": "@immortal22_desc"
+ },
+ {
+  "id": 434,
+  "quantidade": 10,
+  "chaveDoNome": "@immortal23",
+  "chaveDaDescricao": "@immortal23_desc"
+ },
+ {
+  "id": 435,
+  "quantidade": 100,
+  "chaveDoNome": "@immortal31",
+  "chaveDaDescricao": "@immortal31_desc"
+ },
+ {
+  "id": 436,
+  "quantidade": 100,
+  "chaveDoNome": "@immortal32",
+  "chaveDaDescricao": "@immortal32_desc"
+ },
+ {
+  "id": 437,
+  "quantidade": 100,
+  "chaveDoNome": "@immortal33",
+  "chaveDaDescricao": "@immortal33_desc"
+ },
+ {
+  "id": 438,
+  "quantidade": 1000,
+  "chaveDoNome": "@killWithFlag3",
+  "chaveDaDescricao": "@killWithFlag3_desc"
+ },
+ {
+  "id": 439,
+  "quantidade": 10000,
+  "chaveDoNome": "@shg08Kill",
+  "chaveDaDescricao": "@shg08Kill_desc"
+ },
+ {
+  "id": 440,
+  "quantidade": 10000,
+  "chaveDoNome": "@sr26Kill",
+  "chaveDaDescricao": "@sr26Kill_desc"
+ },
+ {
+  "id": 441,
+  "quantidade": 100,
+  "chaveDoNome": "@meleeHead1",
+  "chaveDaDescricao": "@meleeHead1_desc"
+ },
+ {
+  "id": 442,
+  "quantidade": 1000,
+  "chaveDoNome": "@meleeHead2",
+  "chaveDaDescricao": "@meleeHead2_desc"
+ },
+ {
+  "id": 443,
+  "quantidade": 10000,
+  "chaveDoNome": "@repairman1",
+  "chaveDaDescricao": "@repairman1_desc"
+ },
+ {
+  "id": 444,
+  "quantidade": 100000,
+  "chaveDoNome": "@repairman2",
+  "chaveDaDescricao": "@repairman2_desc"
+ },
+ {
+  "id": 445,
+  "quantidade": 1000000,
+  "chaveDoNome": "@repairman3",
+  "chaveDaDescricao": "@repairman3_desc"
+ },
+ {
+  "id": 446,
+  "quantidade": 10000,
+  "chaveDoNome": "@kn07Kill",
+  "chaveDaDescricao": "@kn07Kill_desc"
+ },
+ {
+  "id": 447,
+  "quantidade": 10000,
+  "chaveDoNome": "@pt21Kill",
+  "chaveDaDescricao": "@pt21Kill_desc"
+ },
+ {
+  "id": 448,
+  "quantidade": 10000,
+  "chaveDoNome": "@sr15Kill",
+  "chaveDaDescricao": "@sr15Kill_desc"
+ },
+ {
+  "id": 449,
+  "quantidade": 1000,
+  "chaveDoNome": "@winCTF3",
+  "chaveDaDescricao": "@winCTF3_desc"
+ },
+ {
+  "id": 450,
+  "quantidade": 1000,
+  "chaveDoNome": "@winDST3",
+  "chaveDaDescricao": "@winDST3_desc"
+ },
+ {
+  "id": 451,
+  "quantidade": 1000,
+  "chaveDoNome": "@winPTB3",
+  "chaveDaDescricao": "@winPTB3_desc"
+ },
+ {
+  "id": 452,
+  "quantidade": 1000,
+  "chaveDoNome": "@sniperHunter2",
+  "chaveDaDescricao": "@sniperHunter2_desc"
+ },
+ {
+  "id": 453,
+  "quantidade": 100,
+  "chaveDoNome": "@medicHunter1",
+  "chaveDaDescricao": "@medicHunter1_desc"
+ },
+ {
+  "id": 454,
+  "quantidade": 1000,
+  "chaveDoNome": "@medicHunter2",
+  "chaveDaDescricao": "@medicHunter2_desc"
+ },
+ {
+  "id": 455,
+  "quantidade": 100,
+  "chaveDoNome": "@engineerHunter1",
+  "chaveDaDescricao": "@engineerHunter1_desc"
+ },
+ {
+  "id": 456,
+  "quantidade": 1000,
+  "chaveDoNome": "@engineerHunter2",
+  "chaveDaDescricao": "@engineerHunter2_desc"
+ },
+ {
+  "id": 457,
+  "quantidade": 100,
+  "chaveDoNome": "@riflemanHunter1",
+  "chaveDaDescricao": "@riflemanHunter1_desc"
+ },
+ {
+  "id": 458,
+  "quantidade": 1000,
+  "chaveDoNome": "@riflemanHunter2",
+  "chaveDaDescricao": "@riflemanHunter2_desc"
+ },
+ {
+  "id": 459,
+  "quantidade": 10000,
+  "chaveDoNome": "@smg24Kill",
+  "chaveDaDescricao": "@smg24Kill_desc"
+ },
+ {
+  "id": 462,
+  "quantidade": 10000,
+  "chaveDoNome": "@shg26Kill",
+  "chaveDaDescricao": "@shg26Kill_desc"
+ },
+ {
+  "id": 463,
+  "quantidade": 10000,
+  "chaveDoNome": "@sr09Kill",
+  "chaveDaDescricao": "@sr09Kill_desc"
+ },
+ {
+  "id": 464,
+  "quantidade": 10000,
+  "chaveDoNome": "@smg18Kill",
+  "chaveDaDescricao": "@smg18Kill_desc"
+ },
+ {
+  "id": 465,
+  "quantidade": 10000,
+  "chaveDoNome": "@shg28Kill",
+  "chaveDaDescricao": "@shg28Kill_desc"
+ },
+ {
+  "id": 466,
+  "quantidade": 10000,
+  "chaveDoNome": "@ar05Kill",
+  "chaveDaDescricao": "@ar05Kill_desc"
+ },
+ {
+  "id": 467,
+  "quantidade": 10000,
+  "chaveDoNome": "@smg15Kill",
+  "chaveDaDescricao": "@smg15Kill_desc"
+ },
+ {
+  "id": 468,
+  "quantidade": 10000,
+  "chaveDoNome": "@shg27Kill",
+  "chaveDaDescricao": "@shg27Kill_desc"
+ },
+ {
+  "id": 469,
+  "quantidade": 10000,
+  "chaveDoNome": "@kn13Kill",
+  "chaveDaDescricao": "@kn13Kill_desc"
+ },
+ {
+  "id": 470,
+  "quantidade": 10000,
+  "chaveDoNome": "@pt15Kill",
+  "chaveDaDescricao": "@pt15Kill_desc"
+ },
+ {
+  "id": 471,
+  "quantidade": 10000,
+  "chaveDoNome": "@pt26Kill",
+  "chaveDaDescricao": "@pt26Kill_desc"
+ },
+ {
+  "id": 472,
+  "quantidade": 10000,
+  "chaveDoNome": "@mg09Kill",
+  "chaveDaDescricao": "@mg09Kill_desc"
+ },
+ {
+  "id": 473,
+  "quantidade": 10000,
+  "chaveDoNome": "@ar23Kill",
+  "chaveDaDescricao": "@ar23Kill_desc"
+ },
+ {
+  "id": 474,
+  "quantidade": 10000,
+  "chaveDoNome": "@smg16Kill",
+  "chaveDaDescricao": "@smg16Kill_desc"
+ },
+ {
+  "id": 475,
+  "quantidade": 10000,
+  "chaveDoNome": "@sr16Kill",
+  "chaveDaDescricao": "@sr16Kill_desc"
+ },
+ {
+  "id": 476,
+  "quantidade": 10000,
+  "chaveDoNome": "@mg07Kill",
+  "chaveDaDescricao": "@mg07Kill_desc"
+ },
+ {
+  "id": 477,
+  "quantidade": 10000,
+  "chaveDoNome": "@pt16Kill",
+  "chaveDaDescricao": "@pt16Kill_desc"
+ },
+ {
+  "id": 478,
+  "quantidade": 10000,
+  "chaveDoNome": "@mg12Kill",
+  "chaveDaDescricao": "@mg12Kill_desc"
+ },
+ {
+  "id": 479,
+  "quantidade": 10000,
+  "chaveDoNome": "@pt27Kill",
+  "chaveDaDescricao": "@pt27Kill_desc"
+ },
+ {
+  "id": 480,
+  "quantidade": 10000,
+  "chaveDoNome": "@sr17Kill",
+  "chaveDaDescricao": "@sr17Kill_desc"
+ },
+ {
+  "id": 481,
+  "quantidade": 10000,
+  "chaveDoNome": "@shg32Kill",
+  "chaveDaDescricao": "@shg32Kill_desc"
+ },
+ {
+  "id": 485,
+  "quantidade": 10000,
+  "chaveDoNome": "@pt14Kill",
+  "chaveDaDescricao": "@pt14Kill_desc"
+ },
+ {
+  "id": 486,
+  "quantidade": 10000,
+  "chaveDoNome": "@shg33Kill",
+  "chaveDaDescricao": "@shg33Kill_desc"
+ },
+ {
+  "id": 487,
+  "quantidade": 10,
+  "chaveDoNome": "@winTDM_farm_hw",
+  "chaveDaDescricao": "@winTDM_farm_hw_desc"
+ },
+ {
+  "id": 488,
+  "quantidade": 500,
+  "chaveDoNome": "@hlwKill_01",
+  "chaveDaDescricao": "@hlwKill_01_desc"
+ },
+ {
+  "id": 489,
+  "quantidade": 500,
+  "chaveDoNome": "@hlwKill_02",
+  "chaveDaDescricao": "@hlwKill_02_desc"
+ },
+ {
+  "id": 490,
+  "quantidade": 1000,
+  "chaveDoNome": "@snow2Kill",
+  "chaveDaDescricao": "@snow2Kill_desc"
+ },
+ {
+  "id": 491,
+  "quantidade": 1000,
+  "chaveDoNome": "@snow3Kill",
+  "chaveDaDescricao": "@snow3Kill_desc"
+ },
+ {
+  "id": 492,
+  "quantidade": 10000,
+  "chaveDoNome": "@pt22Kill",
+  "chaveDaDescricao": "@pt22Kill_desc"
+ },
+ {
+  "id": 493,
+  "quantidade": 5000,
+  "chaveDoNome": "@ar16_crown02Kill",
+  "chaveDaDescricao": "@ar16_crown02Kill_desc"
+ },
+ {
+  "id": 494,
+  "quantidade": 5000,
+  "chaveDoNome": "@shg08_crown02Kill",
+  "chaveDaDescricao": "@shg08_crown02Kill_desc"
+ },
+ {
+  "id": 495,
+  "quantidade": 5000,
+  "chaveDoNome": "@smg17_crown02Kill",
+  "chaveDaDescricao": "@smg17_crown02Kill_desc"
+ },
+ {
+  "id": 496,
+  "quantidade": 5000,
+  "chaveDoNome": "@sr13_crown02Kill",
+  "chaveDaDescricao": "@sr13_crown02Kill_desc"
+ },
+ {
+  "id": 497,
+  "quantidade": 5000,
+  "chaveDoNome": "@pt21_crown02Kill",
+  "chaveDaDescricao": "@pt21_crown02Kill_desc"
+ },
+ {
+  "id": 498,
+  "quantidade": 10000,
+  "chaveDoNome": "@kn10_Kill",
+  "chaveDaDescricao": "@kn10_Kill_desc"
+ },
+ {
+  "id": 500,
+  "quantidade": 1,
+  "chaveDoNome": "@winSurvivalRifleman",
+  "chaveDaDescricao": "@winSurvivalRifleman_desc"
+ },
+ {
+  "id": 501,
+  "quantidade": 1,
+  "chaveDoNome": "@winSurvivalMedic",
+  "chaveDaDescricao": "@winSurvivalMedic_desc"
+ },
+ {
+  "id": 502,
+  "quantidade": 1,
+  "chaveDoNome": "@winSurvivalEngineer",
+  "chaveDaDescricao": "@winSurvivalEngineer_desc"
+ },
+ {
+  "id": 503,
+  "quantidade": 1,
+  "chaveDoNome": "@winSurvivalSniper",
+  "chaveDaDescricao": "@winSurvivalSniper_desc"
+ },
+ {
+  "id": 504,
+  "quantidade": 500,
+  "chaveDoNome": "@survivalKills1",
+  "chaveDaDescricao": "@survivalKills1_desc"
+ },
+ {
+  "id": 505,
+  "quantidade": 2500,
+  "chaveDoNome": "@survivalKills2",
+  "chaveDaDescricao": "@survivalKills2_desc"
+ },
+ {
+  "id": 506,
+  "quantidade": 10000,
+  "chaveDoNome": "@survivalKills3",
+  "chaveDaDescricao": "@survivalKills3_desc"
+ },
+ {
+  "id": 507,
+  "quantidade": 250,
+  "chaveDoNome": "@survivalHeadshots1",
+  "chaveDaDescricao": "@survivalHeadshots1_desc"
+ },
+ {
+  "id": 508,
+  "quantidade": 1000,
+  "chaveDoNome": "@survivalHeadshots2",
+  "chaveDaDescricao": "@survivalHeadshots2_desc"
+ },
+ {
+  "id": 509,
+  "quantidade": 2500,
+  "chaveDoNome": "@survivalHeadshots3",
+  "chaveDaDescricao": "@survivalHeadshots3_desc"
+ },
+ {
+  "id": 510,
+  "quantidade": 1,
+  "chaveDoNome": "@survivalStage5",
+  "chaveDaDescricao": "@survivalStage5_desc"
+ },
+ {
+  "id": 511,
+  "quantidade": 1,
+  "chaveDoNome": "@survivalStage6",
+  "chaveDaDescricao": "@survivalStage6_desc"
+ },
+ {
+  "id": 512,
+  "quantidade": 1,
+  "chaveDoNome": "@survivalStage7",
+  "chaveDaDescricao": "@survivalStage7_desc"
+ },
+ {
+  "id": 513,
+  "quantidade": 1,
+  "chaveDoNome": "@survivalStage8",
+  "chaveDaDescricao": "@survivalStage8_desc"
+ },
+ {
+  "id": 514,
+  "quantidade": 1,
+  "chaveDoNome": "@survivalStage9",
+  "chaveDaDescricao": "@survivalStage9_desc"
+ },
+ {
+  "id": 515,
+  "quantidade": 1,
+  "chaveDoNome": "@survivalStage10",
+  "chaveDaDescricao": "@survivalStage10_desc"
+ },
+ {
+  "id": 516,
+  "quantidade": 1,
+  "chaveDoNome": "@survivalStage11",
+  "chaveDaDescricao": "@survivalStage11_desc"
+ },
+ {
+  "id": 517,
+  "quantidade": 1,
+  "chaveDoNome": "@survivalStage12",
+  "chaveDaDescricao": "@survivalStage12_desc"
+ },
+ {
+  "id": 518,
+  "quantidade": 1,
+  "chaveDoNome": "@survivalStage13",
+  "chaveDaDescricao": "@survivalStage13_desc"
+ },
+ {
+  "id": 519,
+  "quantidade": 1,
+  "chaveDoNome": "@survivalStage14",
+  "chaveDaDescricao": "@survivalStage14_desc"
+ },
+ {
+  "id": 520,
+  "quantidade": 1,
+  "chaveDoNome": "@survivalStage15",
+  "chaveDaDescricao": "@survivalStage15_desc"
+ },
+ {
+  "id": 521,
+  "quantidade": 1,
+  "chaveDoNome": "@survivalStage16",
+  "chaveDaDescricao": "@survivalStage16_desc"
+ },
+ {
+  "id": 522,
+  "quantidade": 1,
+  "chaveDoNome": "@survivalStage17",
+  "chaveDaDescricao": "@survivalStage17_desc"
+ },
+ {
+  "id": 523,
+  "quantidade": 1,
+  "chaveDoNome": "@survivalStage18",
+  "chaveDaDescricao": "@survivalStage18_desc"
+ },
+ {
+  "id": 524,
+  "quantidade": 1,
+  "chaveDoNome": "@survivalStage19",
+  "chaveDaDescricao": "@survivalStage19_desc"
+ },
+ {
+  "id": 525,
+  "quantidade": 1,
+  "chaveDoNome": "@survivalHeavyGunner01",
+  "chaveDaDescricao": "@survivalHeavyGunner01_desc"
+ },
+ {
+  "id": 526,
+  "quantidade": 10,
+  "chaveDoNome": "@survivalHeavyGunner02",
+  "chaveDaDescricao": "@survivalHeavyGunner02_desc"
+ },
+ {
+  "id": 527,
+  "quantidade": 25,
+  "chaveDoNome": "@survivalHeavyGunner03",
+  "chaveDaDescricao": "@survivalHeavyGunner03_desc"
+ },
+ {
+  "id": 528,
+  "quantidade": 100,
+  "chaveDoNome": "@anniversary1yearKill",
+  "chaveDaDescricao": "@anniversary1yearKill_desc"
+ },
+ {
+  "id": 600,
+  "quantidade": 10,
+  "chaveDoNome": "@zombie_boss_kills_1",
+  "chaveDaDescricao": "@zombie_boss_kills_1_desc"
+ },
+ {
+  "id": 601,
+  "quantidade": 50,
+  "chaveDoNome": "@zombie_boss_kills_2",
+  "chaveDaDescricao": "@zombie_boss_kills_2_desc"
+ },
+ {
+  "id": 602,
+  "quantidade": 100,
+  "chaveDoNome": "@zombie_boss_kills_3",
+  "chaveDaDescricao": "@zombie_boss_kills_3_desc"
+ },
+ {
+  "id": 603,
+  "quantidade": 11,
+  "chaveDoNome": "@zombie_kills_at_once_1",
+  "chaveDaDescricao": "@zombie_kills_at_once_1_desc"
+ },
+ {
+  "id": 604,
+  "quantidade": 33,
+  "chaveDoNome": "@zombie_kills_at_once_2",
+  "chaveDaDescricao": "@zombie_kills_at_once_2_desc"
+ },
+ {
+  "id": 605,
+  "quantidade": 99,
+  "chaveDoNome": "@zombie_kills_at_once_3",
+  "chaveDaDescricao": "@zombie_kills_at_once_3_desc"
+ },
+ {
+  "id": 615,
+  "quantidade": 2000,
+  "chaveDoNome": "@zombie_headshots_1",
+  "chaveDaDescricao": "@zombie_headshots_1_desc"
+ },
+ {
+  "id": 616,
+  "quantidade": 5000,
+  "chaveDoNome": "@zombie_headshots_2",
+  "chaveDaDescricao": "@zombie_headshots_2_desc"
+ },
+ {
+  "id": 617,
+  "quantidade": 10000,
+  "chaveDoNome": "@zombie_headshots_3",
+  "chaveDaDescricao": "@zombie_headshots_3_desc"
+ },
+ {
+  "id": 618,
+  "quantidade": 10000,
+  "chaveDoNome": "@zombie_kills_1",
+  "chaveDaDescricao": "@zombie_kills_1_desc"
+ },
+ {
+  "id": 619,
+  "quantidade": 25000,
+  "chaveDoNome": "@zombie_kills_2",
+  "chaveDaDescricao": "@zombie_kills_2_desc"
+ },
+ {
+  "id": 620,
+  "quantidade": 50000,
+  "chaveDoNome": "@zombie_kills_3",
+  "chaveDaDescricao": "@zombie_kills_3_desc"
+ },
+ {
+  "id": 621,
+  "quantidade": 5,
+  "chaveDoNome": "@zombie_nodeath_1",
+  "chaveDaDescricao": "@zombie_nodeath_1_desc"
+ },
+ {
+  "id": 622,
+  "quantidade": 5,
+  "chaveDoNome": "@zombie_nodeath_2",
+  "chaveDaDescricao": "@zombie_nodeath_2_desc"
+ },
+ {
+  "id": 623,
+  "quantidade": 5,
+  "chaveDoNome": "@zombie_nodeath_3",
+  "chaveDaDescricao": "@zombie_nodeath_3_desc"
+ },
+ {
+  "id": 624,
+  "quantidade": 5,
+  "chaveDoNome": "@zombie_engineer",
+  "chaveDaDescricao": "@zombie_engineer_desc"
+ },
+ {
+  "id": 625,
+  "quantidade": 5,
+  "chaveDoNome": "@zombie_rifleman",
+  "chaveDaDescricao": "@zombie_rifleman_desc"
+ },
+ {
+  "id": 626,
+  "quantidade": 5,
+  "chaveDoNome": "@zombie_medic",
+  "chaveDaDescricao": "@zombie_medic_desc"
+ },
+ {
+  "id": 627,
+  "quantidade": 10000,
+  "chaveDoNome": "@sr32Kill",
+  "chaveDaDescricao": "@sr32Kill_desc"
+ },
+ {
+  "id": 628,
+  "quantidade": 10000,
+  "chaveDoNome": "@pt25Kill",
+  "chaveDaDescricao": "@pt25Kill_desc"
+ },
+ {
+  "id": 629,
+  "quantidade": 1000,
+  "chaveDoNome": "@zombie_handgun_kills",
+  "chaveDaDescricao": "@zombie_handgun_kills_desc"
+ },
+ {
+  "id": 630,
+  "quantidade": 1500,
+  "chaveDoNome": "@zombie_melee_1",
+  "chaveDaDescricao": "@zombie_melee_1_desc"
+ },
+ {
+  "id": 631,
+  "quantidade": 3000,
+  "chaveDoNome": "@zombie_melee_2",
+  "chaveDaDescricao": "@zombie_melee_2_desc"
+ },
+ {
+  "id": 632,
+  "quantidade": 7000,
+  "chaveDoNome": "@zombie_melee_3",
+  "chaveDaDescricao": "@zombie_melee_3_desc"
+ },
+ {
+  "id": 633,
+  "quantidade": 1000,
+  "chaveDoNome": "@zombie_goldwings_1",
+  "chaveDaDescricao": "@zombie_goldwings_1_desc"
+ },
+ {
+  "id": 698,
+  "quantidade": 5,
+  "chaveDoNome": "@zombie_sniper",
+  "chaveDaDescricao": "@zombie_sniper_desc"
+ },
+ {
+  "id": 700,
+  "quantidade": 10,
+  "chaveDoNome": "@winTDMDowntown1",
+  "chaveDaDescricao": "@winTDMDowntown1_desc"
+ },
+ {
+  "id": 701,
+  "quantidade": 25,
+  "chaveDoNome": "@winTDMDowntown2",
+  "chaveDaDescricao": "@winTDMDowntown2_desc"
+ },
+ {
+  "id": 702,
+  "quantidade": 50,
+  "chaveDoNome": "@winTDMDowntown3",
+  "chaveDaDescricao": "@winTDMDowntown3_desc"
+ },
+ {
+  "id": 703,
+  "quantidade": 10,
+  "chaveDoNome": "@winPTBFactory1",
+  "chaveDaDescricao": "@winPTBFactory1_desc"
+ },
+ {
+  "id": 704,
+  "quantidade": 25,
+  "chaveDoNome": "@winPTBFactory2",
+  "chaveDaDescricao": "@winPTBFactory2_desc"
+ },
+ {
+  "id": 705,
+  "quantidade": 50,
+  "chaveDoNome": "@winPTBFactory3",
+  "chaveDaDescricao": "@winPTBFactory3_desc"
+ },
+ {
+  "id": 706,
+  "quantidade": 10,
+  "chaveDoNome": "@winDSTLighthouse1",
+  "chaveDaDescricao": "@winDSTLighthouse1_desc"
+ },
+ {
+  "id": 707,
+  "quantidade": 25,
+  "chaveDoNome": "@winDSTLighthouse2",
+  "chaveDaDescricao": "@winDSTLighthouse2_desc"
+ },
+ {
+  "id": 708,
+  "quantidade": 50,
+  "chaveDoNome": "@winDSTLighthouse3",
+  "chaveDaDescricao": "@winDSTLighthouse3_desc"
+ },
+ {
+  "id": 709,
+  "quantidade": 10,
+  "chaveDoNome": "@winTDMShuttle1",
+  "chaveDaDescricao": "@winTDMShuttle1_desc"
+ },
+ {
+  "id": 710,
+  "quantidade": 25,
+  "chaveDoNome": "@winTDMShuttle2",
+  "chaveDaDescricao": "@winTDMShuttle2_desc"
+ },
+ {
+  "id": 711,
+  "quantidade": 50,
+  "chaveDoNome": "@winTDMShuttle3",
+  "chaveDaDescricao": "@winTDMShuttle3_desc"
+ },
+ {
+  "id": 712,
+  "quantidade": 10,
+  "chaveDoNome": "@winPTBPalace1",
+  "chaveDaDescricao": "@winPTBPalace1_desc"
+ },
+ {
+  "id": 713,
+  "quantidade": 25,
+  "chaveDoNome": "@winPTBPalace2",
+  "chaveDaDescricao": "@winPTBPalace2_desc"
+ },
+ {
+  "id": 714,
+  "quantidade": 50,
+  "chaveDoNome": "@winPTBPalace3",
+  "chaveDaDescricao": "@winPTBPalace3_desc"
+ },
+ {
+  "id": 715,
+  "quantidade": 10,
+  "chaveDoNome": "@winCTFDeposit1",
+  "chaveDaDescricao": "@winCTFDeposit1_desc"
+ },
+ {
+  "id": 716,
+  "quantidade": 25,
+  "chaveDoNome": "@winCTFDeposit2",
+  "chaveDaDescricao": "@winCTFDeposit2_desc"
+ },
+ {
+  "id": 717,
+  "quantidade": 50,
+  "chaveDoNome": "@winCTFDeposit3",
+  "chaveDaDescricao": "@winCTFDeposit3_desc"
+ },
+ {
+  "id": 750,
+  "quantidade": 25,
+  "chaveDoNome": "@firstPlaceTDMDowntown1",
+  "chaveDaDescricao": "@firstPlaceTDMDowntown1_desc"
+ },
+ {
+  "id": 751,
+  "quantidade": 50,
+  "chaveDoNome": "@firstPlaceTDMDowntown2",
+  "chaveDaDescricao": "@firstPlaceTDMDowntown2_desc"
+ },
+ {
+  "id": 752,
+  "quantidade": 100,
+  "chaveDoNome": "@firstPlaceTDMDowntown3",
+  "chaveDaDescricao": "@firstPlaceTDMDowntown3_desc"
+ },
+ {
+  "id": 753,
+  "quantidade": 25,
+  "chaveDoNome": "@firstPlacePTBFactory1",
+  "chaveDaDescricao": "@firstPlacePTBFactory1_desc"
+ },
+ {
+  "id": 754,
+  "quantidade": 50,
+  "chaveDoNome": "@firstPlacePTBFactory2",
+  "chaveDaDescricao": "@firstPlacePTBFactory2_desc"
+ },
+ {
+  "id": 755,
+  "quantidade": 100,
+  "chaveDoNome": "@firstPlacePTBFactory3",
+  "chaveDaDescricao": "@firstPlacePTBFactory3_desc"
+ },
+ {
+  "id": 756,
+  "quantidade": 25,
+  "chaveDoNome": "@firstPlaceDSTLighthouse1",
+  "chaveDaDescricao": "@firstPlaceDSTLighthouse1_desc"
+ },
+ {
+  "id": 757,
+  "quantidade": 50,
+  "chaveDoNome": "@firstPlaceDSTLighthouse2",
+  "chaveDaDescricao": "@firstPlaceDSTLighthouse2_desc"
+ },
+ {
+  "id": 758,
+  "quantidade": 100,
+  "chaveDoNome": "@firstPlaceDSTLighthouse3",
+  "chaveDaDescricao": "@firstPlaceDSTLighthouse3_desc"
+ },
+ {
+  "id": 759,
+  "quantidade": 25,
+  "chaveDoNome": "@firstPlaceTDMShuttle1",
+  "chaveDaDescricao": "@firstPlaceTDMShuttle1_desc"
+ },
+ {
+  "id": 760,
+  "quantidade": 50,
+  "chaveDoNome": "@firstPlaceTDMShuttle2",
+  "chaveDaDescricao": "@firstPlaceTDMShuttle2_desc"
+ },
+ {
+  "id": 761,
+  "quantidade": 100,
+  "chaveDoNome": "@firstPlaceTDMShuttle3",
+  "chaveDaDescricao": "@firstPlaceTDMShuttle3_desc"
+ },
+ {
+  "id": 762,
+  "quantidade": 25,
+  "chaveDoNome": "@firstPlacePTBPalace1",
+  "chaveDaDescricao": "@firstPlacePTBPalace1_desc"
+ },
+ {
+  "id": 763,
+  "quantidade": 50,
+  "chaveDoNome": "@firstPlacePTBPalace2",
+  "chaveDaDescricao": "@firstPlacePTBPalace2_desc"
+ },
+ {
+  "id": 764,
+  "quantidade": 100,
+  "chaveDoNome": "@firstPlacePTBPalace3",
+  "chaveDaDescricao": "@firstPlacePTBPalace3_desc"
+ },
+ {
+  "id": 765,
+  "quantidade": 25,
+  "chaveDoNome": "@firstPlaceCTFDeposit1",
+  "chaveDaDescricao": "@firstPlaceCTFDeposit1_desc"
+ },
+ {
+  "id": 766,
+  "quantidade": 50,
+  "chaveDoNome": "@firstPlaceCTFDeposit2",
+  "chaveDaDescricao": "@firstPlaceCTFDeposit2_desc"
+ },
+ {
+  "id": 767,
+  "quantidade": 100,
+  "chaveDoNome": "@firstPlaceCTFDeposit3",
+  "chaveDaDescricao": "@firstPlaceCTFDeposit3_desc"
+ },
+ {
+  "id": 813,
+  "quantidade": 100,
+  "chaveDoNome": "@winDMN1",
+  "chaveDaDescricao": "@winDMN1_desc"
+ },
+ {
+  "id": 801,
+  "quantidade": 500,
+  "chaveDoNome": "@winDMN2",
+  "chaveDaDescricao": "@winDMN2_desc"
+ },
+ {
+  "id": 802,
+  "quantidade": 1500,
+  "chaveDoNome": "@winDMN3",
+  "chaveDaDescricao": "@winDMN3_desc"
+ },
+ {
+  "id": 803,
+  "quantidade": 500,
+  "chaveDoNome": "@defendKill1",
+  "chaveDaDescricao": "@defendKill1_desc"
+ },
+ {
+  "id": 804,
+  "quantidade": 1000,
+  "chaveDoNome": "@defendKill2",
+  "chaveDaDescricao": "@defendKill2_desc"
+ },
+ {
+  "id": 805,
+  "quantidade": 5000,
+  "chaveDoNome": "@defendKill3",
+  "chaveDaDescricao": "@defendKill3_desc"
+ },
+ {
+  "id": 806,
+  "quantidade": 500,
+  "chaveDoNome": "@attackKill1",
+  "chaveDaDescricao": "@attackKill1_desc"
+ },
+ {
+  "id": 807,
+  "quantidade": 1000,
+  "chaveDoNome": "@attackKill2",
+  "chaveDaDescricao": "@attackKill2_desc"
+ },
+ {
+  "id": 808,
+  "quantidade": 5000,
+  "chaveDoNome": "@attackKill3",
+  "chaveDaDescricao": "@attackKill3_desc"
+ },
+ {
+  "id": 809,
+  "quantidade": 5000,
+  "chaveDoNome": "@sniperCoreCaptured1",
+  "chaveDaDescricao": "@sniperCoreCaptured1_desc"
+ },
+ {
+  "id": 810,
+  "quantidade": 5000,
+  "chaveDoNome": "@medicCoreCaptured1",
+  "chaveDaDescricao": "@medicCoreCaptured1_desc"
+ },
+ {
+  "id": 811,
+  "quantidade": 5000,
+  "chaveDoNome": "@engineerCoreCaptured1",
+  "chaveDaDescricao": "@engineerCoreCaptured1_desc"
+ },
+ {
+  "id": 812,
+  "quantidade": 5000,
+  "chaveDoNome": "@riflemanCoreCaptured1",
+  "chaveDaDescricao": "@riflemanCoreCaptured1_desc"
+ },
+ {
+  "id": 850,
+  "quantidade": 25,
+  "chaveDoNome": "@hnt_collectDogtags_01",
+  "chaveDaDescricao": "@hnt_collectDogtags_01_desc"
+ },
+ {
+  "id": 851,
+  "quantidade": 250,
+  "chaveDoNome": "@hnt_collectDogtags_02",
+  "chaveDaDescricao": "@hnt_collectDogtags_02_desc"
+ },
+ {
+  "id": 852,
+  "quantidade": 2500,
+  "chaveDoNome": "@hnt_collectDogtags_03",
+  "chaveDaDescricao": "@hnt_collectDogtags_03_desc"
+ },
+ {
+  "id": 857,
+  "quantidade": 10,
+  "chaveDoNome": "@hnt_1th_place_01",
+  "chaveDaDescricao": "@hnt_1th_place_01_desc"
+ },
+ {
+  "id": 858,
+  "quantidade": 1,
+  "chaveDoNome": "@hnt_win_without_death_01",
+  "chaveDaDescricao": "@hnt_win_without_death_01_desc"
+ },
+ {
+  "id": 859,
+  "quantidade": 500,
+  "chaveDoNome": "@hnt_triple_kill_01",
+  "chaveDaDescricao": "@hnt_triple_kill_01_desc"
+ },
+ {
+  "id": 901,
+  "quantidade": 1,
+  "chaveDoNome": "@rw_compmarathon1",
+  "chaveDaDescricao": "@rw_compmarathon1_desc"
+ },
+ {
+  "id": 902,
+  "quantidade": 1,
+  "chaveDoNome": "@rw_compmarathon3",
+  "chaveDaDescricao": "@rw_compmarathon3_desc"
+ },
+ {
+  "id": 903,
+  "quantidade": 1,
+  "chaveDoNome": "@rw_compmarathon2",
+  "chaveDaDescricao": "@rw_compmarathon2_desc"
+ },
+ {
+  "id": 904,
+  "quantidade": 1,
+  "chaveDoNome": "@rw_compmarathon4",
+  "chaveDaDescricao": "@rw_compmarathon4_desc"
+ },
+ {
+  "id": 905,
+  "quantidade": 1,
+  "chaveDoNome": "@rw_survivor1",
+  "chaveDaDescricao": "@rw_survivor1_desc"
+ },
+ {
+  "id": 906,
+  "quantidade": 1,
+  "chaveDoNome": "@rw_survivor2",
+  "chaveDaDescricao": "@rw_survivor2_desc"
+ },
+ {
+  "id": 907,
+  "quantidade": 1,
+  "chaveDoNome": "@rw_survivor3",
+  "chaveDaDescricao": "@rw_survivor3_desc"
+ },
+ {
+  "id": 910,
+  "quantidade": 500,
+  "chaveDoNome": "@rw_kills1",
+  "chaveDaDescricao": "@rw_kills1_desc"
+ },
+ {
+  "id": 911,
+  "quantidade": 2500,
+  "chaveDoNome": "@rw_kills2",
+  "chaveDaDescricao": "@rw_kills2_desc"
+ },
+ {
+  "id": 912,
+  "quantidade": 5000,
+  "chaveDoNome": "@rw_kills3",
+  "chaveDaDescricao": "@rw_kills3_desc"
+ },
+ {
+  "id": 913,
+  "quantidade": 1,
+  "chaveDoNome": "@winRW1Rifleman",
+  "chaveDaDescricao": "@winRW1Rifleman_desc"
+ },
+ {
+  "id": 914,
+  "quantidade": 1,
+  "chaveDoNome": "@winRW1Medic",
+  "chaveDaDescricao": "@winRW1Medic_desc"
+ },
+ {
+  "id": 915,
+  "quantidade": 1,
+  "chaveDoNome": "@winRW1Engineer",
+  "chaveDaDescricao": "@winRW1Engineer_desc"
+ },
+ {
+  "id": 916,
+  "quantidade": 1,
+  "chaveDoNome": "@winRW1Sniper",
+  "chaveDaDescricao": "@winRW1Sniper_desc"
+ },
+ {
+  "id": 917,
+  "quantidade": 1,
+  "chaveDoNome": "@winRW2Rifleman",
+  "chaveDaDescricao": "@winRW2Rifleman_desc"
+ },
+ {
+  "id": 918,
+  "quantidade": 1,
+  "chaveDoNome": "@winRW2Medic",
+  "chaveDaDescricao": "@winRW2Medic_desc"
+ },
+ {
+  "id": 919,
+  "quantidade": 1,
+  "chaveDoNome": "@winRW2Engineer",
+  "chaveDaDescricao": "@winRW2Engineer_desc"
+ },
+ {
+  "id": 920,
+  "quantidade": 1,
+  "chaveDoNome": "@winRW2Sniper",
+  "chaveDaDescricao": "@winRW2Sniper_desc"
+ },
+ {
+  "id": 921,
+  "quantidade": 1,
+  "chaveDoNome": "@winRW3Rifleman",
+  "chaveDaDescricao": "@winRW3Rifleman_desc"
+ },
+ {
+  "id": 922,
+  "quantidade": 1,
+  "chaveDoNome": "@winRW3Medic",
+  "chaveDaDescricao": "@winRW3Medic_desc"
+ },
+ {
+  "id": 923,
+  "quantidade": 1,
+  "chaveDoNome": "@winRW3Engineer",
+  "chaveDaDescricao": "@winRW3Engineer_desc"
+ },
+ {
+  "id": 924,
+  "quantidade": 1,
+  "chaveDoNome": "@winRW3Sniper",
+  "chaveDaDescricao": "@winRW3Sniper_desc"
+ },
+ {
+  "id": 1000,
+  "quantidade": 999,
+  "chaveDoNome": "@sr31_gold_kill_01",
+  "chaveDaDescricao": "@sr31_gold_kill_01_desc"
+ },
+ {
+  "id": 1008,
+  "quantidade": 1000,
+  "chaveDoNome": "@xmasKill_2",
+  "chaveDaDescricao": "@xmasKill_2_desc"
+ },
+ {
+  "id": 1009,
+  "quantidade": 250,
+  "chaveDoNome": "@xmasKill_3",
+  "chaveDaDescricao": "@xmasKill_3_desc"
+ },
+ {
+  "id": 1010,
+  "quantidade": 250,
+  "chaveDoNome": "@xmasKill_4",
+  "chaveDaDescricao": "@xmasKill_4_desc"
+ },
+ {
+  "id": 1012,
+  "quantidade": 10000,
+  "chaveDoNome": "@sr31_Kill",
+  "chaveDaDescricao": "@sr31_Kill_desc"
+ },
+ {
+  "id": 1013,
+  "quantidade": 10000,
+  "chaveDoNome": "@smg26_Kill",
+  "chaveDaDescricao": "@smg26_Kill_desc"
+ },
+ {
+  "id": 1014,
+  "quantidade": 100500,
+  "chaveDoNome": "@pt29_fld01_Kill",
+  "chaveDaDescricao": "@pt29_fld01_Kill_desc"
+ },
+ {
+  "id": 1015,
+  "quantidade": 10,
+  "chaveDoNome": "@pt01_gold_kill_01",
+  "chaveDaDescricao": "@pt01_gold_kill_01_desc"
+ },
+ {
+  "id": 1016,
+  "quantidade": 10,
+  "chaveDoNome": "@pt01_gold_kill_02",
+  "chaveDaDescricao": "@pt01_gold_kill_02_desc"
+ },
+ {
+  "id": 1017,
+  "quantidade": 999,
+  "chaveDoNome": "@pt01_gold_kill_03",
+  "chaveDaDescricao": "@pt01_gold_kill_03_desc"
+ },
+ {
+  "id": 1018,
+  "quantidade": 5000,
+  "chaveDoNome": "@pt01_crown02Kill",
+  "chaveDaDescricao": "@pt01_crown02Kill_desc"
+ },
+ {
+  "id": 1019,
+  "quantidade": 10000,
+  "chaveDoNome": "@smg31_kill",
+  "chaveDaDescricao": "@smg31_kill_desc"
+ },
+ {
+  "id": 1020,
+  "quantidade": 999,
+  "chaveDoNome": "@smg31_gold_kill_01",
+  "chaveDaDescricao": "@smg31_gold_kill_01_desc"
+ },
+ {
+  "id": 1021,
+  "quantidade": 5000,
+  "chaveDoNome": "@shg07_crown02Kill",
+  "chaveDaDescricao": "@shg07_crown02Kill_desc"
+ },
+ {
+  "id": 1022,
+  "quantidade": 5000,
+  "chaveDoNome": "@ar11_crown02Kill",
+  "chaveDaDescricao": "@ar11_crown02Kill_desc"
+ },
+ {
+  "id": 1024,
+  "quantidade": 5000,
+  "chaveDoNome": "@smg03_crown02Kill",
+  "chaveDaDescricao": "@smg03_crown02Kill_desc"
+ },
+ {
+  "id": 1025,
+  "quantidade": 5000,
+  "chaveDoNome": "@sr04_crown02Kill",
+  "chaveDaDescricao": "@sr04_crown02Kill_desc"
+ },
+ {
+  "id": 1026,
+  "quantidade": 10000,
+  "chaveDoNome": "@shg35_kill",
+  "chaveDaDescricao": "@shg35_kill_desc"
+ },
+ {
+  "id": 1027,
+  "quantidade": 999,
+  "chaveDoNome": "@shg35_gold_kill_01",
+  "chaveDaDescricao": "@shg35_gold_kill_01_desc"
+ },
+ {
+  "id": 1029,
+  "quantidade": 999,
+  "chaveDoNome": "@mg07_gold_kill_01",
+  "chaveDaDescricao": "@mg07_gold_kill_01_desc"
+ },
+ {
+  "id": 7502,
+  "quantidade": 200,
+  "chaveDoNome": "@brazil_worldcup_3",
+  "chaveDaDescricao": "@brazil_worldcup_3_desc"
+ },
+ {
+  "id": 7503,
+  "quantidade": 1000,
+  "chaveDoNome": "@bra_anniversary_02",
+  "chaveDaDescricao": "@bra_anniversary_02_desc"
+ },
+ {
+  "id": 7504,
+  "quantidade": 1,
+  "chaveDoNome": "@GMachievements_01",
+  "chaveDaDescricao": "@GMachievements_01_desc"
+ },
+ {
+  "id": 7505,
+  "quantidade": 1,
+  "chaveDoNome": "@GMachievements_02",
+  "chaveDaDescricao": "@GMachievements_02_desc"
+ },
+ {
+  "id": 7506,
+  "quantidade": 1,
+  "chaveDoNome": "@GMachievements_03",
+  "chaveDaDescricao": "@GMachievements_03_desc"
+ },
+ {
+  "id": 20000,
+  "quantidade": 1,
+  "chaveDoNome": "@usa_flag_01",
+  "chaveDaDescricao": "@usa_flag_01_desc"
+ },
+ {
+  "id": 20001,
+  "quantidade": 1,
+  "chaveDoNome": "@france_flag_01",
+  "chaveDaDescricao": "@france_flag_01_desc"
+ },
+ {
+  "id": 20002,
+  "quantidade": 1,
+  "chaveDoNome": "@poland_flag_01",
+  "chaveDaDescricao": "@poland_flag_01_desc"
+ },
+ {
+  "id": 20003,
+  "quantidade": 1,
+  "chaveDoNome": "@uk_flag_01",
+  "chaveDaDescricao": "@uk_flag_01_desc"
+ },
+ {
+  "id": 20004,
+  "quantidade": 1,
+  "chaveDoNome": "@germany_flag_01",
+  "chaveDaDescricao": "@germany_flag_01_desc"
+ },
+ {
+  "id": 20005,
+  "quantidade": 1,
+  "chaveDoNome": "@turkey_flag_01",
+  "chaveDaDescricao": "@turkey_flag_01_desc"
+ },
+ {
+  "id": 20008,
+  "quantidade": 1,
+  "chaveDoNome": "@australia_flag_01",
+  "chaveDaDescricao": "@australia_flag_01_desc"
+ },
+ {
+  "id": 20009,
+  "quantidade": 1,
+  "chaveDoNome": "@sweden_flag_01",
+  "chaveDaDescricao": "@sweden_flag_01_desc"
+ },
+ {
+  "id": 20010,
+  "quantidade": 1,
+  "chaveDoNome": "@argentina_flag_01",
+  "chaveDaDescricao": "@argentina_flag_01_desc"
+ },
+ {
+  "id": 20011,
+  "quantidade": 1,
+  "chaveDoNome": "@portugal_flag_01",
+  "chaveDaDescricao": "@portugal_flag_01_desc"
+ },
+ {
+  "id": 20012,
+  "quantidade": 1,
+  "chaveDoNome": "@brazil_flag_01",
+  "chaveDaDescricao": "@brazil_flag_01_desc"
+ },
+ {
+  "id": 20013,
+  "quantidade": 1,
+  "chaveDoNome": "@spain_flag_01",
+  "chaveDaDescricao": "@spain_flag_01_desc"
+ },
+ {
+  "id": 20014,
+  "quantidade": 1,
+  "chaveDoNome": "@italy_flag_01",
+  "chaveDaDescricao": "@italy_flag_01_desc"
+ }
+]

@@ -1,0 +1,156 @@
+// Ponte de administração: entrega um pedido ao servidor de partida.
+//
+// O servidor de partida não tem nenhuma entrada para receber comando no meio
+// da partida, então a conversa é por arquivo: este módulo grava
+// pedidos_<porta>.lua e o script admin_ponte.lua, dentro do servidor de
+// partida, confere esse arquivo uma vez por segundo, executa as linhas e
+// grava resposta_<porta>.txt. Só funciona com o emulador e o servidor de
+// partida na mesma máquina.
+//
+// Quem pode pedir é decidido antes, em modules/admin_cmd.js.
+
+var fs = require('fs');
+var path = require('path');
+
+// Comando do chat -> linhas executadas no console do servidor de partida.
+// O script do servidor só aceita as variáveis da lista dele (PERMITIDAS).
+var COMANDOS = {
+    pausar: { linhas: ["sys_AI 0"], feito: "Inimigos pausados nesta partida" },
+    soltar: { linhas: ["sys_AI 1"], feito: "Inimigos soltos nesta partida" }
+};
+
+// O contador vai para o servidor de partida como número de script, que nesta
+// versão do jogo só guarda inteiros exatos até 16 milhões.
+var SEQ_MAXIMO = 9000000;
+
+// O servidor de partida confere os pedidos uma vez por segundo.
+var ESPERA_MS = 3000;
+var INTERVALO_MS = 150;
+
+function pasta() {
+    if (global.config && global.config.admin_ponte && global.config.admin_ponte.pasta) {
+        return global.config.admin_ponte.pasta;
+    }
+    // .../IgEmulator/Masterserver/scripts -> .../Warface/Game/Scripts/admin_ponte
+    return path.resolve(__dirname, "..", "..", "..", "Warface", "Game", "Scripts", "admin_ponte");
+}
+
+function proximoSeq(arquivo) {
+    try {
+        var achado = /seq\s*=\s*(\d+)/.exec(fs.readFileSync(arquivo, "utf8"));
+        if (achado) {
+            var seq = Number(achado[1]) + 1;
+            return seq > SEQ_MAXIMO ? 1 : seq;
+        }
+    } catch (e) {
+        // arquivo ainda não existe
+    }
+    return 1;
+}
+
+function gravar(arquivo, texto) {
+    var temporario = arquivo + ".tmp";
+    fs.writeFileSync(temporario, texto, "utf8");
+    // O servidor de partida pode estar lendo o arquivo neste instante.
+    var ultimoErro = null;
+    for (var tentativa = 0; tentativa < 5; tentativa++) {
+        try {
+            fs.renameSync(temporario, arquivo);
+            return;
+        } catch (e) {
+            ultimoErro = e;
+        }
+    }
+    try { fs.unlinkSync(temporario); } catch (e) { }
+    throw ultimoErro;
+}
+
+function lerResposta(arquivo) {
+    var texto;
+    try {
+        texto = fs.readFileSync(arquivo, "utf8");
+    } catch (e) {
+        return null;
+    }
+    var resposta = {};
+    texto.split(/\r?\n/).forEach(function (linha) {
+        var partes = /^(\w+)=(-?[\d.]+)$/.exec(linha);
+        if (partes) {
+            resposta[partes[1]] = Number(partes[2]);
+        }
+    });
+    // o servidor grava sys_AI por último: sem ele o arquivo ainda está pela metade
+    return (resposta.seq !== undefined && resposta.sys_AI !== undefined) ? resposta : null;
+}
+
+exports.comandos = function () {
+    return Object.keys(COMANDOS);
+};
+
+// Grava o pedido. Não espera o servidor de partida: para isso existe esperar().
+exports.pedir = function (porta, nome) {
+
+    var comando = COMANDOS[nome];
+
+    if (!comando) {
+        return { ok: false, erro: "Comando desconhecido" };
+    }
+
+    porta = String(porta);
+
+    if (!/^\d{1,5}$/.test(porta)) {
+        return { ok: false, erro: "O servidor de partida não informou a porta" };
+    }
+
+    var dir = pasta();
+    var arquivo = path.join(dir, "pedidos_" + porta + ".lua");
+    var resposta = path.join(dir, "resposta_" + porta + ".txt");
+
+    // O caminho da resposta vai dentro de um texto de script: barras normais e nada de aspas.
+    var respostaNoScript = resposta.replace(/\\/g, "/");
+
+    if (/["\r\n]/.test(respostaNoScript)) {
+        return { ok: false, erro: "A pasta da ponte tem um nome que o script não aceita" };
+    }
+
+    try {
+        fs.mkdirSync(dir, { recursive: true });
+
+        var seq = proximoSeq(arquivo);
+        var linhas = comando.linhas.map(function (linha) { return '"' + linha + '"'; }).join(", ");
+
+        try { fs.unlinkSync(resposta); } catch (e) { }
+
+        gravar(arquivo,
+            "-- Arquivo gerado pelo emulador (scripts/admin_ponte.js).\r\n" +
+            'AdminPonte_Pedido = { porta = "' + porta + '", seq = ' + seq + ', linhas = { ' + linhas + ' }, resposta = "' + respostaNoScript + '" }\r\n');
+
+        return { ok: true, texto: comando.feito, seq: seq, arquivo: arquivo, resposta: resposta };
+    } catch (e) {
+        return { ok: false, erro: "Não consegui gravar o pedido (" + e.code + ")" };
+    }
+};
+
+// Espera o servidor de partida confirmar o pedido e chama pronto(confirmado, resposta).
+exports.esperar = function (pedido, pronto) {
+
+    var inicio = Date.now();
+
+    function conferir() {
+        var resposta = lerResposta(pedido.resposta);
+
+        if (resposta && resposta.seq === pedido.seq) {
+            pronto(resposta.executadas > 0 && resposta.recusadas === 0, resposta);
+            return;
+        }
+
+        if (Date.now() - inicio >= ESPERA_MS) {
+            pronto(false, null);
+            return;
+        }
+
+        setTimeout(conferir, INTERVALO_MS);
+    }
+
+    conferir();
+};
