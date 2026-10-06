@@ -71,7 +71,7 @@ servidor, que antes eram dois projetos separados.
 
 - A seta do mouse dentro de uma partida de verdade não foi conferida. Foi conferido, dentro do jogo, o caso
   equivalente com a seta escondida por simulação.
-- A lista completa está no [README](README.md#limitações-conhecidas).
+- A lista completa está no [README](README.md#limitacoes).
 
 ## [1.0.0] - 2026-10-06
 

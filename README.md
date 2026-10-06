@@ -37,9 +37,11 @@ Ele tem duas partes, que funcionam juntas:
 | **O console** ([dll/](dll/)) | No jogo de quem é da equipe | Um `d3d9.dll` que desenha o console e o painel na tela |
 | **Os comandos** ([servidor/](servidor/)) | No emulador e no servidor de partida | 16 comandos de administrador em português, com ajuda e exemplos |
 
-**[Imagens](#imagens) · [O que faz](#o-que-faz) · [A qual jogo serve](#a-qual-jogo-serve) · [Instalar e remover](#instalar-e-remover) · [Como usar](#como-usar) · [Quem tem acesso](#quem-tem-acesso) · [Limitações](#limitações-conhecidas) · [Organização](#organização) · [Para quem desenvolve](#para-quem-desenvolve)**
+**[Imagens](#imagens) · [O que faz](#o-que-faz) · [A qual jogo serve](#a-qual-jogo-serve) · [Instalar e remover](#instalar-e-remover) · [Como usar](#como-usar) · [Quem tem acesso](#quem-tem-acesso) · [Limitações](#limitacoes) · [Organização](#organizacao) · [Para quem desenvolve](#para-quem-desenvolve)**
 
 ---
+
+<a name="imagens"></a>
 
 <h2><img src="https://api.iconify.design/solar/gallery-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;Imagens</h2>
 
@@ -71,6 +73,8 @@ O aviso das teclas aparece no alto da tela quando o jogo abre e some sozinho em 
 </details>
 
 ---
+
+<a name="o-que-faz"></a>
 
 <h2><img src="https://api.iconify.design/solar/widget-5-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;O que faz</h2>
 
@@ -124,6 +128,8 @@ O aviso das teclas aparece no alto da tela quando o jogo abre e some sozinho em 
 
 ---
 
+<a name="a-qual-jogo-serve"></a>
+
 <h2><img src="https://api.iconify.design/solar/target-bold.svg?color=%23F97316&width=26" align="top" /> &nbsp;A qual jogo serve</h2>
 
 | | |
@@ -139,6 +145,8 @@ O aviso das teclas aparece no alto da tela quando o jogo abre e some sozinho em 
 > nada. O instalador também avisa quando o `Game.exe` não é o conferido.
 
 ---
+
+<a name="instalar-e-remover"></a>
 
 <h2><img src="https://api.iconify.design/solar/download-minimalistic-bold.svg?color=%2322C55E&width=26" align="top" /> &nbsp;Instalar e remover</h2>
 
@@ -180,6 +188,8 @@ O passo a passo completo, a instalação à mão e o que cada instalador confere
 
 ---
 
+<a name="como-usar"></a>
+
 <h2><img src="https://api.iconify.design/solar/keyboard-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;Como usar</h2>
 
 | Tecla | O que faz |
@@ -212,6 +222,8 @@ em [docs/WARBOX.md](docs/WARBOX.md).
 
 ---
 
+<a name="quem-tem-acesso"></a>
+
 <h2><img src="https://api.iconify.design/solar/shield-keyhole-bold.svg?color=%23F97316&width=26" align="top" /> &nbsp;Quem tem acesso</h2>
 
 O console é ferramenta da equipe. Três coisas, uma independente da outra, impedem que ele vire
@@ -233,6 +245,8 @@ Os detalhes e o que fazer se o arquivo vazar estão em [SECURITY.md](.github/SEC
 
 ---
 
+<a name="limitacoes"></a>
+
 <h2><img src="https://api.iconify.design/solar/danger-triangle-bold.svg?color=%23F97316&width=26" align="top" /> &nbsp;Limitações conhecidas</h2>
 
 | Limitação | Por quê |
@@ -247,6 +261,8 @@ Os detalhes e o que fazer se o arquivo vazar estão em [SECURITY.md](.github/SEC
 | A lista de missões só chega no saguão | Ela vem do servidor, e antes do saguão a conta ainda não está conectada |
 
 ---
+
+<a name="organizacao"></a>
 
 <h2><img src="https://api.iconify.design/solar/folder-with-files-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;Organização</h2>
 
@@ -271,6 +287,8 @@ docs/                       guias de uso, arquitetura, testes e as imagens
 
 ---
 
+<a name="para-quem-desenvolve"></a>
+
 <h2><img src="https://api.iconify.design/solar/code-square-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;Para quem desenvolve</h2>
 
 Precisa do Visual Studio com as ferramentas de C++ de 32 bits e de Python 3.
@@ -293,6 +311,8 @@ powershell -File ferramentas\empacotar.ps1               monta o pacote de vers�
 | [CHANGELOG.md](CHANGELOG.md) | O que mudou em cada versão |
 
 ---
+
+<a name="licenca"></a>
 
 <h2><img src="https://api.iconify.design/solar/document-text-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;Licença e créditos</h2>
 
