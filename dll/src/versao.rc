@@ -1,0 +1,35 @@
+// Propriedades do arquivo d3d9.dll do Console WarOne.
+// A DLL se identifica pelo nome verdadeiro: quem abre as propriedades do arquivo vê que ela não é a biblioteca
+// da Microsoft, e o instalador usa o nome do produto para saber se o d3d9.dll de uma pasta é o do console.
+// Os textos entre aspas ficam sem acento: o compilador de recursos lê o arquivo na página de código da máquina.
+#include <winver.h>
+#include "versao.h"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     CONSOLE_VERSAO_NUMEROS
+PRODUCTVERSION  CONSOLE_VERSAO_NUMEROS
+FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
+FILEFLAGS       0x0L
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_DLL
+FILESUBTYPE     VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "041604B0"
+        BEGIN
+            VALUE "CompanyName",      "WarOne"
+            VALUE "FileDescription",  "Console WarOne (console e painel da equipe na tela do jogo)"
+            VALUE "FileVersion",      CONSOLE_VERSAO
+            VALUE "InternalName",     "ConsoleWarOne"
+            VALUE "LegalCopyright",   "Copyright (c) 2026 OTheMandaloriano. MIT."
+            VALUE "OriginalFilename", "d3d9.dll"
+            VALUE "ProductName",      "Console WarOne"
+            VALUE "ProductVersion",   CONSOLE_VERSAO
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x416, 1200
+    END
+END

@@ -1,0 +1,21 @@
+# Configuração do Console WarOne. Vale na próxima vez que o jogo abrir.
+#
+# Teclas que abrem e fecham o console. Nomes aceitos: aspas (a tecla embaixo do Esc), F1 a F12,
+# insert, home, end, pause, delete, nenhuma, ou o número da tecla.
+tecla_abrir = aspas
+tecla_abrir_2 = F1
+#
+# Por quantos segundos o aviso das teclas aparece no alto da tela quando o jogo abre.
+# Depois ele some sozinho. Com 0 ele nem aparece.
+aviso_segundos = 5
+#
+# Tamanho das letras: auto (pela altura da tela) ou um número de 0.8 a 2.0.
+escala = auto
+#
+# Opacidade da janela do console, de 0.3 (bem transparente) a 1 (sem transparência).
+opacidade = 0.94
+#
+# A seta do mouse com o console aberto. auto: usa a seta do Windows quando o jogo a deixa à mostra (no
+# saguão) e desenha a do console quando o jogo a esconde (dentro da partida). console: sempre a seta
+# desenhada pelo console. sistema: sempre a do Windows.
+seta_do_mouse = auto

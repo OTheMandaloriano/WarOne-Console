@@ -1,0 +1,1391 @@
+# Dados do Console WarOne. Gerado por servidor/ferramentas/gerar_lista_de_itens.py; não edite à mão.
+# [itens] nome interno | nome no jogo | grupo | entrega sugerida
+# [caixas] nome interno | nome no jogo | o que importa da caixa
+# [conquistas] número | nome
+
+[itens]
+shg21_shop|AA-12|Escopeta|d 0
+shg21_bra01_shop|AA-12 do Campeão|Escopeta|d 0
+shg21_zsd01_shop|AA-12 Spec Ops Mk01|Escopeta|d 0
+sr31_shop|Accuracy International AX308|Fuzil de precisão|d 0
+mission_access_token_04|Acesso para (Sobrevivência)|Acesso a missão|q 5
+ugl01|Acessório lançador de granadas|Acessório de arma|u 0
+ugl01_tutor|Acessório lançador de granadas|Acessório de arma|u 0
+ugl02|Acessório lançador de granadas|Acessório de arma|u 0
+ar19_shop|ACR|Fuzil de assalto|d 0
+ar20_shop|ACR|Fuzil de assalto|d 0
+smg25_shop|ACR CQB|Submetralhadora|d 0
+ar20_crown02_shop|ACR Crown|Fuzil de assalto|d 0
+ar20_crown_shop|ACR Crown|Fuzil de assalto|d 0
+ar20_cny01_shop|ACR de Ano Novo|Fuzil de assalto|d 0
+ar20_xmas_shop|ACR de Natal|Fuzil de assalto|d 0
+sr25_shop|ACR SPR|Fuzil de precisão|d 0
+rds03|Aimpoint CompM4s|Acessório de arma|u 0
+rds03_gold01|Aimpoint CompM4s|Acessório de arma|u 0
+rds05_camo02|Aimpoint CompM4s Camuflagem Inverno|Acessório de arma|u 0
+ar04_default|AK-103|Fuzil de assalto|d 0
+ar04_set01_shop|AK-103 Básica|Fuzil de assalto|d 0
+ar04_camo04_shop|AK-103 City|Fuzil de assalto|d 0
+ar04_camo05_shop|AK-103 Shiny metal set|Fuzil de assalto|d 0
+ar04_rstest_shop|AK-103 Teste de Recoil & Spread|Fuzil de assalto|d 0
+ar22_shop|AK-47|Fuzil de assalto|d 0
+smg06_shop|AK-9|Submetralhadora|d 0
+smg06_set01_shop|AK-9 de Aniversário|Submetralhadora|d 0
+smg06_camo05_shop|AK-9 Shiny metal set|Submetralhadora|d 0
+sr03_shop|ALPINE|Fuzil de precisão|d 0
+sr03_xmas_shop|Alpine de Natal|Fuzil de precisão|d 0
+sr03_steam01_shop|ALPINE Steam set|Fuzil de precisão|d 0
+sr17_shop|AMP DSR-1|Fuzil de precisão|d 0
+shg30_bundle_shop|Anakon Semi-Auto shotgun|Escopeta|d 0
+shg30_shop|Anakon Semi-Auto shotgun|Escopeta|e 90d
+ar03_auto_test_shop|Arma de Auto teste|Fuzil de assalto|d 0
+ar03_test_locked_shop|Arma teste|Fuzil de assalto|d 0
+ar03_test_pve_shop|Arma teste|Arma especial de missão|d 0
+ar03_test_shop|Arma teste|Fuzil de assalto|d 0
+ar03_test_unrepairable_shop|Arma Teste irreparável|Fuzil de assalto|d 0
+kn04|Army Knife|Corpo a corpo|e 90d
+kn04_hlw01|Army Knife Anti-Ciborgue|Corpo a corpo|d 0
+ar23_shop|AS-"VAL"|Fuzil de assalto|e 7d
+sr04_shop|AS50|Fuzil de precisão|d 0
+sr04_crown02_shop|AS50 Crown|Fuzil de precisão|e 7d
+sr04_crown_shop|AS50 Crown|Fuzil de precisão|d 0
+sr20_shop|AS50 Crown|Fuzil de precisão|d 0
+sr04_cny01_shop|AS50 de Ano Novo|Fuzil de precisão|d 0
+sr04_xmas_shop|AS50 de Natal|Fuzil de precisão|d 0
+ar03_bundle_shop|AUG A3|Fuzil de assalto|d 0
+ar03_shop|AUG A3|Fuzil de assalto|e 90d
+smg11_shop|AUG A3 9mm XS|Submetralhadora|d 0
+smg11_camo02_shop|AUG A3 9mm XS de Inverno|Submetralhadora|d 0
+smg11_steam01_shop|AUG A3 9mm XS Steam set|Submetralhadora|d 0
+mg08_shop|AUG A3 H_bar|Metralhadora|d 0
+mg08_camo02_shop|AUG A3 H_bar de Inverno|Metralhadora|d 0
+mg08_zsd01_shop|AUG A3 H_bar Forças Especiais|Arma especial de missão|d 0
+sr14_shop|AWM|Fuzil de precisão|d 0
+sr14_set01_shop|AWM Básica|Fuzil de precisão|d 0
+sr14_eua01_shop|AWM de Aniversário|Fuzil de precisão|d 0
+sr14_camo02_shop|AWM de Inverno|Fuzil de precisão|d 0
+sr14_bra01_shop|AWM do Campeão|Fuzil de precisão|d 0
+sr14_kra01_shop|AWM Korea Anniversary|Fuzil de precisão|d 0
+sr31_gold01_shop|AX308 Gold|Fuzil de precisão|d 0
+smg24_shop|B&T MP-9|Submetralhadora|e 7d
+bn02_camo02|Baioneta de Assalto Camuflagem Inverno|Acessório de arma|u 0
+bn02|Baioneta de combate|Acessório de arma|u 0
+bn02_gold01|Baioneta de combate|Acessório de arma|u 0
+bn01|Baioneta de escopeta|Acessório de arma|u 0
+bn01_camo02|Baioneta de Escopeta Camuflagem Inverno|Acessório de arma|u 0
+bn04|Baioneta de metralhadora|Acessório de arma|u 0
+bn05|Baioneta de pistola|Acessório de arma|u 0
+bn05_camo02|Baioneta de pistola|Acessório de arma|u 0
+bn05_gold01|Baioneta de pistola|Acessório de arma|u 0
+bn03|Baioneta de SMG|Acessório de arma|u 0
+bn03_gold01|Baioneta de SMG|Acessório de arma|u 0
+bn03_camo02|Baioneta de SMG Camuflagem Inverno|Acessório de arma|u 0
+shg31_bn_d|Baioneta Trenchgun M97|Acessório de arma|u 0
+achievement_unlock_item_05|Bandeira Alemã|Conquista liberada por item|u 0
+achievement_unlock_item_11|Bandeira Argentina|Conquista liberada por item|u 0
+achievement_unlock_item_09|Bandeira Australiana|Conquista liberada por item|u 0
+achievement_unlock_item_13|Bandeira Brasileira|Conquista liberada por item|u 0
+achievement_unlock_item_04|Bandeira Britânica|Conquista liberada por item|u 0
+achievement_unlock_item_14|Bandeira Espanhola|Conquista liberada por item|u 0
+achievement_unlock_item_02|Bandeira Francesa|Conquista liberada por item|u 0
+achievement_unlock_item_15|Bandeira Italiana|Conquista liberada por item|u 0
+achievement_unlock_item_01|Bandeira Norte-Americana|Conquista liberada por item|u 0
+achievement_unlock_item_03|Bandeira Polonesa|Conquista liberada por item|u 0
+achievement_unlock_item_12|Bandeira Portuguesa|Conquista liberada por item|u 0
+achievement_unlock_item_10|Bandeira Sueca|Conquista liberada por item|u 0
+achievement_unlock_item_06|Bandeira Turca|Conquista liberada por item|u 0
+sr15_shop|Barrett M107|Fuzil de precisão|d 0
+sr15_bra02_shop|Barrett M107 de Aniversário|Fuzil de precisão|d 0
+sr16_shop|Barrett M98B|Fuzil de precisão|e 90d
+shg22_shop|Benelli M4 Super 90|Escopeta|d 0
+shg22_bra02_shop|Benelli M4 Super 90 de Aniversário|Escopeta|d 0
+shg15_shop|Benelli Nova tactical|Escopeta|d 0
+shg15_camo02_shop|Benelli Nova tactical de Inverno|Escopeta|d 0
+pt07_shop|Beretta M9|Pistola|d 0
+pt19_shop|Beretta M9|Pistola|d 0
+pt07_crown02_shop|Beretta M9 Crown|Pistola|d 0
+pt07_crown_shop|Beretta M9 Crown|Pistola|d 0
+pt07_eua01_shop|Beretta M9 de Aniversário|Pistola|d 0
+pt07_xmas_shop|Beretta M9 de Natal|Pistola|d 0
+pt07_camo07_shop|Beretta M9 U.S. set|Pistola|d 0
+pt15_shop|Beretta M93R|Pistola|d 0
+smg26_shop|Beretta MX4 Storm|Submetralhadora|e 7d
+kn03|Black Hawk|Corpo a corpo|d 0
+kn03_zsd01|Black Hawk Spec Ops Mk01|Corpo a corpo|d 0
+sniper_helmet_1may_01|Boina|Capacete|d 0
+shared_helmet_vdv_01|Boina Azul|Capacete|d 0
+sniper_helmet_ww2_01|Boina de Garrison|Capacete|d 0
+sniper_helmet_1may_01_ns|Boina NS|Capacete|d 0
+pt28_shop|Bombinha de Natal|Pistola|d 0
+booster_bonus_04|Booster de Bônus Permanente|Booster|e 7d
+booster_01|Booster de GP|Booster|e 7d
+booster_04|Booster de PF|Booster|e 7d
+booster_07|Booster de PF|Booster|e 7d
+booster_03|Booster de XP|Booster|e 7d
+booster_08|Booster de XP|Booster|e 7d
+booster_test_premium_03|Booster Premium (Bronze)|Booster|e 7d
+booster_test_premium_01|Booster Premium (Ouro)|Booster|e 7d
+booster_test_premium_02|Booster Premium (Prata)|Booster|e 7d
+shared_shoes_xmas_01|Botas de Natal|Calçados|d 0
+pt17_shop|Browning 35 Hi-Power|Pistola|d 0
+pt05_shop|Browning High Power|Pistola|d 0
+engineer_fbs_cf_01|C.S.F. Engenheiro|Traje|u 0
+soldier_fbs_cf_01|C.S.F. Fuzileiro|Traje|u 0
+medic_fbs_cf_01|C.S.F. Médico|Traje|u 0
+sniper_fbs_cf_01|C.S.F. Sniper|Traje|u 0
+gp03|Cabo compartilhado|Acessório de arma|u 0
+gp02|Cabo de combate|Acessório de arma|u 0
+gp02_gold01|Cabo de combate|Acessório de arma|u 0
+gp01|Cabo de SMG|Acessório de arma|u 0
+gp01_gold01|Cabo de SMG|Acessório de arma|u 0
+ar02_camo02_gp_d|Cabo padrão|Acessório de arma|u 0
+ar02_camo07_gp_d|Cabo padrão|Acessório de arma|u 0
+ar02_eua01_gp_d|Cabo padrão|Acessório de arma|u 0
+ar02_gp_d|Cabo padrão|Acessório de arma|u 0
+smg31_gold01_gp_d|Cabo Tático SCAR-L PDW|Acessório de arma|u 0
+smg31_gp_d|Cabo Tático SCAR-L PDW|Acessório de arma|u 0
+gpp01|Cabo-suporte de combate|Acessório de arma|u 0
+gpp01_gold01|Cabo-suporte de combate|Acessório de arma|u 0
+gpp02|Cabo-suporte de SMG|Acessório de arma|u 0
+gpp02_gold01|Cabo-suporte de SMG|Acessório de arma|u 0
+pt04_shop|Calico M900|Pistola|d 0
+sr07_shop|Calico M951S|Fuzil de precisão|d 0
+ar07_camo02_shop|CALICO M9551 de Inverno|Fuzil de assalto|d 0
+ar07_shop|CALICO M955A|Fuzil de assalto|d 0
+smg05_bundle_shop|Calico M960A|Submetralhadora|d 0
+smg05_shop|Calico M960A|Submetralhadora|e 90d
+engineer_shoes_01|Calçados Anticlaymore|Calçados|d 0
+soldier_shoes_02|Calçados anticlaymore|Calçados|e 90d
+shared_shoes_crown_01|Calçados Crown|Calçados|d 0
+shared_shoes_crown_02|Calçados Crown|Calçados|e 7d
+shared_shoes_ww2_01|Calçados da II Guerra Mundial|Calçados|d 0
+shared_shoes_04|Calçados de Corrida|Calçados|d 0
+shared_shoes_07|Calçados de Espião|Calçados|d 0
+sniper_shoes_01|Calçados de Sapador|Calçados|d 0
+shared_shoes_08|Calçados Deslizantes|Calçados|e 90d
+shared_shoes_05|Calçados Leves|Calçados|e 90d
+shared_shoes_01|Calçados Padrão|Calçados|d 0
+shared_shoes_03|Calçados Protetores|Calçados|d 0
+shared_shoes_02|Calçados Rápidos|Calçados|d 0
+shared_shoes_06|Calçados Silenciosos|Calçados|d 0
+shared_shoes_09|Calçados Warchief|Calçados|d 0
+engineer_shoes_03|Calçados Warchief de Engenheiro|Calçados|d 0
+soldier_shoes_03|Calçados Warchief de Fuzileiro|Calçados|d 0
+medic_shoes_03|Calçados Warchief de Médico|Calçados|d 0
+sniper_shoes_03|Calçados Warchief de Sniper|Calçados|d 0
+engineer_helmet_02|Capacete Avançado|Capacete|d 0
+medic_helmet_03|Capacete Avançado|Capacete|d 0
+sniper_helmet_03|Capacete Avançado|Capacete|d 0
+soldier_helmet_01|Capacete Avançado|Capacete|d 0
+engineer_helmet_crown_01|Capacete Crown|Capacete|d 0
+engineer_helmet_crown_02|Capacete Crown|Capacete|e 7d
+medic_helmet_crown_01|Capacete Crown|Capacete|d 0
+medic_helmet_crown_02|Capacete Crown|Capacete|e 7d
+sniper_helmet_crown_01|Capacete Crown|Capacete|d 0
+sniper_helmet_crown_02|Capacete Crown|Capacete|e 7d
+soldier_helmet_crown_01|Capacete Crown|Capacete|d 0
+soldier_helmet_crown_02|Capacete Crown|Capacete|e 7d
+shared_helmet_hlw_01|Capacete de Halloween|Capacete|d 0
+shared_helmet_hlw_02|Capacete de Halloween Ver.2|Capacete|d 0
+soldier_helmet_1may_01|Capacete de Minerador|Capacete|d 0
+engineer_helmet_ww2_01|Capacete de Municiador|Capacete|d 0
+engineer_helmet_xmas_01|Capacete de Natal|Capacete|d 0
+medic_helmet_xmas_01|Capacete de Natal|Capacete|d 0
+sniper_helmet_xmas_01|Capacete de Natal|Capacete|d 0
+soldier_helmet_xmas_01|Capacete de Natal|Capacete|d 0
+engineer_helmet_04|Capacete de Sapador|Capacete|d 0
+medic_helmet_05|Capacete de Sapador|Capacete|d 0
+sniper_helmet_02|Capacete de Sapador|Capacete|d 0
+soldier_helmet_04|Capacete de Sapador|Capacete|d 0
+medic_helmet_1may_01|Capacete de Tripulante|Capacete|d 0
+soldier_helmet_ww2_01|Capacete do Exército Vermelho|Capacete|d 0
+engineer_helmet_xmas_02|Capacete do Natal Tenebroso|Capacete|d 0
+medic_helmet_xmas_02|Capacete do Natal Tenebroso|Capacete|d 0
+sniper_helmet_xmas_02|Capacete do Natal Tenebroso|Capacete|d 0
+soldier_helmet_xmas_02|Capacete do Natal Tenebroso|Capacete|d 0
+engineer_helmet_01|Capacete Padrão|Capacete|d 0
+medic_helmet_01|Capacete Padrão|Capacete|d 0
+sniper_helmet_01|Capacete Padrão|Capacete|d 0
+soldier_helmet_05|Capacete Padrão|Capacete|d 0
+engineer_helmet_05|Capacete Superior|Capacete|d 0
+medic_helmet_04|Capacete Superior|Capacete|d 0
+sniper_helmet_04|Capacete Superior|Capacete|d 0
+soldier_helmet_06|Capacete Superior|Capacete|d 0
+engineer_helmet_03|Capacete Tático|Capacete|d 0
+medic_helmet_02|Capacete Tático|Capacete|d 0
+soldier_helmet_02|Capacete Tático|Capacete|d 0
+engineer_helmet_07|Capacete Warchief de Engenheiro|Capacete|d 0
+soldier_helmet_07|Capacete Warchief de Fuzileiro|Capacete|d 0
+medic_helmet_07|Capacete Warchief de Médico|Capacete|d 0
+sniper_helmet_07|Capacete Warchief de Sniper|Capacete|d 0
+sr08_bundle_shop|CheyTac M200|Fuzil de precisão|d 0
+sr08_shop|CheyTac M200|Fuzil de precisão|e 90d
+sr08_camo02_shop|CheyTac M200 de Inverno|Fuzil de precisão|d 0
+sr08_set03_shop|CheyTac M200 Dragão de Jade|Fuzil de precisão|d 0
+sr08_set04_shop|CheyTac M200 Dragão Escarlate|Fuzil de precisão|d 0
+sr08_set02_shop|CheyTac M200 Dragão Negro|Fuzil de precisão|d 0
+claymoreexplosive05|Claymore de Natal|Granada e explosivo|d 0
+kn15|Cleaver|Corpo a corpo|d 0
+shg11_shop|Cobray Striker|Escopeta|e 90d
+shg11_set01_shop|Cobray Striker de Aniversário|Escopeta|d 0
+shg11_cny01_shop|Cobray Striker de Ano Novo|Escopeta|d 0
+shg11_xmas_shop|Cobray Striker de Natal|Escopeta|d 0
+shg11_camo03_shop|Cobray Striker Jungle|Escopeta|d 0
+shared_vest_02|Colete "Arma"|Colete|e 90d
+medic_vest_01|Colete "Arma-II"|Colete|d 0
+sniper_vest_01|Colete "Atlant"|Colete|d 0
+shared_vest_04|Colete "Corundum"|Colete|d 0
+engineer_vest_02|Colete "Diamon-II"|Colete|d 0
+soldier_vest_02|Colete "Gidra-II"|Colete|d 0
+soldier_vest_01|Colete "Gladiator-II"|Colete|d 0
+sniper_vest_03|Colete "Hawk"|Colete|d 0
+engineer_vest_03|Colete "Komodo"|Colete|d 0
+soldier_vest_03|Colete "Python"|Colete|d 0
+medic_vest_03|Colete "Rhino"|Colete|d 0
+shared_vest_07|Colete "Titan-II"|Colete|e 90d
+shared_vest_05|Colete anticorpo a corpo|Colete|d 0
+shared_vest_03|Colete Antiexplosivo|Colete|d 0
+engineer_vest_01|Colete Antisniper|Colete|d 0
+shared_vest_crown_01|Colete Crown|Colete|d 0
+shared_vest_crown_02|Colete Crown|Colete|e 7d
+shared_vest_ww2_01|Colete da II Guerra Mundial|Colete|d 0
+shared_vest_hlw_01|Colete de Halloween|Colete|d 0
+shared_vest_hlw_02|Colete de Halloween Ver.2|Colete|d 0
+shared_vest_xmas_01|Colete de Natal|Colete|d 0
+shared_vest_1may_01|Colete de Trabalhador|Colete|d 0
+medic_vest_02|Colete Especial|Colete|d 0
+shared_vest_08|Colete Especial|Colete|d 0
+sniper_vest_02|Colete Especial|Colete|d 0
+shared_vest_06|Colete Extraforte|Colete|d 0
+shared_vest_rua_01|Colete Multiuso "Raid"|Colete|d 0
+shared_vest_01|Colete Padrão|Colete|d 0
+engineer_vest_04|Colete Warchief de Engenheiro|Colete|d 0
+soldier_vest_04|Colete Warchief de Fuzileiro|Colete|d 0
+medic_vest_04|Colete Warchief de Médico|Colete|d 0
+sniper_vest_04|Colete Warchief de Sniper|Colete|d 0
+shared_vest_bra_01|Colete “Runner” de Aniversário|Colete|d 0
+pt02_shop|COLT Python Elite|Pistola|d 0
+shg32_shop|Crye Precision SIX12|Escopeta|d 0
+smg12_shop|Daewoo K1|Submetralhadora|d 0
+smg22_shop|Daewoo K1|Submetralhadora|d 0
+smg12_crown_shop|Daewoo K1 Crown|Submetralhadora|d 0
+smg12_cny01_shop|Daewoo K1 de Ano Novo|Submetralhadora|d 0
+smg12_xmas_shop|Daewoo K1 de Natal|Submetralhadora|d 0
+smg12_bra01_shop|Daewoo K1 do Campeão|Submetralhadora|d 0
+ar09_shop|Daewoo K2|Fuzil de assalto|d 0
+ar09_kra01_shop|Daewoo K2 Korea Anniversary|Fuzil de assalto|d 0
+mg03_shop|Daewoo K3|Metralhadora|d 0
+pt08_shop|Daewoo K5|Pistola|d 0
+pt08_kra01_shop|Daewoo K5 Korea Anniversary|Pistola|d 0
+smg14_shop|Daewoo K7|Submetralhadora|d 0
+smg14_kra01_shop|Daewoo K7 Korea Anniversary|Submetralhadora|d 0
+pt01_default|Desert Eagle|Pistola|d 0
+pt18_shop|Desert Eagle|Pistola|d 0
+pt01_camo01_shop|Desert Eagle Camo|Pistola|d 0
+pt01_crown02_shop|Desert Eagle Crown|Pistola|e 7d
+pt01_crown_shop|Desert Eagle Crown|Pistola|d 0
+pt01_cny01_shop|Desert Eagle de Ano Novo|Pistola|d 0
+pt01_xmas_shop|Desert Eagle de Natal|Pistola|d 0
+pt01_bra01_shop|Desert Eagle do Campeão|Pistola|d 0
+pt01_gold01_shop|Desert Eagle Gold|Pistola|d 0
+df01|Desfibrilador Básico|Desfibrilador|d 0
+df02|Desfibrilador da Ressurreição|Desfibrilador|e 7d
+df03|Desfibrilador Portátil|Desfibrilador|e 7d
+sr02_default|Dragunov SR|Fuzil de precisão|d 0
+sr02_camo03_shop|Dragunov SR Jungle|Fuzil de precisão|d 0
+sr02_camo05_shop|Dragunov SR Shiny metal set|Fuzil de precisão|d 0
+kn15_hlw01|Dreadful Cleaver|Corpo a corpo|d 0
+sr32_shop|DSA sa58 spr|Fuzil de precisão|d 0
+as02|ELCAN SpecterOS|Acessório de arma|u 0
+as02_gold01|ELCAN SpecterOS|Acessório de arma|u 0
+as02_pve01|ELCAN SpecterOS|Acessório de arma|u 0
+as02_camo02|ELCAN SpecterOS Camuflagem Inverno|Acessório de arma|u 0
+f_engineer_fbs_04|Engenheira do Esquadrão "Widow Maker"|Traje|u 0
+f_engineer_fbs_02|Engenheiro Esquadrão "Aurora"|Traje|u 0
+f_engineer_fbs_03|Engenheiro Esquadrão "Dominação"|Traje|u 0
+engineer_fbs_usf_01|Engenheiro Esquadrão "Paragon"|Traje|u 0
+engineer_fbs_wntr_01|Engenheiro Esquadrão "Ártico"|Traje|u 0
+rds01|EOTech 553|Acessório de arma|u 0
+rds01_gold01|EOTech 553|Acessório de arma|u 0
+rds01_pve01|EOTech 553|Acessório de arma|u 0
+rds01_camo02|EOTech 553 Camuflagem Inverno|Acessório de arma|u 0
+kn44_fld01|Espada Justiceira|Corpo a corpo|d 0
+kn01|Executor Knife|Corpo a corpo|d 0
+engineer_fbs_exo_01|Exotraje "AOS M2" de Engenheiro|Traje|u 0
+soldier_fbs_exo_01|Exotraje "AOS M2" de Fuzileiro|Traje|u 0
+medic_fbs_exo_01|Exotraje "AOS M2" de Médico|Traje|u 0
+sniper_fbs_exo_01|Exotraje "AOS M2" de Sniper|Traje|u 0
+shg35_shop|Fabarm S.A.T. 8 Pro|Escopeta|d 0
+shg35_gold01_shop|Fabarm S.A.T. 8 Pro Gold|Escopeta|d 0
+kn43_vdv|Faca Clássica Soviética|Corpo a corpo|d 0
+kn02_xmas|Faca de Gelo|Corpo a corpo|d 0
+kn03_xmas|Faca Doce|Corpo a corpo|d 0
+ar13_shop|Famas F1|Fuzil de assalto|e 90d
+rg01_zsd01_shop|FCG-R3|Arma especial de missão|d 0
+rg01_shop|FCG-R3 K1|Arma especial de missão|d 0
+ar10_shop|FN F2000|Fuzil de assalto|e 90d
+ar10_set03_shop|FN F2000 Dragão de Jade|Fuzil de assalto|d 0
+ar10_set04_shop|FN F2000 Dragão Escarlate|Fuzil de assalto|d 0
+ar10_set02_shop|FN F2000 Dragão Negro|Fuzil de assalto|d 0
+pt22_shop|FN Five-seveN|Pistola|d 0
+smg09_shop|FN P90|Submetralhadora|d 0
+smg09_camo02_shop|FN P90 de Inverno|Submetralhadora|d 0
+ar11_shop|FN SCAR-H|Fuzil de assalto|d 0
+ar11_crown02_shop|FN SCAR-H Crown|Fuzil de assalto|e 7d
+ar11_crown_shop|FN SCAR-H Crown|Fuzil de assalto|d 0
+ar11_bra02_shop|FN-SCAR-H de Aniversário|Fuzil de assalto|d 0
+kn41_ww2|Foice|Corpo a corpo|d 0
+shg28_shop|Franchi SPAS-15|Escopeta|e 90d
+f_soldier_fbs_04|Fuzileira do Esquadrão "Widow Maker"|Traje|u 0
+soldier_fbs_wntr_01|Fuzileiro do Esquadrão "Ártico"|Traje|u 0
+f_soldier_fbs_02|Fuzileiro Esquadrão "Aurora"|Traje|u 0
+f_soldier_fbs_03|Fuzileiro Esquadrão "Dominação"|Traje|u 0
+soldier_fbs_usf_01|Fuzileiro Esquadrão "Paragon"|Traje|u 0
+ar17_shop|Galil AR|Fuzil de assalto|d 0
+medic_shoes_02|Galochas|Calçados|d 0
+pt21_shop|Glock 18C|Pistola|d 0
+pt21_crown02_shop|Glock 18c Crown|Pistola|e 7d
+pt21_camo01_shop|Glock 18C Platinum|Pistola|d 0
+explosivegrenade01_hlw01|Granada Anti-Ciborgue|Granada e explosivo|d 0
+explosivegrenade02|Granada Crywar|Granada e explosivo|d 0
+smokegrenade|Granada de Fumaça|Granada e explosivo|e 90d
+smokegrenade_c|Granada de Fumaça|Granada e explosivo|q 5
+smokegrenade_hlw01|Granada de Fumaça Anti-Ciborgue|Granada e explosivo|d 0
+smokegrenade_hlw01_c|Granada de Fumaça Anti-Ciborgue|Granada e explosivo|q 5
+smokegrenade_bra01|Granada de Fumaça do Campeão|Granada e explosivo|d 0
+smokegrenade02|Granada de Fumaça II|Granada e explosivo|e 90d
+smokegrenade02_c|Granada de Fumaça II|Granada e explosivo|q 5
+smokegrenade03|Granada de Fumaça III|Granada e explosivo|d 0
+smokegrenade03_c|Granada de Fumaça III|Granada e explosivo|q 5
+smokegrenade04|Granada de Fumaça IV|Granada e explosivo|d 0
+smokegrenade04_c|Granada de Fumaça IV|Granada e explosivo|q 5
+smokegrenade01_md|Granada de Fumaça Verde|Granada e explosivo|d 0
+smokegrenade01_md_c|Granada de Fumaça Verde|Granada e explosivo|q 5
+explosivegrenade_xmas_c|Granada de Natal|Granada e explosivo|q 5
+explosivegrenade02_c|Granada de Nocaute|Granada e explosivo|q 5
+explosivegrenade04|Granada Defensiva|Granada e explosivo|d 0
+explosivegrenade05|Granada Ofensiva|Granada e explosivo|d 0
+pt66_shop|Gun-Glove!|Pistola|d 0
+mg06_hlw01_shop|H&K G36 MG Anti-Ciborgue|Metralhadora|d 0
+smg07_shop|H&K G36C|Submetralhadora|d 0
+smg07_hlw01_shop|H&K G36C Anti-Ciborgue|Submetralhadora|d 0
+ar06_shop|H&K G36K|Fuzil de assalto|d 0
+ar06_hlw01_shop|H&K G36K Anti-Ciborgue|Fuzil de assalto|d 0
+ar06_camo03_shop|H&K G36K Jungle|Fuzil de assalto|d 0
+mg06_shop|H&K MG36|Metralhadora|d 0
+mg06_zsd01_shop|H&K MG36 Forças Especiais|Arma especial de missão|d 0
+smg04_shop|H&K MP5|Submetralhadora|d 0
+smg04_camo02_shop|H&K MP5 de Inverno|Submetralhadora|d 0
+smg01_shop|H&K MP7|Submetralhadora|d 0
+smg01_camo03_shop|H&K MP7 Jungle|Submetralhadora|d 0
+sr06_shop|H&K SL8|Fuzil de precisão|d 0
+sr06_hlw01_shop|H&K SL8 Anti-Ciborgue|Fuzil de precisão|d 0
+smg17_shop|H&K UMP|Submetralhadora|d 0
+smg17_crown02_shop|H&K UMP Crown|Submetralhadora|e 7d
+smg17_eua01_shop|H&K UMP de Aniversário|Submetralhadora|d 0
+pt03_bundle_shop|H&K USP|Pistola|d 0
+pt03_shop|H&K USP|Pistola|e 90d
+pt03_camo02_shop|H&K USP de Inverno|Pistola|d 0
+shg12_shop|Hawk Pump|Escopeta|d 0
+shg12_camo06_shop|Hawk Pump China set|Escopeta|d 0
+shg12_camo04_shop|Hawk Pump City|Escopeta|d 0
+shg12_clr01_shop|Hawk Pump Navy Blue|Escopeta|d 0
+engineer_helmet_1may_01|Headphones de Minerador|Capacete|d 0
+pt29_fld01_shop|Hidro-Desintegrador|Pistola|d 0
+mg10_shop|HK 23E|Metralhadora|d 0
+gl01_zsd01_shop|HMGL32A7 "Oblivion"|Escopeta|d 0
+kn14|ICE-AXE|Corpo a corpo|d 0
+explosivegrenade02_auto_test|Item consumível de Auto teste|Granada e explosivo|d 0
+explosiveGrenade02_test_premium|Item de teste Consumível|Granada e explosivo|d 0
+explosivegrenade02_test|Item de teste consumível|Granada e explosivo|d 0
+ar03_test_premium_shop|Item de teste de Arma|Fuzil de assalto|d 0
+shg02_shop|Jackhammer|Escopeta|d 0
+shg02_set03_shop|Jackhammer Dragão de Jade|Escopeta|d 0
+shg02_set04_shop|Jackhammer Dragão Escarlate|Escopeta|d 0
+shg02_set02_shop|Jackhammer Dragão Negro|Escopeta|d 0
+shg02_zsd01_shop|Jackhammer Forças Especiais|Arma especial de missão|d 0
+smg30_shop|JS 9mm|Submetralhadora|e 90d
+smg30_camo06_shop|JS 9mm China set|Submetralhadora|d 0
+smg30_zsd01_shop|JS 9mm Mk.60 Mod|Submetralhadora|d 0
+kn07|KA-BAR Kukri Machete|Corpo a corpo|d 0
+kn08|KA-BAR TDI LEK|Corpo a corpo|d 0
+kn06|KA-BAR Utility Knife|Corpo a corpo|d 0
+kn13|Katana|Corpo a corpo|d 0
+kn13_zsd01|Katana Anti-Ciborgue|Corpo a corpo|d 0
+kn13_zsd02|Katana Mk.60 Mod|Arma especial de missão|d 0
+shg13_shop|Kel-Tec Shotgun|Escopeta|e 90d
+ak01|Kit Básico de Proteção|Kit de colete|d 0
+ak03|Kit de Colete Composto|Kit de colete|e 7d
+ak02|Kit de Colete Laminado|Kit de colete|e 7d
+ak01_xmas|Kit de Proteção de Natal|Kit de colete|d 0
+smg03_default|Kriss super V|Submetralhadora|d 0
+smg21_shop|Kriss super V|Submetralhadora|d 0
+smg03_set01_shop|Kriss super V Básica|Submetralhadora|d 0
+smg03_camo04_shop|Kriss super V City|Submetralhadora|d 0
+smg03_crown02_shop|Kriss super V Crown|Submetralhadora|e 7d
+smg03_crown_shop|Kriss super V Crown|Submetralhadora|d 0
+smg03_xmas_shop|Kriss super V de Natal|Submetralhadora|d 0
+pt41_ww2_shop|Luger|Pistola|d 0
+shared_hands_crown_01|Luvas Crown|Luvas|d 0
+shared_hands_crown_02|Luvas Crown|Luvas|e 7d
+shared_hands_06|Luvas de Assalto|Luvas|d 0
+shared_hands_04|Luvas de Combate|Luvas|e 90d
+shared_hands_03|Luvas de corpo a corpo|Luvas|d 0
+soldier_hands_01|Luvas de Derrubada|Luvas|d 0
+engineer_hands_01|Luvas de Engenheiro|Luvas|d 0
+engineer_hands_crown_01|Luvas de Escalar Crown|Luvas|d 0
+soldier_hands_03|Luvas de Fuzileiro|Luvas|d 0
+shared_hands_05|Luvas de Kevlar|Luvas|e 90d
+medic_hands_01|Luvas de Médico|Luvas|d 0
+shared_hands_xmas_01|Luvas de Natal|Luvas|d 0
+sniper_hands_01|Luvas Multiuso|Luvas|d 0
+shared_hands_01|Luvas Padrão|Luvas|d 0
+shared_hands_02|Luvas Protetoras|Luvas|d 0
+shared_hands_07|Luvas Warchief|Luvas|d 0
+sr23_shop|M16 SPR Custom|Fuzil de precisão|d 0
+sr23_camo07_shop|M16 SPR Custom U.S. set|Fuzil de precisão|d 0
+mg21_shop|M16A2 LMG|Metralhadora|d 0
+ar12_shop|M16A4|Fuzil de assalto|d 0
+pt16_shop|M1911A1|Pistola|e 7d
+mg01_shop|M240B|Metralhadora|d 0
+mg01_tutorial|M240B|Metralhadora|d 0
+mg18_shop|M240B|Metralhadora|d 0
+mg01_crown02_shop|M240B Crown|Metralhadora|d 0
+mg01_xmas_shop|M240B de Natal|Metralhadora|d 0
+mg07_shop|M249 Para|Metralhadora|d 0
+mg07_gold01_shop|M249 Para Gold|Metralhadora|d 0
+explosivegrenade_tutorial|M26|Granada e explosivo|d 0
+gl01_shop|M32A1|Arma especial de missão|d 0
+smg13_shop|M4 CQB|Submetralhadora|d 0
+smg13_set03_shop|M4 CQB Dragão de Jade|Submetralhadora|d 0
+smg13_set04_shop|M4 CQB Dragão Escarlate|Submetralhadora|d 0
+smg13_set02_shop|M4 CQB Dragão Negro|Submetralhadora|d 0
+smg13_camo01_shop|M4 CQB Platinum|Submetralhadora|d 0
+smg13_camo07_shop|M4 CQB U.S. set|Submetralhadora|d 0
+ar02_shop|M4A1|Fuzil de assalto|d 0
+ar02_tutor|M4A1|Fuzil de assalto|d 0
+ar02_eua01_shop|M4A1 de Aniversário|Fuzil de assalto|d 0
+ar02_set01_shop|M4A1 de Aniversário|Fuzil de assalto|d 0
+ar02_camo02_shop|M4A1 de Inverno|Fuzil de assalto|d 0
+ar02_camo07_shop|M4A1 U.S. set|Fuzil de assalto|d 0
+mg12_shop|M60E4|Metralhadora|e 7d
+mg12_zsd01_shop|M60E4 Mk.60 Mod|Arma especial de missão|d 0
+flashbang|M84|Granada e explosivo|e 90d
+flashbang02|M84 II|Granada e explosivo|d 0
+kn16|Machado Tático|Corpo a corpo|d 0
+kn16_gold01|Machado Tático Gold|Corpo a corpo|d 0
+kn42_ww2|Martelo|Corpo a corpo|d 0
+kn42_viet|Martelo de Madeira|Corpo a corpo|d 0
+pt26_shop|Mateba Autorevolver|Pistola|e 90d
+pt26_set03_shop|Mateba Dragão de Jade|Pistola|d 0
+pt26_set04_shop|Mateba Dragão Escarlate|Pistola|d 0
+pt26_set02_shop|Mateba Dragão Negro|Pistola|d 0
+shg10_shop|MC 255 12|Escopeta|d 0
+shg10_camo02_shop|MC 255 12 de Inverno|Escopeta|d 0
+sr09_shop|McMillan CS5|Fuzil de precisão|d 0
+gl_is_01|Medidor de granadas|Acessório de arma|u 0
+mk01|Medkit|Medkit|d 0
+mk01_xmas|Medkit de Natal|Medkit|d 0
+mk02|Medkit de Paramédico|Medkit|e 7d
+mk03|Medkit do Cirurgião|Medkit|e 7d
+booster_02|Mega Booster 1|Booster|e 7d
+booster_05|Mega Booster 2|Booster|e 7d
+mg11_shop|Metralhadora 11|Metralhadora|d 0
+mg09_shop|MG3|Metralhadora|d 0
+mg09_zsd01_shop|MG3 Spec Ops Mk01|Metralhadora|d 0
+mg02_default|MG4|Metralhadora|d 0
+claymoreexplosive02|Mina Terrestre|Granada e explosivo|d 0
+claymoreexplosive04|Mina Terrestre|Granada e explosivo|d 0
+claymoreexplosive04_c|Mina Terrestre|Granada e explosivo|q 5
+smg02_shop|Mini Uzi|Submetralhadora|d 0
+as01|Mira avançada de combate|Acessório de arma|u 0
+as01_gold01|Mira avançada de combate|Acessório de arma|u 0
+as01_pve01|Mira avançada de combate|Acessório de arma|u 0
+as05|Mira avançada de SMG|Acessório de arma|u 0
+as05_gold01|Mira avançada de SMG|Acessório de arma|u 0
+as05_camo02|Mira Avançada SMG Camuflagem Inverno|Acessório de arma|u 0
+as06|Mira básica de SMG|Acessório de arma|u 0
+as06_gold01|Mira básica de SMG|Acessório de arma|u 0
+as06_camo02|Mira básica SMG Camuflagem Inverno|Acessório de arma|u 0
+as01_camo02|Mira de Assalto Avançado Camuflagem Inverno|Acessório de arma|u 0
+ss02_camo02|Mira de curto Alcance Sniper 4X Camuflagem Inverno|Acessório de arma|u 0
+ar01_is_d|Mira de ferro|Acessório de arma|u 0
+ar02_camo02_is_d|Mira de ferro|Acessório de arma|u 0
+ar02_camo07_is_d|Mira de ferro|Acessório de arma|u 0
+ar02_eua01_is_d|Mira de ferro|Acessório de arma|u 0
+ar02_is_d|Mira de ferro|Acessório de arma|u 0
+ar02_is_d_set01|Mira de ferro|Acessório de arma|u 0
+ar02_set01_is_d|Mira de ferro|Acessório de arma|u 0
+ar03_is_d|Mira de ferro|Acessório de arma|u 0
+ar05_is_d|Mira de ferro|Acessório de arma|u 0
+ar07_camo02_is_d|Mira de ferro|Acessório de arma|u 0
+ar07_is_d|Mira de ferro|Acessório de arma|u 0
+ar10_is_d|Mira de ferro|Acessório de arma|u 0
+ar10_set02_is_d|Mira de ferro|Acessório de arma|u 0
+ar11_bra02_is_d|Mira de ferro|Acessório de arma|u 0
+ar11_crown02_is_d|Mira de ferro|Acessório de arma|u 0
+ar11_gc01_is_d|Mira de ferro|Acessório de arma|u 0
+ar11_is_d|Mira de ferro|Acessório de arma|u 0
+ar11_rua01_is_d|Mira de ferro|Acessório de arma|u 0
+ar12_is_d|Mira de ferro|Acessório de arma|u 0
+ar13_is_d|Mira de ferro|Acessório de arma|u 0
+ar15_is_d|Mira de ferro|Acessório de arma|u 0
+ar17_is_d|Mira de ferro|Acessório de arma|u 0
+ar19_is_d|Mira de ferro|Acessório de arma|u 0
+ar20_crown02_is_d|Mira de ferro|Acessório de arma|u 0
+ar20_is_d|Mira de ferro|Acessório de arma|u 0
+ar20_xmas_is_d|Mira de ferro|Acessório de arma|u 0
+arl01_is_d|Mira de ferro|Acessório de arma|u 0
+mg02_is_d|Mira de ferro|Acessório de arma|u 0
+mg03_is_d|Mira de ferro|Acessório de arma|u 0
+mg05_is_d|Mira de ferro|Acessório de arma|u 0
+mg07_is_d|Mira de ferro|Acessório de arma|u 0
+mg08_camo02_is_d|Mira de ferro|Acessório de arma|u 0
+mg08_is_d|Mira de ferro|Acessório de arma|u 0
+mg10_is_d|Mira de ferro|Acessório de arma|u 0
+mg12_is_d|Mira de ferro|Acessório de arma|u 0
+mg21_is_d|Mira de ferro|Acessório de arma|u 0
+shg01_is_d|Mira de ferro|Acessório de arma|u 0
+shg06_crown02_is_d|Mira de ferro|Acessório de arma|u 0
+shg06_is_d|Mira de ferro|Acessório de arma|u 0
+shg06_xmas_is_d|Mira de ferro|Acessório de arma|u 0
+shg07_crown02_is_d|Mira de ferro|Acessório de arma|u 0
+shg07_is_d|Mira de ferro|Acessório de arma|u 0
+shg08_crown02_is_d|Mira de ferro|Acessório de arma|u 0
+shg08_is_d|Mira de ferro|Acessório de arma|u 0
+shg09_is_d|Mira de ferro|Acessório de arma|u 0
+shg12_camo04_is_d|Mira de ferro|Acessório de arma|u 0
+shg12_camo06_is_d|Mira de ferro|Acessório de arma|u 0
+shg12_clr01_is_d|Mira de ferro|Acessório de arma|u 0
+shg12_is_d|Mira de ferro|Acessório de arma|u 0
+shg13_is_d|Mira de ferro|Acessório de arma|u 0
+shg15_is_d|Mira de ferro|Acessório de arma|u 0
+shg18_is_d|Mira de ferro|Acessório de arma|u 0
+shg20_is_d|Mira de ferro|Acessório de arma|u 0
+shg26_is_d|Mira de ferro|Acessório de arma|u 0
+shg27_is_d|Mira de ferro|Acessório de arma|u 0
+shg30_is_d|Mira de ferro|Acessório de arma|u 0
+shg32_is_d|Mira de ferro|Acessório de arma|u 0
+shg35_gold01_is_d|Mira de ferro|Acessório de arma|u 0
+shg35_is_d|Mira de ferro|Acessório de arma|u 0
+smg01_is_d|Mira de ferro|Acessório de arma|u 0
+smg03_camo04_is_d|Mira de ferro|Acessório de arma|u 0
+smg03_crown02_is_d|Mira de ferro|Acessório de arma|u 0
+smg03_is_d|Mira de ferro|Acessório de arma|u 0
+smg03_set01_is_d|Mira de ferro|Acessório de arma|u 0
+smg03_xmas_is_d|Mira de ferro|Acessório de arma|u 0
+smg05_is_d|Mira de ferro|Acessório de arma|u 0
+smg08_is_d|Mira de ferro|Acessório de arma|u 0
+smg10_is_d|Mira de ferro|Acessório de arma|u 0
+smg11_camo02_is_d|Mira de ferro|Acessório de arma|u 0
+smg11_is_d|Mira de ferro|Acessório de arma|u 0
+smg13_camo01_is_d|Mira de ferro|Acessório de arma|u 0
+smg13_camo07_is_d|Mira de ferro|Acessório de arma|u 0
+smg13_is_d|Mira de ferro|Acessório de arma|u 0
+smg13_set02_is_d|Mira de ferro|Acessório de arma|u 0
+smg13_set03_is_d|Mira de ferro|Acessório de arma|u 0
+smg13_set04_is_d|Mira de ferro|Acessório de arma|u 0
+smg14_is_d|Mira de ferro|Acessório de arma|u 0
+smg15_is_d|Mira de ferro|Acessório de arma|u 0
+smg18_is_d|Mira de ferro|Acessório de arma|u 0
+smg21_is_d|Mira de ferro|Acessório de arma|u 0
+smg24_is_d|Mira de ferro|Acessório de arma|u 0
+smg25_is_d|Mira de ferro|Acessório de arma|u 0
+smg30_camo06_is_d|Mira de ferro|Acessório de arma|u 0
+smg30_is_d|Mira de ferro|Acessório de arma|u 0
+smg31_gold01_is_d|Mira de ferro|Acessório de arma|u 0
+smg31_is_d|Mira de ferro|Acessório de arma|u 0
+sr05_is_d|Mira de ferro|Acessório de arma|u 0
+sr41_ss_d|Mira de ferro|Acessório de arma|u 0
+ss04_camo02|Mira de Médio Alcance Sniper 4.5X Camuflagem Inverno|Acessório de arma|u 0
+ps01|Mira de pistola 1.5X|Acessório de arma|u 0
+ps01_gold01|Mira de pistola 1.5X|Acessório de arma|u 0
+ss06_camo02|Mira Padrão Sniper 5.5X Camuflagem Inverno|Acessório de arma|u 0
+ss01|Mira rápida de alcance médio 5X|Acessório de arma|u 0
+ss01_gold01|Mira rápida de alcance médio 5X|Acessório de arma|u 0
+ss03_camo02|Mira rápida de médio alcance 5X Camuflagem Inverno|Acessório de arma|u 0
+sr31_gold01_ss_d|Mira Schmidt & Bender H2CMR|Acessório de arma|u 0
+sr31_ss_d|Mira Schmidt & Bender H2CMR|Acessório de arma|u 0
+ss04|Mira sniper de alcance médio 4.5X|Acessório de arma|u 0
+ss04_gold01|Mira sniper de alcance médio 4.5X|Acessório de arma|u 0
+ss02|Mira sniper de curto alcance 4X|Acessório de arma|u 0
+ss02_gold01|Mira sniper de curto alcance 4X|Acessório de arma|u 0
+ss06|Mira sniper padrão 5.5X|Acessório de arma|u 0
+ss07|Mira sniper padrão 5.5X|Acessório de arma|u 0
+as03|Mira Ultra Rara de SMG|Acessório de arma|u 0
+as03_gold01|Mira Ultra Rara de SMG|Acessório de arma|u 0
+as03_camo02|Mira Ultra Rara SMG Camuflagem Inverno|Acessório de arma|u 0
+sr13_shop|MK 14 EBR|Fuzil de precisão|d 0
+sr13_crown02_shop|Mk14 EBR Crown|Fuzil de precisão|e 7d
+sr13_zsd01_shop|MK14 EBR Mk.60 Mod|Fuzil de precisão|d 0
+crown_money_item_01|Moeda "Crown"|Experiência e moedas|q 100
+game_money_item_01|MOEDA "GP"|Experiência e moedas|q 1000
+game_money_item_test_01|MOEDA "GP"|Experiência e moedas|q 1000
+coin_01|Moeda de ressurreição|Moeda de ressurreição|q 5
+coin_02|Moeda de ressurreição|Moeda de ressurreição|q 5
+rds04|Mojji Zero|Acessório de arma|u 0
+rds04_gold01|Mojji Zero|Acessório de arma|u 0
+rds04_camo02|Mojji Zero Camuflagem Inverno|Acessório de arma|u 0
+sr41_shop|Mosin Model 1891/30|Fuzil de precisão|d 0
+shg08_shop|Mossberg 500 C|Escopeta|d 0
+shg08_crown02_shop|Mossberg 500 Custom Crown|Escopeta|e 7d
+pt27_shop|MP-443 Grach|Pistola|d 0
+smg15_shop|MPA 10SST-X|Submetralhadora|e 90d
+shared_helmet_zsd_01|Máscara de Ciborgue|Capacete|d 0
+shared_helmet_hlw_03|Máscara Dread|Capacete|d 0
+f_medic_fbs_04|Médica do Esquadrão "Widow Maker"|Traje|u 0
+f_medic_fbs_02|Médico Esquadrão "Aurora"|Traje|u 0
+f_medic_fbs_03|Médico Esquadrão "Dominação"|Traje|u 0
+medic_fbs_usf_01|Médico Esquadrão "Paragon"|Traje|u 0
+medic_fbs_wntr_01|Médico Esquadrão "Ártico"|Traje|u 0
+pt24_shop|Nagant M1895|Pistola|d 0
+bundle_item_07|Pacote Aurora|Pacote|u 0
+bundle_item_15|Pacote Boosters|Pacote|u 0
+ap01|Pacote Básico de Munição|Pacote de munição|d 0
+bundle_item_09|Pacote C.S.F.|Pacote|u 0
+bundle_item_test_02|Pacote Crown|Pacote|u 0
+ap03|Pacote de Munição da Infantaria|Pacote de munição|e 7d
+ap02|Pacote de Munição de Combate|Pacote de munição|e 7d
+ap01_xmas|Pacote de Munição de Natal|Pacote de munição|d 0
+bundle_item_10|Pacote Dominação|Pacote|u 0
+bundle_item_02|Pacote Engenheiro|Pacote|u 0
+bundle_item_13|Pacote EXO|Pacote|u 0
+bundle_item_01|Pacote Fuzileiro|Pacote|u 0
+bundle_item_04|Pacote Médico|Pacote|u 0
+bundle_item_11|Pacote Paragon|Pacote|u 0
+bundle_item_06|Pacote Resistência|Pacote|u 0
+bundle_item_03|Pacote Sniper|Pacote|u 0
+bundle_item_05|Pacote Sobrevivência|Pacote|u 0
+bundle_item_test_01|Pacote Teste|Pacote|u 0
+bundle_item_08|Pacote Trajes Especiais|Pacote|u 0
+bundle_item_14|Pacote Widow Maker|Pacote|u 0
+bundle_item_12|Pacote Ártico|Pacote|u 0
+shared_vest_vdv_01|Paraquedas D-6|Colete|d 0
+pt09_shop|Pistola 09|Pistola|d 0
+pt13_shop|Pistola 13|Pistola|d 0
+exp_item_01|Pontos de Experiência|Experiência e moedas|q 1000
+smg18_shop|PP-19 Bizon|Submetralhadora|d 0
+sr30_shop|QBU-88|Fuzil de precisão|e 7d
+sr30_camo06_shop|QBU-88 China set|Fuzil de precisão|d 0
+pt23_shop|QSZ-92|Pistola|d 0
+pt23_camo06_shop|QSZ-92 China set|Pistola|d 0
+shg09_shop|Remington 870 CB|Escopeta|d 0
+shg09_eua01_shop|Remington 870 CB de Aniversário|Escopeta|d 0
+shg09_steam01_shop|Remington 870 CB Steam set|Escopeta|d 0
+shg33_shop|Remington 870 R.A.S.|Escopeta|d 0
+shg01_default|Remington Model 870|Escopeta|d 0
+shg01_camo07_shop|Remington Model 870 U.S. set|Escopeta|d 0
+meta_game_item_01|Reset de estatísticas do PvP|Conquista liberada por item|u 0
+meta_game_item_02|Reseta o K/D|Conquista liberada por item|u 0
+meta_game_item_03|Reseta o Vitória/Derrota|Conquista liberada por item|u 0
+pt25_shop|RHINO 60DS|Pistola|e 7d
+sr10_shop|Rifle de sniper 10|Fuzil de precisão|d 0
+sr24_shop|Rifle de sniper 24|Fuzil de precisão|d 0
+shg20_shop|RMB-93 combat shotgun|Escopeta|d 0
+mg04_shop|RPK|Metralhadora|d 0
+mg04_set01_shop|RPK Básica|Metralhadora|d 0
+kn10|S&W Survival Tanto Blade|Corpo a corpo|e 90d
+arl01_tutor|SA-16|Metralhadora|d 0
+shg03_shop|Saiga|Escopeta|d 0
+shg07_zsd01_shop|Saiga Bullpap Mk.60 Mod|Escopeta|d 0
+shg07_shop|Saiga Bullpup|Escopeta|d 0
+shg07_crown02_shop|Saiga Bullpup Crown|Escopeta|e 7d
+shg07_crown_shop|Saiga Bullpup Crown|Escopeta|d 0
+shg03_camo02_shop|Saiga de Inverno|Escopeta|d 0
+shg03_camo05_shop|Saiga Shiny metal set|Escopeta|d 0
+kn05|Sapper Shovel|Corpo a corpo|d 0
+kn05_camo02|Sapper shovel de Inverno|Corpo a corpo|d 0
+smg31_shop|SCAR-L PDW|Submetralhadora|d 0
+smg31_gold01_shop|SCAR-L PDW Gold|Submetralhadora|d 0
+smg41_ww2_shop|Shpagin PPSh-41|Submetralhadora|d 0
+sr22_shop|SIG 550|Fuzil de precisão|d 0
+sr22_camo04_shop|SIG 550 City|Fuzil de precisão|d 0
+ar08_shop|SIG 551|Fuzil de assalto|e 90d
+smg23_shop|SIG 552|Submetralhadora|e 90d
+pt14_shop|SIG Sauer P226 C|Pistola|d 0
+pt24_sc_d|Silenciador BraMit|Acessório de arma|u 0
+sr41_sc_d|Silenciador BraMit|Acessório de arma|u 0
+sc02|Silenciador compartilhado|Acessório de arma|u 0
+sc02_pve01|Silenciador compartilhado|Acessório de arma|u 0
+sc02_camo02|Silenciador Compartilhado Camuflagem Inverno|Acessório de arma|u 0
+sc05_camo02|Silenciador de Assalto Camuflagem Inverno|Acessório de arma|u 0
+sc05|Silenciador de combate|Acessório de arma|u 0
+sc05_gold01|Silenciador de combate|Acessório de arma|u 0
+sc05_pve01|Silenciador de combate|Acessório de arma|u 0
+sc04|Silenciador de escopeta|Acessório de arma|u 0
+sc04_gold01|Silenciador de escopeta|Acessório de arma|u 0
+sc04_camo02|Silenciador de Escopeta Camuflagem Inverno|Acessório de arma|u 0
+sc03_camo02|Silenciador de Pistola customizada Camuflagem Inverno|Acessório de arma|u 0
+sc03|Silenciador de pistola personalizado|Acessório de arma|u 0
+sc03_gold01|Silenciador de pistola personalizado|Acessório de arma|u 0
+sc06|Silenciador de rifle sniper|Acessório de arma|u 0
+sc01|Silenciador de SMG|Acessório de arma|u 0
+sc01_gold01|Silenciador de SMG|Acessório de arma|u 0
+sc01_camo02|Silenciador de SMG Camuflagem Inverno|Acessório de arma|u 0
+sc06_camo02|Silenciador de Sniper Camuflagem Inverno|Acessório de arma|u 0
+sr09_sc_d|Silenciador McMillan CS5|Acessório de arma|u 0
+sr31_sc_d|Silenciador Tático AX 308 Custom|Acessório de arma|u 0
+pt14_sc_d|Silenciador tático customizado|Acessório de arma|u 0
+smg16_shop|Skorpion vz. 83|Submetralhadora|d 0
+f_sniper_fbs_04|Sniper do Esquadrão "Widow Maker"|Traje|u 0
+f_sniper_fbs_02|Sniper Esquadrão "Aurora"|Traje|u 0
+f_sniper_fbs_03|Sniper Esquadrão "Dominação"|Traje|u 0
+sniper_fbs_usf_01|Sniper Esquadrão "Paragon"|Traje|u 0
+sniper_fbs_wntr_01|Sniper Esquadrão "Ártico"|Traje|u 0
+shg06_shop|SPAS-12|Escopeta|d 0
+shg18_shop|SPAS-12|Escopeta|d 0
+shg06_hlw01_shop|SPAS-12 Anti-Ciborgue|Escopeta|d 0
+shg06_crown02_shop|SPAS-12 Crown|Escopeta|d 0
+shg06_crown_shop|SPAS-12 Crown|Escopeta|d 0
+shg06_xmas_shop|SPAS-12 de Natal|Escopeta|d 0
+shg27_shop|SRM 1216|Escopeta|d 0
+pt10_shop|Stechkin APS|Pistola|d 0
+pt10_hlw01_shop|Stechkin APS Anti-Ciborgue|Pistola|d 0
+pt10_camo05_shop|Stechkin APS Shiny metal set|Pistola|d 0
+pt06_shop|Steyr M9A1|Pistola|d 0
+pt06_camo02_shop|Steyr M9A1 de Inverno|Pistola|d 0
+ar41_shop|Sturmgewehr 44|Fuzil de assalto|d 0
+booster_06|Super Mega Booster|Booster|e 7d
+booster_11|Super Mega Booster|Booster|e 7d
+bp02|Suporte de metralhadora|Acessório de arma|u 0
+bp02_gold01|Suporte de metralhadora|Acessório de arma|u 0
+bp01|Suporte de rifle sniper|Acessório de arma|u 0
+bp01_gold01|Suporte de rifle sniper|Acessório de arma|u 0
+bp03|Suporte especial de Sniper|Acessório de arma|u 0
+bp03_gold01|Suporte especial de Sniper|Acessório de arma|u 0
+sp03_camo02|Supressor de Assalto Camuflagem Inverno|Acessório de arma|u 0
+sp03|Supressor de combate|Acessório de arma|u 0
+sp03_gold01|Supressor de combate|Acessório de arma|u 0
+sp03_pve01|Supressor de combate|Acessório de arma|u 0
+sp06|Supressor de escopeta|Acessório de arma|u 0
+sp06_gold01|Supressor de escopeta|Acessório de arma|u 0
+sp06_camo02|Supressor de Escopeta Camuflagem Inverno|Acessório de arma|u 0
+sp01|Supressor de metralhadora|Acessório de arma|u 0
+sp05|Supressor de pistola|Acessório de arma|u 0
+sp05_gold01|Supressor de pistola|Acessório de arma|u 0
+sp05_camo02|Supressor de Pistola Camuflagem Inverno|Acessório de arma|u 0
+sp04|Supressor de rifle sniper|Acessório de arma|u 0
+sp04_gold01|Supressor de rifle sniper|Acessório de arma|u 0
+sp02|Supressor de SMG|Acessório de arma|u 0
+sp02_gold01|Supressor de SMG|Acessório de arma|u 0
+sp02_camo02|Supressor de SMG Camuflagem Inverno|Acessório de arma|u 0
+sp04_camo02|Supressor de Sniper Camuflagem Inverno|Acessório de arma|u 0
+ar02_camo02_sp_d|Supressor padrão|Acessório de arma|u 0
+ar02_camo07_sp_d|Supressor padrão|Acessório de arma|u 0
+ar02_eua01_sp_d|Supressor padrão|Acessório de arma|u 0
+ar02_set01_gp_d|Supressor padrão|Acessório de arma|u 0
+ar02_set01_sp_d|Supressor padrão|Acessório de arma|u 0
+ar02_sp_d|Supressor padrão|Acessório de arma|u 0
+ar05_sp_d|Supressor padrão|Acessório de arma|u 0
+ar06_sp_d|Supressor padrão|Acessório de arma|u 0
+ar09_sp_d|Supressor padrão|Acessório de arma|u 0
+ar12_sp_d|Supressor padrão|Acessório de arma|u 0
+ar13_sp_d|Supressor padrão|Acessório de arma|u 0
+ar15_sp_d|Supressor padrão|Acessório de arma|u 0
+ar16_camo06_sp_d|Supressor padrão|Acessório de arma|u 0
+ar16_sp_d|Supressor padrão|Acessório de arma|u 0
+ar17_sp_d|Supressor padrão|Acessório de arma|u 0
+ar23_sc_d|Supressor padrão|Acessório de arma|u 0
+mg01_sp_d|Supressor padrão|Acessório de arma|u 0
+mg01_xmas_sp_d|Supressor padrão|Acessório de arma|u 0
+mg02_sp_d|Supressor padrão|Acessório de arma|u 0
+mg03_sp_d|Supressor padrão|Acessório de arma|u 0
+mg05_sp_d|Supressor padrão|Acessório de arma|u 0
+mg06_sp_d|Supressor padrão|Acessório de arma|u 0
+mg07_gold01_sp_d|Supressor padrão|Acessório de arma|u 0
+mg07_sp_d|Supressor padrão|Acessório de arma|u 0
+mg12_sa01|Supressor padrão|Acessório de arma|u 0
+mg12_sp_d|Supressor padrão|Acessório de arma|u 0
+pt16_sp_d|Supressor padrão|Acessório de arma|u 0
+shg07_sa01|Supressor padrão|Acessório de arma|u 0
+shg26_sp_d|Supressor padrão|Acessório de arma|u 0
+shg35_gold01_gp_d|Supressor padrão|Acessório de arma|u 0
+shg35_gold01_sp_d|Supressor padrão|Acessório de arma|u 0
+shg35_gp_d|Supressor padrão|Acessório de arma|u 0
+shg35_sp_d|Supressor padrão|Acessório de arma|u 0
+smg06_camo05_sp_d|Supressor padrão|Acessório de arma|u 0
+smg06_sp_d|Supressor padrão|Acessório de arma|u 0
+smg07_sp_d|Supressor padrão|Acessório de arma|u 0
+smg08_sp_d|Supressor padrão|Acessório de arma|u 0
+smg13_set02_sp_d|Supressor padrão|Acessório de arma|u 0
+smg13_sp_d|Supressor padrão|Acessório de arma|u 0
+smg14_sc_d|Supressor padrão|Acessório de arma|u 0
+smg18_sp_d|Supressor padrão|Acessório de arma|u 0
+smg25_sp_d|Supressor padrão|Acessório de arma|u 0
+smg26_sp_d|Supressor padrão|Acessório de arma|u 0
+smg30_sa01|Supressor padrão|Acessório de arma|u 0
+smg31_gold01_sp_d|Supressor padrão|Acessório de arma|u 0
+smg31_sp_d|Supressor padrão|Acessório de arma|u 0
+sr01_sc_d|Supressor padrão|Acessório de arma|u 0
+sr05_sp_d|Supressor padrão|Acessório de arma|u 0
+sr13_sa01|Supressor padrão|Acessório de arma|u 0
+sr13_sp_d|Supressor padrão|Acessório de arma|u 0
+sr15_sp_d|Supressor padrão|Acessório de arma|u 0
+sr16_sp_d|Supressor padrão|Acessório de arma|u 0
+sr17_sp_d|Supressor padrão|Acessório de arma|u 0
+sr26_sp_d|Supressor padrão|Acessório de arma|u 0
+sr30_camo06_sp_d|Supressor padrão|Acessório de arma|u 0
+sr30_sp_d|Supressor padrão|Acessório de arma|u 0
+sr32_sp_d|Supressor padrão|Acessório de arma|u 0
+ar01_bra01_shop|TAR-21 do Campeão|Fuzil de assalto|d 0
+pt11_shop|Taurus 4510 Judge|Pistola|d 0
+smg10_shop|Tavor CTAR-21|Submetralhadora|d 0
+smg10_crown_shop|Tavor CTAR-21 Crown|Submetralhadora|d 0
+sr12_shop|Tavor STAR-21|Fuzil de precisão|d 0
+sr12_clr01_shop|Tavor STAR-21 Navy Blue|Fuzil de precisão|d 0
+ar01_shop|Tavor TAR-21|Fuzil de assalto|d 0
+ar01_steam01_shop|Tavor TAR-21 Steam set|Fuzil de assalto|d 0
+sr11_shop|TBD|Fuzil de precisão|d 0
+ar13_test_autoburst_shop|Test Autobusrt Item|Fuzil de assalto|d 0
+shared_vest_test_premium_01|Test premium armor Item|Colete|d 0
+mg04_zsd01_shop|The RPK Spec Ops Mk01|Metralhadora|d 0
+engineer_fbs_23fb_01|Traje de Resistência de Engenheiro|Traje|u 0
+soldier_fbs_23fb_01|Traje de Resistência de Fuzileiro|Traje|u 0
+medic_fbs_23fb_01|Traje de Resistência de Médico|Traje|u 0
+sniper_fbs_23fb_01|Traje de Resistência de Sniper|Traje|u 0
+engineer_fbs_01|Traje Especial do Engenheiro|Traje|u 0
+engineer_fbs_01_test|Traje Especial do Engenheiro|Traje|u 0
+soldier_fbs_01|Traje Especial do Fuzileiro|Traje|u 0
+soldier_fbs_01_test|Traje Especial do Fuzileiro|Traje|u 0
+medic_fbs_01|Traje Especial do Médico|Traje|u 0
+medic_fbs_01_test|Traje Especial do Médico|Traje|u 0
+sniper_fbs_01|Traje Especial do Sniper|Traje|u 0
+sniper_fbs_01_test|Traje Especial do Sniper|Traje|u 0
+as04|Trijicon ACOG|Acessório de arma|u 0
+as04_gold01|Trijicon ACOG|Acessório de arma|u 0
+as04_pve01|Trijicon ACOG|Acessório de arma|u 0
+as04_camo02|Trijicon ACOG Camuflagem Inverno|Acessório de arma|u 0
+pt14_rds_d|Trijicon RMR LED Ajustável|Acessório de arma|u 0
+shg33_rds_d|Trijicon RMR LED Ajustável|Acessório de arma|u 0
+rds02|TRUGLO Mira de ponto vermelho|Acessório de arma|u 0
+rds02_gold01|TRUGLO Mira de ponto vermelho|Acessório de arma|u 0
+rds02_pve01|TRUGLO Mira de ponto vermelho|Acessório de arma|u 0
+rds02_camo02|TRUGLO Mira de ponto vermelho Camuflagem Inverno|Acessório de arma|u 0
+ar16_shop|Type 97|Fuzil de assalto|d 0
+ar16_camo06_shop|Type 97 China set|Fuzil de assalto|d 0
+ar16_crown02_shop|Type 97 Crown|Fuzil de assalto|e 7d
+ar15_shop|Type 97B|Fuzil de assalto|d 0
+kn02|Ultra Marine|Corpo a corpo|d 0
+kn02_cny01|Ultra Marine de Ano Novo|Corpo a corpo|d 0
+shg05_shop|USAS-12|Escopeta|d 0
+shg05_zsd01_shop|USAS-12 Forças Especiais|Arma especial de missão|d 0
+shg05_kra01_shop|USAS-12 Korea Anniversary|Escopeta|d 0
+medic_helmet_ww2_01|Ushanka|Capacete|d 0
+shg26_shop|UTAS UTS-15|Escopeta|e 7d
+shg04_shop|VEPR|Escopeta|d 0
+shg04_set01_shop|VEPR Básica|Escopeta|d 0
+shg04_zsd01_shop|VEPR Forças Especiais|Arma especial de missão|d 0
+sr01_shop|VSS Vintorez|Fuzil de precisão|e 90d
+sr01_set01_shop|VSS Vintorez de Aniversário|Fuzil de precisão|d 0
+sr01_zsd01_shop|VSS Vintorez Forças Especiais|Arma especial de missão|d 0
+pt12_shop|Walther P99|Pistola|d 0
+sr26_shop|Walther WA 2000|Fuzil de precisão|d 0
+shg31_shop|Win 1897 Trench Gun|Escopeta|d 0
+ar05_shop|XM8|Fuzil de assalto|e 7d
+smg08_shop|XM8 Compact|Submetralhadora|d 0
+smg08_bra02_shop|XM8 Compact de Aniversário|Submetralhadora|d 0
+mg05_shop|XM8 LMG|Metralhadora|d 0
+sr05_shop|XM8 Sharpshooter|Fuzil de precisão|d 0
+sr05_camo02_shop|XM8 Sharpshooter de Inverno|Fuzil de precisão|d 0
+ar41_ss_d|ZF4 Scope|Acessório de arma|u 0
+achievement_unlock_item_07||Conquista liberada por item|u 0
+achievement_unlock_item_08||Conquista liberada por item|u 0
+ar07_skin_test_shop||Fuzil de assalto|d 0
+ar10_skin_test_shop||Fuzil de assalto|d 0
+ar11_gc01_shop||Fuzil de assalto|d 0
+ar11_rua01_shop||Fuzil de assalto|d 0
+bundle_item_giveaway_01||Pacote|u 0
+bundle_item_giveaway_02||Pacote|u 0
+bundle_item_giveaway_03||Pacote|u 0
+bundle_item_giveaway_04||Pacote|u 0
+bundle_item_giveaway_05||Pacote|u 0
+bundle_item_giveaway_06||Pacote|u 0
+bundle_item_test_03||Pacote|u 0
+clan_creation_item_01||Criação de clã|q 1
+engineer_hands_02||Luvas|d 0
+kn02_skin_test||Corpo a corpo|d 0
+kn02_test||Corpo a corpo|d 0
+medic_hands_02||Luvas|d 0
+meta_game_item_test_01||Conquista liberada por item|u 0
+pt01_tutor||Pistola|d 0
+pt06_test_shop||Pistola|d 0
+pt08_test_shop||Pistola|d 0
+pt30_pink01_sc_d||Acessório de arma|u 0
+pt30_pink01_shop||Pistola|d 0
+pt30_pink01_sp_d||Acessório de arma|u 0
+rg01_rds||Acessório de arma|u 0
+sc07||Acessório de arma|u 0
+shared_hands_01_test||Luvas|d 0
+shg22_gc01_shop||Escopeta|d 0
+shg22_rua01_shop||Escopeta|d 0
+smg08_gc01_shop||Submetralhadora|d 0
+smg08_rua01_shop||Submetralhadora|d 0
+smg23_test_shop||Submetralhadora|d 0
+sniper_hands_02||Luvas|d 0
+soldier_hands_02||Luvas|d 0
+soldier_helmet_04_test||Capacete|d 0
+sr15_gc01_shop||Fuzil de precisão|d 0
+sr15_rua01_shop||Fuzil de precisão|d 0
+
+[caixas]
+random_box_12|Warbox AA-12|AA-12 definitivo: 1,98% por caixa (1 em 50). Cada caixa entrega 2 prêmios.
+random_box_08|Warbox ACR|ACR definitivo: 2,00% por caixa (1 em 50). Cada caixa entrega 3 prêmios.
+random_box_28|Warbox ACR CQB|ACR CQB definitivo: 2,00% por caixa (1 em 50). Cada caixa entrega 3 prêmios.
+random_box_10|Warbox AK-47|AK-47 definitivo: 1,98% por caixa (1 em 50). Cada caixa entrega 2 prêmios.
+random_box_14|Warbox AWM|AWM definitivo: 1,98% por caixa (1 em 50). Cada caixa entrega 2 prêmios.
+random_box_29|Warbox AX-308|Accuracy International AX308 definitivo: 1,00% por caixa (1 em 100). AX308 Gold: 0,060% (1 em 1.668), garantida na caixa 1000. Cada caixa entrega 3 prêmios.
+random_box_24|Warbox Crye Precision SIX12|Crye Precision SIX12 definitivo: 2,00% por caixa (1 em 50). Cada caixa entrega 3 prêmios.
+random_box_16|Warbox Daewoo K7|Daewoo K7 definitivo: 1,98% por caixa (1 em 50). Cada caixa entrega 2 prêmios.
+random_box_17|Warbox de Consumíveis|Sem arma definitiva: só prêmios por prazo e consumíveis. Cada caixa entrega 2 prêmios.
+random_box_05|Warbox Desert Eagle|Desert Eagle definitivo: 0,99% por caixa (1 em 101). Desert Eagle Gold: 0,12% (1 em 842), garantida na caixa 1000. Cada caixa entrega 2 prêmios.
+random_box_33|Warbox DSA sa58 spr|DSA sa58 spr definitivo: 2,00% por caixa (1 em 50). Cada caixa entrega 3 prêmios.
+random_box_34|Warbox Fabarm S.A.T. 8 Pro|Fabarm S.A.T. 8 Pro definitivo: 1,00% por caixa (1 em 100). Fabarm S.A.T. 8 Pro Gold: 0,12% (1 em 834), garantida na caixa 1000. Cada caixa entrega 3 prêmios.
+random_box_20|Warbox Glock 18C|Glock 18C definitivo: 2,00% por caixa (1 em 50). Cada caixa entrega 3 prêmios.
+random_box_09|Warbox H&K UMP|H&K UMP definitivo: 2,00% por caixa (1 em 50). Cada caixa entrega 3 prêmios.
+random_box_19|Warbox KA-BAR Kukri|KA-BAR Kukri Machete definitivo: 1,98% por caixa (1 em 50). Cada caixa entrega 2 prêmios.
+random_box_22|Warbox Katana|Katana definitivo: 2,00% por caixa (1 em 50). Cada caixa entrega 3 prêmios.
+random_box_30|Warbox M249 Para|M249 Para definitivo: 1,22% por caixa (1 em 82). M249 Para Gold: 0,073% (1 em 1.368), garantida na caixa 1000. Cada caixa entrega 3 prêmios.
+random_box_21|Warbox McMillan CS5|McMillan CS5 definitivo: 2,00% por caixa (1 em 50). Cada caixa entrega 3 prêmios.
+random_box_23|Warbox MG3|MG3 definitivo: 1,98% por caixa (1 em 50). Cada caixa entrega 2 prêmios.
+random_box_11|Warbox MK 14 EBR|MK 14 EBR definitivo: 2,00% por caixa (1 em 50). Cada caixa entrega 3 prêmios.
+random_box_18|Warbox Mossberg 500 C|Mossberg 500 C definitivo: 2,00% por caixa (1 em 50). Cada caixa entrega 3 prêmios.
+random_box_26|Warbox MP 443 "Grach"|MP-443 Grach definitivo: 1,98% por caixa (1 em 50). Cada caixa entrega 2 prêmios.
+random_box_27|Warbox Remington 870 RAS|Remington 870 R.A.S. definitivo: 1,98% por caixa (1 em 50). Cada caixa entrega 2 prêmios.
+random_box_35|Warbox SCAR-L PDW|SCAR-L PDW definitivo: 1,00% por caixa (1 em 100). SCAR-L PDW Gold: 0,12% (1 em 834), garantida na caixa 1000. Cada caixa entrega 3 prêmios.
+random_box_32|Warbox SIG Sauer P226 C|SIG Sauer P226 C definitivo: 2,00% por caixa (1 em 50). Cada caixa entrega 3 prêmios.
+random_box_31|Warbox Skorpion vz. 83|Skorpion vz. 83 definitivo: 1,98% por caixa (1 em 50). Cada caixa entrega 2 prêmios.
+random_box_13|Warbox Type 97|Type 97 definitivo: 2,00% por caixa (1 em 50). Cada caixa entrega 3 prêmios.
+
+[conquistas]
+51|Dano atômico
+52|Termonuclear
+53|Vinte megatons
+54|Grande apostador
+55|Subindo na Tabela
+56|Caçador silencioso
+57|Sussurro da morte
+58|Boa colocação
+59|Humilhador
+61|Porta-bandeira
+62|Perseguidor da ogiva
+63|Iwo Jima
+64|Bandeirada neles
+65|Bandeirada e chicotada
+66|Sabotador
+67|Destruição total
+68|Maratona da destruição
+69|Último de pé
+70|Criador da carnificina
+71|Supercélula
+72|Furacão
+73|Jogador de equipe
+74|Juntos venceremos
+75|Detonador
+76|Pai de todas as bombas
+77|Campeão dos campeões
+78|Mau e invisível
+79|Operador
+80|Só na cabeça
+81|Serpente na vegetação
+82|HaShayetet
+83|Força Python Elite
+84|Kommando
+85|Delta Force
+86|Domínio da Browning High Power
+87|Confiança Austríaca
+88|GSG 9
+89|Microfanático
+90|Seal Team Six
+91|Spetsnaz
+92|Primeiro a entrar, último a sair
+93|Acima da média
+94|Superior
+95|Rei da montanha
+100|Blackjack
+101|Javali
+102|Cano fumegante
+103|Passageiro de escopeta
+104|Encouraçado
+106|Ordem de Lenin
+107|Xterminador
+108|Maschinengewehrschutze
+109|Mira certa
+110|Mirando para matar
+111|Caçador de tesouros
+112|Glória coroada
+113|Acumulador
+114|Ganância é bom
+115|Sacos de dinheiro
+116|Socorrista
+117|Médico de combate
+118|Cirurgião de campo
+119|Ponto de precisão
+120|Ataque cirúrgico
+121|Doutor Morte
+122|Desfibrilador mortal
+123|Respingo das células cinzentas
+124|Espremedor de cabeças
+125|Compressor craniano
+129|Fogo no buraco
+130|Mestre da fragmentação
+131|Boom Boom Boom
+132|Experiência perto da morte
+133|Ferido, mas não morto
+134|Mais mortal quando ferido
+135|Olho de águia
+136|O nêmesis da Sniper
+137|Comprador feliz
+138|Viciado em compras
+139|Destrua e Enterre
+140|Desvantagem de fogo
+141|Destruidor da artilharia
+142|Multieliminação
+200|Amigo na necessidade
+201|Parceiros no crime
+202|Dois é bom
+203|Sociável
+204|Clandestino
+205|Assassino alpino
+206|Câmbio final
+207|Domínio de H&K SL8
+208|Fuzileiro de longo alcance
+209|Soldado do século 21
+210|Todo fuzileiro é naval
+211|Cobra
+212|Ferrão semiautomático
+213|De frente para o inimigo
+214|Emboscador engenhoso
+215|O destruidor
+216|Tiro deslizante
+217|Deslize proposital
+218|Deslizando e disparando
+219|Pontuador
+220|Multiplicador
+221|Demasiadamente bem-sucedido
+222|Franco-atirador
+223|Fura-nuvens
+224|Frenesi de Facas
+226|Nada detém você
+227|Falange abatida
+228|Esquivador de balas
+229|Alvo difícil
+230|Implacável
+232|Fácil é para covardes
+234|Coronel dos fuzileiros navais
+235|Exportação da Sibéria
+236|Qualidade alemã
+237|Forças da Coreia
+238|Forças de Operações Especiais
+239|Combate avançado
+240|Schutzenpanzer Puma
+241|Guarda costeira
+242|Ação rápida
+243|Clássico da Remington
+244|Domínio da Remington 870 CB
+245|Revólver
+246|Domínio da Hawk Pump
+247|Domínio da Kel-Tec Shotgun
+248|Domínio da H&K MP5
+249|Domínio da Calico M960A
+250|Perfurador de blindagem
+251|Domínio da Tavor CTAR-21
+252|Mini AUG
+253|Domínio da Daewoo K1
+254|Domínio da M4 CQB
+255|Domínio da SVD
+256|Sharpshooter
+257|Intervenção
+258|Azul Marinho
+259|Forças de segurança suíças
+260|Domínio da M16 SPR Custom
+261|Executor
+262|Domínio da Ultra Marine
+263|Domínio da Army Knife
+264|Coveiro
+265|Domínio da Claymore
+267|Domínio da Granada
+269|Kushnapup
+270|Oficial da lei
+271|AK
+272|Monte Tabor
+273|Fuzileiros reais tailandeses
+274|Saiga Bullpup Elite
+278|Desert Eagle Elite
+280|AS50 Elite
+281|M240B Elite
+283|Tavor CTAR-21 Elite
+284|FN SCAR-H Elite
+287|Forças Armadas Belgas
+289|Fusil d'Assaut
+290|Qing Buqiang Zu
+291|Condições áridas
+292|Kopaska
+294|Perfeição
+296|StreetSweeper
+297|Do zero
+298|Assalto automático
+299|SIG compacta
+300|Cerco de Masada
+301|Combate ártico
+303|Exército de Libertação Popular
+307|Morte Silenciosa
+308|Polícia Armada
+310|Schweizer Armee
+396|O pesadelo antes do Natal
+398|Boneco de Neve furioso
+400|Assassino da Cidade
+401|Assassino da Selva
+403|Zero Absoluto
+411|Derya Arms
+412|Assassino Compacto
+414|Silencioso mas mortal
+415|Tornado
+416|Comandante do regimento
+417|Nomade Assassino
+418|Alvo Comprometido
+419|Supersônico
+420|Hipersônico
+421|Ultrasônico
+422|Rastreador Amador
+423|Rastreador
+424|Rastreador Nato
+425|Explosão Nuclear
+426|Meatman
+427|Cortador
+428|Fatiador
+429|Surpresa
+430|Generosidade do inimigo
+431|Mestre da emboscada
+432|Copo de vidro
+433|Equilibrista
+434|Contorcionista
+435|Fique vivo
+436|Sobreviva a qualquer custo
+437|Invulnerável
+438|Agente Disfarçado
+439|Persuasor
+440|Rifle dos Sonhos
+441|Corte na Garganta
+442|Espadachim
+443|Armadura
+444|Mais forte que aço
+445|A prova de balas
+446|Morte de Kukri
+447|Perfeição
+448|Light fifty
+449|Cativante
+450|Aniquilação Total
+451|Explosivo perigoso
+452|Acampamento negado
+453|Contágio
+454|Caçando a Cruz Vermelha
+455|Curto circuito
+456|Progresso técnico
+457|Desarmamento
+458|Ameaça da infantaria
+459|Como um relógio
+462|Escopeta Tática Urbana
+463|Amo muito tudo isso
+464|Maestria com a PP-19 Bizon
+465|A chave do comando
+466|Militar Sci-Fi
+467|Apenas uma pistola
+468|Rotor Assassino
+469|Samurai
+470|Rajada de balas
+471|Macchine Termo-Balistiche
+472|Retorno ao Castelo Wolfenstein
+473|Força Interior
+474|Veneno do Escorpião
+475|Pagamento de Carga
+476|Um Punhado de Balas…
+477|Exército da América
+478|Guerreiro Porco
+479|Pássaro malígno
+480|Olho de Deus
+481|É perfeita, modular, mortal ...
+485|Fidedigno
+486|O Bom, o Mal e o Feio
+487|Véspera de Halloween
+488|Gostosuras ou Travessuras!
+489|Mais assutador que ex…
+490|Nevasca
+491|Toque Gélido
+492|Indicativo "57"
+493|Mestre de Type 97 Elite
+494|Mestre de Mossberg 500 custom Elite
+495|Mestre de H&K UMP Elite
+496|Mestre de MK14 EBR Elite
+497|Mestre de Glock 18c Elite
+498|Irmão mais novo da Katana
+500|Precisamos ir mais alto...
+501|Cirurgia sem anestesia
+502|Confie em mim, eu sou o Engenheiro!
+503|Consigo ver minha casa daqui!
+504|Rato de escritório
+505|Serious Sam
+506|Senhor da Escuridão
+507|Caçador de Cabeças
+508|Esmagador de Cérebros
+509|Espalhador de miolos
+510|Me dê um 5!
+511|Invulnerável
+512|Mais Alto
+513|Resident Evil
+514|Solucionador de Problemas
+515|Escravizador de escritório
+516|Arranhe o céu
+517|Uma dúzia
+518|Número da Sorte
+519|Rei do baile
+520|Hellraiser
+521|Festa de homens mortos
+522|Graduação
+523|A Colheita
+524|Sobrevivente
+525|Muito grande para o elevador
+526|Envie mais tropas!
+527|Ameaça à Oberon
+528|1º ano de Matança
+600|Mate... Cara... Grande...
+601|Vítima de Experimento
+602|Ciborguedom
+603|Eliminando problemas
+604|Obliterar!
+605|Aniquilação Total
+615|Quebra-cabeças Cerebral
+616|Cura para enxaqueca
+617|Decapitação
+618|Valentão
+619|Monstro
+620|Besta
+621|Duro de Matar
+622|Duro de Matar 2: A Vingança
+623|Yippie-Kai-Yay!
+624|Engenheiro aprimorado
+625|Fuzileiro aprimorado
+626|Médico aprimorado
+627|Mais rápido que a Luz
+628|Grande Chifre! Se é que você me entende
+629|Mestre da dor de cabeça
+630|Moedor
+631|Retalhador
+632|Moedor de carne ensanguentado
+633|Ascensão da precisão
+698|Sniper aprimorado
+700|Arruaceiro da Cidade
+701|Residente Local
+702|Rei da Floresta Urbana
+703|Trabalho Extra
+704|Indústria pesada
+705|Soberano da Indústria
+706|Vá para casa
+707|Apague as luzes!
+708|A Luz Guia
+709|O trem não irá esperar
+710|Terminal para o Paraíso
+711|O trem não perdoa
+712|Melhor lugar no Palácio
+713|Palácio dos meus sonhos
+714|Se eu fosse um sultão…
+715|Manter o dinheiro no banco é seguro?
+716|Arrombe o cofre
+717|Fazer um milhão
+750|Barão de Downtown
+751|Duque de Downtown
+752|Rei de Downtown
+753|Barão da Factory
+754|Duque da Factory
+755|Rei da Factory
+756|Barão de Lighthouse
+757|Duque de Lighthouse
+758|Rei de Lighthouse
+759|Barão do Shuttle
+760|Duque do Shuttle
+761|Rei do Shuttle
+762|Barão do Palácio
+763|Duque do Palácio
+764|Rei do Palácio
+765|Barão do Depósito
+766|Duque do Depósito
+767|Rei do Depósito
+800|Batalha Aprimorada
+801|Estratégia Vitoriosa
+802|Algoritmo Dominador
+803|O Segurança
+804|O Defensor
+805|Guardião do Núcleo
+806|Saqueador
+807|Grande Expropriador
+808|Dominador Soberano
+809|Um Ponto para todos governar
+810|Sacura Core Captor
+811|Campo Minado
+812|Quer mesmo viver para sempre?
+813|Submissão Inimiga
+850|Eliminações confirmadas
+851|Vou levar teu crânio de brinde
+852|O Colecionador de Ossos
+857|Esconda-se se for capaz...
+858|Medo-vivo
+859|Espólio Triplo
+901|Frosty o Homem-Arma
+902|Você quer montar um boneco de neve?
+903|Anjo de Neve
+904|Fogo e Gelo
+905|Rodas de Treinamento
+906|O show deve continuar!
+907|Sem recuar, sem se render!
+910|Matador do Gelo
+911|Gelo e Bala
+912|Urso Polar
+913|Fogo e Gelo
+914|Você quer montar um boneco de neve?
+915|Anjo da Neve
+916|Frosty o Homem-Arma
+917|Pingo Gelo
+918|Você quer montar um boneco de neve?
+919|Anjo da Neve
+920|Frosty o Homem-Arma
+921|Missão Zênite - Fuzileiro
+922|Missão Zênite - Médico
+923|Missão Zênite - Engenheiro
+924|Missão Zênite - Sniper
+1000|Ouro e Poder
+1008|Explosão divertida
+1009|Ha ha! Esta é a parte divertida!
+1010|Presentes para todos
+1012|Mestre da Precisão ...
+1013|Stormbringer
+1014|Quanto mais úmido melhor!
+1015|Você veio no bairro errado...
+1016|Sou melhor que Midas
+1017|OURO REFINADO 999.9
+1018|Desert Eagle Elite
+1019|Vantagem instintiva
+1020|Prêmio digno
+1021|Saiga Bullpup Elite
+1022|FN SCAR-H Elite
+1024|Kriss super V Elite
+1025|AS50 Elite
+1026|Combate Modular
+1027|Venzel Dourado
+1029|Cada tiro custa 999 dólares
+7502|Campeão Global 3
+7503|2º ano de Matança
+7504|Nóis na fita!
+7505|Tamo junto!
+7506|Soldado especial
+20000|Bandeira Norte-Americana
+20001|Bandeira Francesa
+20002|Bandeira Polonesa
+20003|Bandeira Britânica
+20004|Bandeira Alemã
+20005|Bandeira Turca
+20008|Bandeira Australiana
+20009|Bandeira Sueca
+20010|Bandeira Argentina
+20011|Bandeira Portuguesa
+20012|Bandeira Brasileira
+20013|Bandeira Espanhola
+20014|Bandeira Italiana

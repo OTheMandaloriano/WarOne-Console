@@ -1,0 +1,77 @@
+# Painel do Console WarOne
+#
+# Cada linha vira um controle na aba Painel. Depois de mudar este arquivo, aperte Recarregar na aba Painel.
+# As partes de uma linha são separadas por uma barra vertical. A última parte, quando sobra, é a dica.
+#
+#   [Título]                                        começa um grupo de controles
+#   botao | Rótulo | linha de comando | dica        executa a linha ao clicar
+#   entrega | Rótulo | lista                        entrega um item a um jogador (lista: armas, equipamentos, itens)
+#   caixa | Rótulo | variável | desligado | ligado  caixa de marcar; os dois valores são o que vai para a variável
+#   barra | Rótulo | variável | mínimo | máximo | passo
+#   lista | Rótulo | variável | Nome=valor | Nome=valor | ...
+#   texto | Rótulo | variável                       campo para digitar o valor
+#   nota  | Um texto qualquer
+#
+# Na linha de comando do botão, o que estiver entre chaves vira um campo para preencher antes de enviar:
+#   {apelido}                 campo de digitar; o nome entre as chaves é a dica que aparece nele
+#   {caixa:caixas}            lista de escolha com busca. Listas prontas: armas, equipamentos, itens, caixas,
+#                             conquistas e missoes (a de missões vem do servidor quando a lista é aberta)
+#   {modo:a=Fácil,b=Difícil}  lista de escolha com as opções escritas aqui mesmo (valor=nome que aparece)
+#
+# Linha que começa com /remote vai para o servidor, como no chat. As outras vão para o console do jogo.
+# Variável protegida (CHEAT) o jogo não deixa mudar; o painel mostra o controle apagado.
+
+[Partida]
+botao | Pausar inimigos | /remote pausar | Para os inimigos da partida da sua sala
+botao | Soltar inimigos | /remote soltar | Solta os inimigos que foram pausados
+botao | Trocar a missão da sala | /remote funmap {missão:missoes} | Escolha a missão pelo nome. Use antes de iniciar a partida
+botao | Virar dono da sala | /remote king
+botao | Jogadores conectados | /remote online
+
+[Itens]
+entrega | Entregar arma | armas
+entrega | Entregar equipamento | equipamentos
+entrega | Entregar qualquer item | itens
+botao | Dar experiência | /remote giveitem {apelido} exp_item_01 q {quantidade}
+botao | Dar GP | /remote giveitem {apelido} game_money_item_01 q {quantidade}
+botao | Dar Crown | /remote giveitem {apelido} crown_money_item_01 q {quantidade}
+
+[Warbox]
+botao | Ver os prêmios e as chances | /remote premios {caixa:caixas} | Lista os prêmios da caixa, do mais raro ao mais comum
+botao | Abrir uma caixa para o jogador | /remote giveitem {apelido} {caixa:caixas} u 0 | A caixa é aberta na hora e o jogador recebe os prêmios sorteados
+botao | Contagem da garantia do jogador | /remote caixas {apelido} | Só as caixas com arma Gold têm garantia
+
+[Conquistas]
+botao | Entregar conquista | /remote giveachievement {apelido} {conquista:conquistas}
+
+[Jogadores]
+botao | Desconectar jogador | /remote kick {apelido}
+botao | Jogador para observador | /remote observer {apelido} | Repetir o comando desfaz a troca
+botao | Bloquear conta | /remote ban {apelido} | Dura cerca de 10 anos e não tem comando para desfazer
+
+[Imagem]
+lista | Qualidade geral | sys_spec | Baixa=1 | Média=2 | Alta=3 | Muito alta=4
+caixa | Sincronia vertical | r_VSync | 0 | 1
+barra | Limite de quadros por segundo (0 = sem limite) | sys_MaxFPS | 0 | 240 | 5
+barra | Campo de visão | cl_fov | 50 | 100 | 1
+barra | Gama | r_Gamma | 0.5 | 2 | 0.05
+barra | Brilho | r_Brightness | 0 | 1 | 0.05
+barra | Contraste | r_Contrast | 0 | 1 | 0.05
+lista | Filtro anisotrópico | r_TexMaxAnisotropy | Desligado=1 | 2x=2 | 4x=4 | 8x=8 | 16x=16
+caixa | Sombras | e_Shadows | 0 | 1
+barra | Distância de visão | e_ViewDistRatio | 20 | 100 | 5
+
+[Som]
+barra | Volume geral | s_GameMasterVolume | 0 | 1 | 0.05
+barra | Volume da música | s_MusicVolume | 0 | 1 | 0.05
+barra | Volume dos efeitos | s_SFXVolume | 0 | 1 | 0.05
+barra | Volume das falas | s_DialogVolume | 0 | 1 | 0.05
+
+[Mouse e controles]
+barra | Sensibilidade do mouse | cl_sensitivity | 1 | 100 | 1
+caixa | Inverter o eixo vertical | cl_invertMouse | 0 | 1
+caixa | Agachar alternando | cl_crouchToggle | 0 | 1
+caixa | Mira alternando | cl_zoomToggle | 0 | 1
+
+[Capturas]
+botao | Capturar a tela | r_GetScreenShot 1 | Grava uma imagem na pasta de capturas do jogo
