@@ -1,0 +1,57 @@
+# Seguridad
+
+## Qué es este proyecto
+
+Console WarOne es una herramienta para el equipo de un servidor privado. Se ejecuta dentro del juego de
+cada miembro del equipo y envía comandos de administrador al servidor. Esta página dice qué protege al
+servidor, qué no lo protege y qué hacer si algo sale mal.
+
+## Quién puede usar qué
+
+| Capa | Qué comprueba | Dónde |
+|---|---|---|
+| **Servidor** | La cuenta que envió el comando. Solo pasan los logins de administrador; cualquier otro es desconectado | `modules/admin_cmd.js`, en el emulador |
+| **DLL** | La cuenta con la que se abrió el juego. Fuera de las cuentas del equipo queda apagada | `CONTAS_DA_EQUIPE`, en `dll/src/comum.h` |
+| **Distribución** | La DLL y la carpeta de la consola no entran en el manifiesto ni en el paquete de los jugadores | Bloques marcados en los guiones del kit |
+
+La protección de verdad es la primera. Las otras dos evitan ruido y errores, y no deben tratarse como una
+barrera: una DLL puede ser modificada por alguien con conocimientos técnicos.
+
+## Si `d3d9.dll` llega a un jugador
+
+Para el servidor no cambia nada.
+
+- Los comandos de administrador son rechazados, y la cuenta es desconectada, porque el servidor comprueba
+  la cuenta que ha iniciado sesión.
+- Las variables protegidas del juego siguen protegidas: la consola usa la función normal del juego para
+  cambiar una variable, y esa función rechaza las protegidas.
+- Las variables que la consola puede cambiar son las que el juego ya deja cambiar a cualquier jugador.
+
+Aun así, quita el archivo de donde se filtró y revisa los guiones del kit: `d3d9.dll` y la carpeta
+`ConsoleWarOne` tienen que estar en el bloque de lo que nunca va a los jugadores.
+
+## Lo que nunca hay que hacer
+
+> [!WARNING]
+> - No expongas a internet el puerto de la API del juego. No tiene autenticación.
+> - No pongas contraseñas, tokens ni direcciones de servidor en este repositorio. La consola y los
+>   instaladores no necesitan ninguno.
+> - No distribuyas `d3d9.dll` junto con el cliente de los jugadores.
+
+## Qué escribe la consola en el equipo
+
+Solo dentro de la carpeta `ConsoleWarOne`, junto al ejecutable del juego: la configuración, el panel, los
+datos de las listas, la ficha de la instalación y el `registro.log`. El registro trae lo que la consola
+reconoció en el juego y no trae línea de comandos, cuenta ni contraseña. Lo que se escribió solo aparece en
+él si el juego da un error al ejecutar la línea.
+
+La consola no abre ninguna conexión. Los comandos de administrador salen por el camino que el propio juego
+ya usa para el chat.
+
+## Informar de un problema
+
+Este repositorio es privado. Si encontraste un fallo, habla directamente con quien mantiene el proyecto,
+por el canal del equipo, y no abras una issue con los detalles.
+
+Di qué pasa, cómo reproducirlo y la versión de la consola (aparece en la parte superior de la pestaña
+Console y en las propiedades de `d3d9.dll`). Si corresponde, envía el `registro.log`.

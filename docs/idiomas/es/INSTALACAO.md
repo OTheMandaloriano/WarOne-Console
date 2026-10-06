@@ -1,0 +1,165 @@
+# Instalación
+
+El proyecto tiene dos partes, que se instalan en lugares distintos:
+
+| Parte | Quién la instala | Dónde |
+|---|---|---|
+| La consola (`d3d9.dll`) | Cada miembro del equipo | En la carpeta de su juego |
+| Los comandos de administrador | Quien administra el servidor, una sola vez | En el kit del servidor |
+
+La consola funciona sin los comandos nuevos, pero entonces solo valen los comandos que el emulador ya
+tenía, con las respuestas en ruso.
+
+## La consola
+
+### Con el instalador
+
+1. Descarga el paquete de la versión y extrae la carpeta entera. Ejecutar `INSTALAR.bat` desde dentro del
+   archivo comprimido no funciona: necesita los archivos que tiene al lado.
+2. Cierra el juego.
+3. Doble clic en `INSTALAR.bat`.
+
+El instalador busca la carpeta del juego en este orden: las carpetas que están por encima de donde se
+extrajo el paquete (si lo extrajiste dentro de la carpeta del juego, la encuentra), después
+`Level Up Local 3`, `WarOne`, `Jogos\WarOne` y `Games\WarOne` en cada disco. Si encuentra más de una,
+pregunta cuál. Si no encuentra ninguna, abre una ventana para que elijas la carpeta que tiene
+`Bin32Release` dentro.
+
+Antes de escribir nada muestra lo que va a hacer y pide confirmación. El instalador habla portugués; esto
+es lo que imprime, y se responde con `S` (sim, sí) o `Y`:
+
+```
+Console WarOne
+Pasta do jogo: D:\Jogo\Bin32Release
+
+A instalação da versão 1.1.0 vai:
+  copiar d3d9.dll (arquivo novo)
+  copiar ConsoleWarOne\dados.txt (itens, caixas e conquistas das listas de escolha)
+  copiar ConsoleWarOne\painel.txt (o painel padrão)
+  copiar ConsoleWarOne\config.txt (a configuração padrão)
+
+Instalar o console nesta pasta? Digite S e Enter para continuar, ou só Enter para desistir
+```
+
+| Opción | Qué hace |
+|---|---|
+| `INSTALAR.bat -Simular` | Simula: muestra lo que se haría y no escribe nada |
+| `INSTALAR.bat -Jogo "D:\Carpeta"` | Instala en la carpeta indicada, sin buscar |
+| `REMOVER.bat` | Quita la consola y deja la carpeta del juego como estaba |
+| `REMOVER.bat -Simular` | Muestra lo que se borraría y no borra nada |
+| `REMOVER.bat -GuardarPainel` | Antes de borrar, guarda tu `painel.txt` junto a `REMOVER.bat` |
+
+### Qué comprueba el instalador
+
+| Situación | Qué hace |
+|---|---|
+| El juego está abierto | Se detiene y pide cerrarlo. Con el juego abierto, Windows no deja cambiar la DLL |
+| `Game.exe` no es de 32 bits | Se detiene. Una DLL de 32 bits en una carpeta de juego de 64 bits impediría que el juego abriera |
+| `Game.exe` no es el de la versión verificada | Avisa e instala. La consola se abrirá y dirá que no reconoció el juego |
+| Ya existe un `d3d9.dll` de otro programa | Lo guarda en `ConsoleWarOne\original` y lo devuelve al quitar la consola |
+| Ya está la consola, en otra versión | Cambia la DLL y los datos |
+| Editaste `painel.txt` o `config.txt` | Conserva el tuyo y deja el nuevo por defecto al lado, como `painel.padrao.txt` o `config.padrao.txt`, para comparar |
+| El panel o la configuración son los que traía la versión anterior, sin editar | Los cambia por los de la versión nueva |
+| No hay permiso para escribir | Se detiene y dice que lo ejecutes como administrador |
+
+### A mano
+
+Instalar es solo copiar. Del paquete, copia a la carpeta del ejecutable del juego (`Bin32Release`):
+
+```
+arquivos\d3d9.dll            ->  Bin32Release\d3d9.dll
+arquivos\ConsoleWarOne\      ->  Bin32Release\ConsoleWarOne\
+```
+
+Para quitarla, borra `d3d9.dll` y la carpeta `ConsoleWarOne`. La consola no escribe nada fuera de ella.
+
+### En el kit del servidor
+
+Cuando la carpeta del juego forma parte del kit del servidor (la carpeta dos niveles más arriba tiene
+`_scripts\GERAR-MANIFESTO.ps1` y `_scripts\EMPACOTAR.ps1`), el instalador añade a cada uno de esos dos
+guiones un bloque marcado:
+
+```powershell
+# >>> Console WarOne: ferramenta da equipe, nunca vai para os jogadores
+$forasDeSerie += 'd3d9.dll'
+$pastasDeFora += 'ConsoleWarOne'
+# <<< Console WarOne
+```
+
+Con eso, la DLL y la carpeta de la consola nunca entran en el manifiesto que comprueba el launcher ni en
+el paquete del cliente. Al quitar la consola, el bloque sale y se comprueba por SHA-256 que el guion volvió
+a ser el de antes.
+
+> [!WARNING]
+> Si armas el paquete de los jugadores de otra manera, deja fuera a mano `d3d9.dll` y la carpeta
+> `ConsoleWarOne`. La consola es una herramienta del equipo.
+
+## Los comandos de administrador
+
+Requiere Python 3.8 o más reciente en la máquina del servidor. En la carpeta `servidor`:
+
+```
+python instalar_ponte.py                      simula la instalación (no escribe nada)
+python instalar_ponte.py --aplicar            instala, con copia de seguridad en <kit>\_backups
+python instalar_ponte.py --remover            simula la desinstalación
+python instalar_ponte.py --remover --aplicar  deshace la instalación
+python instalar_ponte.py --kit "D:\Otra carpeta" ...
+```
+
+Sin `--kit`, el kit es `D:\Level Up Local 3`. Para cambiar una versión instalada por otra:
+`--remover --aplicar` y después `--aplicar`.
+
+### Qué hace la instalación, todo dentro del kit
+
+| Paso | Archivos |
+|---|---|
+| Copia 5 archivos nuevos | `admin_ponte.lua` en `Warface\Game\Scripts`; `admin_ponte.js`, `admin_ajuda.js`, `admin_nomes.js` y `admin_nomes.json` en `IgEmulator\Masterserver\scripts` |
+| Crea la carpeta de las peticiones | `Warface\Game\Scripts\admin_ponte` |
+| Conecta el script con el juego | Una línea más en `main.lua` |
+| Traduce y amplía los comandos | `modules\admin_cmd.js`: respuestas en portugués, 6 comandos nuevos, protección contra errores |
+| Traduce el ruso que quedaba | 9 archivos del emulador, casi todo comentarios o código desactivado. No cambia ninguna regla |
+| Deja la carpeta de las peticiones fuera del paquete de los jugadores | Un bloque marcado en `_scripts\GERAR-MANIFESTO.ps1` y `_scripts\EMPACOTAR.ps1`, cuando el kit los tiene |
+
+La desinstalación devuelve cada archivo a como estaba. Si alguien editó uno de ellos después de la
+instalación, deshace solo sus propias partes y conserva la edición; en `main.lua` y `admin_cmd.js`, que
+recibieron partes nuevas, se detiene y avisa.
+
+### Después de instalar o desinstalar
+
+Hay que reiniciar los Masterservers y, a continuación, los servidores dedicados (un servidor dedicado
+puede no volver a registrarse solo):
+
+```
+powershell -File ferramentas\reiniciar_masterservers.ps1 -Aplicar
+powershell -File ferramentas\reiniciar_servidores_de_partida.ps1 -Aplicar
+```
+
+Los dos reinician cada proceso con los mismos argumentos de antes y se niegan a ejecutarse si hay un juego
+abierto.
+
+## Configuración de la consola
+
+El archivo `ConsoleWarOne\config.txt` vale la próxima vez que se abra el juego.
+
+| Clave | Por defecto | Qué es |
+|---|---|---|
+| `tecla_abrir` | `aspas` | La tecla que abre y cierra. Nombres: `aspas` (la tecla debajo de Esc), `F1` a `F12`, `insert`, `home`, `end`, `pause`, `delete`, `nenhuma` (ninguna), o el número de la tecla |
+| `tecla_abrir_2` | `F1` | Una segunda tecla |
+| `aviso_segundos` | `5` | Durante cuántos segundos aparece el aviso de las teclas en la parte superior de la pantalla al abrir el juego. Con `0` no aparece |
+| `escala` | `auto` | Tamaño de las letras: `auto` (según la altura de la pantalla) o un número de 0.8 a 2.0 |
+| `opacidade` | `0.94` | Opacidad de la ventana, de 0.3 a 1 |
+| `seta_do_mouse` | `auto` | `auto` usa el puntero de Windows cuando el juego lo deja visible y dibuja el de la consola cuando el juego lo oculta. `console` lo dibuja siempre. `sistema` usa siempre el de Windows |
+
+## Si algo no funciona
+
+| Qué pasa | Qué mirar |
+|---|---|
+| El aviso de las teclas no aparece al abrir el juego | ¿Se abrió el juego con una cuenta del equipo? En otra cuenta la DLL queda apagada a propósito. Después, mira si existe `ConsoleWarOne\registro.log`: si no existe, la DLL no se cargó |
+| La consola se abre y dice que no reconoció el juego | `Game.exe` no es el de la versión `1.11700.452.21500` |
+| Un comando de administrador se queda sin respuesta | ¿Estás en el lobby, con la cuenta de administrador? ¿Se instalaron los comandos nuevos en el servidor y se reiniciaron los servidores? |
+| `pausar` responde que el servidor dedicado no confirmó | El servidor dedicado no se reinició después de instalar los comandos |
+| El puntero del ratón desaparece con la consola abierta | Escribe `seta_do_mouse = console` en `config.txt` y cuenta el caso, con el `registro.log` |
+| El juego se cierra solo con un error de memoria | Mira la memoria del equipo. El cliente es de 32 bits y se cierra cuando Windows se queda sin memoria que entregar |
+
+El `registro.log` se reescribe cada vez que se abre el juego y dice qué reconoció la consola, qué teclas
+valen y quién está dibujando el puntero del ratón.

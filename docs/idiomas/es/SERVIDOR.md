@@ -1,0 +1,55 @@
+# servidor
+
+Los comandos de administrador: lo que se instala en el emulador y en el servidor dedicado.
+
+| Carpeta o archivo | Qué es |
+|---|---|
+| `instalar_ponte.py` | Instala y quita en el kit. Sin argumentos, solo simula |
+| `emulador/scripts/` | Archivos nuevos del emulador: la ayuda (`admin_ajuda.js`), los nombres en portugués (`admin_nomes.js` y `admin_nomes.json`) y el lado del emulador del puente (`admin_ponte.js`) |
+| `jogo/Scripts/admin_ponte.lua` | El script que se ejecuta dentro del servidor dedicado y realiza `pausar` y `soltar` |
+| `dados/` | Objetos, logros y ofertas de la tienda tal como los conoce el emulador, exportados del kit |
+| `ferramentas/` | Generan las listas y las guías, reinician los servidores |
+| `testes/` | Pruebas en seco, sin juego y sin servidor |
+
+## Uso
+
+```
+python instalar_ponte.py                      simula la instalación (no escribe nada)
+python instalar_ponte.py --aplicar            instala, con copia de seguridad en <kit>\_backups
+python instalar_ponte.py --remover --aplicar  deshace la instalación
+```
+
+Después de instalar o desinstalar, reinicia los Masterservers y los servidores dedicados:
+
+```
+powershell -File ferramentas\reiniciar_masterservers.ps1 -Aplicar
+powershell -File ferramentas\reiniciar_servidores_de_partida.ps1 -Aplicar
+```
+
+El paso a paso está en [INSTALACAO.md](INSTALACAO.md), los comandos en [COMANDOS.md](COMANDOS.md) y el
+funcionamiento del puente en [ARQUITETURA.md](ARQUITETURA.md).
+
+## Generar las listas de nuevo
+
+Después de cambiar objetos o la tienda en el kit:
+
+```
+"D:\Level Up Local 3\IgEmulator\NodeJs\node.exe" ferramentas\exportar_dados_do_kit.js
+python ferramentas\gerar_lista_de_itens.py
+```
+
+El primer paso solo lee el kit y escribe en `dados`. El segundo arma `admin_nomes.json`, el `dados.txt` de
+la DLL y las guías `ITENS.md`, `itens.csv` y `WARBOX.md` de `docs/`. Los textos del juego vienen de la
+carpeta indicada en `--textos`.
+
+## Añadir un comando de partida
+
+1. `emulador/scripts/admin_ponte.js`, tabla `COMANDOS`: el nombre del comando y las líneas de consola.
+2. `jogo/Scripts/admin_ponte.lua`, tabla `PERMITIDAS`: la variable tiene que estar ahí; si no, la línea se
+   rechaza.
+3. `emulador/scripts/admin_ajuda.js`: la descripción y los ejemplos en portugués.
+4. `instalar_ponte.py`, en `CMD_CASE_NOVO`: el `case` del comando nuevo.
+5. `dll/src/motor.cpp`, en `COMANDOS_DE_ADMINISTRADOR`: para que la consola acepte el nombre sin `/remote`.
+
+El chat del juego no descodifica el apóstrofo ni las comillas: ningún texto que va al chat puede tener
+esos signos, y ninguna línea pasa de 110 letras. Las pruebas lo comprueban.
