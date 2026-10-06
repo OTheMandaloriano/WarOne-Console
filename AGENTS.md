@@ -66,6 +66,19 @@ Todos terminam com `RESULTADO: tudo certo` ou dizem o que falhou. Rode os que a 
   `CHANGELOG.md`.
 - Números medidos no lugar de adjetivos.
 
+## O README em cinco idiomas
+
+O `README.md` da raiz é em português do Brasil. As traduções ficam em `docs/idiomas/`: `README.en.md`
+(inglês), `README.es.md` (espanhol), `README.ru.md` (russo) e `README.zh.md` (chinês simplificado).
+
+- **Mudou um, mude os cinco, no mesmo commit.** Tradução desatualizada é pior que tradução nenhuma: cada
+  leitor confia na que lê.
+- A fileira de bandeiras do alto é a mesma nos cinco, com o nome de cada idioma escrito no próprio idioma.
+- Os cinco têm as mesmas seções, na mesma ordem. Nos traduzidos, os caminhos sobem dois níveis (`../../`).
+- Escreva como um nativo escreveria, não palavra por palavra. A regra do travessão vale nos cinco.
+- Nomes de comando, de arquivo e de pasta não se traduzem. Explique o que significam.
+- Os guias de `docs/` existem só em português: nos README traduzidos, diga isso ao lado do link.
+
 ## Armadilhas já pisadas
 
 | Armadilha | O que fazer |

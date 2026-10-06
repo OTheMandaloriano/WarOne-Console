@@ -1,5 +1,15 @@
 <div align="center">
 
+<a href="README.md"><img src="https://api.iconify.design/flag/br-4x3.svg?width=26" alt="Português" title="Português" /></a>
+&nbsp;
+<a href="docs/idiomas/README.en.md"><img src="https://api.iconify.design/flag/us-4x3.svg?width=26" alt="English" title="English" /></a>
+&nbsp;
+<a href="docs/idiomas/README.es.md"><img src="https://api.iconify.design/flag/es-4x3.svg?width=26" alt="Español" title="Español" /></a>
+&nbsp;
+<a href="docs/idiomas/README.ru.md"><img src="https://api.iconify.design/flag/ru-4x3.svg?width=26" alt="Русский" title="Русский" /></a>
+&nbsp;
+<a href="docs/idiomas/README.zh.md"><img src="https://api.iconify.design/flag/cn-4x3.svg?width=26" alt="中文" title="中文" /></a>
+
 # Console WarOne
 
 **Console e painel na tela do jogo para a equipe de um servidor privado de Warface**
@@ -11,11 +21,12 @@
 [![Python](https://img.shields.io/badge/Python-ferramentas-3776AB?style=for-the-badge&logo=python&logoColor=white)](servidor/ferramentas/)
 [![PowerShell](https://img.shields.io/badge/PowerShell-instalador-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](instalador/)
 
-[![Versão](https://img.shields.io/badge/versão-1.1.0-00D96A?style=flat-square)](CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/vers%C3%A3o-1.1.0-00D96A?style=flat-square)](CHANGELOG.md)
 [![Jogo](https://img.shields.io/badge/jogo-1.11700.452.21500_(32_bits)-F97316?style=flat-square)](#a-qual-jogo-serve)
 [![Plataforma](https://img.shields.io/badge/plataforma-Windows_10_%7C_11-0078D6?style=flat-square)](docs/INSTALACAO.md)
 [![Testes](https://img.shields.io/badge/testes-DLL_%7C_instalador_%7C_servidor-22C55E?style=flat-square)](docs/TESTES.md)
-[![Licença](https://img.shields.io/badge/licença-MIT-EAB308?style=flat-square)](LICENSE)
+[![Idiomas](https://img.shields.io/badge/idiomas-PT_%7C_EN_%7C_ES_%7C_RU_%7C_ZH-8B5CF6?style=flat-square)](docs/idiomas/)
+[![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-EAB308?style=flat-square)](LICENSE)
 
 <br>
 
@@ -37,7 +48,7 @@ Ele tem duas partes, que funcionam juntas:
 | **O console** ([dll/](dll/)) | No jogo de quem é da equipe | Um `d3d9.dll` que desenha o console e o painel na tela |
 | **Os comandos** ([servidor/](servidor/)) | No emulador e no servidor de partida | 16 comandos de administrador em português, com ajuda e exemplos |
 
-**[Imagens](#imagens) · [O que faz](#o-que-faz) · [A qual jogo serve](#a-qual-jogo-serve) · [Instalar e remover](#instalar-e-remover) · [Como usar](#como-usar) · [Quem tem acesso](#quem-tem-acesso) · [Limitações](#limitacoes) · [Organização](#organizacao) · [Para quem desenvolve](#para-quem-desenvolve)**
+**[Imagens](#imagens) · [O que faz](#o-que-faz) · [A qual jogo serve](#a-qual-jogo-serve) · [Instalar e remover](#instalar-e-remover) · [Como usar](#como-usar) · [Quem tem acesso](#quem-tem-acesso) · [Limitações](#limitacoes) · [Organização](#organizacao) · [Para quem desenvolve](#para-quem-desenvolve) · [Próximos passos](#proximos-passos)**
 
 ---
 
@@ -152,7 +163,8 @@ O aviso das teclas aparece no alto da tela quando o jogo abre e some sozinho em 
 
 ### O console, no jogo de quem é da equipe
 
-1. Baixe o pacote da versão em [Releases](../../releases) e extraia para uma pasta qualquer.
+1. Baixe o pacote da versão em [Releases](https://github.com/OTheMandaloriano/WarOne-Console/releases)
+   e extraia para uma pasta qualquer.
 2. Feche o jogo.
 3. Dois cliques em **`INSTALAR.bat`**. Ele procura a pasta do jogo (se não achar, abre uma janela para
    você escolher), mostra o que vai fazer e pede confirmação.
@@ -255,6 +267,7 @@ Os detalhes e o que fazer se o arquivo vazar estão em [SECURITY.md](.github/SEC
 | 231 das 1.749 variáveis não mudam | São as protegidas do jogo: ele só deixa mudar em modo de desenvolvimento. O console avisa e o valor fica como estava |
 | `pausar` e `soltar` precisam do emulador e do servidor de partida na mesma máquina | A conversa entre os dois é por arquivo |
 | A seta do mouse dentro da partida não foi conferida numa partida de verdade | No saguão a seta é a do Windows, conferida no jogo. Quando o jogo esconde a seta, o console desenha a dele: isso foi conferido dentro do jogo com a seta escondida por simulação, não numa partida |
+| A interface do console e as respostas dos comandos estão só em português | A troca de idioma pelo painel está nos [próximos passos](#proximos-passos) |
 | `screen` só faz o pedido | O emulador não recebe nem guarda a imagem |
 | O `d3d9.dll` não é assinado | Um antivírus pode desconfiar de uma DLL com esse nome. Ela se identifica nas propriedades do arquivo como Console WarOne |
 | Não convive com outro `d3d9.dll` na pasta | Só cabe um. O instalador guarda o que existia e devolve na remoção |
@@ -283,6 +296,7 @@ servidor/                   os comandos de administrador
 instalador/                 o roteiro que o INSTALAR.bat e o REMOVER.bat chamam, e o teste dele
 ferramentas/                conferência de higiene do repositório e montagem do pacote de versão
 docs/                       guias de uso, arquitetura, testes e as imagens
+  idiomas/                  este README em inglês, espanhol, russo e chinês
 ```
 
 ---
@@ -309,6 +323,17 @@ powershell -File ferramentas\empacotar.ps1               monta o pacote de vers�
 | [AGENTS.md](AGENTS.md) | Regras do repositório para agentes de IA e para quem chega agora |
 | [CONTRIBUTING.md](.github/CONTRIBUTING.md) | Como propor uma mudança e como escrever o commit |
 | [CHANGELOG.md](CHANGELOG.md) | O que mudou em cada versão |
+
+---
+
+<a name="proximos-passos"></a>
+
+<h2><img src="https://api.iconify.design/solar/map-arrow-right-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;Próximos passos</h2>
+
+| O que | Situação |
+|---|---|
+| Console em cinco idiomas (português, inglês, espanhol, russo e chinês), com a troca pelo próprio painel | Planejado para a próxima versão |
+| Conferir a seta do mouse dentro de uma partida de verdade | Pendente |
 
 ---
 

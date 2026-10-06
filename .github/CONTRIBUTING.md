@@ -27,6 +27,9 @@ de IA. As três que mais importam:
 Se a mudança altera o que o usuário vê, tire as fotos de novo pelo roteiro de teste, dentro do jogo
 ([docs/TESTES.md](../docs/TESTES.md)), e troque as de `docs/imagens`.
 
+O README existe em cinco idiomas (`README.md` e os quatro de `docs/idiomas/`). Uma mudança no README entra
+nos cinco, no mesmo commit.
+
 ## Escrita
 
 - Português do Brasil, com acentos, no código (comentários, nomes, mensagens) e na documentação.

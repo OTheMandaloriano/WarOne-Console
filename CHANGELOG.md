@@ -36,6 +36,7 @@ servidor, que antes eram dois projetos separados.
 - O instalador guarda um `d3d9.dll` de outro programa e devolve na remoção, não troca painel nem
   configuração editados, e recusa jogo aberto e jogo de 64 bits.
 - Testes do instalador (37 verificações) e conferência de higiene do repositório.
+- README em cinco idiomas: português, inglês, espanhol, russo e chinês.
 - Roteiro de teste dentro do jogo, com o jogo travado para teclado e mouse enquanto roda.
 
 ### Mudado

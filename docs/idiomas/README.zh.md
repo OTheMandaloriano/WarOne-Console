@@ -1,0 +1,355 @@
+<div align="center">
+
+<a href="../../README.md"><img src="https://api.iconify.design/flag/br-4x3.svg?width=26" alt="Português" title="Português" /></a>
+&nbsp;
+<a href="README.en.md"><img src="https://api.iconify.design/flag/us-4x3.svg?width=26" alt="English" title="English" /></a>
+&nbsp;
+<a href="README.es.md"><img src="https://api.iconify.design/flag/es-4x3.svg?width=26" alt="Español" title="Español" /></a>
+&nbsp;
+<a href="README.ru.md"><img src="https://api.iconify.design/flag/ru-4x3.svg?width=26" alt="Русский" title="Русский" /></a>
+&nbsp;
+<a href="README.zh.md"><img src="https://api.iconify.design/flag/cn-4x3.svg?width=26" alt="中文" title="中文" /></a>
+
+# Console WarOne
+
+**为 Warface 私人服务器管理团队打造的游戏内控制台与操作面板**
+
+[![C++](https://img.shields.io/badge/C%2B%2B-MSVC_x86-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](../../dll/)
+[![Dear ImGui](https://img.shields.io/badge/Dear_ImGui-1.89.9-1F6FEB?style=for-the-badge)](../../NOTICE.md)
+[![Direct3D 9](https://img.shields.io/badge/Direct3D-9-0078D6?style=for-the-badge&logo=windows11&logoColor=white)](../ARQUITETURA.md)
+[![Node.js](https://img.shields.io/badge/Node.js-%E6%A8%A1%E6%8B%9F%E5%99%A8-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](../../servidor/)
+[![Python](https://img.shields.io/badge/Python-%E5%B7%A5%E5%85%B7-3776AB?style=for-the-badge&logo=python&logoColor=white)](../../servidor/ferramentas/)
+[![PowerShell](https://img.shields.io/badge/PowerShell-%E5%AE%89%E8%A3%85%E7%A8%8B%E5%BA%8F-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](../../instalador/)
+
+[![版本](https://img.shields.io/badge/%E7%89%88%E6%9C%AC-1.1.0-00D96A?style=flat-square)](../../CHANGELOG.md)
+[![游戏](https://img.shields.io/badge/%E6%B8%B8%E6%88%8F-1.11700.452.21500_(32_%E4%BD%8D)-F97316?style=flat-square)](#game-version)
+[![平台](https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows_10_%7C_11-0078D6?style=flat-square)](../INSTALACAO.md)
+[![测试](https://img.shields.io/badge/%E6%B5%8B%E8%AF%95-DLL_%7C_%E5%AE%89%E8%A3%85%E7%A8%8B%E5%BA%8F_%7C_%E6%9C%8D%E5%8A%A1%E5%99%A8-22C55E?style=flat-square)](../TESTES.md)
+[![语言](https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-PT_%7C_EN_%7C_ES_%7C_RU_%7C_ZH-8B5CF6?style=flat-square)](./)
+[![许可证](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-EAB308?style=flat-square)](../../LICENSE)
+
+<br>
+
+<img src="../imagens/painel.png" alt="Console WarOne 的 Painel（面板）标签页，显示在游戏大厅之上" width="900" />
+
+</div>
+
+---
+
+Console WarOne 通过 Esc 下方的按键或 F1 在游戏画面上方打开，为服务器管理团队提供 2015 年版 Warface
+客户端所没有的两样东西：一个**控制台**，用来查看和修改游戏变量并发送管理员命令；以及一个由按钮、列表和
+滑块组成的**面板**，不用打字也能完成同样的操作。
+
+它由两个协同工作的部分组成：
+
+| 部分 | 运行位置 | 说明 |
+|---|---|---|
+| **控制台**（[dll/](../../dll/)） | 每位团队成员的游戏中 | 一个 `d3d9.dll`，负责在屏幕上绘制控制台和面板 |
+| **命令**（[servidor/](../../servidor/)） | 模拟器和专用服务器中 | 16 条管理员命令，自带帮助和示例 |
+
+> [!NOTE]
+> 控制台界面、命令的回复以及 `docs/` 中的指南目前都是巴西葡萄牙语。在面板中切换控制台语言的功能计划在
+> 下一个版本加入。命令名称保持不变：`ajuda` 意为“帮助”，`pausar` 意为“暂停”，`soltar` 意为“放开”，
+> `premios` 意为“奖品”。
+
+**[截图](#screenshots) · [功能](#features) · [适用的游戏版本](#game-version) · [安装与卸载](#install) · [使用方法](#usage) · [谁可以使用](#access) · [已知限制](#limitations) · [目录结构](#layout) · [开发](#development) · [后续计划](#roadmap)**
+
+---
+
+<a name="screenshots"></a>
+
+<h2><img src="https://api.iconify.design/solar/gallery-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;截图</h2>
+
+这些截图是由控制台自带的测试脚本在游戏内的大厅中拍摄的。
+
+| 控制台 | 带搜索的选择列表 |
+|---|---|
+| <img src="../imagens/console.png" alt="Console 标签页，显示管理员命令列表" /> | <img src="../imagens/painel-lista-de-itens.png" alt="打开的装备列表，按 colete（防弹衣）一词筛选" /> |
+| 游戏变量和管理员命令，以及服务器的回复。 | 武器、装备、箱子和成就都按名称选择。 |
+
+| 来自服务器的任务列表 | 滑块、复选框和列表 |
+|---|---|
+| <img src="../imagens/painel-missoes.png" alt="面板中打开的任务列表" /> | <img src="../imagens/painel-ajustes.png" alt="面板中的画面、声音和鼠标设置部分" /> |
+| 列表就是服务器当前拥有的任务，并标明每个任务的难度。 | 每个控件都显示游戏中的当前值和变量名称。 |
+
+<details>
+<summary><b>更多截图：变量、帮助和启动提示</b></summary>
+
+<br>
+
+| 变量 | 帮助 |
+|---|---|
+| <img src="../imagens/variaveis.png" alt="Variáveis 标签页，列出游戏变量" /> | <img src="../imagens/ajuda.png" alt="Ajuda 标签页" /> |
+
+游戏启动时，按键提示会出现在屏幕顶部，5 秒后自动消失：
+
+<img src="../imagens/aviso-de-abertura.png" alt="屏幕顶部的按键提示" width="600" />
+
+</details>
+
+---
+
+<a name="features"></a>
+
+<h2><img src="https://api.iconify.design/solar/widget-5-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;功能</h2>
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**控制台**
+
+- 查看和修改游戏控制台的 **1749 个变量**：`cl_fov` 显示当前值，`cl_fov 80` 修改它
+- Tab 键补全名称，上方向键重复已经输入过的内容
+- 向服务器发送管理员命令：`pausar` 与在聊天中输入 `/remote pausar` 效果相同
+- 直接在控制台中显示服务器的回复
+
+</td>
+<td width="50%" valign="top">
+
+**面板**
+
+- 按钮、复选框、滑块和列表都定义在一个由团队编辑的文本文件中
+- **无需记忆内部名称**：350 件武器、171 件装备、27 种箱子和 432 个成就都可以在带搜索的列表中选择；
+  任务列表来自服务器
+- 只需要输入玩家昵称和数值（数量、期限）
+- 发放物品时，把鼠标移到按钮上就能看到将要发送的完整命令
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**管理员命令**
+
+- 16 条命令，每条都有说明和示例：`/remote ajuda`
+- `pausar` 和 `soltar` 可以让对局中的敌人停下和恢复行动
+- `item` 按名称查找物品；`giveitem` 发放物品
+- `premios` 显示任意箱子的奖品以及每件奖品的概率
+
+</td>
+<td width="50%" valign="top">
+
+**低调且易于移除**
+
+- 按键提示会自动消失；控制台关闭时不绘制任何内容
+- 只在团队账号上启用；在其他任何账号上都保持关闭
+- 双击即可安装或卸载，卸载后游戏文件夹与安装前逐字节完全相同
+- 不修改任何游戏文件
+
+</td>
+</tr>
+</table>
+
+---
+
+<a name="game-version"></a>
+
+<h2><img src="https://api.iconify.design/solar/target-bold.svg?color=%23F97316&width=26" align="top" /> &nbsp;适用的游戏版本</h2>
+
+| | |
+|---|---|
+| **游戏** | Warface，2015 年在巴西发行的客户端 |
+| **版本** | `1.11700.452.21500` |
+| **可执行文件** | `Bin32Release\Game.exe`，32 位 |
+| **服务器** | IgEmulator，模拟器和专用服务器位于同一台机器上 |
+
+> [!IMPORTANT]
+> 控制台通过只在这个版本中有效的地址与游戏通信。在使用任何地址之前，它都会先核对版本：在其他客户端上，
+> 控制台可以打开，但会提示无法识别游戏，并且不会执行任何操作。当 `Game.exe` 不是经过验证的版本时，安装
+> 程序也会给出警告。
+
+---
+
+<a name="install"></a>
+
+<h2><img src="https://api.iconify.design/solar/download-minimalistic-bold.svg?color=%2322C55E&width=26" align="top" /> &nbsp;安装与卸载</h2>
+
+### 控制台：安装在每位团队成员的游戏中
+
+1. 在 [Releases](https://github.com/OTheMandaloriano/WarOne-Console/releases) 下载该版本的安装包，并解压到
+   任意文件夹。
+2. 关闭游戏。
+3. 双击 **`INSTALAR.bat`**（安装）。它会查找游戏文件夹（找不到时会弹出窗口让你选择），列出将要执行的操作
+   并请你确认。
+
+卸载时，双击 **`REMOVER.bat`**（卸载）。游戏文件夹会恢复到与安装前完全相同的状态。
+
+> [!NOTE]
+> 安装程序使用葡萄牙语。当它请求确认时，输入 `S`（sim，即“是”）或 `Y`，然后按 Enter。
+
+进入游戏文件夹的只有以下内容：
+
+```
+Bin32Release\
+  d3d9.dll                    控制台的 DLL
+  ConsoleWarOne\
+    dados.txt                 选择列表所用的物品、箱子和成就
+    painel.txt                面板（可以编辑）
+    config.txt                按键、大小、不透明度、鼠标指针（可以编辑）
+    instalacao.json           安装记录，卸载时据此原样撤销
+    registro.log              日志，由控制台在游戏启动时创建
+```
+
+### 命令：安装在服务器上
+
+需要 Python 3。在 `servidor` 文件夹中执行：
+
+```
+python instalar_ponte.py                 模拟运行，只显示将要发生的改动
+python instalar_ponte.py --aplicar       正式安装，并在 <kit>\_backups 中保存备份
+```
+
+之后需要先重启 Masterserver，再重启专用服务器。
+
+完整的步骤说明、手动安装方法以及每个安装程序所做的检查，见
+[docs/INSTALACAO.md](../INSTALACAO.md)（葡萄牙语）。
+
+---
+
+<a name="usage"></a>
+
+<h2><img src="https://api.iconify.design/solar/keyboard-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;使用方法</h2>
+
+| 按键 | 作用 |
+|---|---|
+| Esc 下方的按键，或 F1 | 打开和关闭控制台 |
+| Esc | 关闭 |
+| Tab | 补全变量或命令的名称 |
+| 上、下方向键 | 重复已经输入过的内容 |
+| 控制台打开时按 Shift + Esc 下方的按键 | 输入该字符，而不是关闭控制台 |
+
+在 **Console** 标签页中：
+
+```
+cl_fov                          显示变量的值
+cl_fov 80                       修改变量
+ajuda                           列出管理员命令
+ajuda giveitem                  解释某一条命令并显示示例
+pausar                          让你所在房间的对局中的敌人停下
+item m249                       查找名称中包含该文字的物品
+giveitem Fulano ar01_shop e 7d  把这件武器发给玩家 Fulano，期限 7 天
+premios m249                    显示该箱子的奖品以及每件奖品的概率
+```
+
+在 **Painel** 标签页中，同样的操作都做成了按钮。面板是一个文本文件 `painel.txt`，用记事本即可编辑：
+[docs/PAINEL.md](../PAINEL.md) 说明了每一种控件。
+
+全部管理员命令及示例见 [docs/COMANDOS.md](../COMANDOS.md)。物品列表见 [docs/ITENS.md](../ITENS.md)，各种
+箱子及每件奖品的概率见 [docs/WARBOX.md](../WARBOX.md)。这些指南均为葡萄牙语。
+
+---
+
+<a name="access"></a>
+
+<h2><img src="https://api.iconify.design/solar/shield-keyhole-bold.svg?color=%23F97316&width=26" align="top" /> &nbsp;谁可以使用</h2>
+
+控制台是管理团队的工具。有三道彼此独立的防线，防止它成为玩家的优势：
+
+| 防线 | 工作方式 |
+|---|---|
+| **文件不对外分发** | 安装程序会把 `d3d9.dll` 和 `ConsoleWarOne` 文件夹加入排除清单，它们永远不会进入文件清单，也不会进入玩家的安装包 |
+| **DLL 只在团队账号上启用** | 它会读取启动游戏时所用的账号。在账号 1 和 2 之外，它只转发 Direct3D 调用：不绘制、不读取键盘、不写入任何文件 |
+| **最终由服务器决定** | 每一条管理员命令都由服务器根据当前登录的账号进行核对。非管理员账号会被断开连接，无论是否装有控制台 |
+
+> [!WARNING]
+> 第二道防线只是为了方便，并不是安全措施：懂技术的人可以修改 DLL。真正保护服务器的是第三道防线。
+> 控制台不会给任何人服务器没有授予该账号的权限：游戏中受保护的变量依然受保护，团队以外的人发出的命令
+> 依然会被拒绝。
+
+详细说明以及文件泄露后的处理办法，见 [SECURITY.md](../../.github/SECURITY.md)（葡萄牙语）。
+
+---
+
+<a name="limitations"></a>
+
+<h2><img src="https://api.iconify.design/solar/danger-triangle-bold.svg?color=%23F97316&width=26" align="top" /> &nbsp;已知限制</h2>
+
+| 限制 | 原因 |
+|---|---|
+| 只支持 32 位的 `1.11700.452.21500` 客户端 | 控制台使用的是这个版本的地址。在其他版本上它可以打开，但不会执行任何操作 |
+| 1749 个变量中有 231 个无法修改 | 它们是游戏的受保护变量：游戏只允许在开发模式下修改。控制台会给出提示，变量值保持不变 |
+| `pausar` 和 `soltar` 要求模拟器和专用服务器在同一台机器上 | 两者之间通过文件通信 |
+| 对局中的鼠标指针尚未在真实对局中验证 | 在大厅中使用的是 Windows 的指针，已在游戏内验证。当游戏隐藏指针时，控制台会绘制自己的指针：这一点是在游戏内通过模拟隐藏指针验证的，而不是在真实对局中 |
+| 控制台界面和命令回复目前只有葡萄牙语 | 在面板中切换语言已列入[后续计划](#roadmap) |
+| `screen` 只发出请求 | 模拟器不会接收也不会保存图像 |
+| `d3d9.dll` 没有数字签名 | 杀毒软件可能会对这个名称的 DLL 产生怀疑。它在文件属性中标明自己是 Console WarOne |
+| 不能与文件夹中的另一个 `d3d9.dll` 共存 | 同一位置只能放一个。安装程序会保存原有的文件，并在卸载时还原 |
+| 任务列表只有在大厅中才能获取 | 列表来自服务器，而在进入大厅之前账号尚未连接 |
+
+---
+
+<a name="layout"></a>
+
+<h2><img src="https://api.iconify.design/solar/folder-with-files-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;目录结构</h2>
+
+```
+INSTALAR.bat, REMOVER.bat   在游戏文件夹中安装和卸载控制台
+dll/                        控制台：在游戏内运行的 DLL
+  src/                      源代码（每个主题一个文件：窗口与鼠标、游戏、面板、界面）
+  dados/                    放入游戏文件夹的内容：列表、默认面板和默认配置
+  terceiros/imgui/          Dear ImGui 1.89.9，未作修改
+  testes/                   模拟游戏的程序，以及为每个标签页拍照的脚本
+  compilar.bat              编译 DLL
+servidor/                   管理员命令
+  emulador/scripts/         模拟器的新增文件（帮助、名称、桥接）
+  jogo/Scripts/             在专用服务器内运行的脚本
+  instalar_ponte.py         在服务器套件中安装和卸载，并保存备份
+  ferramentas/              生成列表和指南，重启服务器
+  testes/                   离线测试，不需要游戏和服务器
+instalador/                 INSTALAR.bat 和 REMOVER.bat 所调用的脚本及其测试
+ferramentas/                仓库卫生检查和发布包的打包脚本
+docs/                       使用指南、架构、测试和截图
+  idiomas/                  本 README 的英语、西班牙语、俄语和中文版本
+```
+
+文件夹和文件的名称是葡萄牙语：`servidor` 是服务器，`instalador` 是安装程序，`ferramentas` 是工具，
+`testes` 是测试，`dados` 是数据，`terceiros` 是第三方，`idiomas` 是语言。
+
+---
+
+<a name="development"></a>
+
+<h2><img src="https://api.iconify.design/solar/code-square-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;开发</h2>
+
+需要安装带 32 位 C++ 工具的 Visual Studio，以及 Python 3。
+
+```
+dll\compilar.bat                                         生成 dll\saida\d3d9.dll
+powershell -File dll\testes\rodar_teste.ps1              编译并在游戏外测试
+powershell -File instalador\testes\testar_instalador.ps1 在模拟的游戏文件夹中测试安装和卸载
+python servidor\testes\teste_instalador.py               在服务器套件文件的副本上测试命令
+python ferramentas\conferir.py                           检查个人数据、密钥和编码问题
+powershell -File ferramentas\empacotar.ps1               在 pacotes\ 中生成发布包
+```
+
+| 文档 | 用途 |
+|---|---|
+| [docs/ARQUITETURA.md](../ARQUITETURA.md) | 控制台如何进入游戏，命令如何到达专用服务器 |
+| [docs/TESTES.md](../TESTES.md) | 每项测试检查什么，以及哪些内容已在游戏内验证 |
+| [AGENTS.md](../../AGENTS.md) | 面向 AI 代理和新成员的仓库规则 |
+| [CONTRIBUTING.md](../../.github/CONTRIBUTING.md) | 如何提交改动以及如何编写提交说明 |
+| [CHANGELOG.md](../../CHANGELOG.md) | 每个版本的变更内容 |
+
+这些文档均为葡萄牙语。
+
+---
+
+<a name="roadmap"></a>
+
+<h2><img src="https://api.iconify.design/solar/map-arrow-right-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;后续计划</h2>
+
+| 内容 | 状态 |
+|---|---|
+| 控制台支持五种语言（葡萄牙语、英语、西班牙语、俄语和中文），并可直接在面板中切换 | 计划在下一个版本实现 |
+| 在真实对局中验证鼠标指针 | 待完成 |
+
+---
+
+<a name="license"></a>
+
+<h2><img src="https://api.iconify.design/solar/document-text-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;许可证与致谢</h2>
+
+代码属于 WarOne 项目，采用 [MIT 许可证](../../LICENSE)。界面使用了
+[Dear ImGui](https://github.com/ocornut/imgui)，同样采用 MIT 许可证。游戏、模拟器以及取自游戏文本的名称
+归各自的所有者所有：[NOTICE.md](../../NOTICE.md) 说明了各部分的归属。

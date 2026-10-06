@@ -1,0 +1,364 @@
+<div align="center">
+
+<a href="../../README.md"><img src="https://api.iconify.design/flag/br-4x3.svg?width=26" alt="Português" title="Português" /></a>
+&nbsp;
+<a href="README.en.md"><img src="https://api.iconify.design/flag/us-4x3.svg?width=26" alt="English" title="English" /></a>
+&nbsp;
+<a href="README.es.md"><img src="https://api.iconify.design/flag/es-4x3.svg?width=26" alt="Español" title="Español" /></a>
+&nbsp;
+<a href="README.ru.md"><img src="https://api.iconify.design/flag/ru-4x3.svg?width=26" alt="Русский" title="Русский" /></a>
+&nbsp;
+<a href="README.zh.md"><img src="https://api.iconify.design/flag/cn-4x3.svg?width=26" alt="中文" title="中文" /></a>
+
+# Console WarOne
+
+**Consola y panel dentro del juego para el equipo de un servidor privado de Warface**
+
+[![C++](https://img.shields.io/badge/C%2B%2B-MSVC_x86-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](../../dll/)
+[![Dear ImGui](https://img.shields.io/badge/Dear_ImGui-1.89.9-1F6FEB?style=for-the-badge)](../../NOTICE.md)
+[![Direct3D 9](https://img.shields.io/badge/Direct3D-9-0078D6?style=for-the-badge&logo=windows11&logoColor=white)](../ARQUITETURA.md)
+[![Node.js](https://img.shields.io/badge/Node.js-emulador-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](../../servidor/)
+[![Python](https://img.shields.io/badge/Python-herramientas-3776AB?style=for-the-badge&logo=python&logoColor=white)](../../servidor/ferramentas/)
+[![PowerShell](https://img.shields.io/badge/PowerShell-instalador-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](../../instalador/)
+
+[![Versión](https://img.shields.io/badge/versi%C3%B3n-1.1.0-00D96A?style=flat-square)](../../CHANGELOG.md)
+[![Juego](https://img.shields.io/badge/juego-1.11700.452.21500_(32_bits)-F97316?style=flat-square)](#game-version)
+[![Plataforma](https://img.shields.io/badge/plataforma-Windows_10_%7C_11-0078D6?style=flat-square)](../INSTALACAO.md)
+[![Pruebas](https://img.shields.io/badge/pruebas-DLL_%7C_instalador_%7C_servidor-22C55E?style=flat-square)](../TESTES.md)
+[![Idiomas](https://img.shields.io/badge/idiomas-PT_%7C_EN_%7C_ES_%7C_RU_%7C_ZH-8B5CF6?style=flat-square)](./)
+[![Licencia](https://img.shields.io/badge/licencia-MIT-EAB308?style=flat-square)](../../LICENSE)
+
+<br>
+
+<img src="../imagens/painel.png" alt="La pestaña Painel de Console WarOne, abierta sobre el lobby del juego" width="900" />
+
+</div>
+
+---
+
+Console WarOne se abre encima del juego, con la tecla que está debajo de Esc o con F1, y le da al equipo
+del servidor dos cosas que el cliente de Warface de 2015 no tiene: una **consola**, para ver y cambiar
+las variables del juego y enviar comandos de administrador, y un **panel** de botones, listas y barras,
+para hacer lo mismo sin escribir.
+
+Tiene dos partes que trabajan juntas:
+
+| Parte | Dónde se ejecuta | Qué es |
+|---|---|---|
+| **La consola** ([dll/](../../dll/)) | En el juego de cada miembro del equipo | Un `d3d9.dll` que dibuja la consola y el panel en pantalla |
+| **Los comandos** ([servidor/](../../servidor/)) | En el emulador y en el servidor dedicado | 16 comandos de administrador con ayuda y ejemplos |
+
+> [!NOTE]
+> La interfaz de la consola, las respuestas de los comandos y las guías de `docs/` están en portugués de
+> Brasil. Elegir el idioma de la consola desde el panel está previsto para la próxima versión. Los nombres
+> de los comandos se quedan como están: `ajuda` es ayuda, `pausar` pausar, `soltar` soltar y `premios`
+> premios.
+
+**[Capturas](#screenshots) · [Qué hace](#features) · [Versión del juego](#game-version) · [Instalar y quitar](#install) · [Cómo se usa](#usage) · [Quién tiene acceso](#access) · [Limitaciones](#limitations) · [Organización](#layout) · [Desarrollo](#development) · [Próximos pasos](#roadmap)**
+
+---
+
+<a name="screenshots"></a>
+
+<h2><img src="https://api.iconify.design/solar/gallery-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;Capturas</h2>
+
+Las capturas se tomaron dentro del juego, en el lobby, con el guion de pruebas de la propia consola.
+
+| Consola | Listas de selección con búsqueda |
+|---|---|
+| <img src="../imagens/console.png" alt="Pestaña Console con la lista de comandos de administrador" /> | <img src="../imagens/painel-lista-de-itens.png" alt="Lista de equipamiento abierta, filtrada por la palabra colete (chaleco)" /> |
+| Variables del juego y comandos de administrador, con la respuesta del servidor. | Armas, equipamiento, cajas y logros se eligen por su nombre. |
+
+| Misiones recibidas del servidor | Barras, casillas y listas |
+|---|---|
+| <img src="../imagens/painel-missoes.png" alt="Lista de misiones abierta en el panel" /> | <img src="../imagens/painel-ajustes.png" alt="Parte del panel con ajustes de imagen, sonido y ratón" /> |
+| La lista es la que el servidor tiene en ese momento, con la dificultad de cada misión. | Cada control muestra el valor que el juego tiene ahora y el nombre de la variable. |
+
+<details>
+<summary><b>Más capturas: variables, ayuda y el aviso de inicio</b></summary>
+
+<br>
+
+| Variables | Ayuda |
+|---|---|
+| <img src="../imagens/variaveis.png" alt="Pestaña Variáveis con la lista de variables del juego" /> | <img src="../imagens/ajuda.png" alt="Pestaña Ajuda" /> |
+
+El aviso de las teclas aparece en la parte superior de la pantalla al abrir el juego y desaparece solo a
+los 5 segundos:
+
+<img src="../imagens/aviso-de-abertura.png" alt="Aviso de las teclas en la parte superior de la pantalla" width="600" />
+
+</details>
+
+---
+
+<a name="features"></a>
+
+<h2><img src="https://api.iconify.design/solar/widget-5-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;Qué hace</h2>
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**Consola**
+
+- Muestra y cambia las **1.749 variables** de la consola del juego: `cl_fov` muestra el valor, `cl_fov 80`
+  lo cambia
+- Tab completa el nombre y la flecha hacia arriba repite lo que ya se escribió
+- Envía los comandos de administrador al servidor: `pausar` equivale a escribir `/remote pausar` en el chat
+- Muestra la respuesta del servidor en la misma consola
+
+</td>
+<td width="50%" valign="top">
+
+**Panel**
+
+- Botones, casillas, barras y listas definidos en un archivo de texto que el equipo edita
+- **Sin memorizar nombres internos**: 350 armas, 171 piezas de equipamiento, 27 cajas y 432 logros se
+  eligen en una lista con búsqueda; las misiones llegan del servidor
+- Solo se escriben el apodo del jugador y los valores (cantidad, plazo)
+- Al entregar un objeto, pasar el ratón por el botón muestra la línea exacta que se va a enviar
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**Comandos de administrador**
+
+- 16 comandos, todos con descripción y ejemplo: `/remote ajuda`
+- `pausar` y `soltar` detienen y sueltan a los enemigos de la partida
+- `item` busca un objeto por su nombre; `giveitem` lo entrega
+- `premios` muestra los premios de cualquier caja y la probabilidad de cada uno
+
+</td>
+<td width="50%" valign="top">
+
+**Discreta y fácil de quitar**
+
+- El aviso de las teclas desaparece solo; cerrada, la consola no dibuja nada
+- Solo se activa en las cuentas del equipo; en cualquier otra cuenta queda apagada
+- Se instala y se quita con dos clics, y al quitarla la carpeta del juego vuelve a ser la que era, byte
+  por byte
+- No se modifica ningún archivo del juego
+
+</td>
+</tr>
+</table>
+
+---
+
+<a name="game-version"></a>
+
+<h2><img src="https://api.iconify.design/solar/target-bold.svg?color=%23F97316&width=26" align="top" /> &nbsp;Versión del juego</h2>
+
+| | |
+|---|---|
+| **Juego** | Warface, cliente de 2015 distribuido en Brasil |
+| **Versión** | `1.11700.452.21500` |
+| **Ejecutable** | `Bin32Release\Game.exe`, de 32 bits |
+| **Servidor** | IgEmulator, con el emulador y el servidor dedicado en la misma máquina |
+
+> [!IMPORTANT]
+> La consola habla con el juego mediante direcciones que solo valen en esta versión. Comprueba la versión
+> antes de usar cualquiera de ellas: en otro cliente la consola se abre, avisa de que no reconoció el
+> juego y no ejecuta nada. El instalador también avisa cuando `Game.exe` no es el verificado.
+
+---
+
+<a name="install"></a>
+
+<h2><img src="https://api.iconify.design/solar/download-minimalistic-bold.svg?color=%2322C55E&width=26" align="top" /> &nbsp;Instalar y quitar</h2>
+
+### La consola, en el juego de cada miembro del equipo
+
+1. Descarga el paquete de la versión en [Releases](https://github.com/OTheMandaloriano/WarOne-Console/releases)
+   y extráelo en cualquier carpeta.
+2. Cierra el juego.
+3. Doble clic en **`INSTALAR.bat`**. Busca la carpeta del juego (si no la encuentra, abre una ventana para
+   que la elijas), muestra lo que va a hacer y pide confirmación.
+
+Para quitarla: doble clic en **`REMOVER.bat`**. La carpeta del juego vuelve a ser exactamente la que era.
+
+> [!NOTE]
+> El instalador habla portugués. Cuando pida confirmación, escribe `S` (sim) o `Y` y pulsa Enter.
+
+En la carpeta del juego solo entra esto:
+
+```
+Bin32Release\
+  d3d9.dll                    la DLL de la consola
+  ConsoleWarOne\
+    dados.txt                 objetos, cajas y logros de las listas de selección
+    painel.txt                el panel (puedes editarlo)
+    config.txt                teclas, tamaño, opacidad, puntero del ratón (puedes editarlo)
+    instalacao.json           lo que se instaló, para que al quitar se deshaga exactamente eso
+    registro.log              el registro, creado por la consola al abrir el juego
+```
+
+### Los comandos, en el servidor
+
+Requiere Python 3. Dentro de la carpeta `servidor`:
+
+```
+python instalar_ponte.py                 simula y muestra lo que cambiaría
+python instalar_ponte.py --aplicar       instala, con copia de seguridad en <kit>\_backups
+```
+
+Después hay que reiniciar los Masterservers y, a continuación, los servidores dedicados.
+
+El paso a paso completo, la instalación manual y lo que comprueba cada instalador están en
+[docs/INSTALACAO.md](../INSTALACAO.md) (en portugués).
+
+---
+
+<a name="usage"></a>
+
+<h2><img src="https://api.iconify.design/solar/keyboard-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;Cómo se usa</h2>
+
+| Tecla | Qué hace |
+|---|---|
+| La tecla debajo de Esc, o F1 | Abre y cierra la consola |
+| Esc | La cierra |
+| Tab | Completa el nombre de la variable o del comando |
+| Flechas arriba y abajo | Repiten lo que ya se escribió |
+| Shift + la tecla debajo de Esc, con la consola abierta | Escribe el carácter en lugar de cerrar |
+
+En la pestaña **Console**:
+
+```
+cl_fov                          muestra el valor de la variable
+cl_fov 80                       cambia la variable
+ajuda                           lista los comandos de administrador
+ajuda giveitem                  explica un comando y muestra ejemplos
+pausar                          detiene a los enemigos de la partida de tu sala
+item m249                       busca objetos con ese nombre
+giveitem Fulano ar01_shop e 7d  entrega el arma al jugador Fulano durante 7 días
+premios m249                    muestra los premios de la caja y la probabilidad de cada uno
+```
+
+En la pestaña **Painel** las mismas cosas están en botones. El panel es un archivo de texto, `painel.txt`,
+que se edita con el Bloc de notas: [docs/PAINEL.md](../PAINEL.md) explica cada tipo de control.
+
+Todos los comandos de administrador, con ejemplos, están en [docs/COMANDOS.md](../COMANDOS.md). La lista
+de objetos está en [docs/ITENS.md](../ITENS.md) y la de las cajas, con la probabilidad de cada premio, en
+[docs/WARBOX.md](../WARBOX.md). Estas guías están en portugués.
+
+---
+
+<a name="access"></a>
+
+<h2><img src="https://api.iconify.design/solar/shield-keyhole-bold.svg?color=%23F97316&width=26" align="top" /> &nbsp;Quién tiene acceso</h2>
+
+La consola es una herramienta del equipo. Tres cosas, cada una independiente de las otras, impiden que se
+convierta en una ventaja para un jugador:
+
+| Barrera | Cómo funciona |
+|---|---|
+| **El archivo no se distribuye** | El instalador añade `d3d9.dll` y la carpeta `ConsoleWarOne` a la lista de lo que nunca entra en el manifiesto ni en el paquete de los jugadores |
+| **La DLL solo se activa en las cuentas del equipo** | Lee la cuenta con la que se abrió el juego. Fuera de las cuentas 1 y 2 solo reenvía Direct3D: no dibuja, no lee el teclado y no escribe ningún archivo |
+| **Quien decide es el servidor** | Cada comando de administrador se comprueba en el servidor, con la cuenta que ha iniciado sesión. Una cuenta que no es de administrador es desconectada, con o sin la consola |
+
+> [!WARNING]
+> La segunda barrera es comodidad, no seguridad: alguien con conocimientos técnicos puede modificar una
+> DLL. Lo que protege al servidor es la tercera. La consola no le da a nadie un poder que el servidor no
+> le haya dado ya a la cuenta: las variables protegidas del juego siguen protegidas, y los comandos siguen
+> siendo rechazados para quien no es del equipo.
+
+Los detalles, y qué hacer si el archivo se filtra, están en [SECURITY.md](../../.github/SECURITY.md) (en
+portugués).
+
+---
+
+<a name="limitations"></a>
+
+<h2><img src="https://api.iconify.design/solar/danger-triangle-bold.svg?color=%23F97316&width=26" align="top" /> &nbsp;Limitaciones conocidas</h2>
+
+| Limitación | Por qué |
+|---|---|
+| Solo el cliente `1.11700.452.21500`, de 32 bits | La consola usa direcciones de esa versión. En otra se abre y no ejecuta nada |
+| 231 de las 1.749 variables no se pueden cambiar | Son las protegidas del juego: solo deja cambiarlas en modo de desarrollo. La consola lo avisa y el valor queda como estaba |
+| `pausar` y `soltar` necesitan el emulador y el servidor dedicado en la misma máquina | Los dos se comunican mediante un archivo |
+| El puntero del ratón dentro de la partida no se comprobó en una partida real | En el lobby el puntero es el de Windows, comprobado en el juego. Cuando el juego oculta el puntero, la consola dibuja el suyo: eso se comprobó dentro del juego con el puntero oculto por simulación, no en una partida |
+| La interfaz de la consola y las respuestas de los comandos están solo en portugués | El cambio de idioma desde el panel está en los [próximos pasos](#roadmap) |
+| `screen` solo hace la petición | El emulador no recibe ni guarda la imagen |
+| `d3d9.dll` no está firmado | Un antivirus puede desconfiar de una DLL con ese nombre. Se identifica en las propiedades del archivo como Console WarOne |
+| No convive con otro `d3d9.dll` en la carpeta | Solo cabe uno. El instalador guarda el que había y lo devuelve al quitar la consola |
+| La lista de misiones solo llega en el lobby | Viene del servidor, y antes del lobby la cuenta todavía no está conectada |
+
+---
+
+<a name="layout"></a>
+
+<h2><img src="https://api.iconify.design/solar/folder-with-files-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;Organización</h2>
+
+```
+INSTALAR.bat, REMOVER.bat   instalan y quitan la consola en la carpeta del juego
+dll/                        la consola: la DLL que se ejecuta dentro del juego
+  src/                      código (un archivo por tema: ventana y ratón, juego, panel, interfaz)
+  dados/                    lo que va a la carpeta del juego: listas, panel y configuración por defecto
+  terceiros/imgui/          Dear ImGui 1.89.9, sin cambios
+  testes/                   programa que imita al juego y guion que fotografía cada pestaña
+  compilar.bat              compila la DLL
+servidor/                   los comandos de administrador
+  emulador/scripts/         archivos nuevos del emulador (ayuda, nombres, puente)
+  jogo/Scripts/             el script que se ejecuta dentro del servidor dedicado
+  instalar_ponte.py         instala y quita en el kit del servidor, con copia de seguridad
+  ferramentas/              generan las listas y las guías, reinician los servidores
+  testes/                   pruebas en seco, sin juego y sin servidor
+instalador/                 el guion que llaman INSTALAR.bat y REMOVER.bat, y su prueba
+ferramentas/                comprobación de higiene del repositorio y armado del paquete de versión
+docs/                       guías de uso, arquitectura, pruebas y las capturas
+  idiomas/                  este README en inglés, español, ruso y chino
+```
+
+Los nombres de carpetas y archivos están en portugués: `ferramentas` es herramientas, `testes` pruebas,
+`dados` datos, `terceiros` terceros, `jogo` juego.
+
+---
+
+<a name="development"></a>
+
+<h2><img src="https://api.iconify.design/solar/code-square-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;Desarrollo</h2>
+
+Requiere Visual Studio con las herramientas de C++ de 32 bits, y Python 3.
+
+```
+dll\compilar.bat                                         genera dll\saida\d3d9.dll
+powershell -File dll\testes\rodar_teste.ps1              compila y prueba fuera del juego
+powershell -File instalador\testes\testar_instalador.ps1 prueba instalar y quitar en una carpeta de juego falsa
+python servidor\testes\teste_instalador.py               prueba los comandos en una copia de los archivos del kit
+python ferramentas\conferir.py                           busca datos personales, secretos y problemas de codificación
+powershell -File ferramentas\empacotar.ps1               arma el paquete de versión en pacotes\
+```
+
+| Documento | Para qué |
+|---|---|
+| [docs/ARQUITETURA.md](../ARQUITETURA.md) | Cómo entra la consola en el juego y cómo llegan los comandos al servidor dedicado |
+| [docs/TESTES.md](../TESTES.md) | Qué comprueba cada prueba y qué se comprobó dentro del juego |
+| [AGENTS.md](../../AGENTS.md) | Reglas del repositorio para agentes de IA y para quien llega ahora |
+| [CONTRIBUTING.md](../../.github/CONTRIBUTING.md) | Cómo proponer un cambio y cómo escribir el commit |
+| [CHANGELOG.md](../../CHANGELOG.md) | Qué cambió en cada versión |
+
+Estos documentos están en portugués.
+
+---
+
+<a name="roadmap"></a>
+
+<h2><img src="https://api.iconify.design/solar/map-arrow-right-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;Próximos pasos</h2>
+
+| Qué | Estado |
+|---|---|
+| Consola en cinco idiomas (portugués, inglés, español, ruso y chino), con el cambio desde el propio panel | Previsto para la próxima versión |
+| Comprobar el puntero del ratón dentro de una partida real | Pendiente |
+
+---
+
+<a name="license"></a>
+
+<h2><img src="https://api.iconify.design/solar/document-text-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;Licencia y créditos</h2>
+
+El código es del proyecto WarOne, bajo la [licencia MIT](../../LICENSE). La interfaz usa
+[Dear ImGui](https://github.com/ocornut/imgui), también MIT. El juego, el emulador y los nombres tomados
+de los textos del juego pertenecen a sus dueños: [NOTICE.md](../../NOTICE.md) explica qué es de quién.
