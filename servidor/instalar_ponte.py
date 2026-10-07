@@ -32,7 +32,7 @@ import argparse, difflib, hashlib, io, json, os, re, shutil, sys, time
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 KIT_PADRAO = r"D:\Level Up Local 3"
-VERSAO = 3
+VERSAO = 4
 
 SCRIPTS = os.path.join("IgEmulator", "Masterserver", "scripts")
 MODULES = os.path.join("IgEmulator", "Masterserver", "modules")
@@ -49,6 +49,7 @@ NOVOS = [
     (os.path.join("emulador", "scripts", "admin_ajuda.js"), os.path.join(SCRIPTS, "admin_ajuda.js")),
     (os.path.join("emulador", "scripts", "admin_nomes.js"), os.path.join(SCRIPTS, "admin_nomes.js")),
     (os.path.join("emulador", "scripts", "admin_nomes.json"), os.path.join(SCRIPTS, "admin_nomes.json")),
+    (os.path.join("emulador", "scripts", "admin_chances.js"), os.path.join(SCRIPTS, "admin_chances.js")),
 ]
 
 # ---- main.lua: uma linha a mais -----------------------------------------------------------------------
@@ -173,7 +174,8 @@ TROCAS_CMD = [
 CMD_REQ_ANCORA = "var scriptGameroom = require('../scripts/gameroom.js')\r\n"
 CMD_REQ_NOVO = ("var scriptAdminPonte = require('../scripts/admin_ponte.js')\r\n"
                 "var scriptAdminAjuda = require('../scripts/admin_ajuda.js')\r\n"
-                "var scriptAdminNomes = require('../scripts/admin_nomes.js')\r\n")
+                "var scriptAdminNomes = require('../scripts/admin_nomes.js')\r\n"
+                "var scriptAdminChances = require('../scripts/admin_chances.js')\r\n")
 
 CMD_FUNC_ANCORA = "exports.module = function (stanza, profileObject) {\r\n"
 CMD_FUNC_NOVO = "\r\n".join([
@@ -412,6 +414,55 @@ CMD_FUNC_NOVO = "\r\n".join([
     "    });",
     "}",
     "",
+    '// Chances de uma caixa (Warbox): ver, ajustar e devolver ao original (scripts/admin_chances.js). O painel do',
+    '// console usa as três formas. O ajuste vale para os próximos sorteios, sem reiniciar nada.',
+    'function handlerCommandChances(stanza, profileObject) {',
+    '',
+    '    var partes = String(stanza.children[0].children[0].attrs.args || "").trim().split(/\\s+/);',
+    '    var acao = (partes[0] || "").toLowerCase();',
+    '    var nomeDaCaixa = (acao == "aplicar" || acao == "restaurar") ? partes[1] : partes[0];',
+    '',
+    '    if (!nomeDaCaixa) {',
+    '        CommandResult(stanza, "[Não executado] Faltou o nome interno da caixa. Para achar: /remote premios texto");',
+    '        return;',
+    '    }',
+    '',
+    '    var caixa = global.resources.items.data[global.resources.items.data.findIndex(function (x) { return x.isShopItem == true && x.itemType == "random_box" && x.name == nomeDaCaixa; })];',
+    '',
+    '    if (!caixa || !caixa.randomInfo) {',
+    '        CommandResult(stanza, "[Não executado] Nenhuma caixa com esse nome interno. Para achar: /remote premios texto");',
+    '        return;',
+    '    }',
+    '',
+    '    if (acao == "restaurar") {',
+    '        if (scriptAdminChances.restaurar(caixa.name, profileObject.nick)) {',
+    '            CommandResult(stanza, "[Executado] " + caixa.name + " voltou às chances originais do jogo");',
+    '        } else {',
+    '            CommandResult(stanza, "[Executado] " + caixa.name + " já estava com as chances originais do jogo");',
+    '        }',
+    '        return;',
+    '    }',
+    '',
+    '    if (acao == "aplicar") {',
+    '        var pesos = String(partes[3] || "").split(",").map(Number);',
+    '        var garantia = partes[4] == null ? null : Number(partes[4]);',
+    '        var erro = scriptAdminChances.aplicar(caixa, Number(partes[2]), pesos, garantia, profileObject.nick);',
+    '        if (erro) {',
+    '            CommandResult(stanza, "[Não executado] " + erro);',
+    '            return;',
+    '        }',
+    '        CommandResult(stanza, "[Executado] Chances de " + caixa.name + " ajustadas. Valem para os próximos sorteios");',
+    '        return;',
+    '    }',
+    '',
+    '    var linhas = scriptAdminChances.linhas(caixa, function (nome) { return scriptAdminNomes.paraChat(scriptAdminNomes.nomeDoItem(nome)); });',
+    '    CommandResult(stanza, "[Executado] Chances de " + caixa.name + ": " + (linhas.length - 1) + " prêmios, " + (scriptAdminChances.ajustada(caixa.name) ? "ajustadas pela equipe" : "as originais do jogo"));',
+    '',
+    '    linhas.forEach(function (linha) {',
+    '        linhaAvulsa(stanza, "chances", linha);',
+    '    });',
+    '}',
+    '',
     "",
 ])
 
@@ -432,6 +483,9 @@ CMD_CASE_NOVO = "\r\n".join([
     '        case "premios":',
     '        case "premio":',
     "            protegido(stanza, function () { handlerCommandPremios(stanza); });",
+    "            break;",
+    '        case "chances":',
+    "            protegido(stanza, function () { handlerCommandChances(stanza, profileObject); });",
     "            break;",
     "",
 ])
@@ -497,6 +551,9 @@ TROCAS_RUSSO = {
         (20, "e92e2ced154c", ['//console.log("["+stanza.attrs.from+"][SetCharacter]:Incorrect paket");']),
     ],
     os.path.join(SCRIPTS, "profile.js"): [
+        # Esta primeira não é russo: é a única linha do sorteio das caixas que muda. Cada grupo de prêmios passa a
+        # ser pedido ao admin_chances.js, que devolve o original do emulador quando a equipe não ajustou nada.
+        (307, "2a2fc18fc1e5", ["var groupInfo = require('./admin_chances.js').grupo(randomBoxInfo, g);"]),
         (557, "f7e655078730", ['console.log("[Profile][GiveGameItem][Item]:Couldn\'t find a handler for \'" + specialItemInfo.itemType + "\' item type");']),
         (753, "551cd92d2ff4", ['//console.log("[Tools][updateAchievementsAmmount][" + profileObject._id + "]:Couldn\'t find information about the achievement \'" + achievementObject.id + "\'");']),
     ],

@@ -98,6 +98,19 @@ var COMANDOS = [
         ]
     },
     {
+        nome: "chances", uso: "caixa",
+        resumo: "Mostra e ajusta a chance de cada prêmio de uma caixa",
+        detalhes: [
+            "Com o nome interno da caixa, lista os prêmios com o peso original e o de agora. É o que o painel do console lê",
+            "chances aplicar caixa grupo pesos garantia: troca os pesos de um grupo. O painel do console monta essa linha",
+            "chances restaurar caixa: devolve a caixa às chances do jogo. O ajuste vale na hora, sem reiniciar o servidor"
+        ],
+        exemplos: [
+            "/remote chances random_box_30",
+            "/remote chances restaurar random_box_30"
+        ]
+    },
+    {
         nome: "findachievements", uso: "texto",
         resumo: "Lista o número e o nome das conquistas que têm esse texto",
         detalhes: [

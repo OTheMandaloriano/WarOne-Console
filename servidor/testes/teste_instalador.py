@@ -382,17 +382,17 @@ def main():
                  and ce["registro"] >= 2, "comando novo com erro por dentro: responde no chat, registra e NÃO derruba o canal")
 
         print("5. Ajuda em português, com exemplos")
-        esperados = sorted(["ajuda", "pausar", "soltar", "item", "giveitem", "caixas", "premios", "findachievements", "giveachievement", "online",
+        esperados = sorted(["ajuda", "pausar", "soltar", "item", "giveitem", "caixas", "premios", "chances", "findachievements", "giveachievement", "online",
                             "kick", "ban", "king", "observer", "funmap", "screen"])
         for nome in ("ajuda", "help", "comandos"):
             caso = s[nome]
             linhas = [p["attrs"] for p in caso["pedidos"]]
-            conferir(len(caso["respostas"]) == 1 and caso["respostas"][0]["result"] == "16 comandos. Para os detalhes e os exemplos de um deles: /remote ajuda nome"
+            conferir(len(caso["respostas"]) == 1 and caso["respostas"][0]["result"] == "17 comandos. Para os detalhes e os exemplos de um deles: /remote ajuda nome"
                      and sorted(l["command"] for l in linhas) == esperados
                      and {"command": "pausar", "result": "Para os inimigos da partida da sua sala. Uso: /remote pausar"} in linhas,
-                     "%s: lista os 16 comandos, cada um com a descrição e o uso" % nome)
+                     "%s: lista os 17 comandos, cada um com a descrição e o uso" % nome)
         sem_exemplo = [n for n in esperados if not any(t.startswith("Exemplo: /remote " + n) for t in avulsas(s["ajuda_de_" + n]))]
-        conferir(not sem_exemplo, "ajuda de cada um dos 16 comandos mostra pelo menos um exemplo: %s" % (sem_exemplo or "todos"))
+        conferir(not sem_exemplo, "ajuda de cada um dos 17 comandos mostra pelo menos um exemplo: %s" % (sem_exemplo or "todos"))
         ag = s["ajuda_de_giveitem"]
         conferir(um("ajuda_de_giveitem") == "Entrega um item a um jogador. Uso: /remote giveitem apelido item tipo valor"
                  and "Exemplo: /remote giveitem ChefeDaSala16Letr mg07_gold01_shop d 0   (M249 Para Gold definitiva)" in avulsas(ag)
