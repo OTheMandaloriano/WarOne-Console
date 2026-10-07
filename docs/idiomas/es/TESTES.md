@@ -19,6 +19,7 @@ conjunto se ejecuta dentro del juego, con un guion.
 | El instalador de la consola | `powershell -File instalador\testes\testar_instalador.ps1` | Una carpeta de juego falsa |
 | Los comandos de administrador | `python servidor\testes\teste_instalador.py` | Una copia de los archivos del kit y el Node del kit |
 | El puente con el servidor dedicado | `python servidor\testes\teste_ponte.py` | El motor del juego imitado |
+| El ajuste de las probabilidades de las cajas | `node servidor\testes\teste_chances.js` | Solo Node |
 | Higiene del repositorio | `python ferramentas\conferir.py` | Solo los archivos del repositorio |
 | Las traducciones | `python ferramentas\idiomas.py` | Solo los archivos del repositorio |
 
@@ -129,6 +130,7 @@ La consola tiene un guion de pruebas, detenido en el uso normal. Solo se ejecuta
 | `mouse=x,y` | Pone el ratón de la consola en ese punto |
 | `sobre=Etiqueta\|N` | Pone el ratón de la consola sobre el campo N del control del panel con esa etiqueta |
 | `sobre=linha` | Pone el ratón de la consola sobre la primera línea de la lista que esté abierta |
+| `grupo=Título` | Lleva el panel hasta el grupo con ese título (el que está escrito en `painel.txt`) |
 | `clique` | Pulsa y suelta el botón izquierdo donde está el ratón de la consola |
 | `digitar=texto` | Escribe en el campo que tenga el teclado |
 | `rolar=pasos` | Gira la rueda del ratón (un número negativo baja) |

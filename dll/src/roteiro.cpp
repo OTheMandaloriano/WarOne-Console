@@ -12,6 +12,7 @@
 //   mouse=x,y             põe o mouse do console nesse ponto da tela
 //   sobre=Rótulo|N        põe o mouse do console sobre o campo N do controle do painel com esse rótulo
 //   sobre=linha           põe o mouse do console sobre a primeira linha da lista que estiver aberta
+//   grupo=Título          leva o painel até o grupo com esse título (o que está escrito no painel.txt)
 //   seta=escondida        finge que o jogo escondeu a seta do Windows (visivel finge o contrário; normal desfaz)
 //   andar=dx,dy           finge um movimento do mouse lido pelo DirectInput
 //   foto                  grava o quadro pronto em ConsoleWarOne\foto_N.bmp
@@ -145,6 +146,8 @@ void Roteiro_Quadro() {
             } else {
                 Interface_MouseSobre(passo.valor.substr(0, barra).c_str(), atoi(passo.valor.substr(barra + 1).c_str()));
             }
+        } else if (passo.nome == "grupo") {
+            Interface_IrParaGrupo(passo.valor.c_str());
         } else if (passo.nome == "missoes") {
             Motor_PedirMissoes();
         } else if (passo.nome == "clique") {

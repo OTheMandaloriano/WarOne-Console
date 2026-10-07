@@ -10,7 +10,7 @@
 
 # 管理员命令
 
-一共 16 条命令。有三种使用方式，效果相同：
+一共 17 条命令。有三种使用方式，效果相同：
 
 | 位置 | 写法 |
 |---|---|
@@ -36,6 +36,7 @@
 | [`giveitem`](#giveitem) | `/remote giveitem 昵称 物品 类型 值` | 向玩家发放物品 |
 | [`caixas`](#caixas) | `/remote caixas [昵称]` | 显示某位玩家的箱子保底计数 |
 | [`premios`](#premios) | `/remote premios 箱子` | 显示某种箱子的奖品以及每件奖品的概率 |
+| [`chances`](#chances) | `/remote chances 箱子` | 显示并调整箱子中每个奖品的概率 |
 | [`findachievements`](#成就) | `/remote findachievements 文字` | 列出名称中包含该文字的成就的编号和名称 |
 | [`giveachievement`](#成就) | `/remote giveachievement 昵称 编号` | 发放成就 |
 | [`online`](#online) | `/remote online` | 显示有多少玩家在线 |
@@ -56,7 +57,7 @@
 /remote ajuda giveitem
 ```
 
-不带参数时，列出全部 16 条命令，每条一行。带上某条命令的名称时，只解释那一条，并给出可以直接使用的
+不带参数时，列出全部 17 条命令，每条一行。带上某条命令的名称时，只解释那一条，并给出可以直接使用的
 示例，其中已经填好你的昵称。
 
 ## pausar 和 soltar
@@ -147,6 +148,22 @@
 仓库中不会出现新武器，所以常常让人觉得什么都没开出来。
 
 所有箱子的表格见 [WARBOX.md](../../WARBOX.md)。
+
+## chances
+
+```
+/remote chances random_box_30
+/remote chances restaurar random_box_30
+```
+
+`chances` 意为“概率”。它显示箱子中每个奖品的概率，包括原始权重和当前权重，并让团队进行调整。面板的
+**箱子概率**页面使用的就是这个命令：在那里选择箱子，修改某个奖品的概率（同组的其他奖品按相同比例调整），
+然后点击**应用到服务器**。
+
+- 调整对之后的抽取生效，无需重启服务器。
+- 模拟器的文件不会改动：调整保存在脚本旁边的 `admin_chances.json` 中，并记录是谁在什么时候修改的。
+  `chances restaurar 箱子` 会把箱子恢复为游戏自带的设置。
+- 默认值仍然是原版游戏的数值。只有管理员账号可以使用。
 
 ## 成就
 

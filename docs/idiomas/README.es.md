@@ -46,12 +46,12 @@ Tiene dos partes que trabajan juntas:
 | Parte | Dónde se ejecuta | Qué es |
 |---|---|---|
 | **La consola** ([dll/](../../dll/)) | En el juego de cada miembro del equipo | Un `d3d9.dll` que dibuja la consola y el panel en pantalla |
-| **Los comandos** ([servidor/](../../servidor/)) | En el emulador y en el servidor dedicado | 16 comandos de administrador con ayuda y ejemplos |
+| **Los comandos** ([servidor/](../../servidor/)) | En el emulador y en el servidor dedicado | 17 comandos de administrador con ayuda y ejemplos |
 
 > [!NOTE]
 > La interfaz de la consola está en los cinco idiomas: se elige con el botón de la bandera, en lo alto de la
-> ventana. Las respuestas de los comandos y los nombres de los objetos siguen en portugués de Brasil, igual
-> que los nombres de los comandos: `ajuda` es ayuda, `pausar` pausar, `soltar` soltar y `premios` premios.
+> ventana. La consola también muestra las respuestas de los comandos en el idioma elegido. El texto de ayuda de
+> los comandos y los nombres de los objetos siguen en portugués de Brasil, igual que los nombres de los comandos: `ajuda` es ayuda, `pausar` pausar, `soltar` soltar y `premios` premios.
 > Las guías están en los [cinco idiomas](#docs).
 
 **[Capturas](#screenshots) · [Qué hace](#features) · [Versión del juego](#game-version) · [Instalar y quitar](#install) · [Cómo se usa](#usage) · [Quién tiene acceso](#access) · [Limitaciones](#limitations) · [Organización](#layout) · [Desarrollo](#development) · [Documentación](#docs) · [Próximos pasos](#roadmap)**
@@ -124,6 +124,7 @@ los 5 segundos:
 - Solo se escriben el apodo del jugador y los valores (cantidad, plazo)
 - Al entregar un objeto, pasar el ratón por el botón muestra la línea exacta que se va a enviar
 - Al pasar el ratón por una línea de la lista aparece la imagen del arma, del objeto, de la caja o del logro
+- Las probabilidades de cada caja se ajustan en una pantalla del panel, con el valor original al lado y un botón para volver a lo que trae el juego
 
 </td>
 </tr>
@@ -132,7 +133,7 @@ los 5 segundos:
 
 **Comandos de administrador**
 
-- 16 comandos, todos con descripción y ejemplo: `/remote ajuda`
+- 17 comandos, todos con descripción y ejemplo: `/remote ajuda`
 - `pausar` y `soltar` detienen y sueltan a los enemigos de la partida
 - `item` busca un objeto por su nombre; `giveitem` lo entrega
 - `premios` muestra los premios de cualquier caja y la probabilidad de cada uno
@@ -284,7 +285,7 @@ Los detalles, y qué hacer si el archivo se filtra, están en [SECURITY.md](es/S
 | Solo el cliente `1.11700.452.21500`, de 32 bits | La consola usa direcciones de esa versión. En otra se abre y no ejecuta nada |
 | 231 de las 1.749 variables no se pueden cambiar | Son las protegidas del juego: solo deja cambiarlas en modo de desarrollo. La consola lo avisa y el valor queda como estaba |
 | `pausar` y `soltar` necesitan el emulador y el servidor dedicado en la misma máquina | Los dos se comunican mediante un archivo |
-| Las respuestas de los comandos y los nombres de los objetos están solo en portugués | Vienen del servidor y de los textos del juego. La interfaz de la consola cambia de idioma con el botón de la bandera |
+| La ayuda de los comandos (`ajuda`) y los nombres de los objetos están solo en portugués | Vienen del servidor y de los textos del juego. La consola muestra la interfaz y las respuestas de los comandos en el idioma elegido |
 | `screen` solo hace la petición | El emulador no recibe ni guarda la imagen |
 | `d3d9.dll` no está firmado | Un antivirus puede desconfiar de una DLL con ese nombre. Se identifica en las propiedades del archivo como Console WarOne |
 | No convive con otro `d3d9.dll` en la carpeta | Solo cabe uno. El instalador guarda el que había y lo devuelve al quitar la consola |

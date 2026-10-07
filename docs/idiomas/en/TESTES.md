@@ -19,6 +19,7 @@ driven by a script.
 | The console installer | `powershell -File instalador\testes\testar_instalador.ps1` | A fake game folder |
 | The admin commands | `python servidor\testes\teste_instalador.py` | A copy of the kit files and the kit's Node |
 | The bridge to the dedicated server | `python servidor\testes\teste_ponte.py` | An imitation of the game engine |
+| The adjustment of the box odds | `node servidor\testes\teste_chances.js` | Node only |
 | Repository hygiene | `python ferramentas\conferir.py` | Only the repository files |
 | The translations | `python ferramentas\idiomas.py` | Only the repository files |
 
@@ -127,6 +128,7 @@ The console has a test script, idle in normal use. It only runs if the environme
 | `mouse=x,y` | Puts the console's mouse at that point |
 | `sobre=Label\|N` | Puts the console mouse over field N of the panel control with that label |
 | `sobre=linha` | Puts the console mouse over the first line of the list that is open |
+| `grupo=Title` | Takes the panel to the group with that title (as written in `painel.txt`) |
 | `clique` | Presses and releases the left button where the console's mouse is |
 | `digitar=text` | Types into the field that has the keyboard |
 | `rolar=steps` | Turns the mouse wheel (a negative number scrolls down) |

@@ -18,6 +18,7 @@
 | 控制台的安装程序 | `powershell -File instalador\testes\testar_instalador.ps1` | 一个假的游戏文件夹 |
 | 管理员命令 | `python servidor\testes\teste_instalador.py` | 服务器套件文件的副本和套件自带的 Node |
 | 与专用服务器之间的桥接 | `python servidor\testes\teste_ponte.py` | 模拟的游戏引擎 |
+| 箱子概率的调整 | `node servidor\testes\teste_chances.js` | 只需 Node |
 | 仓库卫生检查 | `python ferramentas\conferir.py` | 只用仓库中的文件 |
 | 译文 | `python ferramentas\idiomas.py` | 只用仓库中的文件 |
 
@@ -118,6 +119,7 @@
 | `mouse=x,y` | 把控制台的鼠标放到这个位置 |
 | `sobre=标签\|N` | 把控制台的鼠标放到带有该标签的面板控件的第 N 个字段上 |
 | `sobre=linha` | 把控制台的鼠标放到已打开列表的第一行上 |
+| `grupo=标题` | 把面板滚动到带有该标题的分组（即 `painel.txt` 中写的标题） |
 | `clique` | 在控制台鼠标所在的位置按下并松开左键 |
 | `digitar=文字` | 在拥有键盘焦点的输入框中输入 |
 | `rolar=步数` | 滚动鼠标滚轮（负数向下） |

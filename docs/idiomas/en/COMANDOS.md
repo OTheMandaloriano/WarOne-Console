@@ -10,7 +10,7 @@
 
 # Admin commands
 
-There are 16 commands. They work in three ways, and the result is the same:
+There are 17 commands. They work in three ways, and the result is the same:
 
 | Where | How to write it |
 |---|---|
@@ -37,6 +37,7 @@ The command names and the replies are in Portuguese.
 | [`giveitem`](#giveitem) | `/remote giveitem nickname item type value` | Gives an item to a player |
 | [`caixas`](#caixas) | `/remote caixas [nickname]` | Shows a player's box guarantee count |
 | [`premios`](#premios) | `/remote premios box` | Shows the prizes of a box and the chance of each one |
+| [`chances`](#chances) | `/remote chances box` | Shows and adjusts the odds of each prize of a box |
 | [`findachievements`](#achievements) | `/remote findachievements text` | Lists the number and name of the achievements that have that text |
 | [`giveachievement`](#achievements) | `/remote giveachievement nickname number` | Gives an achievement |
 | [`online`](#online) | `/remote online` | Shows how many players are connected |
@@ -57,7 +58,7 @@ The command names and the replies are in Portuguese.
 /remote ajuda giveitem
 ```
 
-`ajuda` means help. With nothing after it, it lists the 16 commands, one line each. With the name of a
+`ajuda` means help. With nothing after it, it lists the 17 commands, one line each. With the name of a
 command, it explains only that one and shows ready-made examples, with your own nickname in the right place.
 
 ## pausar and soltar
@@ -154,6 +155,22 @@ durability to that same weapon: no new weapon shows up in the inventory, and thi
 nothing dropped.
 
 The table of all the boxes is in [WARBOX.md](../../WARBOX.md).
+
+## chances
+
+```
+/remote chances random_box_30
+/remote chances restaurar random_box_30
+```
+
+`chances` means odds. It shows the odds of each prize of a box, with the original weight and the current one,
+and lets the staff adjust them. It is the command behind the **Box odds** screen of the panel: there you pick
+the box, change the odds of a prize (the others of the group adjust in the same proportion) and press **Apply on the server**.
+
+- The adjustment applies to the next draws, with no server restart.
+- The emulator files do not change: the adjustment lives in `admin_chances.json`, next to the scripts, with who
+  changed it and when. `chances restaurar box` puts the box back to what the game ships.
+- The default is still the original game. Only admin accounts can use it.
 
 ## achievements
 

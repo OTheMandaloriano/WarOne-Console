@@ -238,6 +238,47 @@ static const Texto TEXTOS[] = {
       "ConsoleWarOne 文件夹中有 imagens.bin 文件时，鼠标移到列表的某一行上，就会显示该物品、箱子或成就的图片。" },
     { "%d imagens prontas para as listas do painel", "%d pictures ready for the panel lists", "%d imágenes listas para las listas del panel",
       "Изображений для списков панели: %d", "面板列表可用的图片：%d 张" },
+    { "abre com", "opens with", "se abre con", "открывается клавишей", "打开方式：按" },
+    { "Limpar", "Clear", "Limpiar", "Очистить", "清空" },
+    { "Apaga as linhas do console. O que você digitou antes continua na seta para cima.", "Erases the console lines. What you typed before is still on the up arrow.", "Borra las líneas de la consola. Lo que escribiste antes sigue en la flecha hacia arriba.", "Стирает строки консоли. То, что вы вводили раньше, остаётся по стрелке вверх.", "清除控制台中的所有行。之前输入的内容仍可用上箭头找回。" },
+    { "Vale para a sala em que você está", "Applies to the room you are in", "Vale para la sala en la que estás", "Действует для комнаты, в которой вы находитесь", "对你所在的房间生效" },
+    { "O item chega em até 10 segundos", "The item arrives within 10 seconds", "El objeto llega en hasta 10 segundos", "Предмет приходит в течение 10 секунд", "物品最多 10 秒到达" },
+    { "Mexe na conta de outra pessoa", "Acts on someone else's account", "Actúa sobre la cuenta de otra persona", "Действует на чужую учётную запись", "会影响其他人的账号" },
+    { "Vai enviar:", "Will send:", "Va a enviar:", "Будет отправлено:", "将要发送：" },
+    { "Enviado, esperando o servidor", "Sent, waiting for the server", "Enviado, esperando al servidor", "Отправлено, ждём сервер", "已发送，等待服务器" },
+    { "Sem resposta em 3 segundos", "No reply in 3 seconds", "Sin respuesta en 3 segundos", "Нет ответа за 3 секунды", "3 秒内没有响应" },
+    { "Fechar o console", "Close the console", "Cerrar la consola", "Закрыть консоль", "关闭控制台" },
+    { "Chances das caixas", "Box odds", "Probabilidades de las cajas", "Шансы коробок", "箱子概率" },
+    { "Vale para os próximos sorteios, sem reiniciar o servidor", "Applies to the next draws, with no server restart", "Vale para los próximos sorteos, sin reiniciar el servidor", "Действует для следующих розыгрышей, без перезапуска сервера", "对之后的抽取生效，无需重启服务器" },
+    { "Escolha uma caixa para ver e ajustar a chance de cada prêmio.", "Pick a box to see and adjust the odds of each prize.", "Elige una caja para ver y ajustar la probabilidad de cada premio.", "Выберите коробку, чтобы увидеть и изменить шанс каждого приза.", "选择一个箱子，查看并调整每个奖品的概率。" },
+    { "Pedindo as chances ao servidor...", "Asking the server for the odds...", "Pidiendo las probabilidades al servidor...", "Запрашиваем шансы у сервера...", "正在向服务器请求概率..." },
+    { "O servidor não mandou as chances. É preciso estar no saguão com a conta de administrador, e o servidor precisa ter o comando chances.", "The server did not send the odds. You need to be in the lobby with an admin account, and the server needs the chances command.", "El servidor no envió las probabilidades. Hay que estar en el vestíbulo con la cuenta de administrador, y el servidor necesita el comando chances.", "Сервер не прислал шансы. Нужно быть в лобби с учётной записью администратора, а на сервере должна быть команда chances.", "服务器没有发来概率。需要用管理员账号进入大厅，并且服务器要有 chances 命令。" },
+    { "Tentar de novo", "Try again", "Intentar de nuevo", "Повторить", "重试" },
+    { "Esta caixa está diferente do jogo original. Alterada por %s em %s.", "This box differs from the original game. Changed by %s on %s.", "Esta caja está diferente del juego original. Cambiada por %s el %s.", "Эта коробка отличается от оригинальной игры. Изменил %s, %s.", "这个箱子与原版游戏不同。由 %s 于 %s 修改。" },
+    { "Restaurar o original", "Restore the original", "Restaurar el original", "Вернуть оригинал", "恢复原版" },
+    { "Prêmio do grupo %d", "Prize of group %d", "Premio del grupo %d", "Приз группы %d", "第 %d 组奖品" },
+    { "Original", "Original", "Original", "Оригинал", "原版" },
+    { "Agora", "Now", "Ahora", "Сейчас", "现在" },
+    { "Em média", "On average", "De media", "В среднем", "平均" },
+    { "1 em %s", "1 in %s", "1 de cada %s", "1 из %s", "%s 次出 1 次" },
+    { "Definitiva", "Permanent", "Definitiva", "Навсегда", "永久" },
+    { "Por %d d", "For %d d", "Por %d d", "На %d дн.", "%d 天" },
+    { "Por %d h", "For %d h", "Por %d h", "На %d ч", "%d 小时" },
+    { "Por %d m", "For %d mo", "Por %d m", "На %d мес.", "%d 个月" },
+    { "%d unidades", "%d units", "%d unidades", "%d шт.", "%d 个" },
+    { "Garantia na caixa", "Guaranteed at box", "Garantía en la caja", "Гарантия на коробке", "保底箱数" },
+    { "Soma do grupo: 100%. Os outros prêmios se ajustam na mesma proporção.", "Group total: 100%. The other prizes adjust in the same proportion.", "Suma del grupo: 100%. Los otros premios se ajustan en la misma proporción.", "Сумма группы: 100%. Остальные призы меняются в той же пропорции.", "本组合计：100%。其他奖品按相同比例调整。" },
+    { "Descartar", "Discard", "Descartar", "Отменить", "放弃" },
+    { "Aplicar no servidor", "Apply on the server", "Aplicar en el servidor", "Применить на сервере", "应用到服务器" },
+    { "Comando do console", "Console command", "Comando de la consola", "Команда консоли", "控制台命令" },
+    { "Cooperativa fácil", "Co-op, easy", "Cooperativa fácil", "Кооператив, лёгкая", "合作 简单" },
+    { "Cooperativa normal", "Co-op, normal", "Cooperativa normal", "Кооператив, обычная", "合作 普通" },
+    { "Cooperativa difícil", "Co-op, hard", "Cooperativa difícil", "Кооператив, сложная", "合作 困难" },
+    { "Sobrevivência", "Survival", "Supervivencia", "Выживание", "生存" },
+    { "Treino", "Training", "Entrenamiento", "Тренировка", "训练" },
+    { "Cyber Horde fácil", "Cyber Horde, easy", "Cyber Horde fácil", "Cyber Horde, лёгкая", "Cyber Horde 简单" },
+    { "Cyber Horde normal", "Cyber Horde, normal", "Cyber Horde normal", "Cyber Horde, обычная", "Cyber Horde 普通" },
+    { "Cyber Horde difícil", "Cyber Horde, hard", "Cyber Horde difícil", "Cyber Horde, сложная", "Cyber Horde 困难" },
     { "Aba Variáveis", "Variables tab", "Pestaña Variables", "Вкладка «Переменные»", "“变量”标签页" },
     { "Todas as variáveis do console do jogo, com o valor de agora. Clique em uma para mudar. As protegidas aparecem apagadas.",
       "All the variables of the game console, with their current value. Click one to change it. Protected ones are dimmed.",
@@ -543,12 +584,177 @@ int Idioma_PeloCodigo(const std::string& codigo) {
     return -1;
 }
 
+// ---- as respostas do servidor ----------------------------------------------------------------------------------------
+// Os comandos de administrador respondem em português, de dentro do emulador. O console traduz a resposta na hora
+// de mostrar: cada linha desta tabela é uma resposta conhecida, e "{}" vale por qualquer trecho (um apelido, um
+// número, o nome de um item), que volta no mesmo lugar. Resposta que não está aqui aparece como veio.
+static const Texto RESPOSTAS[] = {
+    { "[Executado] {}", "[Done] {}", "[Hecho] {}", "[Выполнено] {}", "[已执行] {}" },
+    { "[Não executado] {}", "[Not done] {}", "[No hecho] {}", "[Не выполнено] {}", "[未执行] {}" },
+    { "[Sem resposta] {}", "[No reply] {}", "[Sin respuesta] {}", "[Нет ответа] {}", "[无响应] {}" },
+    { "Chances de {}: {} prêmios, ajustadas pela equipe", "Odds of {}: {} prizes, adjusted by the staff", "Probabilidades de {}: {} premios, ajustadas por el equipo", "Шансы {}: призов {}, изменены командой", "{} 的概率：{} 个奖品，已由团队调整" },
+    { "Chances de {}: {} prêmios, as originais do jogo", "Odds of {}: {} prizes, the game's original ones", "Probabilidades de {}: {} premios, las originales del juego", "Шансы {}: призов {}, оригинальные", "{} 的概率：{} 个奖品，游戏原版" },
+    { "Chances de {} ajustadas. Valem para os próximos sorteios", "Odds of {} adjusted. They apply to the next draws", "Probabilidades de {} ajustadas. Valen para los próximos sorteos", "Шансы {} изменены. Действуют для следующих розыгрышей", "{} 的概率已调整。对之后的抽取生效" },
+    { "{} voltou às chances originais do jogo", "{} is back to the game's original odds", "{} volvió a las probabilidades originales del juego", "{}: возвращены оригинальные шансы игры", "{} 已恢复游戏原版概率" },
+    { "{} já estava com as chances originais do jogo", "{} already had the game's original odds", "{} ya tenía las probabilidades originales del juego", "{}: шансы уже были оригинальными", "{} 本来就是游戏原版概率" },
+    { "Faltou o nome interno da caixa. Para achar: /remote premios texto", "The internal name of the box is missing. To find it: /remote premios text", "Falta el nombre interno de la caja. Para hallarlo: /remote premios texto", "Не указано внутреннее имя коробки. Чтобы найти: /remote premios текст", "缺少箱子的内部名称。查找方法：/remote premios 文字" },
+    { "Nenhuma caixa com esse nome interno. Para achar: /remote premios texto", "No box with that internal name. To find it: /remote premios text", "Ninguna caja con ese nombre interno. Para hallarlo: /remote premios texto", "Нет коробки с таким внутренним именем. Чтобы найти: /remote premios текст", "没有这个内部名称的箱子。查找方法：/remote premios 文字" },
+    { "Grupo não encontrado nessa caixa", "Group not found in that box", "Grupo no encontrado en esa caja", "В этой коробке нет такой группы", "这个箱子里没有该分组" },
+    { "Os pesos não conferem com os prêmios do grupo", "The weights do not match the prizes of the group", "Los pesos no coinciden con los premios del grupo", "Веса не соответствуют призам группы", "权重与该组的奖品不一致" },
+    { "Garantia inválida", "Invalid guarantee", "Garantía no válida", "Неверная гарантия", "保底数值无效" },
+    { "Conquista entregue", "Achievement delivered", "Logro entregado", "Достижение выдано", "成就已发放" },
+    { "Conquista entregue a {} jogadores", "Achievement delivered to {} players", "Logro entregado a {} jugadores", "Достижение выдано игрокам: {}", "成就已发放给 {} 名玩家" },
+    { "{} a caminho de {}. Chega em até 10 segundos", "{} on its way to {}. It arrives within 10 seconds", "{} en camino a {}. Llega en hasta 10 segundos", "{} отправлено игроку {}. Придёт в течение 10 секунд", "{} 正在发给 {}。最多 10 秒到达" },
+    { "{} entregue a {} jogadores", "{} delivered to {} players", "{} entregado a {} jugadores", "{} выдано игрокам: {}", "{} 已发放给 {} 名玩家" },
+    { "Capturas de tela pedidas", "Screenshots requested", "Capturas de pantalla solicitadas", "Снимки экрана запрошены", "已请求截图" },
+    { "Jogador {} bloqueado", "Player {} banned", "Jugador {} bloqueado", "Игрок {} заблокирован", "玩家 {} 已封禁" },
+    { "Jogador {} desconectado do servidor", "Player {} disconnected from the server", "Jugador {} desconectado del servidor", "Игрок {} отключён от сервера", "玩家 {} 已从服务器断开" },
+    { "Jogador {} já estava bloqueado", "Player {} was already banned", "El jugador {} ya estaba bloqueado", "Игрок {} уже был заблокирован", "玩家 {} 之前已被封禁" },
+    { "Jogador {} virou observador", "Player {} is now a spectator", "El jugador {} ahora es observador", "Игрок {} стал наблюдателем", "玩家 {} 已成为观察者" },
+    { "Jogador {} voltou a ser jogador", "Player {} is a player again", "El jugador {} vuelve a ser jugador", "Игрок {} снова стал игроком", "玩家 {} 已恢复为普通玩家" },
+    { "Jogadores conectados: {}", "Players online: {}", "Jugadores conectados: {}", "Игроков в сети: {}", "在线玩家：{}" },
+    { "Missão da sala trocada", "Room mission changed", "Misión de la sala cambiada", "Миссия комнаты изменена", "房间任务已更换" },
+    { "Você agora comanda a sala", "You now own the room", "Ahora mandas en la sala", "Теперь вы владелец комнаты", "你现在是房主" },
+    { "{} missões. Para trocar a da sua sala: /remote funmap número", "{} missions. To change your room's mission: /remote funmap number", "{} misiones. Para cambiar la de tu sala: /remote funmap número", "Миссий: {}. Чтобы сменить миссию своей комнаты: /remote funmap номер", "{} 个任务。更换你房间的任务：/remote funmap 编号" },
+    { "Prêmios da {}, do mais raro ao mais comum:", "Prizes of {}, from rarest to most common:", "Premios de {}, del más raro al más común:", "Призы из {}, от самого редкого к самому частому:", "{} 的奖品，从最稀有到最常见：" },
+    { "Caixas de {} com arma Gold:", "Boxes of {} with a Gold weapon:", "Cajas de {} con arma Gold:", "Коробки игрока {} с оружием Gold:", "{} 的含 Gold 武器的箱子：" },
+    { "{} não tem caixa com arma Gold na contagem", "{} has no box with a Gold weapon in the count", "{} no tiene cajas con arma Gold en el recuento", "У игрока {} нет коробок с оружием Gold в счётчике", "{} 的计数中没有含 Gold 武器的箱子" },
+    { "A partida desta sala não está em andamento", "This room's match is not running", "La partida de esta sala no está en curso", "Матч этой комнаты не идёт", "这个房间的对局没有在进行" },
+    { "A partida não está em andamento", "The match is not running", "La partida no está en curso", "Матч не идёт", "对局没有在进行" },
+    { "Conquista não encontrada. Para achar o número: /remote findachievements texto", "Achievement not found. To find the number: /remote findachievements text", "Logro no encontrado. Para hallar el número: /remote findachievements texto", "Достижение не найдено. Чтобы найти номер: /remote findachievements текст", "未找到成就。查找编号：/remote findachievements 文字" },
+    { "Este canal não tem lista de missões PvE", "This channel has no PvE mission list", "Este canal no tiene lista de misiones PvE", "В этом канале нет списка PvE-миссий", "这个频道没有 PvE 任务列表" },
+    { "Este item não se entrega por comando: {}", "This item cannot be delivered by command: {}", "Este objeto no se entrega por comando: {}", "Этот предмет нельзя выдать командой: {}", "这个物品不能用命令发放：{}" },
+    { "Faltou o apelido do jogador", "The player's nickname is missing", "Falta el apodo del jugador", "Не указан ник игрока", "缺少玩家昵称" },
+    { "Faltou o nome da caixa. Exemplo: /remote premios m249", "The box name is missing. Example: /remote premios m249", "Falta el nombre de la caja. Ejemplo: /remote premios m249", "Не указано название коробки. Пример: /remote premios m249", "缺少箱子名称。示例：/remote premios m249" },
+    { "Faltou o texto. Exemplo: /remote findachievements dano", "The text is missing. Example: /remote findachievements dano", "Falta el texto. Ejemplo: /remote findachievements dano", "Не указан текст. Пример: /remote findachievements dano", "缺少文字。示例：/remote findachievements dano" },
+    { "Faltou o texto. Exemplo: /remote item gold", "The text is missing. Example: /remote item gold", "Falta el texto. Ejemplo: /remote item gold", "Не указан текст. Пример: /remote item gold", "缺少文字。示例：/remote item gold" },
+    { "Item não encontrado. Para procurar pelo nome: /remote item texto", "Item not found. To search by name: /remote item text", "Objeto no encontrado. Para buscar por nombre: /remote item texto", "Предмет не найден. Поиск по названию: /remote item текст", "未找到物品。按名称查找：/remote item 文字" },
+    { "Jogador {} não encontrado", "Player {} not found", "Jugador {} no encontrado", "Игрок {} не найден", "未找到玩家 {}" },
+    { "Jogador {} não está na sua sala", "Player {} is not in your room", "El jugador {} no está en tu sala", "Игрок {} не в вашей комнате", "玩家 {} 不在你的房间" },
+    { "Jogador não encontrado", "Player not found", "Jugador no encontrado", "Игрок не найден", "未找到玩家" },
+    { "Missão não encontrada. Digite /remote funmap para ver a lista", "Mission not found. Type /remote funmap to see the list", "Misión no encontrada. Escribe /remote funmap para ver la lista", "Миссия не найдена. Введите /remote funmap, чтобы увидеть список", "未找到任务。输入 /remote funmap 查看列表" },
+    { "Nenhum item com esse texto. Tente um pedaço menor do nome", "No item with that text. Try a shorter piece of the name", "Ningún objeto con ese texto. Prueba con un trozo más corto del nombre", "Нет предметов с таким текстом. Попробуйте более короткую часть названия", "没有包含该文字的物品。请尝试更短的名称片段" },
+    { "Nenhuma caixa com esse texto. Tente um pedaço menor do nome", "No box with that text. Try a shorter piece of the name", "Ninguna caja con ese texto. Prueba con un trozo más corto del nombre", "Нет коробок с таким текстом. Попробуйте более короткую часть названия", "没有包含该文字的箱子。请尝试更短的名称片段" },
+    { "Nenhuma conquista com esse texto", "No achievement with that text", "Ningún logro con ese texto", "Нет достижений с таким текстом", "没有包含该文字的成就" },
+    { "O banco de dados devolveu um erro", "The database returned an error", "La base de datos devolvió un error", "База данных вернула ошибку", "数据库返回了错误" },
+    { "O comando deu erro dentro do emulador. O erro está no registro do Masterserver", "The command failed inside the emulator. The error is in the Masterserver log", "El comando falló dentro del emulador. El error está en el registro del Masterserver", "Команда завершилась с ошибкой внутри эмулятора. Ошибка записана в журнале Masterserver", "命令在模拟器内部出错。错误记录在 Masterserver 的日志中" },
+    { "O emulador não tem os prêmios dessa caixa", "The emulator does not have the prizes of that box", "El emulador no tiene los premios de esa caja", "В эмуляторе нет призов этой коробки", "模拟器没有这个箱子的奖品" },
+    { "O jogador não está na sua sala", "The player is not in your room", "El jugador no está en tu sala", "Игрок не в вашей комнате", "该玩家不在你的房间" },
+    { "O servidor de partida desta sala não está registrado", "This room's match server is not registered", "El servidor de partida de esta sala no está registrado", "Сервер матча этой комнаты не зарегистрирован", "这个房间的对局服务器未注册" },
+    { "Prazo inválido. Exemplos: 7d, 12h, 1m", "Invalid duration. Examples: 7d, 12h, 1m", "Plazo no válido. Ejemplos: 7d, 12h, 1m", "Неверный срок. Примеры: 7d, 12h, 1m", "期限无效。示例：7d、12h、1m" },
+    { "Quantidade inválida", "Invalid amount", "Cantidad no válida", "Неверное количество", "数量无效" },
+    { "Tipo desconhecido. Use d, e, q ou u. Exemplos em /remote ajuda giveitem", "Unknown type. Use d, e, q or u. Examples in /remote ajuda giveitem", "Tipo desconocido. Usa d, e, q o u. Ejemplos en /remote ajuda giveitem", "Неизвестный тип. Используйте d, e, q или u. Примеры: /remote ajuda giveitem", "未知类型。请使用 d、e、q 或 u。示例见 /remote ajuda giveitem" },
+    { "Unidade de prazo inválida. Use d (dias), h (horas) ou m (meses)", "Invalid duration unit. Use d (days), h (hours) or m (months)", "Unidad de plazo no válida. Usa d (días), h (horas) o m (meses)", "Неверная единица срока. Используйте d (дни), h (часы) или m (месяцы)", "期限单位无效。请使用 d（天）、h（小时）或 m（月）" },
+    { "Uso: /remote giveachievement apelido número. Exemplo: /remote giveachievement Fulano 51", "Usage: /remote giveachievement nickname number. Example: /remote giveachievement Fulano 51", "Uso: /remote giveachievement apodo número. Ejemplo: /remote giveachievement Fulano 51", "Использование: /remote giveachievement ник номер. Пример: /remote giveachievement Fulano 51", "用法：/remote giveachievement 昵称 编号。示例：/remote giveachievement Fulano 51" },
+    { "Uso: /remote giveitem apelido item tipo valor. Exemplos em /remote ajuda giveitem", "Usage: /remote giveitem nickname item type value. Examples in /remote ajuda giveitem", "Uso: /remote giveitem apodo objeto tipo valor. Ejemplos en /remote ajuda giveitem", "Использование: /remote giveitem ник предмет тип значение. Примеры: /remote ajuda giveitem", "用法：/remote giveitem 昵称 物品 类型 数值。示例见 /remote ajuda giveitem" },
+    { "Uso: /remote screen apelido escalaL escalaA. Exemplo: /remote screen Fulano 1 1", "Usage: /remote screen nickname scaleW scaleH. Example: /remote screen Fulano 1 1", "Uso: /remote screen apodo escalaAncho escalaAlto. Ejemplo: /remote screen Fulano 1 1", "Использование: /remote screen ник масштабШ масштабВ. Пример: /remote screen Fulano 1 1", "用法：/remote screen 昵称 宽比例 高比例。示例：/remote screen Fulano 1 1" },
+    { "Você não está em um canal", "You are not in a channel", "No estás en un canal", "Вы не в канале", "你不在任何频道中" },
+    { "Você não está em uma sala", "You are not in a room", "No estás en una sala", "Вы не в комнате", "你不在任何房间中" },
+    { "O servidor de partida não confirmou o pedido. Ele foi reiniciado depois da instalação da ponte?", "The match server did not confirm the request. Was it restarted after the bridge was installed?", "El servidor de partida no confirmó la petición. ¿Se reinició después de instalar el puente?", "Сервер матча не подтвердил запрос. Его перезапускали после установки моста?", "对局服务器没有确认请求。安装桥接之后重启过它吗？" },
+    { "Comando não encontrado. Digite /remote ajuda para ver a lista", "Command not found. Type /remote ajuda to see the list", "Comando no encontrado. Escribe /remote ajuda para ver la lista", "Команда не найдена. Введите /remote ajuda, чтобы увидеть список", "未找到命令。输入 /remote ajuda 查看列表" },
+    { "Não existe o comando {}. Digite /remote ajuda para ver a lista", "There is no command {}. Type /remote ajuda to see the list", "No existe el comando {}. Escribe /remote ajuda para ver la lista", "Команды {} не существует. Введите /remote ajuda, чтобы увидеть список", "没有 {} 这个命令。输入 /remote ajuda 查看列表" },
+    { "{} comandos. Para os detalhes e os exemplos de um deles: /remote ajuda nome", "{} commands. For the details and the examples of one of them: /remote ajuda name", "{} comandos. Para los detalles y los ejemplos de uno de ellos: /remote ajuda nombre", "Команд: {}. Подробности и примеры по одной из них: /remote ajuda имя", "{} 个命令。查看其中一个的详情和示例：/remote ajuda 名称" },
+    { "{} itens, mostrando 8. Escreva mais letras para afinar", "{} items, showing 8. Type more letters to narrow it down", "{} objetos, mostrando 8. Escribe más letras para afinar", "Предметов: {}, показано 8. Введите больше букв, чтобы уточнить", "{} 个物品，显示 8 个。多输入几个字母以缩小范围" },
+    { "{} itens", "{} items", "{} objetos", "Предметов: {}", "{} 个物品" },
+    { "{} item", "{} item", "{} objeto", "Предметов: {}", "{} 个物品" },
+    { "{} conquistas, mostrando 12. Escreva mais letras para afinar", "{} achievements, showing 12. Type more letters to narrow it down", "{} logros, mostrando 12. Escribe más letras para afinar", "Достижений: {}, показано 12. Введите больше букв, чтобы уточнить", "{} 个成就，显示 12 个。多输入几个字母以缩小范围" },
+    { "{} conquistas", "{} achievements", "{} logros", "Достижений: {}", "{} 个成就" },
+    { "{} conquista", "{} achievement", "{} logro", "Достижений: {}", "{} 个成就" },
+    { "{} caixas com esse texto, mostrando 8. Repita com o nome interno de uma delas", "{} boxes with that text, showing 8. Repeat with the internal name of one of them", "{} cajas con ese texto, mostrando 8. Repite con el nombre interno de una de ellas", "Коробок с таким текстом: {}, показано 8. Повторите с внутренним именем одной из них", "{} 个箱子包含该文字，显示 8 个。请用其中一个的内部名称重试" },
+    { "{} caixas com esse texto. Repita com o nome interno de uma delas", "{} boxes with that text. Repeat with the internal name of one of them", "{} cajas con ese texto. Repite con el nombre interno de una de ellas", "Коробок с таким текстом: {}. Повторите с внутренним именем одной из них", "{} 个箱子包含该文字。请用其中一个的内部名称重试" },
+};
+
+// O texto casa com o molde? Os trechos que ficaram no lugar de cada "{}" saem em "trechos".
+static bool Casa(const char* molde, const std::string& texto, std::vector<std::string>& trechos) {
+    trechos.clear();
+    size_t noTexto = 0;
+    const char* p = molde;
+    bool depoisDeUmTrecho = false;
+    for (;;) {
+        const char* marca = strstr(p, "{}");
+        std::string fixo = marca ? std::string(p, (size_t)(marca - p)) : std::string(p);
+        if (!depoisDeUmTrecho) {
+            if (texto.compare(0, fixo.size(), fixo) != 0) {
+                return false;
+            }
+            noTexto = fixo.size();
+        } else if (!marca) {
+            // a última parte fixa tem de ser o fim do texto
+            if (texto.size() < noTexto + fixo.size() || texto.compare(texto.size() - fixo.size(), fixo.size(), fixo) != 0) {
+                return false;
+            }
+            trechos.push_back(texto.substr(noTexto, texto.size() - fixo.size() - noTexto));
+            noTexto = texto.size();
+        } else {
+            size_t onde = fixo.empty() ? std::string::npos : texto.find(fixo, noTexto);
+            if (onde == std::string::npos) {
+                return false;
+            }
+            trechos.push_back(texto.substr(noTexto, onde - noTexto));
+            noTexto = onde + fixo.size();
+        }
+        if (!marca) {
+            break;
+        }
+        depoisDeUmTrecho = true;
+        p = marca + 2;
+    }
+    return noTexto == texto.size();
+}
+
+static std::string EmNoFundo(const char* texto, int idioma, int fundo) {
+    if (!texto || !*texto || idioma < 0 || idioma >= IDIOMAS) {
+        return texto ? texto : "";
+    }
+    // um texto inteiro da tabela, escrito em qualquer um dos idiomas
+    for (size_t i = 0; i < sizeof(TEXTOS) / sizeof(TEXTOS[0]); i++) {
+        for (int origem = 0; origem < IDIOMAS; origem++) {
+            if (strcmp(NoIdioma(&TEXTOS[i], origem), texto) == 0) {
+                return NoIdioma(&TEXTOS[i], idioma);
+            }
+        }
+    }
+    // uma resposta do servidor
+    std::string inteiro = texto;
+    std::vector<std::string> trechos;
+    for (size_t i = 0; i < sizeof(RESPOSTAS) / sizeof(RESPOSTAS[0]); i++) {
+        for (int origem = 0; origem < IDIOMAS; origem++) {
+            if (!Casa(NoIdioma(&RESPOSTAS[i], origem), inteiro, trechos)) {
+                continue;
+            }
+            std::string saida;
+            size_t usado = 0;
+            for (const char* p = NoIdioma(&RESPOSTAS[i], idioma); *p; p++) {
+                if (p[0] == '{' && p[1] == '}' && usado < trechos.size()) {
+                    // o trecho pode ser, ele mesmo, uma resposta conhecida: "[Executado] Conquista entregue"
+                    saida += fundo < 2 ? EmNoFundo(trechos[usado].c_str(), idioma, fundo + 1) : trechos[usado];
+                    usado++;
+                    p++;
+                } else {
+                    saida += *p;
+                }
+            }
+            return saida;
+        }
+    }
+    return inteiro;
+}
+
+// O mesmo texto em outro idioma. Serve para texto da tabela e para resposta do servidor; o que não é conhecido
+// volta como veio. É com isto que o console reescreve as linhas que já estão na tela quando o idioma muda.
+std::string Idioma_Em(const char* texto, int idioma) {
+    return EmNoFundo(texto, idioma, 0);
+}
+
 // Todas as letras que a tabela usa num idioma, numa cadeia só: é com ela que a folha de letras sabe quais
 // caracteres chineses carregar, em vez de carregar os milhares que a fonte tem.
 std::string Idioma_Letras(int idioma) {
     std::string todas;
     for (size_t i = 0; i < sizeof(TEXTOS) / sizeof(TEXTOS[0]); i++) {
         todas += NoIdioma(&TEXTOS[i], idioma);
+    }
+    for (size_t i = 0; i < sizeof(RESPOSTAS) / sizeof(RESPOSTAS[0]); i++) {
+        todas += NoIdioma(&RESPOSTAS[i], idioma);
     }
     for (int i = 0; i < IDIOMAS; i++) {
         todas += NOMES[i];

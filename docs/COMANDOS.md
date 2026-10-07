@@ -10,7 +10,7 @@
 
 # Comandos de administrador
 
-São 16 comandos. Valem de três jeitos, e o resultado é o mesmo:
+São 17 comandos. Valem de três jeitos, e o resultado é o mesmo:
 
 | Onde | Como escrever |
 |---|---|
@@ -36,6 +36,7 @@ Dentro do jogo, `/remote ajuda` lista todos e `/remote ajuda nome` explica um, c
 | [`giveitem`](#giveitem) | `/remote giveitem apelido item tipo valor` | Entrega um item a um jogador |
 | [`caixas`](#caixas) | `/remote caixas [apelido]` | Mostra a contagem da garantia das caixas de um jogador |
 | [`premios`](#premios) | `/remote premios caixa` | Mostra os prêmios de uma caixa e a chance de cada um |
+| [`chances`](#chances) | `/remote chances caixa` | Mostra e ajusta a chance de cada prêmio de uma caixa |
 | [`findachievements`](#conquistas) | `/remote findachievements texto` | Lista o número e o nome das conquistas com esse texto |
 | [`giveachievement`](#conquistas) | `/remote giveachievement apelido número` | Entrega uma conquista |
 | [`online`](#online) | `/remote online` | Mostra quantos jogadores estão conectados |
@@ -56,7 +57,7 @@ Também valem `help` e `comandos` no lugar de `ajuda`, `itens` no lugar de `item
 /remote ajuda giveitem
 ```
 
-Sem nada, lista os 16 comandos, uma linha para cada. Com o nome de um comando, explica só aquele e
+Sem nada, lista os 17 comandos, uma linha para cada. Com o nome de um comando, explica só aquele e
 mostra exemplos prontos, com o seu apelido no lugar certo.
 
 ## pausar e soltar
@@ -150,6 +151,22 @@ Cada caixa entrega um prêmio de cada grupo. Ganhar de novo uma arma definitiva 
 durabilidade na mesma arma: não aparece arma nova no inventário, e isso costuma parecer que não saiu nada.
 
 A tabela de todas as caixas está em [WARBOX.md](WARBOX.md).
+
+## chances
+
+```
+/remote chances random_box_30
+/remote chances restaurar random_box_30
+```
+
+Mostra a chance de cada prêmio de uma caixa, com o peso original e o de agora, e deixa a equipe ajustar. É o
+comando que a tela **Chances das caixas** do painel usa: lá se escolhe a caixa, muda-se a chance de um prêmio
+(os outros do grupo se ajustam na mesma proporção) e aperta-se **Aplicar no servidor**.
+
+- O ajuste vale para os próximos sorteios, sem reiniciar o servidor.
+- Os arquivos do emulador não mudam: o ajuste mora em `admin_chances.json`, ao lado dos scripts, com quem
+  mudou e quando. `chances restaurar caixa` devolve a caixa ao que o jogo traz.
+- O padrão continua sendo o do jogo original. Só as contas de administrador podem usar.
 
 ## conquistas
 

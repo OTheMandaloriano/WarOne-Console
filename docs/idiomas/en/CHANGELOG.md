@@ -17,6 +17,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
+- **Box odds** screen in the Warbox group of the panel: pick the box and the table shows each prize with its original odds, the current ones and the average (1 in N). Changing a prize adjusts the others of the group in the same proportion, the guarantee can be adjusted too, and **Restore the original** undoes it. On the server it is the new `chances` command: the adjustment lives in `admin_chances.json`, applies right away and does not touch the emulator files.
+- The console follows the language: when you switch the flag, the lines already written switch too, and the replies of the admin commands show in the chosen language (73 known replies; the text of the `ajuda` command stays in Portuguese).
+- **Clear** button on the Console tab, next to Send.
 - Picture of the weapon, item, box or achievement in the panel lists: it shows next to the list when the mouse is over a line, and next to the pointer when the field already has something chosen. The pictures come from the `imagens.bin` file, which each installation builds from the game's own files with `ferramentas\gerar_imagens.py` (the file does not ship with the console). Only the index stays in memory: a picture is read when the mouse passes over it and only the last 12 are kept. The `imagens` key of `config.txt` turns it off.
 - Language switch in the window itself: Portuguese, English, Spanish, Russian and Chinese, with the flag button at the top right. The choice is kept in the `idioma` key of `config.txt`. Server replies and item names stay in Portuguese.
 - Memory warning: the console measures Windows memory and warns at the top of the screen when it is about to run out, before the game closes by itself. The `aviso_de_memoria` key in `config.txt` sets the limit in megabytes (1500 by default; 0 turns it off).
@@ -25,6 +28,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Changed
 
+- The interface is back to the visual proposal. The letters came out a quarter smaller than drawn (the library measures a font by its line height, the proposal by its body): now they come out at the right size. The title is drawn, with the mark, the version, the language and the close button; the opening notice shows the keys as keys; the lists have the thin arrow; the variable name sits under the label; the state of a request (waiting, no reply) shows next to the control.
+- The mission list spells out the type (Co-op easy, Survival, Training, Cyber Horde), and the search of the lists starts empty every time one opens.
 - The panel adapts to any window width: in a narrow window the rail keeps only the icons, the label moves above the fields and a field that does not fit drops to the next line. The footer became a status bar in segments, with icon and short text.
 - New look for the window: the Painel tab gets a rail of groups, split into Equipe (team) and Meu jogo (my game); buttons with no fields carry the name of the action; the line about to be sent shows under the delivery row; `ban` and `@all` ask for confirmation; a footer shows the game state and the free memory.
 - Contrast: the main action is now amber with dark text, the active tab is marked by an underline and fields have a border. Colors and measures live in `dll/src/tema.h`.

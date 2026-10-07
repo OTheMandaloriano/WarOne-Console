@@ -45,11 +45,12 @@ It has two parts that work together:
 | Part | Where it runs | What it is |
 |---|---|---|
 | **The console** ([dll/](../../dll/)) | In the game of each staff member | A `d3d9.dll` that draws the console and the panel on screen |
-| **The commands** ([servidor/](../../servidor/)) | In the emulator and in the dedicated server | 16 admin commands with built-in help and examples |
+| **The commands** ([servidor/](../../servidor/)) | In the emulator and in the dedicated server | 17 admin commands with built-in help and examples |
 
 > [!NOTE]
 > The console interface comes in the five languages: pick one with the flag button at the top of the window.
-> The replies of the commands and the item names stay in Brazilian Portuguese, and so do the command names:
+> The console also shows the command replies in the chosen language. The help text of the commands and the item
+> names stay in Brazilian Portuguese, and so do the command names:
 > `ajuda` means help, `pausar` pause, `soltar` release and `premios` prizes. The guides are available in the
 > [five languages](#docs).
 
@@ -122,6 +123,7 @@ The key hint shows at the top of the screen when the game starts and goes away b
 - Only the player's nickname and the values (amount, duration) are typed
 - When giving an item, hovering the button shows the exact line that will be sent
 - Hovering a line of the list shows the picture of the weapon, item, box or achievement
+- The odds of each box are adjusted on a panel screen, with the original value next to it and a button to go back to what the game ships
 
 </td>
 </tr>
@@ -130,7 +132,7 @@ The key hint shows at the top of the screen when the game starts and goes away b
 
 **Admin commands**
 
-- 16 commands, each with a description and an example: `/remote ajuda`
+- 17 commands, each with a description and an example: `/remote ajuda`
 - `pausar` and `soltar` freeze and release the enemies of the match
 - `item` finds an item by name; `giveitem` delivers it
 - `premios` shows the prizes of any box and the chance of each one
@@ -283,7 +285,7 @@ The details, and what to do if the file leaks, are in [SECURITY.md](en/SECURITY.
 | Only the 32-bit `1.11700.452.21500` client | The console uses addresses from this version. On another one it opens and runs nothing |
 | 231 of the 1,749 variables cannot be changed | They are the game's protected ones: the game only lets them change in development mode. The console says so and the value stays as it was |
 | `pausar` and `soltar` need the emulator and the dedicated server on the same machine | The two talk to each other through a file |
-| Command replies and item names are only in Portuguese | They come from the server and from the game's texts. The console interface switches language with the flag button |
+| The help of the commands (`ajuda`) and the item names are only in Portuguese | They come from the server and from the game's texts. The console shows the interface and the command replies in the chosen language |
 | `screen` only makes the request | The emulator does not receive or store the image |
 | `d3d9.dll` is not signed | An antivirus may be suspicious of a DLL with that name. It identifies itself in the file properties as Console WarOne |
 | It cannot share the folder with another `d3d9.dll` | There is room for only one. The installer keeps the one that was there and puts it back on uninstall |

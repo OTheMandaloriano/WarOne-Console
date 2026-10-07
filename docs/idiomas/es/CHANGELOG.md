@@ -17,6 +17,9 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 
 ### Añadido
 
+- Pantalla **Probabilidades de las cajas** en el grupo Warbox del panel: se elige la caja y la tabla muestra cada premio con la probabilidad original, la actual y la media (1 de cada N). Cambiar un premio ajusta los otros del grupo en la misma proporción, la garantía también se ajusta, y **Restaurar el original** lo deshace. En el servidor es el comando nuevo `chances`: el ajuste vive en `admin_chances.json`, vale al instante y no toca los archivos del emulador.
+- La consola sigue el idioma: al cambiar la bandera, las líneas ya escritas cambian también, y las respuestas de los comandos de administrador aparecen en el idioma elegido (73 respuestas conocidas; el texto del comando `ajuda` sigue en portugués).
+- Botón **Limpiar** en la pestaña Consola, al lado de Enviar.
 - Imagen del arma, del objeto, de la caja o del logro en las listas del panel: aparece al lado de la lista cuando el ratón pasa por una línea, y junto al puntero cuando el campo ya tiene algo elegido. Las imágenes vienen del archivo `imagens.bin`, que cada instalación genera a partir de los archivos del propio juego con `ferramentas\gerar_imagens.py` (el archivo no viene con la consola). En memoria solo queda el índice: la imagen se lee cuando pasa el ratón y solo se guardan las 12 últimas. La clave `imagens` de `config.txt` lo desactiva.
 - Cambio de idioma en la propia ventana: portugués, inglés, español, ruso y chino, con el botón de la bandera arriba a la derecha. La elección se guarda en la clave `idioma` de `config.txt`. Las respuestas del servidor y los nombres de los objetos siguen en portugués.
 - Aviso de memoria: la consola mide la memoria de Windows y avisa en lo alto de la pantalla cuando está a punto de acabarse, antes de que el juego se cierre solo. La clave `aviso_de_memoria` de `config.txt` fija el límite en megabytes (1500 por defecto; 0 lo apaga).
@@ -25,6 +28,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 
 ### Cambiado
 
+- La interfaz vuelve a ser la de la propuesta visual. Las letras salían un cuarto más pequeñas de lo dibujado (la biblioteca mide la letra por la altura de la línea, y la propuesta por el cuerpo): ahora salen del tamaño correcto. El título está dibujado, con la marca, la versión, el idioma y el botón de cerrar; el aviso de apertura muestra las teclas como teclas; las listas tienen la flecha fina; el nombre de la variable queda debajo de la etiqueta; el estado del envío (esperando, sin respuesta) aparece junto al control.
+- La lista de misiones dice el tipo con todas las letras (Cooperativa fácil, Supervivencia, Entrenamiento, Cyber Horde), y la búsqueda de las listas empieza vacía cada vez que se abre.
 - El panel se ajusta a cualquier ancho de ventana: en una ventana estrecha el carril queda solo con los iconos, la etiqueta sube encima de los campos y el campo que no cabe baja de línea. El pie se convirtió en una barra de estado por segmentos, con icono y texto corto.
 - Nuevo aspecto de la ventana: la pestaña Painel gana un carril de grupos, separados en Equipe (equipo) y Meu jogo (mi juego); los botones sin campos llevan el nombre de la acción; la línea que se va a enviar aparece debajo de la entrega; `ban` y `@all` piden confirmación; un pie muestra el estado del juego y la memoria libre.
 - Contraste: la acción principal pasa a ser ámbar con texto oscuro, la pestaña activa se marca con un subrayado y los campos tienen borde. Los colores y las medidas están en `dll/src/tema.h`.

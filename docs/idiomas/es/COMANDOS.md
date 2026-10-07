@@ -10,7 +10,7 @@
 
 # Comandos de administrador
 
-Son 16 comandos. Funcionan de tres maneras, y el resultado es el mismo:
+Son 17 comandos. Funcionan de tres maneras, y el resultado es el mismo:
 
 | Dónde | Cómo se escribe |
 |---|---|
@@ -37,6 +37,7 @@ nombres de los comandos y las respuestas están en portugués.
 | [`giveitem`](#giveitem) | `/remote giveitem apodo objeto tipo valor` | Entrega un objeto a un jugador |
 | [`caixas`](#caixas) | `/remote caixas [apodo]` | Muestra el conteo de la garantía de las cajas de un jugador |
 | [`premios`](#premios) | `/remote premios caja` | Muestra los premios de una caja y la probabilidad de cada uno |
+| [`chances`](#chances) | `/remote chances caja` | Muestra y ajusta la probabilidad de cada premio de una caja |
 | [`findachievements`](#logros) | `/remote findachievements texto` | Lista el número y el nombre de los logros que tienen ese texto |
 | [`giveachievement`](#logros) | `/remote giveachievement apodo número` | Entrega un logro |
 | [`online`](#online) | `/remote online` | Muestra cuántos jugadores están conectados |
@@ -57,7 +58,7 @@ También valen `help` y `comandos` en lugar de `ajuda`, `itens` en lugar de `ite
 /remote ajuda giveitem
 ```
 
-`ajuda` significa ayuda. Sin nada más, lista los 16 comandos, una línea para cada uno. Con el nombre de un
+`ajuda` significa ayuda. Sin nada más, lista los 17 comandos, una línea para cada uno. Con el nombre de un
 comando, explica solo ese y muestra ejemplos listos, con tu apodo en el lugar correcto.
 
 ## pausar y soltar
@@ -155,6 +156,22 @@ durabilidad a la misma arma: no aparece un arma nueva en el inventario, y eso su
 nada.
 
 La tabla de todas las cajas está en [WARBOX.md](../../WARBOX.md).
+
+## chances
+
+```
+/remote chances random_box_30
+/remote chances restaurar random_box_30
+```
+
+`chances` significa probabilidades. Muestra la probabilidad de cada premio de una caja, con el peso original y el
+actual, y deja que el equipo la ajuste. Es el comando que usa la pantalla **Probabilidades de las cajas** del panel:
+allí se elige la caja, se cambia la probabilidad de un premio (los otros del grupo se ajustan en la misma proporción) y se pulsa **Aplicar en el servidor**.
+
+- El ajuste vale para los próximos sorteos, sin reiniciar el servidor.
+- Los archivos del emulador no cambian: el ajuste vive en `admin_chances.json`, junto a los scripts, con quién
+  lo cambió y cuándo. `chances restaurar caja` devuelve la caja a lo que trae el juego.
+- El valor por defecto sigue siendo el del juego original. Solo las cuentas de administrador pueden usarlo.
 
 ## logros
 

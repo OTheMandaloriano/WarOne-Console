@@ -308,11 +308,95 @@ void Motor_PedirMissoes() {
     Motor_Enfileirar(PEDIDO_DE_MISSOES);
 }
 
+// ---- as chances de uma caixa, pedidas pelo painel em silêncio -----------------------------------------------
+// O comando chances do servidor responde com uma linha de cabeçalho (info|caixa|quantas|quem|quando) e uma linha
+// por prêmio (p|grupo|posição|nome|forma|peso original|peso de agora|garantia original|garantia de agora|rótulo).
+// Como a lista de missões, só passa a valer quando chega inteira.
+static ChancesDaCaixa g_chances, g_chancesChegando;
+static size_t g_chancesEsperadas = 0;
+static unsigned g_versaoDasChances = 0;
+static DWORD g_chancesEmSilencioAte = 0;
+static const char* const PEDIDO_DE_CHANCES = "\x01" "chances ";
+
+static void PublicarChances() {
+    g_trava.Entrar();
+    g_chances = g_chancesChegando;
+    g_versaoDasChances++;
+    g_trava.Sair();
+}
+
+// Devolve verdadeiro se a linha é da lista de chances.
+static bool GuardarChance(const char* resultado) {
+    std::vector<std::string> partes;
+    std::string linha = resultado;
+    size_t inicio = 0;
+    for (;;) {
+        size_t barra = linha.find('|', inicio);
+        partes.push_back(linha.substr(inicio, barra == std::string::npos ? std::string::npos : barra - inicio));
+        if (barra == std::string::npos) {
+            break;
+        }
+        inicio = barra + 1;
+    }
+    if (partes.size() >= 5 && partes[0] == "info") {
+        g_chancesChegando = ChancesDaCaixa();
+        g_chancesChegando.caixa = partes[1];
+        g_chancesEsperadas = (size_t)atoi(partes[2].c_str());
+        g_chancesChegando.por = partes[3];
+        g_chancesChegando.em = partes[4];
+        if (g_chancesEsperadas == 0) {
+            PublicarChances();
+        }
+        return true;
+    }
+    if (partes.size() >= 10 && partes[0] == "p") {
+        ChanceDaCaixa chance;
+        chance.grupo = atoi(partes[1].c_str());
+        chance.posicao = atoi(partes[2].c_str());
+        chance.nome = partes[3];
+        chance.forma = partes[4];
+        chance.pesoOriginal = atoi(partes[5].c_str());
+        chance.pesoAtual = atoi(partes[6].c_str());
+        chance.garantiaOriginal = atoi(partes[7].c_str());
+        chance.garantiaAtual = atoi(partes[8].c_str());
+        chance.rotulo = partes[9];
+        g_chancesChegando.premios.push_back(chance);
+        if (g_chancesEsperadas && g_chancesChegando.premios.size() >= g_chancesEsperadas) {
+            PublicarChances();
+        }
+        return true;
+    }
+    return false;
+}
+
+unsigned Motor_VersaoDasChances() {
+    return g_versaoDasChances;
+}
+
+void Motor_Chances(ChancesDaCaixa& chances) {
+    g_trava.Entrar();
+    chances = g_chances;
+    g_trava.Sair();
+}
+
+static void PedirChancesEmSilencio(const std::string& caixa) {
+    if (g_temChat && ChamarChat(("/remote chances " + caixa).c_str()) == 1) {
+        g_chancesEmSilencioAte = GetTickCount() + 3000;
+    }
+}
+
+void Motor_PedirChances(const std::string& caixa) {
+    Motor_Enfileirar(PEDIDO_DE_CHANCES + caixa);
+}
+
 static void AnotarResposta(const char* c, const char* r) {
     g_esperandoResposta = false;
     Console_Linha(COR_RESPOSTA, "%s : %s", c, r);
     if (strcmp(c, "funmap") == 0) {
         GuardarMissao(r);
+    }
+    if (strcmp(c, "chances") == 0) {
+        GuardarChance(r);
     }
 }
 
@@ -326,6 +410,13 @@ static void __fastcall MinhaResposta(void* executor, void* semUso, const char* c
         } else if (strcmp(c, "funmap") == 0 && LinhaDaListaDeMissoes(r)) {
             GuardarMissao(r);
             return;         // pedida pelo painel: não vai para o console nem para o chat
+        }
+    }
+    if (g_chancesEmSilencioAte && strcmp(c, "chances") == 0) {
+        if ((int)(GetTickCount() - g_chancesEmSilencioAte) > 0) {
+            g_chancesEmSilencioAte = 0;
+        } else if (GuardarChance(r) || (strncmp(r, "[Executado] Chances de ", 23) == 0 && strstr(r, ": "))) {
+            return;         // a lista pedida pelo painel: não vai para o console nem para o chat. Erro continua aparecendo.
         }
     }
     AnotarResposta(c, r);
@@ -601,6 +692,10 @@ static bool LerCabecalho(void* objeto, char* nome, size_t tamanho, unsigned* fla
 static void ExecutarLinha(const std::string& bruta) {
     if (bruta == PEDIDO_DE_MISSOES) {
         PedirMissoesEmSilencio();
+        return;
+    }
+    if (bruta.compare(0, strlen(PEDIDO_DE_CHANCES), PEDIDO_DE_CHANCES) == 0) {
+        PedirChancesEmSilencio(bruta.substr(strlen(PEDIDO_DE_CHANCES)));
         return;
     }
     std::string linha = Aparar(bruta);

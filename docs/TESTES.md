@@ -19,6 +19,7 @@ dentro do jogo, com um roteiro.
 | O instalador do console | `powershell -File instalador\testes\testar_instalador.ps1` | Uma pasta de jogo de mentira |
 | Os comandos de administrador | `python servidor\testes\teste_instalador.py` | Uma cópia dos arquivos do kit e o Node do kit |
 | A ponte com o servidor de partida | `python servidor\testes\teste_ponte.py` | O motor do jogo imitado |
+| O ajuste das chances das caixas | `node servidor\testes\teste_chances.js` | Só o Node |
 | Higiene do repositório | `python ferramentas\conferir.py` | Só os arquivos do repositório |
 | As traduções | `python ferramentas\idiomas.py` | Só os arquivos do repositório |
 
@@ -127,6 +128,7 @@ O console tem um roteiro de teste, parado no uso normal. Ele só roda se a vari�
 | `mouse=x,y` | Põe o mouse do console nesse ponto |
 | `sobre=Rótulo\|N` | Põe o mouse do console sobre o campo N do controle do painel com esse rótulo |
 | `sobre=linha` | Põe o mouse do console sobre a primeira linha da lista que estiver aberta |
+| `grupo=Título` | Leva o painel até o grupo com esse título (o que está escrito no `painel.txt`) |
 | `clique` | Aperta e solta o botão esquerdo onde o mouse do console está |
 | `digitar=texto` | Digita no campo que estiver com o teclado |
 | `rolar=passos` | Gira a roda do mouse (número negativo desce) |

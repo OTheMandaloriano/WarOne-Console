@@ -112,6 +112,20 @@ unsigned Motor_VersaoDasMissoes();
 // Pede a lista de missões ao servidor sem escrever nada no console nem no chat (é o pedido do painel).
 void Motor_PedirMissoes();
 
+// As chances de uma caixa (Warbox), como o servidor mandou: uma linha por prêmio.
+struct ChanceDaCaixa {
+    int grupo, posicao;                     // a posição é a do prêmio no grupo, e é ela que o comando de aplicar usa
+    std::string nome, forma, rotulo;        // nome interno; d, e:7 day ou q:5; nome no jogo
+    int pesoOriginal, pesoAtual, garantiaOriginal, garantiaAtual;
+};
+struct ChancesDaCaixa {
+    std::string caixa, por, em;             // quem ajustou e quando; vazios se a caixa está como no jogo
+    std::vector<ChanceDaCaixa> premios;
+};
+void Motor_PedirChances(const std::string& caixa);      // em silêncio, como a lista de missões
+unsigned Motor_VersaoDasChances();                      // muda a cada resposta que chega inteira
+void Motor_Chances(ChancesDaCaixa& chances);
+
 // ---- dados.cpp: itens, caixas e conquistas para as listas de escolha do painel ------------------------------
 struct Dado {
     std::string valor;          // o que vai para o comando: nome interno do item ou da caixa, número da conquista
@@ -142,6 +156,7 @@ bool Imagens_Achar(IDirect3DDevice9* dispositivo, const std::string& chave, Imag
 enum { IDIOMA_PT = 0, IDIOMA_EN, IDIOMA_ES, IDIOMA_RU, IDIOMA_ZH, IDIOMAS };
 extern int g_idioma;
 const char* T(const char* pt);              // texto fixo do código, no idioma escolhido
+std::string Idioma_Em(const char* texto, int idioma);   // o mesmo texto (da tabela ou resposta do servidor) em outro idioma
 std::string Tr(const std::string& pt);      // texto vindo de arquivo (rótulo do painel.txt): o que não está na tabela volta igual
 const char* Idioma_Nome(int idioma);        // o nome do idioma, escrito nele mesmo
 const char* Idioma_Codigo(int idioma);      // pt, en, es, ru, zh
@@ -174,6 +189,7 @@ void Interface_Enviar(const char* linha);
 void Interface_PreencherCampo(const char* rotuloDoControle, int campo, const char* valor);
 void Interface_MouseSobre(const char* rotuloDoControle, int campo);     // roteiro: põe o mouse sobre um campo do painel
 void Interface_MouseNaLinha();      // roteiro: põe o mouse sobre a primeira linha da lista que estiver aberta
+void Interface_IrParaGrupo(const char* titulo);     // roteiro: leva o painel até o grupo com esse título
 // Roteiro de teste: põe o mouse do console num ponto da tela, e diz onde ele está (no quadro desenhado e no
 // ponto correspondente da janela; -1 se ainda não se sabe).
 void Interface_PorMouse(float x, float y);

@@ -247,8 +247,23 @@ Integrado em `dll/src/interface.cpp`, com as cores e as medidas em `dll/src/tema
 
 | Divergência em relação ao mockup | Motivo |
 |---|---|
-| O nome da variável fica à direita do controle, e não embaixo do rótulo | Mantém cada linha com uma altura só |
-| O aviso das teclas não desenha as teclas como teclas | Ficou para a próxima passagem |
-| Não há a faixa de idioma no título | Entra com a troca de idioma |
 | O verbo do botão e o ícone do grupo saem do comando da linha, e não de um atributo do `painel.txt` | Um arquivo antigo abre com o visual novo sem edição. O atributo opcional fica para depois |
-| A tela de chances das caixas não existe | É função nova: depende de comandos no servidor |
+| O rodapé é uma barra de estado em segmentos, com ícone, e não uma linha de texto | Pedido do dono depois de ver a primeira versão no jogo |
+| As dicas dos campos começam com maiúscula | Pedido do dono |
+
+### Segunda passagem, no mesmo dia
+
+O dono comparou o jogo com as imagens desta proposta e apontou que estava diferente, e pior. Estava: a primeira
+integração deixou coisas de fora e tinha um erro de medida. O que foi acertado:
+
+| O que estava diferente | Causa | Como ficou |
+|---|---|---|
+| Todas as letras um quarto menores que no mockup | A biblioteca mede a letra pela altura da linha; o mockup, pelo corpo, como um navegador. Usei o mesmo número nos dois | O corpo é multiplicado pela razão de cada fonte (1,33 na Segoe UI, 1,17 na Consolas) |
+| Título padrão da biblioteca, sem a marca em âmbar, sem negrito e sem o idioma | Ficou para depois na primeira passagem | Título desenhado: marca, nome em negrito, versão, idioma e fechar |
+| Aviso das teclas só com texto | Idem | Marca, "abre com" e as teclas desenhadas como teclas |
+| Listas com o botão de seta cheio | Idem | Seta fina, na cor de apoio |
+| Nome da variável à direita do controle | Decisão minha, para a linha ter uma altura só | Embaixo do rótulo, na letra do console, como no mockup |
+| Sem o estado do envio ao lado do controle | Não tinha sido feito | Esperando o servidor e sem resposta em 3 segundos aparecem junto do controle |
+| Sem a frase de apoio ao lado do título do grupo | Não tinha sido feito | Partida, Itens e Jogadores trazem a frase |
+| A tela de chances das caixas não existia | Dependia de comandos no servidor | Feita: comando `chances` no servidor e a tela no grupo Warbox |
+| Missões com o tipo interno (`easymission`) | Não tinha sido feito | Cooperativa, Sobrevivência, Treino e Cyber Horde por extenso |

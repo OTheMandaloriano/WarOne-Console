@@ -46,7 +46,7 @@ Ele tem duas partes, que funcionam juntas:
 | Parte | Onde roda | O que é |
 |---|---|---|
 | **O console** ([dll/](dll/)) | No jogo de quem é da equipe | Um `d3d9.dll` que desenha o console e o painel na tela |
-| **Os comandos** ([servidor/](servidor/)) | No emulador e no servidor de partida | 16 comandos de administrador em português, com ajuda e exemplos |
+| **Os comandos** ([servidor/](servidor/)) | No emulador e no servidor de partida | 17 comandos de administrador em português, com ajuda e exemplos |
 
 **[Imagens](#imagens) · [O que faz](#o-que-faz) · [A qual jogo serve](#a-qual-jogo-serve) · [Instalar e remover](#instalar-e-remover) · [Como usar](#como-usar) · [Quem tem acesso](#quem-tem-acesso) · [Limitações](#limitacoes) · [Organização](#organizacao) · [Para quem desenvolve](#para-quem-desenvolve) · [Documentação](#documentacao) · [Próximos passos](#proximos-passos)**
 
@@ -116,6 +116,7 @@ O aviso das teclas aparece no alto da tela quando o jogo abre e some sozinho em 
 - Só o apelido do jogador e os valores (quantidade, prazo) são digitados
 - Na entrega de item, passar o mouse no botão mostra a linha exata que vai ser enviada
 - Passar o mouse numa linha da lista mostra a imagem da arma, do item, da caixa ou da conquista
+- As chances de cada caixa se ajustam numa tela do painel, com o valor original ao lado e um botão para voltar ao que o jogo traz
 
 </td>
 </tr>
@@ -124,7 +125,7 @@ O aviso das teclas aparece no alto da tela quando o jogo abre e some sozinho em 
 
 **Comandos de administrador**
 
-- 16 comandos, todos com descrição e exemplo em português: `/remote ajuda`
+- 17 comandos, todos com descrição e exemplo em português: `/remote ajuda`
 - `pausar` e `soltar` param e soltam os inimigos da partida
 - `item` procura um item pelo nome; `giveitem` entrega
 - `premios` mostra os prêmios de qualquer caixa e a chance de cada um
@@ -272,7 +273,7 @@ Os detalhes e o que fazer se o arquivo vazar estão em [SECURITY.md](.github/SEC
 | Só o cliente `1.11700.452.21500`, de 32 bits | O console usa endereços dessa versão. Em outra ele abre e não executa nada |
 | 231 das 1.749 variáveis não mudam | São as protegidas do jogo: ele só deixa mudar em modo de desenvolvimento. O console avisa e o valor fica como estava |
 | `pausar` e `soltar` precisam do emulador e do servidor de partida na mesma máquina | A conversa entre os dois é por arquivo |
-| As respostas dos comandos e os nomes dos itens estão só em português | Vêm do servidor e dos textos do jogo. A interface do console troca de idioma no botão com a bandeira |
+| A ajuda dos comandos (`ajuda`) e os nomes dos itens estão só em português | Vêm do servidor e dos textos do jogo. A interface e as respostas dos comandos o console mostra no idioma escolhido |
 | `screen` só faz o pedido | O emulador não recebe nem guarda a imagem |
 | O `d3d9.dll` não é assinado | Um antivírus pode desconfiar de uma DLL com esse nome. Ela se identifica nas propriedades do arquivo como Console WarOne |
 | Não convive com outro `d3d9.dll` na pasta | Só cabe um. O instalador guarda o que existia e devolve na remoção |
