@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Console WarOne v01</title>
+<!--
+  Proposta visual v01 do Console WarOne. MOCKUP ESPECIFICADO: é HTML, não é captura da DLL.
+  Fonte editável das imagens de design/propostas/*.png.
+  Uma tela só: console-v01.html?tela=painel-equipe&fundo=neutro   (telas: painel-equipe, painel-ajustes,
+  console, warbox, estados, prancha; fundo: neutro ou jogo)
+-->
+<style>
+@font-face { font-family: "FA6"; src: url("../../dll/terceiros/fontawesome/fa-solid-900.ttf") format("truetype"); }
+:root {
+  --canvas: #13161B; --sunken: #0E1014; --surface: #1B1F26; --raised: #232831; --control: #262B36;
+  --button: #303845; --button-hover: #3A4353; --divider: #2C323D; --border-control: #6A7488;
+  --text: #E6EBF0; --text2: #9AA4B2; --text-off: #6B7483;
+  --accent: #F59E24; --accent-hi: #FFB54D; --on-accent: #17120A; --focus: #FFD08A;
+  --err: #FA736B; --warn: #FAD466; --ok: #85E08F; --srv: #8CD1FA;
+  --ui: "Segoe UI", "Segoe UI Variable", system-ui, sans-serif; --mono: Consolas, "Cascadia Mono", monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #2B2F36; color: var(--text); font: 16.6px/1.25 var(--ui); }
+i[data-i] { font-family: "FA6"; font-style: normal; font-weight: 900; font-size: 0.86em; display: inline-block; min-width: 1.15em; text-align: center; }
+.mono { font-family: var(--mono); font-size: 14px; }
+.sec { color: var(--text2); }
+
+/* palco de cada tela */
+.palco { position: relative; overflow: hidden; background: #3A3F47; }
+.palco.neutro { width: 1232px; height: 624px; }
+.palco.jogo { width: 1600px; height: 900px; background: #20242B url("../referencias/fundo-jogo-saguao.jpg") center / cover no-repeat; }
+.palco.neutro .janela { left: 24px; top: 24px; }
+.palco.jogo .janela { left: 208px; top: 162px; }
+.palco.livre { width: 1232px; padding: 24px; background: #2B2F36; }
+.legenda { font: 600 13px var(--ui); color: #C9CFD8; padding: 18px 4px 8px; letter-spacing: .02em; }
+.legenda b { color: var(--accent); }
+
+/* janela do console */
+.janela { position: absolute; width: 1184px; height: 576px; display: flex; flex-direction: column; background: rgba(19,22,27,.94);
+  border: 1px solid #3D4554; border-radius: 5px; overflow: hidden; }
+.titulo { height: 34px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 8px 0 12px; background: var(--surface); }
+.titulo .marca { font-weight: 700; font-size: 18px; }
+.titulo .marca i { color: var(--accent); margin-right: 4px; }
+.titulo .versao { color: var(--text2); font-size: 14px; }
+.titulo .vago { flex: 1; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border: 1px solid var(--divider); border-radius: 4px; color: var(--text2); font-size: 14px; }
+.chip img { width: 20px; height: 15px; border-radius: 2px; display: block; }
+.xis { width: 26px; height: 24px; display: grid; place-items: center; color: var(--text2); border-radius: 4px; }
+.abas { height: 36px; flex: none; display: flex; align-items: stretch; gap: 2px; padding: 0 8px; background: var(--surface); border-bottom: 1px solid var(--divider); }
+.aba { display: flex; align-items: center; gap: 7px; padding: 0 14px; color: var(--text2); border-bottom: 2px solid transparent; }
+.aba.ativa { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
+.aba.ativa i { color: var(--accent); }
+.corpo { flex: 1; min-height: 0; display: flex; }
+.rodape { height: 28px; flex: none; display: flex; align-items: center; gap: 18px; padding: 0 12px; background: var(--surface); border-top: 1px solid var(--divider); color: var(--text2); font-size: 14px; }
+.rodape .vago { flex: 1; }
+.ponto { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-right: 7px; }
+.ponto.aviso { background: var(--warn); border-radius: 1px; transform: rotate(45deg); }
+.ponto.erro { background: var(--err); border-radius: 1px; }
+
+/* trilho de grupos e conteúdo do painel */
+.trilho { width: 214px; flex: none; background: var(--surface); border-right: 1px solid var(--divider); padding: 10px 8px; display: flex; flex-direction: column; gap: 2px; }
+.trilho .rotulo { font-size: 12px; font-weight: 600; letter-spacing: .09em; color: var(--text2); padding: 8px 8px 5px; }
+.trilho .item { display: flex; align-items: center; gap: 9px; height: 30px; padding: 0 8px; border-radius: 4px; color: var(--text2); border-left: 3px solid transparent; }
+.trilho .item.ativo { background: var(--raised); color: var(--text); border-left-color: var(--accent); font-weight: 600; }
+.trilho .item.ativo i { color: var(--accent); }
+.trilho .vago { flex: 1; }
+.conteudo { flex: 1; min-width: 0; padding: 12px 16px 0; overflow: hidden; }
+.grupo { display: flex; align-items: baseline; gap: 10px; margin: 2px 0 9px; }
+.grupo h3 { margin: 0; font-size: 18px; font-weight: 700; }
+.grupo h3 i { color: var(--accent); margin-right: 5px; }
+.grupo span { color: var(--text2); font-size: 14px; }
+.grupo + .acoes, .grupo + .linha { margin-top: 0; }
+.fim-do-grupo { height: 1px; background: var(--divider); margin: 12px 0 10px; }
+.acoes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 8px; }
+.linha { display: flex; align-items: center; gap: 8px; min-height: 31px; margin-bottom: 7px; }
+.linha > label { width: 214px; flex: none; }
+.linha > label small { display: block; font: 12.5px var(--mono); color: var(--text2); margin-top: 1px; }
+.previa { margin: -3px 0 9px 222px; font: 14px var(--mono); color: var(--text2); }
+.previa b { color: var(--srv); font-weight: 400; }
+
+/* controles */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 31px; padding: 0 13px; background: var(--button); border-radius: 4px; white-space: nowrap; }
+.btn.cheio { justify-content: flex-start; }
+.btn.hover { background: var(--button-hover); }
+.btn.primario { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.btn.primario.hover { background: var(--accent-hi); }
+.btn.pressionado { background: #D98A1C; color: var(--on-accent); }
+.btn.risco { background: transparent; border: 1px solid var(--err); color: var(--err); }
+.btn.risco.cheio-risco { background: var(--err); color: #1A0B0A; font-weight: 600; }
+.btn.fantasma { background: transparent; border: 1px solid var(--border-control); }
+.btn.desligado { background: #20242C; color: var(--text-off); }
+.btn.foco { outline: 2px solid var(--focus); outline-offset: 1px; }
+.campo { display: inline-flex; align-items: center; gap: 7px; height: 31px; padding: 0 9px; background: var(--control); border: 1px solid var(--border-control); border-radius: 4px; min-width: 0; }
+.campo.dica { color: var(--text2); }
+.campo.foco { border-color: var(--accent); outline: 1px solid var(--accent); }
+.campo.lista { justify-content: space-between; }
+.campo.lista > i { color: var(--text2); font-size: 12px; }
+.campo.apagado { background: #1B1F26; border-color: #3D4554; color: var(--text-off); }
+.w110 { width: 110px; } .w130 { width: 130px; } .w150 { width: 150px; } .w200 { width: 200px; } .w250 { width: 250px; } .w300 { width: 300px; } .cresce { flex: 1; }
+.caixa { width: 20px; height: 20px; border: 1px solid var(--border-control); border-radius: 4px; background: var(--control); display: grid; place-items: center; }
+.caixa.marcada { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.caixa i { font-size: 12px; }
+.barra { position: relative; height: 31px; flex: 1; display: flex; align-items: center; }
+.barra .trilha { position: absolute; left: 0; right: 0; height: 6px; border-radius: 3px; background: var(--control); border: 1px solid var(--border-control); }
+.barra .cheio { position: absolute; left: 0; height: 6px; border-radius: 3px; background: var(--accent); }
+.barra .pino { position: absolute; width: 14px; height: 20px; margin-left: -7px; border-radius: 3px; background: var(--text); }
+.valor { width: 58px; text-align: right; font: 14px var(--mono); }
+.confirma { display: flex; align-items: center; gap: 10px; margin: 0 0 8px 0; padding: 7px 10px; border: 1px solid var(--err); border-radius: 4px; background: rgba(250,115,107,.08); }
+.confirma .vago { flex: 1; }
+.marca-estado { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+
+/* console */
+.console { flex: 1; display: flex; flex-direction: column; padding: 10px 12px; gap: 8px; min-width: 0; position: relative; }
+.saida { flex: 1; background: var(--sunken); border: 1px solid var(--divider); border-radius: 4px; padding: 9px 12px; font: 14px/1.5 var(--mono); overflow: hidden; }
+.saida div { white-space: nowrap; }
+.saida .m { display: inline-block; width: 18px; }
+.l-normal { color: #C5CCD6; } .l-digitado { color: var(--accent); } .l-servidor { color: var(--srv); } .l-erro { color: var(--err); } .l-aviso { color: var(--warn); } .l-feito { color: var(--ok); }
+.entrada { display: flex; gap: 8px; align-items: center; }
+.sugestoes { position: absolute; left: 12px; bottom: 49px; width: 720px; background: var(--raised); border: 1px solid var(--border-control); border-radius: 4px; padding: 4px; font: 14px var(--mono); }
+.sugestoes div { display: flex; gap: 14px; padding: 4px 8px; border-radius: 3px; }
+.sugestoes .sel { background: var(--button-hover); }
+.sugestoes span:first-child { width: 190px; flex: none; }
+.sugestoes span:nth-child(2) { width: 62px; flex: none; color: var(--srv); }
+.sugestoes span:last-child { color: var(--text2); font-family: var(--ui); }
+
+/* tabela (warbox, variáveis) */
+.tabela { width: 100%; border-collapse: collapse; }
+.tabela th { text-align: left; font-weight: 600; font-size: 14px; color: var(--text2); background: var(--surface); padding: 6px 10px; border-bottom: 1px solid var(--divider); }
+.tabela td { padding: 5px 10px; border-bottom: 1px solid var(--divider); height: 32px; }
+.tabela td.n, .tabela th.n { text-align: right; font-family: var(--mono); font-size: 14px; }
+.tabela tr.sel td { background: var(--raised); }
+.tabela .muda { color: var(--accent); }
+.faixa { display: flex; align-items: center; gap: 9px; padding: 6px 10px; border-radius: 4px; margin-bottom: 9px; font-size: 14.5px; }
+.faixa.aviso { border: 1px solid var(--warn); color: var(--warn); background: rgba(250,212,102,.07); }
+.faixa.erro { border: 1px solid var(--err); color: var(--err); background: rgba(250,115,107,.08); }
+.faixa.info { border: 1px solid var(--divider); color: var(--text2); }
+.faixa .vago { flex: 1; }
+
+/* pranchas livres */
+.cartoes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.cartao { background: rgba(19,22,27,.94); border: 1px solid #3D4554; border-radius: 5px; padding: 12px 14px 14px; min-height: 150px; position: relative; }
+.cartao > h4 { margin: 0 0 10px; font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--text2); text-transform: uppercase; }
+.aviso-teclas { display: inline-flex; align-items: center; gap: 9px; padding: 8px 14px; background: rgba(19,22,27,.94); border: 1px solid #3D4554; border-radius: 5px; }
+.tecla { display: inline-grid; place-items: center; min-width: 26px; height: 24px; padding: 0 6px; border: 1px solid var(--border-control); border-bottom-width: 2px; border-radius: 4px; background: var(--control); font: 14px var(--mono); }
+.popup { background: var(--raised); border: 1px solid var(--border-control); border-radius: 4px; padding: 6px; }
+.popup .op { display: flex; justify-content: space-between; gap: 12px; padding: 4px 8px; border-radius: 3px; }
+.popup .op.sel { background: var(--button-hover); }
+.popup .op span:last-child { color: var(--text2); font-size: 14px; }
+.amostras { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+.amostra { border: 1px solid #3D4554; border-radius: 4px; overflow: hidden; background: var(--canvas); }
+.amostra .cor { height: 40px; }
+.amostra div:last-child { padding: 5px 7px 6px; font-size: 12.5px; line-height: 1.3; }
+.amostra code { display: block; font: 12px var(--mono); color: var(--text2); }
+.icones { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+.icones div { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 2px 5px; background: var(--canvas); border: 1px solid var(--divider); border-radius: 4px; font: 10.5px var(--mono); color: var(--text2); }
+.icones i { font-size: 17px; color: var(--text); }
+.fila { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 9px; }
+.fila > small { width: 100%; color: var(--text2); font-size: 12.5px; margin-bottom: -4px; }
+.tipo { display: grid; grid-template-columns: 250px 1fr; gap: 6px 14px; align-items: baseline; }
+.tipo small { color: var(--text2); font-size: 12.5px; }
+.duas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+</style>
+</head>
+<body>
+<div id="raiz"></div>
+<script>
+var IC = { PAUSE:"f04c", PLAY:"f04b", GIFT:"f06b", BOX_OPEN:"f49e", TROPHY:"f091", USERS:"f0c0", DISPLAY:"e163", VOLUME_HIGH:"f028",
+  COMPUTER_MOUSE:"f8cc", CAMERA:"f030", TERMINAL:"f120", SLIDERS:"f1de", LIST:"f03a", CIRCLE_QUESTION:"f059", MAGNIFYING_GLASS:"f002",
+  TRIANGLE_EXCLAMATION:"f071", CIRCLE_CHECK:"f058", CIRCLE_XMARK:"f057", LOCK:"f023", ROTATE:"f2f1", CROWN:"f521", MAP:"f279", BAN:"f05e",
+  PAPER_PLANE:"f1d8", CHEVRON_DOWN:"f078", CHEVRON_RIGHT:"f054", XMARK:"f00d", SERVER:"f233", MEMORY:"f538", DICE:"f522", TRASH:"f1f8",
+  EYE:"f06e", SHIELD_HALVED:"f3ed", FLAG_CHECKERED:"f11e", GEAR:"f013", KEYBOARD:"f11c", BOLT:"f0e7", CIRCLE_INFO:"f05a",
+  ARROW_ROTATE_LEFT:"f0e2", CHECK:"f00c", USER_SLASH:"f506", RIGHT_FROM_BRACKET:"f2f5", TABLE_LIST:"f00b", BOOK:"f02d", CLOCK:"f017", COINS:"f51e" };
+function i(n) { return '<i data-i="' + n + '">' + String.fromCodePoint(parseInt(IC[n], 16)) + '</i>'; }
+
+var ABAS = [["Console", "TERMINAL"], ["Painel", "SLIDERS"], ["Variáveis", "TABLE_LIST"], ["Ajuda", "CIRCLE_QUESTION"]];
+function janela(aba, corpo, rodape) {
+  return '<div class="janela">' +
+    '<div class="titulo"><span class="marca">' + i("BOLT") + 'Console WarOne</span><span class="versao">1.1.0</span><span class="vago"></span>' +
+      '<span class="chip" title="troca de idioma: próxima versão"><img src="../../dll/terceiros/flag-icons/br.svg" alt="">Português ' + i("CHEVRON_DOWN") + '</span>' +
+      '<span class="xis">' + i("XMARK") + '</span></div>' +
+    '<div class="abas">' + ABAS.map(function (a) { return '<div class="aba' + (a[0] == aba ? ' ativa' : '') + '">' + i(a[1]) + a[0] + '</div>'; }).join("") + '</div>' +
+    '<div class="corpo">' + corpo + '</div>' +
+    '<div class="rodape">' + (rodape || RODAPE) + '</div></div>';
+}
+var RODAPE = '<span><span class="ponto"></span>Jogo reconhecido: console e comandos de administrador</span><span class="vago"></span>' +
+  '<span>' + i("MEMORY") + ' Windows: 12,7 GB livres</span><span>painel.txt: 9 grupos, 37 controles</span>';
+
+var GRUPOS = [["EQUIPE"], ["Partida", "FLAG_CHECKERED"], ["Itens", "GIFT"], ["Warbox", "BOX_OPEN"], ["Conquistas", "TROPHY"], ["Jogadores", "USERS"],
+  ["MEU JOGO"], ["Imagem", "DISPLAY"], ["Som", "VOLUME_HIGH"], ["Mouse e controles", "COMPUTER_MOUSE"], ["Capturas", "CAMERA"]];
+function trilho(ativo) {
+  return '<div class="trilho">' + GRUPOS.map(function (g) {
+    return g.length == 1 ? '<div class="rotulo">' + g[0] + '</div>' : '<div class="item' + (g[0] == ativo ? ' ativo' : '') + '">' + i(g[1]) + g[0] + '</div>';
+  }).join("") + '<span class="vago"></span><div class="btn fantasma" style="height:28px;font-size:14.5px">' + i("ROTATE") + 'Recarregar painel.txt</div></div>';
+}
+function lista(txt, cls) { return '<span class="campo lista ' + (cls || "") + '"><span>' + txt + '</span>' + i("CHEVRON_DOWN") + '</span>'; }
+
+var TELAS = {};
+
+TELAS["painel-equipe"] = { titulo: "Aba Painel: ações da equipe", html: function () {
+  return janela("Painel", trilho("Partida") + '<div class="conteudo">' +
+    '<div class="grupo"><h3>' + i("FLAG_CHECKERED") + 'Partida</h3><span>vale para a sala em que você está</span></div>' +
+    '<div class="acoes"><div class="btn cheio">' + i("PAUSE") + 'Pausar inimigos</div><div class="btn cheio hover">' + i("PLAY") + 'Soltar inimigos</div>' +
+      '<div class="btn cheio">' + i("CROWN") + 'Virar dono da sala</div><div class="btn cheio">' + i("USERS") + 'Jogadores conectados</div></div>' +
+    '<div class="linha"><label>Trocar a missão da sala</label>' + lista("Deadfall &nbsp;<span class=sec>Cooperativa fácil</span>", "w300") + '<div class="btn">Trocar missão</div></div>' +
+    '<div class="fim-do-grupo"></div>' +
+    '<div class="grupo"><h3>' + i("GIFT") + 'Itens</h3><span>o item chega em até 10 segundos</span></div>' +
+    '<div class="linha"><label>Entregar arma</label><span class="campo w130">Fulano</span>' + lista("Tavor TAR-21", "w200") + lista("Por prazo", "w150") + '<span class="campo w110 foco">7d</span><div class="btn primario">' + i("PAPER_PLANE") + 'Entregar</div></div>' +
+    '<div class="previa">vai enviar: <b>/remote giveitem Fulano ar01_shop e 7d</b></div>' +
+    '<div class="linha"><label>Dar GP</label><span class="campo w130 dica">apelido</span><span class="campo w200 dica">quantidade</span><div class="btn desligado">Dar GP</div></div>' +
+    '<div class="fim-do-grupo"></div>' +
+    '<div class="grupo"><h3>' + i("USERS") + 'Jogadores</h3><span>mexe na conta de outra pessoa</span></div>' +
+    '<div class="linha"><label>Desconectar do servidor</label><span class="campo w250 dica">apelido</span><div class="btn">Desconectar</div></div>' +
+    '<div class="linha"><label>Banir a conta</label><span class="campo w250">Fulano</span><div class="btn risco">' + i("BAN") + 'Banir</div></div>' +
+    '<div class="confirma"><span class="marca-estado" style="color:var(--err)">' + i("TRIANGLE_EXCLAMATION") + '</span><span>Banir <b>Fulano</b> por cerca de 10 anos? Não existe comando para desfazer.</span><span class="vago"></span><div class="btn risco cheio-risco">Banir Fulano</div><div class="btn fantasma foco">Cancelar</div></div>' +
+    '</div>');
+} };
+
+TELAS["painel-ajustes"] = { titulo: "Aba Painel: ajustes do jogo de quem usa", html: function () {
+  return janela("Painel", trilho("Imagem") + '<div class="conteudo">' +
+    '<div class="grupo"><h3>' + i("DISPLAY") + 'Imagem</h3><span>muda na hora, só no seu jogo</span></div>' +
+    '<div class="linha"><label>Campo de visão<small>cl_fov</small></label><div class="barra"><div class="trilha"></div><div class="cheio" style="width:40%"></div><div class="pino" style="left:40%"></div></div><span class="valor">70</span></div>' +
+    '<div class="linha"><label>Brilho<small>r_Gamma</small></label><div class="barra"><div class="trilha"></div><div class="cheio" style="width:62%"></div><div class="pino" style="left:62%"></div></div><span class="valor">1,12</span></div>' +
+    '<div class="linha"><label>Sincronia vertical<small>r_VSync</small></label><span class="caixa marcada">' + i("CHECK") + '</span><span class="sec">ligada</span></div>' +
+    '<div class="linha"><label>Contador de quadros<small>r_DisplayInfo</small></label><span class="caixa"></span><span class="sec">desligado</span></div>' +
+    '<div class="linha"><label>Qualidade geral<small>sys_spec</small></label>' + lista("Alta", "w200") + '</div>' +
+    '<div class="linha" style="color:var(--text-off)"><label>Distância de visão<small style="color:var(--text-off)">e_ViewDistRatio</small></label>' + lista("60", "w200 apagado") + '<span class="marca-estado">' + i("LOCK") + 'protegida pelo jogo</span></div>' +
+    '<div class="fim-do-grupo"></div>' +
+    '<div class="grupo"><h3>' + i("VOLUME_HIGH") + 'Som</h3></div>' +
+    '<div class="linha"><label>Volume dos efeitos<small>s_SFXVolume</small></label><div class="barra"><div class="trilha"></div><div class="cheio" style="width:80%"></div><div class="pino" style="left:80%"></div></div><span class="valor">0,80</span></div>' +
+    '<div class="linha"><label>Volume da música<small>s_MusicVolume</small></label><div class="barra"><div class="trilha"></div><div class="cheio" style="width:25%"></div><div class="pino" style="left:25%"></div></div><span class="valor">0,25</span></div>' +
+    '</div>');
+} };
+
+TELAS["console"] = { titulo: "Aba Console: as seis cores de linha e as sugestões", html: function () {
+  return janela("Console", '<div class="console"><div class="saida">' +
+    '<div class="l-normal"><span class="m"> </span>Console WarOne 1.1.0. Escreva ajuda para ver os comandos de administrador.</div>' +
+    '<div class="l-normal"><span class="m"> </span>1749 variáveis lidas do jogo, 231 protegidas.</div>' +
+    '<div class="l-digitado"><span class="m">›</span>cl_fov</div>' +
+    '<div class="l-normal"><span class="m"> </span>cl_fov = 60</div>' +
+    '<div class="l-digitado"><span class="m">›</span>cl_fov 80</div>' +
+    '<div class="l-feito"><span class="m">✓</span>cl_fov = 80</div>' +
+    '<div class="l-digitado"><span class="m">›</span>online</div>' +
+    '<div class="l-servidor"><span class="m">‹</span>[Executado] 3 jogadores conectados</div>' +
+    '<div class="l-digitado"><span class="m">›</span>e_ViewDistRatio 200</div>' +
+    '<div class="l-aviso"><span class="m">!</span>e_ViewDistRatio é protegida pelo jogo: o valor continua 60.</div>' +
+    '<div class="l-digitado"><span class="m">›</span>pausar</div>' +
+    '<div class="l-erro"><span class="m">×</span>[Sem resposta] O servidor de partida não confirmou em 3 segundos.</div>' +
+    '</div>' +
+    '<div class="sugestoes"><div><span>cl_fov</span><span>80</span><span>campo de visão</span></div>' +
+      '<div class="sel"><span>cl_sensitivity</span><span>45</span><span>sensibilidade do mouse</span></div>' +
+      '<div><span>cl_crouchToggle</span><span>0</span><span>agachar alterna em vez de segurar</span></div>' +
+      '<div><span>cl_zoomToggle</span><span>1</span><span>mira alterna em vez de segurar</span></div></div>' +
+    '<div class="entrada"><span class="l-digitado mono" style="font-size:16px">›</span><span class="campo cresce foco mono">cl_</span><div class="btn primario">' + i("PAPER_PLANE") + 'Enviar</div></div>' +
+    '</div>', '<span><span class="ponto"></span>Jogo reconhecido: console e comandos de administrador</span><span class="vago"></span><span><span class="tecla" style="height:19px;min-width:22px;font-size:12px">Tab</span> completa &nbsp; <span class="tecla" style="height:19px;min-width:22px;font-size:12px">↑</span> repete</span>');
+} };
+
+TELAS["warbox"] = { titulo: "Função nova pedida (ainda não existe): chances das caixas pelo painel. Números de demonstração.", html: function () {
+  function l(nome, forma, orig, novo, em, muda) { return '<tr' + (muda ? ' class="sel"' : '') + '><td>' + nome + '</td><td class="sec">' + forma + '</td><td class="n sec">' + orig + '</td><td class="n' + (muda ? ' muda' : '') + '">' + (muda ? '<span class="campo foco" style="height:24px;width:92px;justify-content:flex-end">' + novo + '</span>' : novo) + '</td><td class="n">' + em + '</td></tr>'; }
+  return janela("Painel", trilho("Warbox") + '<div class="conteudo">' +
+    '<div class="grupo"><h3>' + i("DICE") + 'Chances das caixas</h3><span>vale para os próximos sorteios, sem reiniciar o servidor</span></div>' +
+    '<div class="faixa aviso">' + i("TRIANGLE_EXCLAMATION") + '<span>Esta caixa está <b>diferente do jogo original</b>. Alterada pela conta 1 em 07/10 às 09:40.</span><span class="vago"></span><div class="btn fantasma" style="height:26px;color:var(--text)">' + i("ARROW_ROTATE_LEFT") + 'Restaurar o original</div></div>' +
+    '<div class="linha"><label>Caixa</label>' + lista("Caixa M249 Para Gold &nbsp;<span class=sec>random_box_30</span>", "cresce") + '<label style="width:auto;margin-left:10px">Garantia na caixa</label><span class="campo w110 mono">1000</span></div>' +
+    '<table class="tabela"><tr><th>Prêmio do grupo 1</th><th>Forma</th><th class="n">Original</th><th class="n">Agora</th><th class="n">Em média</th></tr>' +
+    l("M249 Para Gold", "definitiva", "0,07%", "0,50%", "1 em 200", true) +
+    l("M249 Para", "definitiva", "1,22%", "1,21%", "1 em 82") +
+    l("M249 Para", "por 7 dias", "9,80%", "9,76%", "1 em 10") +
+    l("M249 Para", "por 1 dia", "38,91%", "38,74%", "1 em 2,6") +
+    l("M249 Para", "por 3 horas", "50,00%", "49,79%", "1 em 2") +
+    '</table>' +
+    '<div class="linha" style="margin-top:9px"><span class="sec">' + i("CIRCLE_INFO") + ' Soma do grupo: 100,00%. Os outros prêmios se ajustam na mesma proporção.</span><span class="cresce"></span><div class="btn fantasma">Descartar</div><div class="btn primario">' + i("CHECK") + 'Aplicar no servidor</div></div>' +
+    '</div>');
+} };
+
+TELAS["estados"] = { titulo: "Estados de sistema", livre: true, altura: 760, html: function () {
+  return '<div class="cartoes">' +
+    '<div class="cartao"><h4>Aviso das teclas (some sozinho em 5 s)</h4><div style="display:grid;place-items:center;height:92px"><div class="aviso-teclas">' + i("BOLT").replace("<i ", '<i style="color:var(--accent)" ') + '<b>Console WarOne</b><span class="sec">abre com</span><span class="tecla">\'</span><span class="sec">ou</span><span class="tecla">F1</span></div></div><div class="sec" style="font-size:14px">No alto da tela, centralizado. Esmaece nos últimos 1,2 s. Com <span class="mono">aviso_segundos = 0</span> não aparece.</div></div>' +
+    '<div class="cartao"><h4>Lista de escolha com busca aberta</h4><div style="display:flex;gap:8px;align-items:flex-start">' + lista("Colete de assalto", "w250") + '<div class="popup" style="width:330px"><span class="campo foco" style="width:100%;margin-bottom:5px">' + i("MAGNIFYING_GLASS") + 'colete</span><div class="op sel"><span>Colete de assalto</span><span>33 de 171</span></div><div class="op"><span>Colete de engenheiro</span><span></span></div><div class="op"><span>Colete tático leve</span><span></span></div></div></div></div>' +
+    '<div class="cartao"><h4>Jogo não reconhecido</h4><div class="faixa erro">' + i("CIRCLE_XMARK") + '<span>Não reconheci este jogo. O console serve à versão <span class="mono">1.11700.452.21500</span>.</span></div><div class="sec" style="font-size:14px">A faixa fica no alto das quatro abas. Botões que falam com o jogo aparecem desligados; nada é chamado. O rodapé mostra <span class="ponto erro" style="margin:0 5px 0 3px"></span>Jogo não reconhecido.</div></div>' +
+    '<div class="cartao"><h4>Comando sem resposta do servidor</h4><div class="linha"><div class="btn cheio" style="width:220px">' + i("PAUSE") + 'Pausar inimigos</div><span class="marca-estado" style="color:var(--warn)">' + i("CLOCK") + 'enviado, esperando o servidor</span></div><div class="linha"><div class="btn cheio" style="width:220px">' + i("PAUSE") + 'Pausar inimigos</div><span class="marca-estado" style="color:var(--err)">' + i("CIRCLE_XMARK") + 'sem resposta em 3 s</span></div><div class="sec" style="font-size:14px">O estado aparece ao lado do controle que enviou e some no próximo envio. O texto completo fica na aba Console.</div></div>' +
+    '<div class="cartao"><h4>Controle de variável protegida</h4><div class="linha" style="color:var(--text-off)"><label>Distância de visão<small style="color:var(--text-off)">e_ViewDistRatio</small></label>' + lista("60", "w150 apagado") + '<span class="marca-estado">' + i("LOCK") + 'protegida pelo jogo</span></div><div class="sec" style="font-size:14px">Mostra o valor atual, não aceita clique e diz o motivo em texto, não só pela cor.</div></div>' +
+    '<div class="cartao"><h4>Linha do painel.txt com erro</h4><div class="faixa erro">' + i("TRIANGLE_EXCLAMATION") + '<span>Linha 27 do painel.txt: não entendi <span class="mono">bara | Brilho | r_Gamma</span></span><span class="vago"></span><span class="sec">1 de 2</span></div><div class="sec" style="font-size:14px">Fica no alto da aba Painel, com o número da linha. O resto do painel funciona. Recarregar relê o arquivo.</div></div>' +
+    '</div>';
+} };
+
+TELAS["prancha"] = { titulo: "Prancha: paleta, tipografia, ícones e estados dos controles", livre: true, altura: 1010, html: function () {
+  function am(nome, hex, uso, claro) { return '<div class="amostra"><div class="cor" style="background:' + hex + '"></div><div>' + nome + '<code>' + hex + '</code><span class="sec">' + uso + '</span></div></div>'; }
+  var nomes = ["TERMINAL","SLIDERS","TABLE_LIST","CIRCLE_QUESTION","FLAG_CHECKERED","GIFT","BOX_OPEN","TROPHY","USERS","DISPLAY","VOLUME_HIGH","COMPUTER_MOUSE","CAMERA","PAUSE","PLAY","CROWN","PAPER_PLANE","BAN","LOCK","ROTATE","MAGNIFYING_GLASS","TRIANGLE_EXCLAMATION","CIRCLE_XMARK","CIRCLE_INFO","CHECK","DICE","MEMORY","CLOCK","XMARK","CHEVRON_DOWN"];
+  return '<div class="cartao" style="margin-bottom:16px"><h4>Cores (tokens)</h4><div class="amostras">' +
+      am("bg.canvas", "#13161B", "janela") + am("bg.sunken", "#0E1014", "saída do console") + am("bg.surface", "#1B1F26", "título, abas, trilho") + am("bg.raised", "#232831", "listas abertas, seleção") + am("bg.control", "#262B36", "campos") + am("bg.button", "#303845", "botões") + am("border.control", "#6A7488", "borda de campo") +
+      am("text.primary", "#E6EBF0", "15,1:1 na janela") + am("text.secondary", "#9AA4B2", "7,2:1 na janela") + am("accent", "#F59E24", "ação principal, aba") + am("text.onAccent", "#17120A", "8,7:1 no âmbar") + am("status.server", "#8CD1FA", "resposta do servidor") + am("status.success", "#85E08F", "feito") + am("status.warning", "#FAD466", "aviso") +
+      '</div><div class="amostras" style="grid-template-columns:repeat(7,1fr);margin-top:8px">' + am("status.error", "#FA736B", "erro e ação de risco") + am("focus.ring", "#FFD08A", "foco do teclado") + am("divider", "#2C323D", "linha decorativa") + '</div></div>' +
+    '<div class="duas"><div class="cartao"><h4>Tipografia (medidas na escala 1)</h4><div class="tipo">' +
+      '<div style="font-weight:700;font-size:18px">Título de grupo</div><small>Segoe UI Bold 20</small>' +
+      '<div>Texto da interface, ação e rótulo</div><small>Segoe UI 18,5</small>' +
+      '<div class="sec" style="font-size:14px">Texto de apoio e estado</div><small>Segoe UI 15,5 (tamanho novo)</small>' +
+      '<div class="mono">cl_fov = 80 &nbsp; /remote ajuda</div><small>Consolas 15,5</small>' +
+      '<div style="font-size:12px;font-weight:600;letter-spacing:.09em" class="sec">RÓTULO DE SEÇÃO</div><small>Segoe UI Semibold 13,5 (novo)</small>' +
+      '</div><div class="sec" style="font-size:13.5px;margin-top:10px">Tudo fonte do Windows: nenhuma é distribuída. Segoe UI e Consolas têm cirílico; chinês pede a Microsoft YaHei.</div></div>' +
+    '<div class="cartao"><h4>Botões e campos</h4>' +
+      '<div class="fila"><small>botão comum: normal, sob o mouse, foco do teclado, desligado</small><div class="btn">Trocar missão</div><div class="btn hover">Trocar missão</div><div class="btn foco">Trocar missão</div><div class="btn desligado">Trocar missão</div></div>' +
+      '<div class="fila"><small>ação principal da linha: normal, sob o mouse, pressionado</small><div class="btn primario">' + i("PAPER_PLANE") + 'Entregar</div><div class="btn primario hover">' + i("PAPER_PLANE") + 'Entregar</div><div class="btn pressionado">' + i("PAPER_PLANE") + 'Entregar</div></div>' +
+      '<div class="fila"><small>ação de risco: pede confirmação na própria linha</small><div class="btn risco">' + i("BAN") + 'Banir</div><div class="btn risco cheio-risco">Banir Fulano</div><div class="btn fantasma">Cancelar</div></div>' +
+      '<div class="fila" style="margin-bottom:0"><small>campo: vazio com dica, preenchido, em foco, lista, caixa de marcar</small><span class="campo w110 dica">apelido</span><span class="campo w110">Fulano</span><span class="campo w110 foco">7d</span>' + lista("Por prazo", "w130") + '<span class="caixa"></span><span class="caixa marcada">' + i("CHECK") + '</span></div></div></div>' +
+    '<div class="cartao" style="margin-top:16px"><h4>Ícones: Font Awesome 6 Free Solid, 30 glifos, na altura do texto</h4><div class="icones">' + nomes.map(function (n) { return '<div>' + i(n) + n.toLowerCase().replace(/_/g, " ") + '</div>'; }).join("") + '</div></div>' +
+    '<div class="duas" style="margin-top:16px"><div class="cartao"><h4>Tabela (aba Variáveis)</h4><table class="tabela"><tr><th>Variável</th><th class="n">Valor</th><th>O que é</th></tr><tr><td class="mono">cl_fov</td><td class="n">80</td><td class="sec">campo de visão</td></tr><tr class="sel"><td class="mono">cl_sensitivity</td><td class="n">45</td><td class="sec">sensibilidade do mouse</td></tr><tr><td class="mono" style="color:var(--text-off)">' + i("LOCK") + ' e_ViewDistRatio</td><td class="n" style="color:var(--text-off)">60</td><td style="color:var(--text-off)">protegida pelo jogo</td></tr></table></div>' +
+    '<div class="cartao"><h4>Texto corrido (aba Ajuda) e bandeiras do idioma</h4><div style="font-weight:700;font-size:18px;margin-bottom:4px">Como abrir e fechar</div><div style="max-width:520px">A tecla embaixo do Esc ou a <span class="tecla">F1</span> abrem e fecham o console. Com ele aberto, o jogo não recebe teclado nem mouse.</div>' +
+      '<div class="fila" style="margin:12px 0 0">' + ["br|Português","us|English","es|Español","ru|Русский","cn|中文"].map(function (b) { var p = b.split("|"); return '<span class="chip" style="color:var(--text)"><img src="../../dll/terceiros/flag-icons/' + p[0] + '.svg" alt="">' + p[1] + '</span>'; }).join("") + '</div><div class="sec" style="font-size:13.5px;margin-top:6px">flag-icons 7.5.0, viradas em textura pequena. Entram com a troca de idioma.</div></div></div>';
+} };
+
+var q = new URLSearchParams(location.search), tela = q.get("tela"), fundo = q.get("fundo") || "neutro", raiz = document.getElementById("raiz");
+function monta(nome, comLegenda) {
+  var t = TELAS[nome], h = "";
+  if (comLegenda) h += '<div class="legenda"><b>' + nome + '</b> &nbsp; ' + t.titulo + ' &nbsp; (mockup especificado)</div>';
+  if (t.livre) h += '<div class="palco livre">' + t.html() + '</div>';
+  else h += '<div class="palco ' + fundo + '">' + t.html() + '</div>';
+  return h;
+}
+if (tela && TELAS[tela]) { raiz.innerHTML = monta(tela, false); }
+else { raiz.style.padding = "8px 24px 40px"; raiz.innerHTML = Object.keys(TELAS).map(function (n) { return monta(n, true); }).join(""); }
+</script>
+</body>
+</html>
