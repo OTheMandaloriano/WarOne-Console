@@ -17,6 +17,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
+- Picture of the weapon, item, box or achievement in the panel lists: it shows next to the list when the mouse is over a line, and next to the pointer when the field already has something chosen. The pictures come from the `imagens.bin` file, which each installation builds from the game's own files with `ferramentas\gerar_imagens.py` (the file does not ship with the console). Only the index stays in memory: a picture is read when the mouse passes over it and only the last 12 are kept. The `imagens` key of `config.txt` turns it off.
 - Language switch in the window itself: Portuguese, English, Spanish, Russian and Chinese, with the flag button at the top right. The choice is kept in the `idioma` key of `config.txt`. Server replies and item names stay in Portuguese.
 - Memory warning: the console measures Windows memory and warns at the top of the screen when it is about to run out, before the game closes by itself. The `aviso_de_memoria` key in `config.txt` sets the limit in megabytes (1500 by default; 0 turns it off).
 - The log keeps the previous session in `registro.anterior.log` and is capped at 256 KB per session. A crash from an unhandled exception leaves one line with the code, the module, the address and the free memory.

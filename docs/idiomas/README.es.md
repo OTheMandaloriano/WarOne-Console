@@ -74,6 +74,11 @@ Las capturas se tomaron dentro del juego, en el lobby, con el guion de pruebas d
 | <img src="../imagens/painel-missoes.png" alt="Lista de misiones abierta en el panel" /> | <img src="../imagens/painel-ajustes.png" alt="Parte del panel con ajustes de imagen, sonido y ratón" /> |
 | La lista es la que el servidor tiene en ese momento, con la dificultad de cada misión. | Cada control muestra el valor que el juego tiene ahora y el nombre de la variable. |
 
+| Imagen del objeto bajo el ratón | Idioma por la bandera |
+|---|---|
+| <img src="../imagens/painel-imagem.png" alt="Lista de armas abierta, con la imagen del arma de la línea bajo el ratón al lado" /> | <img src="../imagens/idiomas.png" alt="Selector de idioma abierto, con las cinco banderas" /> |
+| El arma, el objeto, la caja o el logro aparece al lado de la lista. | Portugués, inglés, español, ruso y chino, con efecto al instante. |
+
 <details>
 <summary><b>Más capturas: variables, ayuda y el aviso de inicio</b></summary>
 
@@ -118,6 +123,7 @@ los 5 segundos:
   eligen en una lista con búsqueda; las misiones llegan del servidor
 - Solo se escriben el apodo del jugador y los valores (cantidad, plazo)
 - Al entregar un objeto, pasar el ratón por el botón muestra la línea exacta que se va a enviar
+- Al pasar el ratón por una línea de la lista aparece la imagen del arma, del objeto, de la caja o del logro
 
 </td>
 </tr>
@@ -283,6 +289,7 @@ Los detalles, y qué hacer si el archivo se filtra, están en [SECURITY.md](es/S
 | `d3d9.dll` no está firmado | Un antivirus puede desconfiar de una DLL con ese nombre. Se identifica en las propiedades del archivo como Console WarOne |
 | No convive con otro `d3d9.dll` en la carpeta | Solo cabe uno. El instalador guarda el que había y lo devuelve al quitar la consola |
 | La lista de misiones solo llega en el lobby | Viene del servidor, y antes del lobby la cuenta todavía no está conectada |
+| Las imágenes de las listas no vienen con la consola | Son del juego: cada instalación genera su `imagens.bin` con `ferramentas\gerar_imagens.py`. Sin el archivo el panel funciona igual, solo que sin imágenes |
 
 ---
 
@@ -375,7 +382,7 @@ Cada documento existe en los cinco idiomas. El original es el que está en portu
 
 | Qué | Estado |
 |---|---|
-| Imagen del arma o del objeto al pasar el ratón por las listas del panel | En estudio: depende de sacar los iconos de los paquetes del juego |
+| Imagen de la misión en la lista de misiones | Planeado: pide un cambio en el lado del servidor |
 | Catálogo completo de misiones cooperativas, eliminación de objetos y funciones de prueba | Planeado |
 
 ---

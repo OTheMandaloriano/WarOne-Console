@@ -45,6 +45,9 @@ Este repositorio no trae ningún archivo del juego ni del emulador.
 - **IgEmulator** es el emulador de servidor en el que se instalan los comandos de administrador. El
   instalador de `servidor/` modifica sus archivos en el lugar donde ya están: lo que queda aquí son los
   cambios (el texto nuevo y la huella de la línea antigua), no los archivos.
+- **Las imágenes de las listas del panel** son del juego. El repositorio trae solo la herramienta que las
+  recorta (`ferramentas/gerar_imagens.py`): el archivo `imagens.bin` se genera en cada instalación, a partir
+  de los archivos del propio juego, y no se publica.
 
 ## Nombres tomados de los textos del juego
 

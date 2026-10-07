@@ -24,5 +24,9 @@ seta_do_mouse = auto
 # tela: abaixo disso o jogo pode fechar sozinho. Com 0 ele não avisa.
 aviso_de_memoria = 1500
 #
+# Imagem do item, da caixa ou da conquista ao lado da lista do painel, quando o mouse passa por uma
+# linha: sim ou nao. As imagens vêm do arquivo imagens.bin desta pasta; sem ele não há imagem.
+imagens = sim
+#
 # Idioma da interface: pt, en, es, ru ou zh. Também se troca pelo botão com a bandeira, no alto da janela.
 idioma = pt

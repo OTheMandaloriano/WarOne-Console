@@ -39,6 +39,11 @@ What is checked:
 - **the mouse pointer**: with the Windows pointer hidden, the console draws its own at the right spot (the
   test looks for the pointer in the screenshot); with the Windows pointer visible, it draws none;
 - **the key hint** goes away by itself;
+- **the log and the memory notice**: the log of the previous session is kept, the drop and the recovery of
+  the memory are written down, the crash line comes out with the code, the module and the address, and the notice shows on screen;
+- **the language switch** redraws the panel (screenshots in Russian and in Chinese);
+- **the picture of the option under the mouse**: with a file of fake pictures, the script puts the mouse on a
+  field that already has a choice and on a line of the open list, and the test counts the picture's pixels in the screenshot;
 - with another account (`-uid 7`) and as a dedicated server (`-server`) the DLL stays inert: it does not
   even write the log.
 
@@ -120,11 +125,17 @@ The console has a test script, idle in normal use. It only runs if the environme
 | `campo=Label\|N\|value` | Fills field N (starting at 0) of the panel control with that label |
 | `missoes` | Asks the server for the mission list, as the panel does when the list is opened |
 | `mouse=x,y` | Puts the console's mouse at that point |
+| `sobre=Label\|N` | Puts the console mouse over field N of the panel control with that label |
+| `sobre=linha` | Puts the console mouse over the first line of the list that is open |
 | `clique` | Presses and releases the left button where the console's mouse is |
 | `digitar=text` | Types into the field that has the keyboard |
 | `rolar=steps` | Turns the mouse wheel (a negative number scrolls down) |
 | `seta=escondida` | Pretends the game hid the Windows pointer (`visivel` pretends the opposite, `normal` undoes it) |
 | `andar=dx,dy` | Pretends a mouse movement read through DirectInput |
+| `idioma=code` | Switches the interface language (`pt`, `en`, `es`, `ru`, `zh`) without writing to `config.txt` |
+| `janela=width,height` | Gives the console window that size |
+| `memoria=megabytes` | Pretends Windows has that much free memory (a negative number undoes it) |
+| `falha` | Writes a sample crash line to the log |
 | `foto` | Saves the finished frame as `ConsoleWarOne\foto_N.bmp` |
 
 While the script runs, the game receives no keyboard or mouse and the open keys do nothing. Whoever is

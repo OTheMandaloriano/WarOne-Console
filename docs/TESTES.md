@@ -39,6 +39,11 @@ O que é conferido:
 - **a seta do mouse**: com a seta do Windows escondida, o console desenha a dele no ponto certo (o teste
   procura a seta na foto); com a seta do Windows à mostra, ele não desenha nenhuma;
 - **o aviso das teclas** some sozinho;
+- **o registro e o aviso de memória**: o registro da sessão anterior fica guardado, a queda e a volta da
+  memória são anotadas, a linha de falha sai com o código, o módulo e o endereço, e o aviso aparece na tela;
+- **a troca de idioma** redesenha o painel (fotos em russo e em chinês);
+- **a imagem da opção sob o mouse**: com um arquivo de imagens de mentira, o roteiro põe o mouse num campo já
+  escolhido e numa linha da lista aberta, e o teste conta na foto os pontos da imagem;
 - com outra conta (`-uid 7`) e como servidor de partida (`-server`) a DLL fica inerte: não escreve nem o
   registro.
 
@@ -120,11 +125,17 @@ O console tem um roteiro de teste, parado no uso normal. Ele só roda se a vari�
 | `campo=Rótulo\|N\|valor` | Preenche o campo N (a partir de 0) do controle do painel com esse rótulo |
 | `missoes` | Pede ao servidor a lista de missões, como o painel faz quando a lista é aberta |
 | `mouse=x,y` | Põe o mouse do console nesse ponto |
+| `sobre=Rótulo\|N` | Põe o mouse do console sobre o campo N do controle do painel com esse rótulo |
+| `sobre=linha` | Põe o mouse do console sobre a primeira linha da lista que estiver aberta |
 | `clique` | Aperta e solta o botão esquerdo onde o mouse do console está |
 | `digitar=texto` | Digita no campo que estiver com o teclado |
 | `rolar=passos` | Gira a roda do mouse (número negativo desce) |
 | `seta=escondida` | Finge que o jogo escondeu a seta do Windows (`visivel` finge o contrário, `normal` desfaz) |
 | `andar=dx,dy` | Finge um movimento do mouse lido pelo DirectInput |
+| `idioma=código` | Troca o idioma da interface (`pt`, `en`, `es`, `ru`, `zh`) sem gravar no `config.txt` |
+| `janela=largura,altura` | Dá esse tamanho à janela do console |
+| `memoria=megabytes` | Finge essa memória livre no Windows (número negativo desfaz) |
+| `falha` | Escreve no registro uma linha de falha de exemplo |
 | `foto` | Grava o quadro pronto em `ConsoleWarOne\foto_N.bmp` |
 
 Enquanto o roteiro roda, o jogo não recebe teclado nem mouse e as teclas de abrir não valem. Quem estiver

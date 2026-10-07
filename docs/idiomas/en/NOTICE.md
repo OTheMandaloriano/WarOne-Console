@@ -45,6 +45,9 @@ This repository has no file from the game or from the emulator.
 - **IgEmulator** is the server emulator in which the admin commands are installed. The installer in
   `servidor/` changes its files in the place where they already are: what is kept here are the changes
   (the new text and the fingerprint of the old line), not the files.
+- **The pictures of the panel lists** belong to the game. The repository holds only the tool that cuts them
+  out (`ferramentas/gerar_imagens.py`): the `imagens.bin` file is built on each installation, from the game's
+  own files, and is not published.
 
 ## Names taken from the game's texts
 

@@ -10,6 +10,8 @@
 //   linha=...             envia a linha, como se fosse digitada
 //   campo=Rótulo|N|valor  preenche o campo N (a partir de 0) do controle do painel com esse rótulo
 //   mouse=x,y             põe o mouse do console nesse ponto da tela
+//   sobre=Rótulo|N        põe o mouse do console sobre o campo N do controle do painel com esse rótulo
+//   sobre=linha           põe o mouse do console sobre a primeira linha da lista que estiver aberta
 //   seta=escondida        finge que o jogo escondeu a seta do Windows (visivel finge o contrário; normal desfaz)
 //   andar=dx,dy           finge um movimento do mouse lido pelo DirectInput
 //   foto                  grava o quadro pronto em ConsoleWarOne\foto_N.bmp
@@ -135,6 +137,13 @@ void Roteiro_Quadro() {
                 } else {
                     Entrada_FingirMovimento(a, b);
                 }
+            }
+        } else if (passo.nome == "sobre") {
+            size_t barra = passo.valor.find('|');
+            if (barra == std::string::npos) {
+                Interface_MouseNaLinha();
+            } else {
+                Interface_MouseSobre(passo.valor.substr(0, barra).c_str(), atoi(passo.valor.substr(barra + 1).c_str()));
             }
         } else if (passo.nome == "missoes") {
             Motor_PedirMissoes();

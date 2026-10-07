@@ -55,6 +55,7 @@ flowchart LR
 | `roteiro.cpp` | 测试脚本，正常使用时不运行 |
 | `vigia.cpp` | Windows 的内存（测量、记录并在屏幕上提示）以及日志中的崩溃记录行 |
 | `idiomas.cpp` | 五种语言的界面文字以及语言的选择 |
+| `imagens.cpp` | 面板列表中鼠标所指选项的图片：读取 `imagens.bin` 的索引，并在需要时创建纹理 |
 | `tema.h` | 界面的颜色和尺寸，集中在一处 |
 | `versao.h`、`versao.rc` | 版本号（只写在一处）和文件属性 |
 

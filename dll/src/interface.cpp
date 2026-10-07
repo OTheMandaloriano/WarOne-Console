@@ -440,6 +440,7 @@ bool Interface_Iniciar(IDirect3DDevice9* dispositivo, HWND janela) {
         return false;
     }
     Dados_Carregar();
+    Imagens_Carregar();
     Painel_Carregar(g_painel);
     g_painelCarregado = true;
     g_iniciadoEm = GetTickCount();
@@ -848,6 +849,99 @@ static void AcertarMissaoEscolhida(Campo& campo) {
     campo.mostrado.clear();
 }
 
+// ---- a imagem da opção sob o mouse ---------------------------------------------------------------------------------
+// A chave da imagem de uma opção: o nome interno do item ou da caixa, ou # e o número da conquista.
+static std::string ChaveDaImagem(int lista, const std::string& valor) {
+    if (lista == LISTA_CONQUISTAS) {
+        return "#" + valor;
+    }
+    if (lista == LISTA_ITENS || lista == LISTA_ARMAS || lista == LISTA_EQUIPAMENTOS || lista == LISTA_CAIXAS) {
+        return Minusculas(valor);
+    }
+    return "";
+}
+
+// O quadro com a imagem, o nome e uma linha de apoio. Com "aoLado" ele encosta na lista aberta, à direita dela (ou
+// à esquerda, quando não cabe) e na altura da linha: assim não cobre as opções. Sem "aoLado" ele acompanha o mouse.
+// Sem imagem para a chave, nada é desenhado.
+static void PreviaDaImagem(int lista, const std::string& valor, const std::string& titulo, const std::string& apoio, bool aoLado, float esquerda,
+                           float direita, float topo) {
+    Imagem imagem;
+    std::string chave = ChaveDaImagem(lista, valor);
+    if (chave.empty() || !Imagens_Achar(g_dispositivo, chave, imagem)) {
+        return;
+    }
+    float e = g_escala, fator = e < 1.25f ? 1.0f : e;      // até 125% a imagem sai ponto a ponto, que é como fica mais nítida
+    ImVec2 tamanho(imagem.largura * fator, imagem.altura * fator);
+    float margem = 10.0f * e, larguraDoTexto = ImGui::CalcTextSize(titulo.c_str()).x;
+    if (!apoio.empty() && ImGui::CalcTextSize(apoio.c_str()).x > larguraDoTexto) {
+        larguraDoTexto = ImGui::CalcTextSize(apoio.c_str()).x;
+    }
+    float miolo = tamanho.x > larguraDoTexto ? tamanho.x : larguraDoTexto;
+    if (aoLado) {
+        ImVec2 tela = ImGui::GetIO().DisplaySize;
+        float largura = miolo + margem * 2.0f;
+        float altura = tamanho.y + margem * 2.0f + ImGui::GetTextLineHeightWithSpacing() * (apoio.empty() ? 1.0f : 2.0f) + 6.0f * e;
+        float x = direita + 6.0f * e, y = topo;
+        if (x + largura > tela.x - 4.0f) {
+            x = esquerda - 6.0f * e - largura;
+        }
+        if (x < 4.0f) x = 4.0f;
+        if (y + altura > tela.y - 4.0f) y = tela.y - 4.0f - altura;
+        if (y < 4.0f) y = 4.0f;
+        ImGui::SetNextWindowPos(ImVec2(x, y), ImGuiCond_Always);
+    }
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(margem, margem));
+    ImGui::BeginTooltip();
+    if (miolo > tamanho.x + 1.0f) {
+        ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (miolo - tamanho.x) * 0.5f);     // texto mais largo: a imagem vai para o meio
+    }
+    ImGui::Image((ImTextureID)imagem.textura, tamanho);
+    ImGui::Dummy(ImVec2(0.0f, 2.0f * e));
+    ImGui::TextUnformatted(titulo.c_str());
+    if (!apoio.empty()) {
+        ImGui::PushStyleColor(ImGuiCol_Text, tema::TextoDeApoio);
+        ImGui::TextUnformatted(apoio.c_str());
+        ImGui::PopStyleColor();
+    }
+    ImGui::EndTooltip();
+    ImGui::PopStyleVar();
+}
+
+// A linha de apoio da imagem: o que o item é e o nome interno, que é o que os comandos usam.
+static std::string ApoioDoDado(int lista, const Dado& dado) {
+    if (lista == LISTA_CONQUISTAS) {
+        return "#" + dado.valor;
+    }
+    if (dado.grupo.empty() || dado.grupo == "Warbox") {
+        return dado.valor;
+    }
+    return dado.grupo + "  \xC2\xB7  " + dado.valor;
+}
+
+// Roteiro de teste: põe o mouse do console sobre um campo do painel, ou sobre a primeira linha da lista aberta,
+// sem depender de onde o campo foi parar na tela.
+static std::string g_mouseSobreRotulo;
+static int g_mouseSobreCampo = -1;
+static bool g_mouseNaLinha = false;
+
+void Interface_MouseSobre(const char* rotuloDoControle, int campo) {
+    g_mouseSobreRotulo = rotuloDoControle ? rotuloDoControle : "";
+    g_mouseSobreCampo = campo;
+}
+
+void Interface_MouseNaLinha() {
+    g_mouseNaLinha = true;
+}
+
+static void MouseNoMeioDoItem() {
+    ImVec2 a = ImGui::GetItemRectMin(), b = ImGui::GetItemRectMax();
+    float x = (a.x + b.x) * 0.5f, y = (a.y + b.y) * 0.5f;
+    ImGui::GetIO().AddMousePosEvent(x, y);
+    // a posição fingida é contada em pontos da janela, que pode ser menor que o quadro desenhado
+    Entrada_FingirPosicao(x / g_escalaDaJanelaX, y / g_escalaDaJanelaY);
+}
+
 // Lista de escolha de um botão. As opções vêm do arquivo de dados (itens, caixas, conquistas), do servidor
 // (missões) ou da própria linha do painel. As listas grandes têm um campo de busca em cima.
 static void CampoDeEscolha(Controle& controle, Campo& campo, float largura) {
@@ -866,9 +960,19 @@ static void CampoDeEscolha(Controle& controle, Campo& campo, float largura) {
     if (semEscolha) {
         ImGui::PopStyleColor();
     }
+    if (g_mouseSobreCampo >= 0 && g_mouseSobreCampo < (int)controle.campos.size() && &controle.campos[g_mouseSobreCampo] == &campo &&
+        controle.rotulo == g_mouseSobreRotulo) {
+        g_mouseSobreCampo = -1;
+        MouseNoMeioDoItem();
+    }
     if (!aberta) {
+        // lista fechada com algo escolhido: a imagem aparece junto do mouse
+        if (!semEscolha && campo.tipo == CAMPO_DADOS && ImGui::IsItemHovered()) {
+            PreviaDaImagem(campo.lista, campo.valor, campo.mostrado, "", false, 0.0f, 0.0f, 0.0f);
+        }
         return;
     }
+    ImVec2 cantoDaLista = ImGui::GetWindowPos(), tamanhoDaLista = ImGui::GetWindowSize();
 
     if (campo.tipo == CAMPO_OPCOES) {
         for (size_t i = 0; i < campo.opcoes.size(); i++) {
@@ -946,6 +1050,14 @@ static void CampoDeEscolha(Controle& controle, Campo& campo, float largura) {
                     if (ImGui::Selectable(dado.rotulo.c_str(), dado.valor == campo.valor)) {
                         EscolherDado(controle, campo, dado);
                         ImGui::CloseCurrentPopup();
+                    }
+                    if (g_mouseNaLinha && linha == 0) {
+                        g_mouseNaLinha = false;
+                        MouseNoMeioDoItem();
+                    }
+                    if (ImGui::IsItemHovered()) {
+                        PreviaDaImagem(campo.lista, dado.valor, dado.rotulo, ApoioDoDado(campo.lista, dado), true, cantoDaLista.x,
+                                       cantoDaLista.x + tamanhoDaLista.x, ImGui::GetItemRectMin().y);
                     }
                     ImGui::SameLine();
                     ImGui::TextDisabled(dado.grupo.empty() || dado.grupo == "Warbox" || dado.grupo == "Conquista" ? "%s" : "%s, %s",
@@ -1523,6 +1635,7 @@ static void ItemDoTrilho(int indice, const Secao& secao, bool daEquipe, bool ati
 
 static void Recarregar() {
     Dados_Carregar();
+    Imagens_Carregar();
     Painel_Carregar(g_painel);
     Motor_PedirLista();
     g_confirmando = 0;
@@ -1825,6 +1938,7 @@ static void AbaAjuda() {
     ImGui::PushStyleColor(ImGuiCol_Text, tema::TextoDeApoio);
     ImGui::TextWrapped("%s", g_painel.caminho.c_str());
     ImGui::PopStyleColor();
+    ImGui::TextWrapped("%s", T("Com o arquivo imagens.bin na pasta ConsoleWarOne, a lista mostra a imagem do item, da caixa ou da conquista quando o mouse passa pela linha."));
     Topico(T("Aba Variáveis"));
     ImGui::TextWrapped("%s", T("Todas as variáveis do console do jogo, com o valor de agora. Clique em uma para mudar. As protegidas aparecem apagadas."));
     Topico(T("Estado"));
@@ -1833,6 +1947,7 @@ static void AbaAjuda() {
                       (int)g_comandosDoJogo.size()).c_str());
     Marcador(T(Entrada_BloqueioDoJogoAtivo() ? "Teclado e mouse do jogo seguros enquanto o console está aberto"
                                              : "Ainda não vi o jogo ler o teclado pelo DirectInput: pode ser que ele receba o que você digita"));
+    Marcador(Formatar(T("%d imagens prontas para as listas do painel"), Imagens_Quantas()).c_str());
     Marcador(T("Configuração, painel, dados e registro ficam na pasta ConsoleWarOne, ao lado do executável do jogo"));
     ImGui::PushStyleColor(ImGuiCol_Text, tema::TextoDeApoio);
     ImGui::TextWrapped(T("Console WarOne %s. Ferramenta da equipe: este arquivo não vai para os jogadores."), CONSOLE_VERSAO);

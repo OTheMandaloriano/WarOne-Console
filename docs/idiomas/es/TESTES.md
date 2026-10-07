@@ -39,6 +39,11 @@ Qué se comprueba:
 - **el puntero del ratón**: con el puntero de Windows oculto, la consola dibuja el suyo en el punto
   correcto (la prueba busca el puntero en la captura); con el puntero de Windows visible, no dibuja ninguno;
 - **el aviso de las teclas** desaparece solo;
+- **el registro y el aviso de memoria**: el registro de la sesión anterior queda guardado, se anotan la caída
+  y la recuperación de la memoria, la línea de fallo sale con el código, el módulo y la dirección, y el aviso aparece en pantalla;
+- **el cambio de idioma** vuelve a dibujar el panel (capturas en ruso y en chino);
+- **la imagen de la opción bajo el ratón**: con un archivo de imágenes de mentira, el guion pone el ratón en
+  un campo ya elegido y en una línea de la lista abierta, y la prueba cuenta en la captura los puntos de la imagen;
 - con otra cuenta (`-uid 7`) y como servidor dedicado (`-server`) la DLL queda inerte: no escribe ni el
   registro.
 
@@ -122,11 +127,17 @@ La consola tiene un guion de pruebas, detenido en el uso normal. Solo se ejecuta
 | `campo=Etiqueta\|N\|valor` | Rellena el campo N (empezando en 0) del control del panel con esa etiqueta |
 | `missoes` | Pide al servidor la lista de misiones, como hace el panel cuando se abre la lista |
 | `mouse=x,y` | Pone el ratón de la consola en ese punto |
+| `sobre=Etiqueta\|N` | Pone el ratón de la consola sobre el campo N del control del panel con esa etiqueta |
+| `sobre=linha` | Pone el ratón de la consola sobre la primera línea de la lista que esté abierta |
 | `clique` | Pulsa y suelta el botón izquierdo donde está el ratón de la consola |
 | `digitar=texto` | Escribe en el campo que tenga el teclado |
 | `rolar=pasos` | Gira la rueda del ratón (un número negativo baja) |
 | `seta=escondida` | Finge que el juego ocultó el puntero de Windows (`visivel` finge lo contrario, `normal` lo deshace) |
 | `andar=dx,dy` | Finge un movimiento del ratón leído por DirectInput |
+| `idioma=código` | Cambia el idioma de la interfaz (`pt`, `en`, `es`, `ru`, `zh`) sin escribir en `config.txt` |
+| `janela=ancho,alto` | Da ese tamaño a la ventana de la consola |
+| `memoria=megabytes` | Finge esa memoria libre en Windows (un número negativo lo deshace) |
+| `falha` | Escribe en el registro una línea de fallo de ejemplo |
 | `foto` | Guarda el cuadro terminado como `ConsoleWarOne\foto_N.bmp` |
 
 Mientras el guion se ejecuta, el juego no recibe teclado ni ratón y las teclas de abrir no valen. Quien

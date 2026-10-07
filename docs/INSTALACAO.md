@@ -157,6 +157,28 @@ O arquivo `ConsoleWarOne\config.txt` vale na próxima vez que o jogo abrir.
 | `seta_do_mouse` | `auto` | `auto` usa a seta do Windows quando o jogo a deixa à mostra e desenha a do console quando o jogo a esconde. `console` desenha sempre. `sistema` usa sempre a do Windows |
 | `aviso_de_memoria` | `1500` | Avisa na tela quando o Windows tem menos megabytes livres do que este número: abaixo disso o jogo pode fechar sozinho. Com `0` não avisa |
 | `idioma` | `pt` | Idioma da interface: `pt`, `en`, `es`, `ru` ou `zh`. Também se troca pelo botão com a bandeira, no alto da janela, e aí vale na hora |
+| `imagens` | `sim` | Mostra a imagem do item, da caixa ou da conquista nas listas do painel. `nao` desliga. Precisa do arquivo `imagens.bin` (ver abaixo) |
+
+## As imagens das listas
+
+Com o arquivo `imagens.bin` na pasta `ConsoleWarOne`, o painel mostra a imagem da arma, do item, da caixa ou
+da conquista quando o mouse passa por uma linha da lista. Sem o arquivo o painel funciona igual, só sem
+imagem.
+
+As imagens são do jogo, por isso o arquivo não vem no pacote: cada instalação gera o seu, a partir dos
+arquivos do próprio jogo.
+
+```
+python ferramentas\gerar_imagens.py GAMEDATA --saida "D:\Jogo\Bin32Release\ConsoleWarOne\imagens.bin"
+```
+
+- `GAMEDATA` é o `GameData.pak` do jogo já aberto: um `.zip` comum ou uma pasta. O pacote do jogo vem cifrado
+  e este repositório não traz ferramenta para abri-lo.
+- Precisa de Python com o pacote Pillow numa versão que grave DXT5 (conferido com a 12.2).
+- O arquivo fica com cerca de 19 MB: 917 dos 922 itens, as 27 caixas e as 432 conquistas. Na memória fica só
+  o índice. A imagem é lida quando o mouse passa, e só as 12 últimas ficam guardadas.
+- Depois de gerar, aperte **Recarregar** na aba Painel ou abra o jogo de novo.
+- O `REMOVER.bat` apaga o arquivo junto com a pasta `ConsoleWarOne`.
 
 ## Se alguma coisa não funcionar
 

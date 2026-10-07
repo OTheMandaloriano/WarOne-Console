@@ -159,6 +159,28 @@ The file `ConsoleWarOne\config.txt` takes effect the next time the game starts.
 | `seta_do_mouse` | `auto` | `auto` uses the Windows pointer when the game leaves it visible and draws the console's own when the game hides it. `console` always draws it. `sistema` always uses the Windows one |
 | `aviso_de_memoria` | `1500` | Warns on screen when Windows has fewer free megabytes than this number: below that the game may close by itself. With `0` it does not warn |
 | `idioma` | `pt` | Interface language: `pt`, `en`, `es`, `ru` or `zh`. It can also be switched with the flag button at the top of the window, and then it applies right away |
+| `imagens` | `sim` | Shows the picture of the item, box or achievement in the panel lists. `nao` turns it off. It needs the `imagens.bin` file (see below) |
+
+## The pictures of the lists
+
+With the `imagens.bin` file in the `ConsoleWarOne` folder, the panel shows the picture of the weapon, item,
+box or achievement when the mouse is over a line of the list. Without the file the panel works the same,
+just without pictures.
+
+The pictures belong to the game, so the file does not come in the package: each installation builds its
+own, from the game's own files.
+
+```
+python ferramentas\gerar_imagens.py GAMEDATA --saida "D:\Game\Bin32Release\ConsoleWarOne\imagens.bin"
+```
+
+- `GAMEDATA` is the game's `GameData.pak` already opened: a plain `.zip` or a folder. The game package is
+  encrypted and this repository ships no tool to open it.
+- It needs Python with the Pillow package in a version that writes DXT5 (checked with 12.2).
+- The file takes about 19 MB: 917 of the 922 items, the 27 boxes and the 432 achievements. Only the index
+  stays in memory. A picture is read when the mouse passes over it, and only the last 12 are kept.
+- After building it, press **Reload** on the Panel tab or open the game again.
+- `REMOVER.bat` deletes the file together with the `ConsoleWarOne` folder.
 
 ## If something does not work
 

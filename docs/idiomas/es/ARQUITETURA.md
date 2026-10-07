@@ -58,6 +58,7 @@ juego. Carga la verdadera y lo reenvía todo.
 | `roteiro.cpp` | El guion de pruebas, detenido en el uso normal |
 | `vigia.cpp` | La memoria de Windows (mide, anota y avisa en pantalla) y la línea de fallo en el registro |
 | `idiomas.cpp` | Los textos de la interfaz en los cinco idiomas y la elección del idioma |
+| `imagens.cpp` | La imagen de la opción bajo el ratón en las listas del panel: lee el índice de `imagens.bin` y crea la textura en el momento |
 | `tema.h` | Los colores y las medidas de la interfaz, en un solo lugar |
 | `versao.h`, `versao.rc` | La versión, en un solo lugar, y las propiedades del archivo |
 

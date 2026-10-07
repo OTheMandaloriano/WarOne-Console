@@ -38,6 +38,7 @@ struct Configuracao {
     float avisoSegundos;        // por quanto tempo o aviso de abertura aparece quando o jogo abre; 0 = não aparece
     int seta;                   // quem desenha a seta do mouse com o console aberto: uma das três opções abaixo
     int avisoDeMemoria;         // avisa quando o Windows tem menos megabytes livres do que isto; 0 = não avisa
+    int imagens;                // 1 = mostra a imagem da opção sob o mouse nas listas do painel; 0 = não mostra
 };
 enum { SETA_AUTOMATICA = 0, SETA_DO_CONSOLE = 1, SETA_DO_WINDOWS = 2 };
 extern Configuracao g_config;
@@ -125,6 +126,18 @@ const std::vector<Dado>& Dados_Lista(ListaDeDados lista);
 ListaDeDados Dados_PeloNome(const std::string& nome);
 std::string Dados_Caminho();
 
+// ---- imagens.cpp: a imagem do item, da caixa ou da conquista sob o mouse, nas listas do painel -------------
+struct Imagem {
+    IDirect3DTexture9* textura;     // é da DLL: quem recebe não solta
+    int largura, altura;
+};
+void Imagens_Carregar();            // lê o índice de ConsoleWarOne\imagens.bin; sem o arquivo, não há imagem
+void Imagens_Soltar();              // solta as texturas guardadas
+int Imagens_Quantas();              // quantas chaves o índice tem
+std::string Imagens_Caminho();
+// A imagem de uma chave: nome interno do item ou da caixa em minúsculas, ou # e o número da conquista.
+bool Imagens_Achar(IDirect3DDevice9* dispositivo, const std::string& chave, Imagem& imagem);
+
 // ---- idiomas.cpp: os textos da interface em cinco idiomas ---------------------------------------------------
 enum { IDIOMA_PT = 0, IDIOMA_EN, IDIOMA_ES, IDIOMA_RU, IDIOMA_ZH, IDIOMAS };
 extern int g_idioma;
@@ -159,6 +172,8 @@ void Interface_Texto(const char* texto);
 void Interface_Enviar(const char* linha);
 // Roteiro de teste: preenche um campo de um controle do painel (pelo rótulo do controle e a posição do campo).
 void Interface_PreencherCampo(const char* rotuloDoControle, int campo, const char* valor);
+void Interface_MouseSobre(const char* rotuloDoControle, int campo);     // roteiro: põe o mouse sobre um campo do painel
+void Interface_MouseNaLinha();      // roteiro: põe o mouse sobre a primeira linha da lista que estiver aberta
 // Roteiro de teste: põe o mouse do console num ponto da tela, e diz onde ele está (no quadro desenhado e no
 // ponto correspondente da janela; -1 se ainda não se sabe).
 void Interface_PorMouse(float x, float y);

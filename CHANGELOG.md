@@ -17,6 +17,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Adicionado
 
+- Imagem da arma, do item, da caixa ou da conquista nas listas do painel: aparece ao lado da lista quando o mouse passa por uma linha, e junto do ponteiro quando o campo já tem algo escolhido. As imagens vêm do arquivo `imagens.bin`, que cada instalação gera a partir dos arquivos do próprio jogo com `ferramentas\gerar_imagens.py` (o arquivo não acompanha o console). Na memória fica só o índice: a imagem é lida quando o mouse passa e só as 12 últimas ficam guardadas. A chave `imagens` do `config.txt` desliga.
 - Troca de idioma pela própria janela: português, inglês, espanhol, russo e chinês, no botão com a bandeira no alto à direita. A escolha fica na chave `idioma` do `config.txt`. As respostas do servidor e os nomes dos itens continuam em português.
 - Aviso de memória: o console mede a memória do Windows e avisa no alto da tela quando ela está perto de acabar, antes de o jogo fechar sozinho. A chave `aviso_de_memoria` do `config.txt` define o limite em megabytes (1500 por padrão; 0 desliga).
 - O registro guarda a sessão anterior em `registro.anterior.log` e tem teto de 256 KB por sessão. Uma queda por exceção não tratada deixa uma linha com o código, o módulo, o endereço e a memória livre.

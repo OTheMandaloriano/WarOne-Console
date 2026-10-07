@@ -37,3 +37,12 @@ ferramentas/conferir.local.txt
 *.user
 Thumbs.db
 desktop.ini
+
+# ---------------------------------------------------------------------
+#  Imagens do jogo
+#
+#  O imagens.bin traz os ícones do jogo recortados por
+#  ferramentas/gerar_imagens.py. É arte do jogo: cada instalação gera o
+#  seu, e ele nunca entra no repositório nem nos pacotes de versão.
+# ---------------------------------------------------------------------
+imagens.bin

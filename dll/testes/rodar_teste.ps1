@@ -16,7 +16,7 @@ param(
     [switch]$SemCompilar
 )
 $roteiro = 'esperar=0.6;abrir;texto=pa;linha=cl_fov 80;linha=pausar;esperar=0.5;foto;aba=1;campo=Trocar a missão da sala|0|3;campo=Entregar arma|0|Fulano;campo=Entregar arma|1|mg07_gold01_shop;campo=Ver os prêmios e as chances|0|random_box_30;esperar=0.4;foto;aba=2;esperar=0.3;foto;aba=3;esperar=0.3;foto;fechar;esperar=0.3;foto;' +
-           'abrir;aba=0;seta=escondida;andar=1,1;esperar=0.2;mouse=400,300;andar=50,20;esperar=0.3;foto;seta=visivel;esperar=0.3;foto;seta=normal;fechar;esperar=5.5;foto;memoria=300;esperar=0.8;foto;memoria=-1;falha;esperar=0.3;idioma=ru;abrir;aba=1;esperar=0.4;foto;idioma=zh;esperar=0.4;foto;idioma=pt;fechar;esperar=0.2'
+           'abrir;aba=0;seta=escondida;andar=1,1;esperar=0.2;mouse=400,300;andar=50,20;esperar=0.3;foto;seta=visivel;esperar=0.3;foto;seta=normal;fechar;esperar=5.5;foto;memoria=300;esperar=0.8;foto;memoria=-1;falha;esperar=0.3;idioma=ru;abrir;aba=1;esperar=0.4;foto;idioma=zh;esperar=0.4;foto;idioma=pt;seta=escondida;andar=1,1;esperar=0.3;mouse=200,840;esperar=0.4;foto;sobre=Entregar arma|1;esperar=0.5;foto;clique;esperar=0.6;digitar=ar01_shop;esperar=0.5;sobre=linha;esperar=0.5;foto;seta=normal;fechar;esperar=0.2'
 $dll = Split-Path -Parent $PSScriptRoot
 if (-not $SemCompilar) {
     $saida = & cmd.exe /c "`"$dll\compilar.bat`" teste 2>&1" | Out-String
@@ -28,16 +28,18 @@ if (Test-Path ConsoleWarOne) { Remove-Item ConsoleWarOne -Recurse -Force -Confir
 Remove-Item quadro_*.bmp, quadro_*.png -ErrorAction SilentlyContinue
 New-Item -ItemType Directory ConsoleWarOne | Out-Null
 Copy-Item "$dll\dados\dados.txt" ConsoleWarOne\dados.txt
+# Imagens de mentira (quadriculados), só para conferir que a imagem da opção sob o mouse é lida e desenhada.
+python "$dll\..\ferramentas\gerar_imagens.py" --teste --saida "$dll\saida\ConsoleWarOne\imagens.bin"
 # Um registro de mentira, como se o jogo já tivesse aberto antes: tem de aparecer guardado como o anterior.
 Set-Content ConsoleWarOne\registro.log 'marca da sessao anterior' -Encoding ascii
 
 '=== com a conta da equipe (-uid 1): o console liga'
 $env:WARONE_CONSOLE_TESTE = $roteiro
-& .\hospedeiro.exe 1640 . -uid 1 2>&1 | Select-Object -Last 9
+& .\hospedeiro.exe 1900 . -uid 1 2>&1 | Select-Object -Last 9
 $codigo = $LASTEXITCODE
 $env:WARONE_CONSOLE_TESTE = $null
 python "$dll\testes\bmp_para_png.py" "$dll\saida\ConsoleWarOne"
-Get-Content ConsoleWarOne\registro.log | Where-Object { $_ -match 'roteiro|dados:|painel:|mouse:|ERRO|aviso|memoria:|falha:' }
+Get-Content ConsoleWarOne\registro.log | Where-Object { $_ -match 'roteiro|dados:|painel:|imagens:|mouse:|ERRO|aviso|memoria:|falha:' }
 
 '=== a seta do mouse e o aviso de abertura'
 python "$dll\testes\conferir_seta.py" "$dll\saida\ConsoleWarOne" '6:450,320:sim' '7:450,320:nao'
@@ -67,6 +69,15 @@ $russo = (Get-Item ConsoleWarOne\foto_10.png -ErrorAction SilentlyContinue).Leng
 $chines = (Get-Item ConsoleWarOne\foto_11.png -ErrorAction SilentlyContinue).Length
 if ($russo -and $chines -and $russo -ne $chines) { "  [ok] a troca de idioma redesenha o painel (russo: $russo bytes; chinês: $chines bytes)" }
 else { "  [FALHOU] a troca de idioma não redesenhou o painel (russo: $russo bytes; chinês: $chines bytes)"; $codigo = 1 }
+
+'=== a imagem da opção sob o mouse'
+if ($registro -match 'imagens: 4 chaves e 3 imagens no indice' -and $registro -match 'imagens: primeira textura criada') { '  [ok] o índice das imagens é lido e a textura é criada quando o mouse passa' }
+else { '  [FALHOU] o índice das imagens não foi lido ou nenhuma textura foi criada'; $codigo = 1 }
+# A foto 12 é o painel sem o mouse em cima de nada; a 13, com o mouse no campo que tem um item escolhido; a 14,
+# com a lista aberta e o mouse na primeira linha. As duas últimas têm de trazer a imagem a mais. Nesses passos o
+# roteiro finge a seta escondida, que é o modo em que o mouse de verdade não mexe no ponteiro do console.
+python "$dll\testes\conferir_imagem.py" "$dll\saida\ConsoleWarOne" 12 13 14
+if ($LASTEXITCODE -ne 0) { $codigo = 1 }
 
 # O painel e a configuração padrão desta compilação viram os de dados\ no repositório.
 foreach ($nome in @('painel.txt', 'config.txt')) {

@@ -153,6 +153,26 @@ powershell -File ferramentas\reiniciar_servidores_de_partida.ps1 -Aplicar
 | `seta_do_mouse` | `auto` | `auto`：游戏显示 Windows 指针时使用 Windows 的指针，游戏隐藏指针时绘制控制台自己的指针。`console`：始终由控制台绘制。`sistema`：始终使用 Windows 的指针 |
 | `aviso_de_memoria` | `1500` | 当 Windows 的可用内存少于这个数值（MB）时在屏幕上提示：低于这个值游戏可能会自行关闭。设为 `0` 则不提示 |
 | `idioma` | `pt` | 界面语言：`pt`、`en`、`es`、`ru` 或 `zh`。也可以用窗口顶部带国旗的按钮切换，这时立即生效 |
+| `imagens` | `sim` | 在面板列表中显示物品、箱子或成就的图片。`nao` 关闭。需要 `imagens.bin` 文件（见下文） |
+
+## 列表的图片
+
+`ConsoleWarOne` 文件夹中有 `imagens.bin` 文件时，鼠标移到列表的某一行上，面板就会显示该武器、物品、箱子或成就的
+图片。没有这个文件，面板照常工作，只是没有图片。
+
+图片属于游戏，所以安装包里没有这个文件：每个安装都要用游戏自己的文件生成一份。
+
+```
+python ferramentas\gerar_imagens.py GAMEDATA --saida "D:\Game\Bin32Release\ConsoleWarOne\imagens.bin"
+```
+
+- `GAMEDATA` 是已经解开的游戏 `GameData.pak`：一个普通的 `.zip` 或一个文件夹。游戏的资源包是加密的，本仓库不提供
+  解开它的工具。
+- 需要 Python 以及能写出 DXT5 的 Pillow 版本（已用 12.2 验证）。
+- 文件约 19 MB：922 个物品中的 917 个、27 个箱子和 432 个成就。内存中只保留索引。鼠标经过时才读取图片，并且
+  只保留最近的 12 张。
+- 生成之后，在“面板”标签页点击 **重新加载**，或者重新打开游戏。
+- `REMOVER.bat` 会把这个文件连同 `ConsoleWarOne` 文件夹一起删除。
 
 ## 如果出了问题
 

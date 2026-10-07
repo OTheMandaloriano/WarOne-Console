@@ -68,6 +68,11 @@ As imagens foram tiradas dentro do jogo, no saguão, pelo roteiro de teste do pr
 | <img src="docs/imagens/painel-missoes.png" alt="Lista de missões aberta no painel" /> | <img src="docs/imagens/painel-ajustes.png" alt="Parte do painel com ajustes de imagem, som e mouse" /> |
 | A lista é a que o servidor tem na hora, com a dificuldade de cada missão. | Cada controle mostra o valor que o jogo tem agora e o nome da variável. |
 
+| Imagem do item sob o mouse | Idioma pela bandeira |
+|---|---|
+| <img src="docs/imagens/painel-imagem.png" alt="Lista de armas aberta, com a imagem da arma da linha sob o mouse ao lado" /> | <img src="docs/imagens/idiomas.png" alt="Seletor de idioma aberto, com as cinco bandeiras" /> |
+| A arma, o item, a caixa ou a conquista aparece ao lado da lista. | Português, inglês, espanhol, russo e chinês, com efeito na hora. |
+
 <details>
 <summary><b>Mais imagens: variáveis, ajuda e o aviso de abertura</b></summary>
 
@@ -110,6 +115,7 @@ O aviso das teclas aparece no alto da tela quando o jogo abre e some sozinho em 
   numa lista com busca; as missões vêm do servidor
 - Só o apelido do jogador e os valores (quantidade, prazo) são digitados
 - Na entrega de item, passar o mouse no botão mostra a linha exata que vai ser enviada
+- Passar o mouse numa linha da lista mostra a imagem da arma, do item, da caixa ou da conquista
 
 </td>
 </tr>
@@ -271,6 +277,7 @@ Os detalhes e o que fazer se o arquivo vazar estão em [SECURITY.md](.github/SEC
 | O `d3d9.dll` não é assinado | Um antivírus pode desconfiar de uma DLL com esse nome. Ela se identifica nas propriedades do arquivo como Console WarOne |
 | Não convive com outro `d3d9.dll` na pasta | Só cabe um. O instalador guarda o que existia e devolve na remoção |
 | A lista de missões só chega no saguão | Ela vem do servidor, e antes do saguão a conta ainda não está conectada |
+| As imagens das listas não acompanham o console | São do jogo: cada instalação gera o seu `imagens.bin` com `ferramentas\gerar_imagens.py`. Sem o arquivo o painel funciona igual, só sem imagem |
 
 ---
 
@@ -360,7 +367,7 @@ Cada documento existe nos cinco idiomas. O original é o em português.
 
 | O que | Situação |
 |---|---|
-| Imagem da arma ou do item ao passar o mouse nas listas do painel | Em estudo: depende de tirar os ícones dos pacotes do jogo |
+| Imagem da missão na lista de missões | Planejado: pede uma mudança no lado do servidor |
 | Catálogo completo de missões cooperativas, remoção de itens e funções de teste | Planejado |
 
 ---

@@ -161,6 +161,28 @@ El archivo `ConsoleWarOne\config.txt` vale la próxima vez que se abra el juego.
 | `seta_do_mouse` | `auto` | `auto` usa el puntero de Windows cuando el juego lo deja visible y dibuja el de la consola cuando el juego lo oculta. `console` lo dibuja siempre. `sistema` usa siempre el de Windows |
 | `aviso_de_memoria` | `1500` | Avisa en pantalla cuando Windows tiene menos megabytes libres que este número: por debajo de eso el juego puede cerrarse solo. Con `0` no avisa |
 | `idioma` | `pt` | Idioma de la interfaz: `pt`, `en`, `es`, `ru` o `zh`. También se cambia con el botón de la bandera, en lo alto de la ventana, y entonces vale al instante |
+| `imagens` | `sim` | Muestra la imagen del objeto, de la caja o del logro en las listas del panel. `nao` lo desactiva. Necesita el archivo `imagens.bin` (ver abajo) |
+
+## Las imágenes de las listas
+
+Con el archivo `imagens.bin` en la carpeta `ConsoleWarOne`, el panel muestra la imagen del arma, del objeto,
+de la caja o del logro cuando el ratón pasa por una línea de la lista. Sin el archivo el panel funciona
+igual, solo que sin imágenes.
+
+Las imágenes son del juego, por eso el archivo no viene en el paquete: cada instalación genera el suyo, a
+partir de los archivos del propio juego.
+
+```
+python ferramentas\gerar_imagens.py GAMEDATA --saida "D:\Juego\Bin32Release\ConsoleWarOne\imagens.bin"
+```
+
+- `GAMEDATA` es el `GameData.pak` del juego ya abierto: un `.zip` normal o una carpeta. El paquete del juego
+  viene cifrado y este repositorio no trae ninguna herramienta para abrirlo.
+- Necesita Python con el paquete Pillow en una versión que grabe DXT5 (comprobado con la 12.2).
+- El archivo ocupa unos 19 MB: 917 de los 922 objetos, las 27 cajas y los 432 logros. En memoria solo queda
+  el índice. La imagen se lee cuando pasa el ratón, y solo se guardan las 12 últimas.
+- Después de generarlo, pulsa **Recargar** en la pestaña Panel o abre el juego de nuevo.
+- `REMOVER.bat` borra el archivo junto con la carpeta `ConsoleWarOne`.
 
 ## Si algo no funciona
 

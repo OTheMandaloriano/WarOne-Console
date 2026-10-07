@@ -58,6 +58,7 @@ Ela carrega a verdadeira e repassa tudo.
 | `roteiro.cpp` | O roteiro de teste, parado no uso normal |
 | `vigia.cpp` | A memória do Windows (mede, anota e avisa na tela) e a linha de falha no registro |
 | `idiomas.cpp` | Os textos da interface nos cinco idiomas e a escolha do idioma |
+| `imagens.cpp` | A imagem da opção sob o mouse nas listas do painel: lê o índice do `imagens.bin` e cria a textura na hora |
 | `tema.h` | As cores e as medidas da interface, num lugar só |
 | `versao.h`, `versao.rc` | A versão, num lugar só, e as propriedades do arquivo |
 

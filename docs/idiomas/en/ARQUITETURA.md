@@ -58,6 +58,7 @@ loads the real one and forwards everything.
 | `roteiro.cpp` | The test script, idle in normal use |
 | `vigia.cpp` | Windows memory (measures, logs and warns on screen) and the crash line in the log |
 | `idiomas.cpp` | The interface texts in the five languages and the language choice |
+| `imagens.cpp` | The picture of the option under the mouse in the panel lists: reads the index of `imagens.bin` and creates the texture on demand |
 | `tema.h` | The colors and measures of the interface, in one place |
 | `versao.h`, `versao.rc` | The version, in one place only, and the file properties |
 

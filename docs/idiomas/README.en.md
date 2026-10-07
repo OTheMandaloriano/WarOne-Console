@@ -73,6 +73,11 @@ The screenshots were taken inside the game, in the lobby, by the console's own t
 | <img src="../imagens/painel-missoes.png" alt="Mission list open in the panel" /> | <img src="../imagens/painel-ajustes.png" alt="Part of the panel with video, sound and mouse settings" /> |
 | The list is the one the server has right now, with the difficulty of each mission. | Each control shows the value the game has now and the name of the variable. |
 
+| Picture of the item under the mouse | Language by flag |
+|---|---|
+| <img src="../imagens/painel-imagem.png" alt="Weapon list open, with the picture of the hovered weapon next to it" /> | <img src="../imagens/idiomas.png" alt="Language selector open, with the five flags" /> |
+| The weapon, item, box or achievement shows up next to the list. | Portuguese, English, Spanish, Russian and Chinese, applied right away. |
+
 <details>
 <summary><b>More screenshots: variables, help and the startup hint</b></summary>
 
@@ -116,6 +121,7 @@ The key hint shows at the top of the screen when the game starts and goes away b
   picked from a searchable list; the missions come from the server
 - Only the player's nickname and the values (amount, duration) are typed
 - When giving an item, hovering the button shows the exact line that will be sent
+- Hovering a line of the list shows the picture of the weapon, item, box or achievement
 
 </td>
 </tr>
@@ -282,6 +288,7 @@ The details, and what to do if the file leaks, are in [SECURITY.md](en/SECURITY.
 | `d3d9.dll` is not signed | An antivirus may be suspicious of a DLL with that name. It identifies itself in the file properties as Console WarOne |
 | It cannot share the folder with another `d3d9.dll` | There is room for only one. The installer keeps the one that was there and puts it back on uninstall |
 | The mission list only arrives in the lobby | It comes from the server, and before the lobby the account is not connected yet |
+| The pictures of the lists do not ship with the console | They belong to the game: each installation builds its own `imagens.bin` with `ferramentas\gerar_imagens.py`. Without the file the panel works the same, just without pictures |
 
 ---
 
@@ -374,7 +381,7 @@ Every document exists in the five languages. The original is the Portuguese one.
 
 | What | Status |
 |---|---|
-| Picture of the weapon or item when hovering the panel lists | Under study: it depends on extracting the icons from the game packages |
+| Picture of the mission in the mission list | Planned: it needs a change on the server side |
 | Full catalog of co-op missions, item removal and test functions | Planned |
 
 ---

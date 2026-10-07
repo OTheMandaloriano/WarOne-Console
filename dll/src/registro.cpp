@@ -7,7 +7,7 @@
 #include <cstring>
 
 HMODULE g_modulo = nullptr;
-Configuracao g_config = { 0, VK_F1, 0.0f, 0.94f, 5.0f, SETA_AUTOMATICA, 1500 };
+Configuracao g_config = { 0, VK_F1, 0.0f, 0.94f, 5.0f, SETA_AUTOMATICA, 1500, 1 };
 
 static CRITICAL_SECTION g_travaRegistro;
 static bool g_registroPronto = false;
@@ -223,6 +223,10 @@ static const char* const CONFIG_PADRAO =
     "# tela: abaixo disso o jogo pode fechar sozinho. Com 0 ele não avisa.\r\n"
     "aviso_de_memoria = 1500\r\n"
     "#\r\n"
+    "# Imagem do item, da caixa ou da conquista ao lado da lista do painel, quando o mouse passa por uma\r\n"
+    "# linha: sim ou nao. As imagens vêm do arquivo imagens.bin desta pasta; sem ele não há imagem.\r\n"
+    "imagens = sim\r\n"
+    "#\r\n"
     "# Idioma da interface: pt, en, es, ru ou zh. Também se troca pelo botão com a bandeira, no alto da janela.\r\n"
     "idioma = pt\r\n";
 
@@ -327,9 +331,13 @@ void Config_Carregar() {
             if (numero >= 0 && numero <= 65536) {
                 g_config.avisoDeMemoria = numero;
             }
+        } else if (chave == "imagens") {
+            std::string escolha = SemAcento(valor);
+            g_config.imagens = (escolha == "nao" || escolha == "0" || escolha == "no" || escolha == "off") ? 0 : 1;
         }
     }
-    Registrar("config: tecla1=%d tecla2=%d escala=%.2f opacidade=%.2f aviso=%.1fs seta=%s memoria=%dMB", g_config.teclaAbrir1, g_config.teclaAbrir2,
-              g_config.escala, g_config.opacidade, g_config.avisoSegundos,
-              g_config.seta == SETA_DO_CONSOLE ? "console" : (g_config.seta == SETA_DO_WINDOWS ? "sistema" : "auto"), g_config.avisoDeMemoria);
+    Registrar("config: tecla1=%d tecla2=%d escala=%.2f opacidade=%.2f aviso=%.1fs seta=%s memoria=%dMB imagens=%s", g_config.teclaAbrir1,
+              g_config.teclaAbrir2, g_config.escala, g_config.opacidade, g_config.avisoSegundos,
+              g_config.seta == SETA_DO_CONSOLE ? "console" : (g_config.seta == SETA_DO_WINDOWS ? "sistema" : "auto"), g_config.avisoDeMemoria,
+              g_config.imagens ? "sim" : "nao");
 }
