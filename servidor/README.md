@@ -1,3 +1,13 @@
+<!-- idiomas -->
+<p align="right">
+<a href="README.md"><img src="https://api.iconify.design/flag/br-4x3.svg?width=22" alt="Português" title="Português" /></a>
+<a href="../docs/idiomas/en/SERVIDOR.md"><img src="https://api.iconify.design/flag/us-4x3.svg?width=22" alt="English" title="English" /></a>
+<a href="../docs/idiomas/es/SERVIDOR.md"><img src="https://api.iconify.design/flag/es-4x3.svg?width=22" alt="Español" title="Español" /></a>
+<a href="../docs/idiomas/ru/SERVIDOR.md"><img src="https://api.iconify.design/flag/ru-4x3.svg?width=22" alt="Русский" title="Русский" /></a>
+<a href="../docs/idiomas/zh/SERVIDOR.md"><img src="https://api.iconify.design/flag/cn-4x3.svg?width=22" alt="中文" title="中文" /></a>
+</p>
+<!-- /idiomas -->
+
 # servidor
 
 Os comandos de administrador: o que é instalado no emulador e no servidor de partida.

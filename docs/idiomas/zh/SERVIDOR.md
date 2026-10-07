@@ -1,3 +1,13 @@
+<!-- idiomas -->
+<p align="right">
+<a href="../../../servidor/README.md"><img src="https://api.iconify.design/flag/br-4x3.svg?width=22" alt="Português" title="Português" /></a>
+<a href="../en/SERVIDOR.md"><img src="https://api.iconify.design/flag/us-4x3.svg?width=22" alt="English" title="English" /></a>
+<a href="../es/SERVIDOR.md"><img src="https://api.iconify.design/flag/es-4x3.svg?width=22" alt="Español" title="Español" /></a>
+<a href="../ru/SERVIDOR.md"><img src="https://api.iconify.design/flag/ru-4x3.svg?width=22" alt="Русский" title="Русский" /></a>
+<a href="SERVIDOR.md"><img src="https://api.iconify.design/flag/cn-4x3.svg?width=22" alt="中文" title="中文" /></a>
+</p>
+<!-- /idiomas -->
+
 # servidor
 
 管理员命令：安装到模拟器和专用服务器中的内容。

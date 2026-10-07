@@ -1,7 +1,17 @@
+<!-- idiomas -->
+<p align="right">
+<a href="../../TESTES.md"><img src="https://api.iconify.design/flag/br-4x3.svg?width=22" alt="Português" title="Português" /></a>
+<a href="../en/TESTES.md"><img src="https://api.iconify.design/flag/us-4x3.svg?width=22" alt="English" title="English" /></a>
+<a href="TESTES.md"><img src="https://api.iconify.design/flag/es-4x3.svg?width=22" alt="Español" title="Español" /></a>
+<a href="../ru/TESTES.md"><img src="https://api.iconify.design/flag/ru-4x3.svg?width=22" alt="Русский" title="Русский" /></a>
+<a href="../zh/TESTES.md"><img src="https://api.iconify.design/flag/cn-4x3.svg?width=22" alt="中文" title="中文" /></a>
+</p>
+<!-- /idiomas -->
+
 # Pruebas
 
-Cuatro conjuntos de pruebas se ejecutan sin el juego y sin el servidor. Un quinto se ejecuta dentro del
-juego, con un guion.
+Cuatro conjuntos de pruebas y dos comprobaciones se ejecutan sin el juego y sin el servidor. Un quinto
+conjunto se ejecuta dentro del juego, con un guion.
 
 | Prueba | Comando | Qué usa |
 |---|---|---|
@@ -10,6 +20,7 @@ juego, con un guion.
 | Los comandos de administrador | `python servidor\testes\teste_instalador.py` | Una copia de los archivos del kit y el Node del kit |
 | El puente con el servidor dedicado | `python servidor\testes\teste_ponte.py` | El motor del juego imitado |
 | Higiene del repositorio | `python ferramentas\conferir.py` | Solo los archivos del repositorio |
+| Las traducciones | `python ferramentas\idiomas.py` | Solo los archivos del repositorio |
 
 Todas terminan con `RESULTADO: tudo certo` (resultado: todo bien) y código de salida 0, o dicen qué falló.
 
@@ -89,6 +100,11 @@ dedicado) con el motor del juego imitado.
 
 El usuario y el nombre de la máquina se leen del entorno en el momento de comprobar: no quedan escritos en
 ningún sitio. `--corrigir` arregla por sí solo la marca de UTF-8 y los finales de línea.
+
+`ferramentas\idiomas.py` comprueba la documentación en los cinco idiomas: cada traducción tiene que
+existir, tener la misma estructura que el original en portugués (títulos, bloques de código, tablas,
+listas y avisos) y enlaces que llevan a archivos que existen. Con `--atualizar` reescribe la fila de
+banderas de cada documento y la tabla de documentos de los README.
 
 ## Dentro del juego
 

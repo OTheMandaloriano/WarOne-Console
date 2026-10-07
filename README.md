@@ -48,7 +48,7 @@ Ele tem duas partes, que funcionam juntas:
 | **O console** ([dll/](dll/)) | No jogo de quem é da equipe | Um `d3d9.dll` que desenha o console e o painel na tela |
 | **Os comandos** ([servidor/](servidor/)) | No emulador e no servidor de partida | 16 comandos de administrador em português, com ajuda e exemplos |
 
-**[Imagens](#imagens) · [O que faz](#o-que-faz) · [A qual jogo serve](#a-qual-jogo-serve) · [Instalar e remover](#instalar-e-remover) · [Como usar](#como-usar) · [Quem tem acesso](#quem-tem-acesso) · [Limitações](#limitacoes) · [Organização](#organizacao) · [Para quem desenvolve](#para-quem-desenvolve) · [Próximos passos](#proximos-passos)**
+**[Imagens](#imagens) · [O que faz](#o-que-faz) · [A qual jogo serve](#a-qual-jogo-serve) · [Instalar e remover](#instalar-e-remover) · [Como usar](#como-usar) · [Quem tem acesso](#quem-tem-acesso) · [Limitações](#limitacoes) · [Organização](#organizacao) · [Para quem desenvolve](#para-quem-desenvolve) · [Documentação](#documentacao) · [Próximos passos](#proximos-passos)**
 
 ---
 
@@ -294,9 +294,9 @@ servidor/                   os comandos de administrador
   ferramentas/              gera as listas e os guias, reinicia os servidores
   testes/                   testes a seco, sem jogo e sem servidor
 instalador/                 o roteiro que o INSTALAR.bat e o REMOVER.bat chamam, e o teste dele
-ferramentas/                conferência de higiene do repositório e montagem do pacote de versão
+ferramentas/                conferência de higiene, conferência das traduções e montagem do pacote de versão
 docs/                       guias de uso, arquitetura, testes e as imagens
-  idiomas/                  este README em inglês, espanhol, russo e chinês
+  idiomas/                  o README e os guias em inglês, espanhol, russo e chinês
 ```
 
 ---
@@ -313,6 +313,7 @@ powershell -File dll\testes\rodar_teste.ps1              compila e testa fora do
 powershell -File instalador\testes\testar_instalador.ps1 testa instalar e remover numa pasta de mentira
 python servidor\testes\teste_instalador.py               testa os comandos numa cópia dos arquivos do kit
 python ferramentas\conferir.py                           confere dado pessoal, segredo e codificação
+python ferramentas\idiomas.py                            confere se as traduções acompanham os originais
 powershell -File ferramentas\empacotar.ps1               monta o pacote de versão em pacotes\
 ```
 
@@ -323,6 +324,34 @@ powershell -File ferramentas\empacotar.ps1               monta o pacote de vers�
 | [AGENTS.md](AGENTS.md) | Regras do repositório para agentes de IA e para quem chega agora |
 | [CONTRIBUTING.md](.github/CONTRIBUTING.md) | Como propor uma mudança e como escrever o commit |
 | [CHANGELOG.md](CHANGELOG.md) | O que mudou em cada versão |
+
+---
+
+<a name="documentacao"></a>
+
+<h2><img src="https://api.iconify.design/solar/book-2-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;Documentação</h2>
+
+Cada documento existe nos cinco idiomas. O original é o em português.
+
+<!-- documentos -->
+| Documento | <img src="https://api.iconify.design/flag/br-4x3.svg?width=20" alt="Português" title="Português" /> | <img src="https://api.iconify.design/flag/us-4x3.svg?width=20" alt="English" title="English" /> | <img src="https://api.iconify.design/flag/es-4x3.svg?width=20" alt="Español" title="Español" /> | <img src="https://api.iconify.design/flag/ru-4x3.svg?width=20" alt="Русский" title="Русский" /> | <img src="https://api.iconify.design/flag/cn-4x3.svg?width=20" alt="中文" title="中文" /> |
+|---|:-:|:-:|:-:|:-:|:-:|
+| Instalação | [pt](docs/INSTALACAO.md) | [en](docs/idiomas/en/INSTALACAO.md) | [es](docs/idiomas/es/INSTALACAO.md) | [ru](docs/idiomas/ru/INSTALACAO.md) | [zh](docs/idiomas/zh/INSTALACAO.md) |
+| O painel | [pt](docs/PAINEL.md) | [en](docs/idiomas/en/PAINEL.md) | [es](docs/idiomas/es/PAINEL.md) | [ru](docs/idiomas/ru/PAINEL.md) | [zh](docs/idiomas/zh/PAINEL.md) |
+| Comandos de administrador | [pt](docs/COMANDOS.md) | [en](docs/idiomas/en/COMANDOS.md) | [es](docs/idiomas/es/COMANDOS.md) | [ru](docs/idiomas/ru/COMANDOS.md) | [zh](docs/idiomas/zh/COMANDOS.md) |
+| Arquitetura | [pt](docs/ARQUITETURA.md) | [en](docs/idiomas/en/ARQUITETURA.md) | [es](docs/idiomas/es/ARQUITETURA.md) | [ru](docs/idiomas/ru/ARQUITETURA.md) | [zh](docs/idiomas/zh/ARQUITETURA.md) |
+| Testes | [pt](docs/TESTES.md) | [en](docs/idiomas/en/TESTES.md) | [es](docs/idiomas/es/TESTES.md) | [ru](docs/idiomas/ru/TESTES.md) | [zh](docs/idiomas/zh/TESTES.md) |
+| Segurança | [pt](.github/SECURITY.md) | [en](docs/idiomas/en/SECURITY.md) | [es](docs/idiomas/es/SECURITY.md) | [ru](docs/idiomas/ru/SECURITY.md) | [zh](docs/idiomas/zh/SECURITY.md) |
+| Como contribuir | [pt](.github/CONTRIBUTING.md) | [en](docs/idiomas/en/CONTRIBUTING.md) | [es](docs/idiomas/es/CONTRIBUTING.md) | [ru](docs/idiomas/ru/CONTRIBUTING.md) | [zh](docs/idiomas/zh/CONTRIBUTING.md) |
+| Código de conduta | [pt](.github/CODE_OF_CONDUCT.md) | [en](docs/idiomas/en/CODE_OF_CONDUCT.md) | [es](docs/idiomas/es/CODE_OF_CONDUCT.md) | [ru](docs/idiomas/ru/CODE_OF_CONDUCT.md) | [zh](docs/idiomas/zh/CODE_OF_CONDUCT.md) |
+| Histórico de mudanças | [pt](CHANGELOG.md) | [en](docs/idiomas/en/CHANGELOG.md) | [es](docs/idiomas/es/CHANGELOG.md) | [ru](docs/idiomas/ru/CHANGELOG.md) | [zh](docs/idiomas/zh/CHANGELOG.md) |
+| Avisos de terceiros | [pt](NOTICE.md) | [en](docs/idiomas/en/NOTICE.md) | [es](docs/idiomas/es/NOTICE.md) | [ru](docs/idiomas/ru/NOTICE.md) | [zh](docs/idiomas/zh/NOTICE.md) |
+| Guia para agentes de IA | [pt](AGENTS.md) | [en](docs/idiomas/en/AGENTS.md) | [es](docs/idiomas/es/AGENTS.md) | [ru](docs/idiomas/ru/AGENTS.md) | [zh](docs/idiomas/zh/AGENTS.md) |
+| A pasta dll | [pt](dll/README.md) | [en](docs/idiomas/en/DLL.md) | [es](docs/idiomas/es/DLL.md) | [ru](docs/idiomas/ru/DLL.md) | [zh](docs/idiomas/zh/DLL.md) |
+| A pasta servidor | [pt](servidor/README.md) | [en](docs/idiomas/en/SERVIDOR.md) | [es](docs/idiomas/es/SERVIDOR.md) | [ru](docs/idiomas/ru/SERVIDOR.md) | [zh](docs/idiomas/zh/SERVIDOR.md) |
+| Lista de itens (nomes do jogo, em português) | [pt](docs/ITENS.md) |  |  |  |  |
+| Caixas e chances (nomes do jogo, em português) | [pt](docs/WARBOX.md) |  |  |  |  |
+<!-- /documentos -->
 
 ---
 

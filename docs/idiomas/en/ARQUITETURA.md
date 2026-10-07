@@ -1,3 +1,13 @@
+<!-- idiomas -->
+<p align="right">
+<a href="../../ARQUITETURA.md"><img src="https://api.iconify.design/flag/br-4x3.svg?width=22" alt="Português" title="Português" /></a>
+<a href="ARQUITETURA.md"><img src="https://api.iconify.design/flag/us-4x3.svg?width=22" alt="English" title="English" /></a>
+<a href="../es/ARQUITETURA.md"><img src="https://api.iconify.design/flag/es-4x3.svg?width=22" alt="Español" title="Español" /></a>
+<a href="../ru/ARQUITETURA.md"><img src="https://api.iconify.design/flag/ru-4x3.svg?width=22" alt="Русский" title="Русский" /></a>
+<a href="../zh/ARQUITETURA.md"><img src="https://api.iconify.design/flag/cn-4x3.svg?width=22" alt="中文" title="中文" /></a>
+</p>
+<!-- /idiomas -->
+
 # Architecture
 
 How the console gets into the game, how it talks to the engine, and how an admin command reaches the

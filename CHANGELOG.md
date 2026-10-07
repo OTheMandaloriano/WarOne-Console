@@ -1,3 +1,13 @@
+<!-- idiomas -->
+<p align="right">
+<a href="CHANGELOG.md"><img src="https://api.iconify.design/flag/br-4x3.svg?width=22" alt="Português" title="Português" /></a>
+<a href="docs/idiomas/en/CHANGELOG.md"><img src="https://api.iconify.design/flag/us-4x3.svg?width=22" alt="English" title="English" /></a>
+<a href="docs/idiomas/es/CHANGELOG.md"><img src="https://api.iconify.design/flag/es-4x3.svg?width=22" alt="Español" title="Español" /></a>
+<a href="docs/idiomas/ru/CHANGELOG.md"><img src="https://api.iconify.design/flag/ru-4x3.svg?width=22" alt="Русский" title="Русский" /></a>
+<a href="docs/idiomas/zh/CHANGELOG.md"><img src="https://api.iconify.design/flag/cn-4x3.svg?width=22" alt="中文" title="中文" /></a>
+</p>
+<!-- /idiomas -->
+
 # Histórico de mudanças
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o
@@ -36,7 +46,7 @@ servidor, que antes eram dois projetos separados.
 - O instalador guarda um `d3d9.dll` de outro programa e devolve na remoção, não troca painel nem
   configuração editados, e recusa jogo aberto e jogo de 64 bits.
 - Testes do instalador (37 verificações) e conferência de higiene do repositório.
-- README em cinco idiomas: português, inglês, espanhol, russo e chinês.
+- README e guias em cinco idiomas: português, inglês, espanhol, russo e chinês.
 - Roteiro de teste dentro do jogo, com o jogo travado para teclado e mouse enquanto roda.
 
 ### Mudado
@@ -89,4 +99,4 @@ Versão de trabalho, não publicada.
   cada comando, `item`, `caixas`, as respostas dos comandos traduzidas do russo e os nomes em português de
   itens, conquistas e missões.
 
-[1.1.0]: ../../releases/tag/v1.1.0
+[1.1.0]: https://github.com/OTheMandaloriano/WarOne-Console/releases/tag/v1.1.0

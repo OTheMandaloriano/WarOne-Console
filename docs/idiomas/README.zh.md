@@ -15,16 +15,16 @@
 **为 Warface 私人服务器管理团队打造的游戏内控制台与操作面板**
 
 [![C++](https://img.shields.io/badge/C%2B%2B-MSVC_x86-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](../../dll/)
-[![Dear ImGui](https://img.shields.io/badge/Dear_ImGui-1.89.9-1F6FEB?style=for-the-badge)](../../NOTICE.md)
-[![Direct3D 9](https://img.shields.io/badge/Direct3D-9-0078D6?style=for-the-badge&logo=windows11&logoColor=white)](../ARQUITETURA.md)
+[![Dear ImGui](https://img.shields.io/badge/Dear_ImGui-1.89.9-1F6FEB?style=for-the-badge)](zh/NOTICE.md)
+[![Direct3D 9](https://img.shields.io/badge/Direct3D-9-0078D6?style=for-the-badge&logo=windows11&logoColor=white)](zh/ARQUITETURA.md)
 [![Node.js](https://img.shields.io/badge/Node.js-%E6%A8%A1%E6%8B%9F%E5%99%A8-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](../../servidor/)
 [![Python](https://img.shields.io/badge/Python-%E5%B7%A5%E5%85%B7-3776AB?style=for-the-badge&logo=python&logoColor=white)](../../servidor/ferramentas/)
 [![PowerShell](https://img.shields.io/badge/PowerShell-%E5%AE%89%E8%A3%85%E7%A8%8B%E5%BA%8F-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](../../instalador/)
 
-[![版本](https://img.shields.io/badge/%E7%89%88%E6%9C%AC-1.1.0-00D96A?style=flat-square)](../../CHANGELOG.md)
+[![版本](https://img.shields.io/badge/%E7%89%88%E6%9C%AC-1.1.0-00D96A?style=flat-square)](zh/CHANGELOG.md)
 [![游戏](https://img.shields.io/badge/%E6%B8%B8%E6%88%8F-1.11700.452.21500_(32_%E4%BD%8D)-F97316?style=flat-square)](#game-version)
-[![平台](https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows_10_%7C_11-0078D6?style=flat-square)](../INSTALACAO.md)
-[![测试](https://img.shields.io/badge/%E6%B5%8B%E8%AF%95-DLL_%7C_%E5%AE%89%E8%A3%85%E7%A8%8B%E5%BA%8F_%7C_%E6%9C%8D%E5%8A%A1%E5%99%A8-22C55E?style=flat-square)](../TESTES.md)
+[![平台](https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows_10_%7C_11-0078D6?style=flat-square)](zh/INSTALACAO.md)
+[![测试](https://img.shields.io/badge/%E6%B5%8B%E8%AF%95-DLL_%7C_%E5%AE%89%E8%A3%85%E7%A8%8B%E5%BA%8F_%7C_%E6%9C%8D%E5%8A%A1%E5%99%A8-22C55E?style=flat-square)](zh/TESTES.md)
 [![语言](https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-PT_%7C_EN_%7C_ES_%7C_RU_%7C_ZH-8B5CF6?style=flat-square)](./)
 [![许可证](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-EAB308?style=flat-square)](../../LICENSE)
 
@@ -48,11 +48,11 @@ Console WarOne 通过 Esc 下方的按键或 F1 在游戏画面上方打开，�
 | **命令**（[servidor/](../../servidor/)） | 模拟器和专用服务器中 | 16 条管理员命令，自带帮助和示例 |
 
 > [!NOTE]
-> 控制台界面、命令的回复以及 `docs/` 中的指南目前都是巴西葡萄牙语。在面板中切换控制台语言的功能计划在
-> 下一个版本加入。命令名称保持不变：`ajuda` 意为“帮助”，`pausar` 意为“暂停”，`soltar` 意为“放开”，
-> `premios` 意为“奖品”。
+> 控制台界面和命令的回复目前是巴西葡萄牙语。在面板中切换控制台语言的功能计划在下一个版本加入。命令
+> 名称保持不变：`ajuda` 意为“帮助”，`pausar` 意为“暂停”，`soltar` 意为“放开”，`premios` 意为“奖品”。
+> 指南则提供[五种语言](#docs)的版本。
 
-**[截图](#screenshots) · [功能](#features) · [适用的游戏版本](#game-version) · [安装与卸载](#install) · [使用方法](#usage) · [谁可以使用](#access) · [已知限制](#limitations) · [目录结构](#layout) · [开发](#development) · [后续计划](#roadmap)**
+**[截图](#screenshots) · [功能](#features) · [适用的游戏版本](#game-version) · [安装与卸载](#install) · [使用方法](#usage) · [谁可以使用](#access) · [已知限制](#limitations) · [目录结构](#layout) · [开发](#development) · [文档](#docs) · [后续计划](#roadmap)**
 
 ---
 
@@ -203,7 +203,7 @@ python instalar_ponte.py --aplicar       正式安装，并在 <kit>\_backups �
 之后需要先重启 Masterserver，再重启专用服务器。
 
 完整的步骤说明、手动安装方法以及每个安装程序所做的检查，见
-[docs/INSTALACAO.md](../INSTALACAO.md)（葡萄牙语）。
+[INSTALACAO.md](zh/INSTALACAO.md)。
 
 ---
 
@@ -233,10 +233,10 @@ premios m249                    显示该箱子的奖品以及每件奖品的概
 ```
 
 在 **Painel** 标签页中，同样的操作都做成了按钮。面板是一个文本文件 `painel.txt`，用记事本即可编辑：
-[docs/PAINEL.md](../PAINEL.md) 说明了每一种控件。
+[PAINEL.md](zh/PAINEL.md) 说明了每一种控件。
 
-全部管理员命令及示例见 [docs/COMANDOS.md](../COMANDOS.md)。物品列表见 [docs/ITENS.md](../ITENS.md)，各种
-箱子及每件奖品的概率见 [docs/WARBOX.md](../WARBOX.md)。这些指南均为葡萄牙语。
+全部管理员命令及示例见 [COMANDOS.md](zh/COMANDOS.md)。物品列表见 [docs/ITENS.md](../ITENS.md)，各种
+箱子及每件奖品的概率见 [docs/WARBOX.md](../WARBOX.md)。这两份列表保留游戏中显示的葡萄牙语名称。
 
 ---
 
@@ -257,7 +257,7 @@ premios m249                    显示该箱子的奖品以及每件奖品的概
 > 控制台不会给任何人服务器没有授予该账号的权限：游戏中受保护的变量依然受保护，团队以外的人发出的命令
 > 依然会被拒绝。
 
-详细说明以及文件泄露后的处理办法，见 [SECURITY.md](../../.github/SECURITY.md)（葡萄牙语）。
+详细说明以及文件泄露后的处理办法，见 [SECURITY.md](zh/SECURITY.md)。
 
 ---
 
@@ -298,9 +298,9 @@ servidor/                   管理员命令
   ferramentas/              生成列表和指南，重启服务器
   testes/                   离线测试，不需要游戏和服务器
 instalador/                 INSTALAR.bat 和 REMOVER.bat 所调用的脚本及其测试
-ferramentas/                仓库卫生检查和发布包的打包脚本
+ferramentas/                仓库卫生检查、译文检查和发布包的打包脚本
 docs/                       使用指南、架构、测试和截图
-  idiomas/                  本 README 的英语、西班牙语、俄语和中文版本
+  idiomas/                  README 和指南的英语、西班牙语、俄语和中文版本
 ```
 
 文件夹和文件的名称是葡萄牙语：`servidor` 是服务器，`instalador` 是安装程序，`ferramentas` 是工具，
@@ -320,18 +320,45 @@ powershell -File dll\testes\rodar_teste.ps1              编译并在游戏外�
 powershell -File instalador\testes\testar_instalador.ps1 在模拟的游戏文件夹中测试安装和卸载
 python servidor\testes\teste_instalador.py               在服务器套件文件的副本上测试命令
 python ferramentas\conferir.py                           检查个人数据、密钥和编码问题
+python ferramentas\idiomas.py                            检查译文是否跟上原文
 powershell -File ferramentas\empacotar.ps1               在 pacotes\ 中生成发布包
 ```
 
 | 文档 | 用途 |
 |---|---|
-| [docs/ARQUITETURA.md](../ARQUITETURA.md) | 控制台如何进入游戏，命令如何到达专用服务器 |
-| [docs/TESTES.md](../TESTES.md) | 每项测试检查什么，以及哪些内容已在游戏内验证 |
-| [AGENTS.md](../../AGENTS.md) | 面向 AI 代理和新成员的仓库规则 |
-| [CONTRIBUTING.md](../../.github/CONTRIBUTING.md) | 如何提交改动以及如何编写提交说明 |
-| [CHANGELOG.md](../../CHANGELOG.md) | 每个版本的变更内容 |
+| [ARQUITETURA.md](zh/ARQUITETURA.md) | 控制台如何进入游戏，命令如何到达专用服务器 |
+| [TESTES.md](zh/TESTES.md) | 每项测试检查什么，以及哪些内容已在游戏内验证 |
+| [AGENTS.md](zh/AGENTS.md) | 面向 AI 代理和新成员的仓库规则 |
+| [CONTRIBUTING.md](zh/CONTRIBUTING.md) | 如何提交改动以及如何编写提交说明 |
+| [CHANGELOG.md](zh/CHANGELOG.md) | 每个版本的变更内容 |
 
-这些文档均为葡萄牙语。
+---
+
+<a name="docs"></a>
+
+<h2><img src="https://api.iconify.design/solar/book-2-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;文档</h2>
+
+每份文档都有五种语言的版本。原文是葡萄牙语的那一份。
+
+<!-- documentos -->
+| 文档 | <img src="https://api.iconify.design/flag/br-4x3.svg?width=20" alt="Português" title="Português" /> | <img src="https://api.iconify.design/flag/us-4x3.svg?width=20" alt="English" title="English" /> | <img src="https://api.iconify.design/flag/es-4x3.svg?width=20" alt="Español" title="Español" /> | <img src="https://api.iconify.design/flag/ru-4x3.svg?width=20" alt="Русский" title="Русский" /> | <img src="https://api.iconify.design/flag/cn-4x3.svg?width=20" alt="中文" title="中文" /> |
+|---|:-:|:-:|:-:|:-:|:-:|
+| 安装 | [pt](../INSTALACAO.md) | [en](en/INSTALACAO.md) | [es](es/INSTALACAO.md) | [ru](ru/INSTALACAO.md) | [zh](zh/INSTALACAO.md) |
+| 面板 | [pt](../PAINEL.md) | [en](en/PAINEL.md) | [es](es/PAINEL.md) | [ru](ru/PAINEL.md) | [zh](zh/PAINEL.md) |
+| 管理员命令 | [pt](../COMANDOS.md) | [en](en/COMANDOS.md) | [es](es/COMANDOS.md) | [ru](ru/COMANDOS.md) | [zh](zh/COMANDOS.md) |
+| 架构 | [pt](../ARQUITETURA.md) | [en](en/ARQUITETURA.md) | [es](es/ARQUITETURA.md) | [ru](ru/ARQUITETURA.md) | [zh](zh/ARQUITETURA.md) |
+| 测试 | [pt](../TESTES.md) | [en](en/TESTES.md) | [es](es/TESTES.md) | [ru](ru/TESTES.md) | [zh](zh/TESTES.md) |
+| 安全 | [pt](../../.github/SECURITY.md) | [en](en/SECURITY.md) | [es](es/SECURITY.md) | [ru](ru/SECURITY.md) | [zh](zh/SECURITY.md) |
+| 如何贡献 | [pt](../../.github/CONTRIBUTING.md) | [en](en/CONTRIBUTING.md) | [es](es/CONTRIBUTING.md) | [ru](ru/CONTRIBUTING.md) | [zh](zh/CONTRIBUTING.md) |
+| 行为准则 | [pt](../../.github/CODE_OF_CONDUCT.md) | [en](en/CODE_OF_CONDUCT.md) | [es](es/CODE_OF_CONDUCT.md) | [ru](ru/CODE_OF_CONDUCT.md) | [zh](zh/CODE_OF_CONDUCT.md) |
+| 更新日志 | [pt](../../CHANGELOG.md) | [en](en/CHANGELOG.md) | [es](es/CHANGELOG.md) | [ru](ru/CHANGELOG.md) | [zh](zh/CHANGELOG.md) |
+| 第三方声明 | [pt](../../NOTICE.md) | [en](en/NOTICE.md) | [es](es/NOTICE.md) | [ru](ru/NOTICE.md) | [zh](zh/NOTICE.md) |
+| AI 代理指南 | [pt](../../AGENTS.md) | [en](en/AGENTS.md) | [es](es/AGENTS.md) | [ru](ru/AGENTS.md) | [zh](zh/AGENTS.md) |
+| dll 文件夹 | [pt](../../dll/README.md) | [en](en/DLL.md) | [es](es/DLL.md) | [ru](ru/DLL.md) | [zh](zh/DLL.md) |
+| servidor 文件夹 | [pt](../../servidor/README.md) | [en](en/SERVIDOR.md) | [es](es/SERVIDOR.md) | [ru](ru/SERVIDOR.md) | [zh](zh/SERVIDOR.md) |
+| 物品列表（游戏内名称，葡萄牙语） | [pt](../ITENS.md) |  |  |  |  |
+| 箱子与概率（游戏内名称，葡萄牙语） | [pt](../WARBOX.md) |  |  |  |  |
+<!-- /documentos -->
 
 ---
 
@@ -352,4 +379,4 @@ powershell -File ferramentas\empacotar.ps1               在 pacotes\ 中生成�
 
 代码属于 WarOne 项目，采用 [MIT 许可证](../../LICENSE)。界面使用了
 [Dear ImGui](https://github.com/ocornut/imgui)，同样采用 MIT 许可证。游戏、模拟器以及取自游戏文本的名称
-归各自的所有者所有：[NOTICE.md](../../NOTICE.md) 说明了各部分的归属。
+归各自的所有者所有：[NOTICE.md](zh/NOTICE.md) 说明了各部分的归属。

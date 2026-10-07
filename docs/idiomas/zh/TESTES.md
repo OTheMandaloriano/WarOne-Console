@@ -1,6 +1,16 @@
+<!-- idiomas -->
+<p align="right">
+<a href="../../TESTES.md"><img src="https://api.iconify.design/flag/br-4x3.svg?width=22" alt="Português" title="Português" /></a>
+<a href="../en/TESTES.md"><img src="https://api.iconify.design/flag/us-4x3.svg?width=22" alt="English" title="English" /></a>
+<a href="../es/TESTES.md"><img src="https://api.iconify.design/flag/es-4x3.svg?width=22" alt="Español" title="Español" /></a>
+<a href="../ru/TESTES.md"><img src="https://api.iconify.design/flag/ru-4x3.svg?width=22" alt="Русский" title="Русский" /></a>
+<a href="TESTES.md"><img src="https://api.iconify.design/flag/cn-4x3.svg?width=22" alt="中文" title="中文" /></a>
+</p>
+<!-- /idiomas -->
+
 # 测试
 
-四组测试不需要游戏，也不需要服务器。第五组在游戏内按脚本运行。
+四组测试和两项检查不需要游戏，也不需要服务器。第五组测试在游戏内按脚本运行。
 
 | 测试 | 命令 | 使用什么 |
 |---|---|---|
@@ -9,6 +19,7 @@
 | 管理员命令 | `python servidor\testes\teste_instalador.py` | 服务器套件文件的副本和套件自带的 Node |
 | 与专用服务器之间的桥接 | `python servidor\testes\teste_ponte.py` | 模拟的游戏引擎 |
 | 仓库卫生检查 | `python ferramentas\conferir.py` | 只用仓库中的文件 |
+| 译文 | `python ferramentas\idiomas.py` | 只用仓库中的文件 |
 
 它们都以 `RESULTADO: tudo certo`（结果：一切正常）和退出码 0 结束，否则会说明哪里没有通过。
 
@@ -79,6 +90,10 @@
 
 用户名和机器名是在检查时从环境中读取的：它们没有写在任何地方。`--corrigir` 会自动修正 UTF-8 标记和
 行尾。
+
+`ferramentas\idiomas.py` 检查五种语言的文档：每份译文都必须存在，结构必须与葡萄牙语原文相同（标题、
+代码块、表格、列表和提示框），链接必须指向存在的文件。加上 `--atualizar` 参数时，它会重写每份文档
+中的国旗行和 README 中的文档表格。
 
 ## 在游戏内
 

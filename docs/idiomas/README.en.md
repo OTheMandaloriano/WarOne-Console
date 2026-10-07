@@ -15,16 +15,16 @@
 **In-game console and control panel for the staff of a Warface private server**
 
 [![C++](https://img.shields.io/badge/C%2B%2B-MSVC_x86-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](../../dll/)
-[![Dear ImGui](https://img.shields.io/badge/Dear_ImGui-1.89.9-1F6FEB?style=for-the-badge)](../../NOTICE.md)
-[![Direct3D 9](https://img.shields.io/badge/Direct3D-9-0078D6?style=for-the-badge&logo=windows11&logoColor=white)](../ARQUITETURA.md)
+[![Dear ImGui](https://img.shields.io/badge/Dear_ImGui-1.89.9-1F6FEB?style=for-the-badge)](en/NOTICE.md)
+[![Direct3D 9](https://img.shields.io/badge/Direct3D-9-0078D6?style=for-the-badge&logo=windows11&logoColor=white)](en/ARQUITETURA.md)
 [![Node.js](https://img.shields.io/badge/Node.js-emulator-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](../../servidor/)
 [![Python](https://img.shields.io/badge/Python-tooling-3776AB?style=for-the-badge&logo=python&logoColor=white)](../../servidor/ferramentas/)
 [![PowerShell](https://img.shields.io/badge/PowerShell-installer-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](../../instalador/)
 
-[![Version](https://img.shields.io/badge/version-1.1.0-00D96A?style=flat-square)](../../CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.1.0-00D96A?style=flat-square)](en/CHANGELOG.md)
 [![Game](https://img.shields.io/badge/game-1.11700.452.21500_(32--bit)-F97316?style=flat-square)](#game-version)
-[![Platform](https://img.shields.io/badge/platform-Windows_10_%7C_11-0078D6?style=flat-square)](../INSTALACAO.md)
-[![Tests](https://img.shields.io/badge/tests-DLL_%7C_installer_%7C_server-22C55E?style=flat-square)](../TESTES.md)
+[![Platform](https://img.shields.io/badge/platform-Windows_10_%7C_11-0078D6?style=flat-square)](en/INSTALACAO.md)
+[![Tests](https://img.shields.io/badge/tests-DLL_%7C_installer_%7C_server-22C55E?style=flat-square)](en/TESTES.md)
 [![Languages](https://img.shields.io/badge/languages-PT_%7C_EN_%7C_ES_%7C_RU_%7C_ZH-8B5CF6?style=flat-square)](./)
 [![License](https://img.shields.io/badge/license-MIT-EAB308?style=flat-square)](../../LICENSE)
 
@@ -48,11 +48,12 @@ It has two parts that work together:
 | **The commands** ([servidor/](../../servidor/)) | In the emulator and in the dedicated server | 16 admin commands with built-in help and examples |
 
 > [!NOTE]
-> The console interface, the replies of the commands and the guides in `docs/` are written in Brazilian
-> Portuguese. Choosing the console language from the panel is planned for the next version. The command
-> names stay as they are: `ajuda` means help, `pausar` pause, `soltar` release and `premios` prizes.
+> The console interface and the replies of the commands are in Brazilian Portuguese. Choosing the console
+> language from the panel is planned for the next version. The command names stay as they are: `ajuda`
+> means help, `pausar` pause, `soltar` release and `premios` prizes. The guides are available in the
+> [five languages](#docs).
 
-**[Screenshots](#screenshots) · [Features](#features) · [Game version](#game-version) · [Install and uninstall](#install) · [Usage](#usage) · [Who has access](#access) · [Limitations](#limitations) · [Layout](#layout) · [Development](#development) · [Roadmap](#roadmap)**
+**[Screenshots](#screenshots) · [Features](#features) · [Game version](#game-version) · [Install and uninstall](#install) · [Usage](#usage) · [Who has access](#access) · [Limitations](#limitations) · [Layout](#layout) · [Development](#development) · [Documentation](#docs) · [Roadmap](#roadmap)**
 
 ---
 
@@ -206,7 +207,7 @@ python instalar_ponte.py --aplicar       installs, with a backup in <kit>\_backu
 After that, restart the Masterservers and then the dedicated servers.
 
 The full walkthrough, the manual install and what each installer checks are in
-[docs/INSTALACAO.md](../INSTALACAO.md) (in Portuguese).
+[INSTALACAO.md](en/INSTALACAO.md).
 
 ---
 
@@ -236,11 +237,11 @@ premios m249                    shows the prizes of the box and the chance of ea
 ```
 
 In the **Panel** tab the same things are buttons. The panel is a text file, `painel.txt`, that you edit
-in Notepad: [docs/PAINEL.md](../PAINEL.md) explains each kind of control.
+in Notepad: [PAINEL.md](en/PAINEL.md) explains each kind of control.
 
-All the admin commands, with examples, are in [docs/COMANDOS.md](../COMANDOS.md). The item list is in
+All the admin commands, with examples, are in [COMANDOS.md](en/COMANDOS.md). The item list is in
 [docs/ITENS.md](../ITENS.md), and the boxes, with the chance of each prize, in
-[docs/WARBOX.md](../WARBOX.md). These guides are in Portuguese.
+[docs/WARBOX.md](../WARBOX.md). These two lists keep the names the game shows, in Portuguese.
 
 ---
 
@@ -263,8 +264,7 @@ advantage for a player:
 > already given to the account: the game's protected variables stay protected, and the commands are
 > still refused for anyone who is not staff.
 
-The details, and what to do if the file leaks, are in [SECURITY.md](../../.github/SECURITY.md) (in
-Portuguese).
+The details, and what to do if the file leaks, are in [SECURITY.md](en/SECURITY.md).
 
 ---
 
@@ -305,9 +305,9 @@ servidor/                   the admin commands
   ferramentas/              generate the lists and the guides, restart the servers
   testes/                   dry tests, with no game and no server
 instalador/                 the script that INSTALAR.bat and REMOVER.bat call, and its test
-ferramentas/                repository hygiene check and release packaging
+ferramentas/                repository hygiene check, translation check and release packaging
 docs/                       usage guides, architecture, tests and the screenshots
-  idiomas/                  this README in English, Spanish, Russian and Chinese
+  idiomas/                  the README and the guides in English, Spanish, Russian and Chinese
 ```
 
 Folder and file names are in Portuguese: `servidor` is server, `instalador` installer, `ferramentas`
@@ -327,18 +327,45 @@ powershell -File dll\testes\rodar_teste.ps1              builds and tests outsid
 powershell -File instalador\testes\testar_instalador.ps1 tests install and uninstall in a fake game folder
 python servidor\testes\teste_instalador.py               tests the commands on a copy of the kit files
 python ferramentas\conferir.py                           checks for personal data, secrets and encoding
+python ferramentas\idiomas.py                            checks that the translations keep up with the originals
 powershell -File ferramentas\empacotar.ps1               builds the release package in pacotes\
 ```
 
 | Document | What for |
 |---|---|
-| [docs/ARQUITETURA.md](../ARQUITETURA.md) | How the console gets into the game and how the commands reach the dedicated server |
-| [docs/TESTES.md](../TESTES.md) | What each test checks and what was checked inside the game |
-| [AGENTS.md](../../AGENTS.md) | Repository rules for AI agents and for newcomers |
-| [CONTRIBUTING.md](../../.github/CONTRIBUTING.md) | How to propose a change and how to write the commit |
-| [CHANGELOG.md](../../CHANGELOG.md) | What changed in each version |
+| [ARQUITETURA.md](en/ARQUITETURA.md) | How the console gets into the game and how the commands reach the dedicated server |
+| [TESTES.md](en/TESTES.md) | What each test checks and what was checked inside the game |
+| [AGENTS.md](en/AGENTS.md) | Repository rules for AI agents and for newcomers |
+| [CONTRIBUTING.md](en/CONTRIBUTING.md) | How to propose a change and how to write the commit |
+| [CHANGELOG.md](en/CHANGELOG.md) | What changed in each version |
 
-These documents are in Portuguese.
+---
+
+<a name="docs"></a>
+
+<h2><img src="https://api.iconify.design/solar/book-2-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;Documentation</h2>
+
+Every document exists in the five languages. The original is the Portuguese one.
+
+<!-- documentos -->
+| Document | <img src="https://api.iconify.design/flag/br-4x3.svg?width=20" alt="Português" title="Português" /> | <img src="https://api.iconify.design/flag/us-4x3.svg?width=20" alt="English" title="English" /> | <img src="https://api.iconify.design/flag/es-4x3.svg?width=20" alt="Español" title="Español" /> | <img src="https://api.iconify.design/flag/ru-4x3.svg?width=20" alt="Русский" title="Русский" /> | <img src="https://api.iconify.design/flag/cn-4x3.svg?width=20" alt="中文" title="中文" /> |
+|---|:-:|:-:|:-:|:-:|:-:|
+| Installation | [pt](../INSTALACAO.md) | [en](en/INSTALACAO.md) | [es](es/INSTALACAO.md) | [ru](ru/INSTALACAO.md) | [zh](zh/INSTALACAO.md) |
+| The panel | [pt](../PAINEL.md) | [en](en/PAINEL.md) | [es](es/PAINEL.md) | [ru](ru/PAINEL.md) | [zh](zh/PAINEL.md) |
+| Admin commands | [pt](../COMANDOS.md) | [en](en/COMANDOS.md) | [es](es/COMANDOS.md) | [ru](ru/COMANDOS.md) | [zh](zh/COMANDOS.md) |
+| Architecture | [pt](../ARQUITETURA.md) | [en](en/ARQUITETURA.md) | [es](es/ARQUITETURA.md) | [ru](ru/ARQUITETURA.md) | [zh](zh/ARQUITETURA.md) |
+| Tests | [pt](../TESTES.md) | [en](en/TESTES.md) | [es](es/TESTES.md) | [ru](ru/TESTES.md) | [zh](zh/TESTES.md) |
+| Security | [pt](../../.github/SECURITY.md) | [en](en/SECURITY.md) | [es](es/SECURITY.md) | [ru](ru/SECURITY.md) | [zh](zh/SECURITY.md) |
+| Contributing | [pt](../../.github/CONTRIBUTING.md) | [en](en/CONTRIBUTING.md) | [es](es/CONTRIBUTING.md) | [ru](ru/CONTRIBUTING.md) | [zh](zh/CONTRIBUTING.md) |
+| Code of conduct | [pt](../../.github/CODE_OF_CONDUCT.md) | [en](en/CODE_OF_CONDUCT.md) | [es](es/CODE_OF_CONDUCT.md) | [ru](ru/CODE_OF_CONDUCT.md) | [zh](zh/CODE_OF_CONDUCT.md) |
+| Changelog | [pt](../../CHANGELOG.md) | [en](en/CHANGELOG.md) | [es](es/CHANGELOG.md) | [ru](ru/CHANGELOG.md) | [zh](zh/CHANGELOG.md) |
+| Third-party notices | [pt](../../NOTICE.md) | [en](en/NOTICE.md) | [es](es/NOTICE.md) | [ru](ru/NOTICE.md) | [zh](zh/NOTICE.md) |
+| Guide for AI agents | [pt](../../AGENTS.md) | [en](en/AGENTS.md) | [es](es/AGENTS.md) | [ru](ru/AGENTS.md) | [zh](zh/AGENTS.md) |
+| The dll folder | [pt](../../dll/README.md) | [en](en/DLL.md) | [es](es/DLL.md) | [ru](ru/DLL.md) | [zh](zh/DLL.md) |
+| The servidor folder | [pt](../../servidor/README.md) | [en](en/SERVIDOR.md) | [es](es/SERVIDOR.md) | [ru](ru/SERVIDOR.md) | [zh](zh/SERVIDOR.md) |
+| Item list (game names, in Portuguese) | [pt](../ITENS.md) |  |  |  |  |
+| Boxes and chances (game names, in Portuguese) | [pt](../WARBOX.md) |  |  |  |  |
+<!-- /documentos -->
 
 ---
 
@@ -359,4 +386,4 @@ These documents are in Portuguese.
 
 The code belongs to the WarOne project, under the [MIT license](../../LICENSE). The interface uses
 [Dear ImGui](https://github.com/ocornut/imgui), also MIT. The game, the emulator and the names taken from
-the game's texts belong to their owners: [NOTICE.md](../../NOTICE.md) says what belongs to whom.
+the game's texts belong to their owners: [NOTICE.md](en/NOTICE.md) says what belongs to whom.

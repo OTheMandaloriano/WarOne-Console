@@ -15,16 +15,16 @@
 **Консоль и панель управления прямо в игре для команды частного сервера Warface**
 
 [![C++](https://img.shields.io/badge/C%2B%2B-MSVC_x86-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](../../dll/)
-[![Dear ImGui](https://img.shields.io/badge/Dear_ImGui-1.89.9-1F6FEB?style=for-the-badge)](../../NOTICE.md)
-[![Direct3D 9](https://img.shields.io/badge/Direct3D-9-0078D6?style=for-the-badge&logo=windows11&logoColor=white)](../ARQUITETURA.md)
+[![Dear ImGui](https://img.shields.io/badge/Dear_ImGui-1.89.9-1F6FEB?style=for-the-badge)](ru/NOTICE.md)
+[![Direct3D 9](https://img.shields.io/badge/Direct3D-9-0078D6?style=for-the-badge&logo=windows11&logoColor=white)](ru/ARQUITETURA.md)
 [![Node.js](https://img.shields.io/badge/Node.js-%D1%8D%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](../../servidor/)
 [![Python](https://img.shields.io/badge/Python-%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D1%8B-3776AB?style=for-the-badge&logo=python&logoColor=white)](../../servidor/ferramentas/)
 [![PowerShell](https://img.shields.io/badge/PowerShell-%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D1%89%D0%B8%D0%BA-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](../../instalador/)
 
-[![Версия](https://img.shields.io/badge/%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F-1.1.0-00D96A?style=flat-square)](../../CHANGELOG.md)
+[![Версия](https://img.shields.io/badge/%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F-1.1.0-00D96A?style=flat-square)](ru/CHANGELOG.md)
 [![Игра](https://img.shields.io/badge/%D0%B8%D0%B3%D1%80%D0%B0-1.11700.452.21500_(32_%D0%B1%D0%B8%D1%82%D0%B0)-F97316?style=flat-square)](#game-version)
-[![Платформа](https://img.shields.io/badge/%D0%BF%D0%BB%D0%B0%D1%82%D1%84%D0%BE%D1%80%D0%BC%D0%B0-Windows_10_%7C_11-0078D6?style=flat-square)](../INSTALACAO.md)
-[![Тесты](https://img.shields.io/badge/%D1%82%D0%B5%D1%81%D1%82%D1%8B-DLL_%7C_%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D1%89%D0%B8%D0%BA_%7C_%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80-22C55E?style=flat-square)](../TESTES.md)
+[![Платформа](https://img.shields.io/badge/%D0%BF%D0%BB%D0%B0%D1%82%D1%84%D0%BE%D1%80%D0%BC%D0%B0-Windows_10_%7C_11-0078D6?style=flat-square)](ru/INSTALACAO.md)
+[![Тесты](https://img.shields.io/badge/%D1%82%D0%B5%D1%81%D1%82%D1%8B-DLL_%7C_%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D1%89%D0%B8%D0%BA_%7C_%D1%81%D0%B5%D1%80%D0%B2%D0%B5%D1%80-22C55E?style=flat-square)](ru/TESTES.md)
 [![Языки](https://img.shields.io/badge/%D1%8F%D0%B7%D1%8B%D0%BA%D0%B8-PT_%7C_EN_%7C_ES_%7C_RU_%7C_ZH-8B5CF6?style=flat-square)](./)
 [![Лицензия](https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-MIT-EAB308?style=flat-square)](../../LICENSE)
 
@@ -49,11 +49,12 @@ Console WarOne открывается поверх игры клавишей п�
 | **Команды** ([servidor/](../../servidor/)) | В эмуляторе и на выделенном сервере | 16 команд администратора со справкой и примерами |
 
 > [!NOTE]
-> Интерфейс консоли, ответы команд и руководства в папке `docs/` написаны на бразильском португальском.
-> Выбор языка консоли прямо в панели запланирован на следующую версию. Названия команд остаются как есть:
-> `ajuda` значит «справка», `pausar` «пауза», `soltar` «отпустить», `premios` «призы».
+> Интерфейс консоли и ответы команд написаны на бразильском португальском. Выбор языка консоли прямо в
+> панели запланирован на следующую версию. Названия команд остаются как есть: `ajuda` значит «справка»,
+> `pausar` «пауза», `soltar` «отпустить», `premios` «призы». Руководства доступны на
+> [пяти языках](#docs).
 
-**[Скриншоты](#screenshots) · [Возможности](#features) · [Версия игры](#game-version) · [Установка и удаление](#install) · [Как пользоваться](#usage) · [У кого есть доступ](#access) · [Ограничения](#limitations) · [Структура](#layout) · [Разработка](#development) · [Планы](#roadmap)**
+**[Скриншоты](#screenshots) · [Возможности](#features) · [Версия игры](#game-version) · [Установка и удаление](#install) · [Как пользоваться](#usage) · [У кого есть доступ](#access) · [Ограничения](#limitations) · [Структура](#layout) · [Разработка](#development) · [Документация](#docs) · [Планы](#roadmap)**
 
 ---
 
@@ -206,7 +207,7 @@ python instalar_ponte.py --aplicar       устанавливает, с резе
 После этого нужно перезапустить Masterservers, а затем выделенные серверы.
 
 Полная пошаговая инструкция, установка вручную и то, что проверяет каждый установщик, описаны в
-[docs/INSTALACAO.md](../INSTALACAO.md) (на португальском).
+[INSTALACAO.md](ru/INSTALACAO.md).
 
 ---
 
@@ -236,11 +237,11 @@ premios m249                    показывает призы коробки �
 ```
 
 На вкладке **Painel** всё то же самое сделано кнопками. Панель описана в текстовом файле `painel.txt`,
-который редактируется в Блокноте: в [docs/PAINEL.md](../PAINEL.md) объяснён каждый вид элемента.
+который редактируется в Блокноте: в [PAINEL.md](ru/PAINEL.md) объяснён каждый вид элемента.
 
-Все команды администратора с примерами описаны в [docs/COMANDOS.md](../COMANDOS.md). Список предметов
+Все команды администратора с примерами описаны в [COMANDOS.md](ru/COMANDOS.md). Список предметов
 находится в [docs/ITENS.md](../ITENS.md), а коробки с шансом каждого приза в [docs/WARBOX.md](../WARBOX.md).
-Эти руководства написаны на португальском.
+В этих двух списках сохранены названия, которые показывает игра, на португальском.
 
 ---
 
@@ -263,8 +264,7 @@ premios m249                    показывает призы коробки �
 > записи: защищённые переменные игры остаются защищёнными, а команды по-прежнему отклоняются для всех,
 > кто не входит в команду.
 
-Подробности и порядок действий при утечке файла описаны в [SECURITY.md](../../.github/SECURITY.md) (на
-португальском).
+Подробности и порядок действий при утечке файла описаны в [SECURITY.md](ru/SECURITY.md).
 
 ---
 
@@ -305,9 +305,9 @@ servidor/                   команды администратора
   ferramentas/              создают списки и руководства, перезапускают серверы
   testes/                   сухие тесты, без игры и без сервера
 instalador/                 сценарий, который вызывают INSTALAR.bat и REMOVER.bat, и его тест
-ferramentas/                проверка гигиены репозитория и сборка пакета версии
+ferramentas/                проверка гигиены, проверка переводов и сборка пакета версии
 docs/                       руководства, архитектура, тесты и скриншоты
-  idiomas/                  этот README на английском, испанском, русском и китайском
+  idiomas/                  README и руководства на английском, испанском, русском и китайском
 ```
 
 Названия папок и файлов даны на португальском: `servidor` значит «сервер», `instalador` «установщик»,
@@ -327,18 +327,45 @@ powershell -File dll\testes\rodar_teste.ps1              собирает и т�
 powershell -File instalador\testes\testar_instalador.ps1 тестирует установку и удаление в поддельной папке игры
 python servidor\testes\teste_instalador.py               тестирует команды на копии файлов серверного набора
 python ferramentas\conferir.py                           ищет личные данные, секреты и проблемы кодировки
+python ferramentas\idiomas.py                            проверяет, что переводы не отстают от оригиналов
 powershell -File ferramentas\empacotar.ps1               собирает пакет версии в pacotes\
 ```
 
 | Документ | Для чего |
 |---|---|
-| [docs/ARQUITETURA.md](../ARQUITETURA.md) | Как консоль попадает в игру и как команды доходят до выделенного сервера |
-| [docs/TESTES.md](../TESTES.md) | Что проверяет каждый тест и что было проверено внутри игры |
-| [AGENTS.md](../../AGENTS.md) | Правила репозитория для ИИ-агентов и для новичков |
-| [CONTRIBUTING.md](../../.github/CONTRIBUTING.md) | Как предложить изменение и как оформить коммит |
-| [CHANGELOG.md](../../CHANGELOG.md) | Что изменилось в каждой версии |
+| [ARQUITETURA.md](ru/ARQUITETURA.md) | Как консоль попадает в игру и как команды доходят до выделенного сервера |
+| [TESTES.md](ru/TESTES.md) | Что проверяет каждый тест и что было проверено внутри игры |
+| [AGENTS.md](ru/AGENTS.md) | Правила репозитория для ИИ-агентов и для новичков |
+| [CONTRIBUTING.md](ru/CONTRIBUTING.md) | Как предложить изменение и как оформить коммит |
+| [CHANGELOG.md](ru/CHANGELOG.md) | Что изменилось в каждой версии |
 
-Эти документы написаны на португальском.
+---
+
+<a name="docs"></a>
+
+<h2><img src="https://api.iconify.design/solar/book-2-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;Документация</h2>
+
+Каждый документ существует на пяти языках. Оригинал написан на португальском.
+
+<!-- documentos -->
+| Документ | <img src="https://api.iconify.design/flag/br-4x3.svg?width=20" alt="Português" title="Português" /> | <img src="https://api.iconify.design/flag/us-4x3.svg?width=20" alt="English" title="English" /> | <img src="https://api.iconify.design/flag/es-4x3.svg?width=20" alt="Español" title="Español" /> | <img src="https://api.iconify.design/flag/ru-4x3.svg?width=20" alt="Русский" title="Русский" /> | <img src="https://api.iconify.design/flag/cn-4x3.svg?width=20" alt="中文" title="中文" /> |
+|---|:-:|:-:|:-:|:-:|:-:|
+| Установка | [pt](../INSTALACAO.md) | [en](en/INSTALACAO.md) | [es](es/INSTALACAO.md) | [ru](ru/INSTALACAO.md) | [zh](zh/INSTALACAO.md) |
+| Панель | [pt](../PAINEL.md) | [en](en/PAINEL.md) | [es](es/PAINEL.md) | [ru](ru/PAINEL.md) | [zh](zh/PAINEL.md) |
+| Команды администратора | [pt](../COMANDOS.md) | [en](en/COMANDOS.md) | [es](es/COMANDOS.md) | [ru](ru/COMANDOS.md) | [zh](zh/COMANDOS.md) |
+| Архитектура | [pt](../ARQUITETURA.md) | [en](en/ARQUITETURA.md) | [es](es/ARQUITETURA.md) | [ru](ru/ARQUITETURA.md) | [zh](zh/ARQUITETURA.md) |
+| Тесты | [pt](../TESTES.md) | [en](en/TESTES.md) | [es](es/TESTES.md) | [ru](ru/TESTES.md) | [zh](zh/TESTES.md) |
+| Безопасность | [pt](../../.github/SECURITY.md) | [en](en/SECURITY.md) | [es](es/SECURITY.md) | [ru](ru/SECURITY.md) | [zh](zh/SECURITY.md) |
+| Как внести вклад | [pt](../../.github/CONTRIBUTING.md) | [en](en/CONTRIBUTING.md) | [es](es/CONTRIBUTING.md) | [ru](ru/CONTRIBUTING.md) | [zh](zh/CONTRIBUTING.md) |
+| Правила поведения | [pt](../../.github/CODE_OF_CONDUCT.md) | [en](en/CODE_OF_CONDUCT.md) | [es](es/CODE_OF_CONDUCT.md) | [ru](ru/CODE_OF_CONDUCT.md) | [zh](zh/CODE_OF_CONDUCT.md) |
+| История изменений | [pt](../../CHANGELOG.md) | [en](en/CHANGELOG.md) | [es](es/CHANGELOG.md) | [ru](ru/CHANGELOG.md) | [zh](zh/CHANGELOG.md) |
+| Сведения о сторонних компонентах | [pt](../../NOTICE.md) | [en](en/NOTICE.md) | [es](es/NOTICE.md) | [ru](ru/NOTICE.md) | [zh](zh/NOTICE.md) |
+| Руководство для ИИ-агентов | [pt](../../AGENTS.md) | [en](en/AGENTS.md) | [es](es/AGENTS.md) | [ru](ru/AGENTS.md) | [zh](zh/AGENTS.md) |
+| Папка dll | [pt](../../dll/README.md) | [en](en/DLL.md) | [es](es/DLL.md) | [ru](ru/DLL.md) | [zh](zh/DLL.md) |
+| Папка servidor | [pt](../../servidor/README.md) | [en](en/SERVIDOR.md) | [es](es/SERVIDOR.md) | [ru](ru/SERVIDOR.md) | [zh](zh/SERVIDOR.md) |
+| Список предметов (названия из игры, на португальском) | [pt](../ITENS.md) |  |  |  |  |
+| Коробки и шансы (названия из игры, на португальском) | [pt](../WARBOX.md) |  |  |  |  |
+<!-- /documentos -->
 
 ---
 
@@ -359,4 +386,4 @@ powershell -File ferramentas\empacotar.ps1               собирает пак
 
 Код принадлежит проекту WarOne и распространяется по [лицензии MIT](../../LICENSE). Интерфейс использует
 [Dear ImGui](https://github.com/ocornut/imgui), тоже под MIT. Игра, эмулятор и названия, взятые из
-текстов игры, принадлежат их владельцам: в [NOTICE.md](../../NOTICE.md) сказано, что кому принадлежит.
+текстов игры, принадлежат их владельцам: в [NOTICE.md](ru/NOTICE.md) сказано, что кому принадлежит.

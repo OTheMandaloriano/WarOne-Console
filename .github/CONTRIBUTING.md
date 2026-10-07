@@ -1,3 +1,13 @@
+<!-- idiomas -->
+<p align="right">
+<a href="CONTRIBUTING.md"><img src="https://api.iconify.design/flag/br-4x3.svg?width=22" alt="Português" title="Português" /></a>
+<a href="../docs/idiomas/en/CONTRIBUTING.md"><img src="https://api.iconify.design/flag/us-4x3.svg?width=22" alt="English" title="English" /></a>
+<a href="../docs/idiomas/es/CONTRIBUTING.md"><img src="https://api.iconify.design/flag/es-4x3.svg?width=22" alt="Español" title="Español" /></a>
+<a href="../docs/idiomas/ru/CONTRIBUTING.md"><img src="https://api.iconify.design/flag/ru-4x3.svg?width=22" alt="Русский" title="Русский" /></a>
+<a href="../docs/idiomas/zh/CONTRIBUTING.md"><img src="https://api.iconify.design/flag/cn-4x3.svg?width=22" alt="中文" title="中文" /></a>
+</p>
+<!-- /idiomas -->
+
 # Como contribuir
 
 ## Antes de mexer
@@ -20,15 +30,17 @@ de IA. As três que mais importam:
    python servidor\testes\teste_instalador.py                    se mexeu nos comandos
    python servidor\testes\teste_ponte.py                         se mexeu na ponte
 3. python ferramentas\conferir.py                                sempre
-4. atualize a documentação e o CHANGELOG.md
-5. commit
+4. atualize a documentação, nos cinco idiomas, e o CHANGELOG.md
+5. python ferramentas\idiomas.py                                 se mexeu em documentação
+6. commit
 ```
 
 Se a mudança altera o que o usuário vê, tire as fotos de novo pelo roteiro de teste, dentro do jogo
 ([docs/TESTES.md](../docs/TESTES.md)), e troque as de `docs/imagens`.
 
-O README existe em cinco idiomas (`README.md` e os quatro de `docs/idiomas/`). Uma mudança no README entra
-nos cinco, no mesmo commit.
+A documentação existe em cinco idiomas: os originais em português e as traduções em `docs/idiomas/`. Uma
+mudança num documento entra nos cinco, no mesmo commit, e `python ferramentas\idiomas.py` confere se nenhum
+ficou para trás.
 
 ## Escrita
 

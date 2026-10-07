@@ -1,3 +1,13 @@
+<!-- idiomas -->
+<p align="right">
+<a href="../../../.github/CODE_OF_CONDUCT.md"><img src="https://api.iconify.design/flag/br-4x3.svg?width=22" alt="Português" title="Português" /></a>
+<a href="../en/CODE_OF_CONDUCT.md"><img src="https://api.iconify.design/flag/us-4x3.svg?width=22" alt="English" title="English" /></a>
+<a href="../es/CODE_OF_CONDUCT.md"><img src="https://api.iconify.design/flag/es-4x3.svg?width=22" alt="Español" title="Español" /></a>
+<a href="../ru/CODE_OF_CONDUCT.md"><img src="https://api.iconify.design/flag/ru-4x3.svg?width=22" alt="Русский" title="Русский" /></a>
+<a href="CODE_OF_CONDUCT.md"><img src="https://api.iconify.design/flag/cn-4x3.svg?width=22" alt="中文" title="中文" /></a>
+</p>
+<!-- /idiomas -->
+
 # 行为准则
 
 这是一个小项目，属于一个团队。规则不多。

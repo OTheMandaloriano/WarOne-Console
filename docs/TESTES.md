@@ -1,6 +1,17 @@
+<!-- idiomas -->
+<p align="right">
+<a href="TESTES.md"><img src="https://api.iconify.design/flag/br-4x3.svg?width=22" alt="Português" title="Português" /></a>
+<a href="idiomas/en/TESTES.md"><img src="https://api.iconify.design/flag/us-4x3.svg?width=22" alt="English" title="English" /></a>
+<a href="idiomas/es/TESTES.md"><img src="https://api.iconify.design/flag/es-4x3.svg?width=22" alt="Español" title="Español" /></a>
+<a href="idiomas/ru/TESTES.md"><img src="https://api.iconify.design/flag/ru-4x3.svg?width=22" alt="Русский" title="Русский" /></a>
+<a href="idiomas/zh/TESTES.md"><img src="https://api.iconify.design/flag/cn-4x3.svg?width=22" alt="中文" title="中文" /></a>
+</p>
+<!-- /idiomas -->
+
 # Testes
 
-Quatro conjuntos de teste rodam sem o jogo e sem o servidor. Um quinto roda dentro do jogo, com um roteiro.
+Quatro conjuntos de teste e duas conferências rodam sem o jogo e sem o servidor. Um quinto conjunto roda
+dentro do jogo, com um roteiro.
 
 | Teste | Comando | O que usa |
 |---|---|---|
@@ -9,6 +20,7 @@ Quatro conjuntos de teste rodam sem o jogo e sem o servidor. Um quinto roda dent
 | Os comandos de administrador | `python servidor\testes\teste_instalador.py` | Uma cópia dos arquivos do kit e o Node do kit |
 | A ponte com o servidor de partida | `python servidor\testes\teste_ponte.py` | O motor do jogo imitado |
 | Higiene do repositório | `python ferramentas\conferir.py` | Só os arquivos do repositório |
+| As traduções | `python ferramentas\idiomas.py` | Só os arquivos do repositório |
 
 Todos terminam com `RESULTADO: tudo certo` e código de saída 0, ou dizem o que falhou.
 
@@ -86,6 +98,11 @@ com o motor do jogo imitado.
 
 O usuário e o nome da máquina são lidos do ambiente na hora de conferir: não ficam escritos em lugar
 nenhum. `--corrigir` conserta sozinho a marca de UTF-8 e o fim de linha.
+
+`ferramentas\idiomas.py` confere a documentação nos cinco idiomas: cada tradução tem de existir, ter a
+mesma estrutura do original em português (títulos, blocos de código, tabelas, listas e avisos) e links
+que levam a arquivos que existem. Com `--atualizar` ele regrava a fileira de bandeiras de cada documento
+e a tabela de documentos dos README.
 
 ## Dentro do jogo
 

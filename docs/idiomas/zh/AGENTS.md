@@ -1,3 +1,13 @@
+<!-- idiomas -->
+<p align="right">
+<a href="../../../AGENTS.md"><img src="https://api.iconify.design/flag/br-4x3.svg?width=22" alt="Português" title="Português" /></a>
+<a href="../en/AGENTS.md"><img src="https://api.iconify.design/flag/us-4x3.svg?width=22" alt="English" title="English" /></a>
+<a href="../es/AGENTS.md"><img src="https://api.iconify.design/flag/es-4x3.svg?width=22" alt="Español" title="Español" /></a>
+<a href="../ru/AGENTS.md"><img src="https://api.iconify.design/flag/ru-4x3.svg?width=22" alt="Русский" title="Русский" /></a>
+<a href="AGENTS.md"><img src="https://api.iconify.design/flag/cn-4x3.svg?width=22" alt="中文" title="中文" /></a>
+</p>
+<!-- /idiomas -->
+
 # 给 AI 代理和新成员的指南
 
 改动任何东西之前，请先读这份文档。它说明这个项目是什么、每样东西在哪里、如何验证改动，以及哪些事

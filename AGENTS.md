@@ -1,3 +1,13 @@
+<!-- idiomas -->
+<p align="right">
+<a href="AGENTS.md"><img src="https://api.iconify.design/flag/br-4x3.svg?width=22" alt="Português" title="Português" /></a>
+<a href="docs/idiomas/en/AGENTS.md"><img src="https://api.iconify.design/flag/us-4x3.svg?width=22" alt="English" title="English" /></a>
+<a href="docs/idiomas/es/AGENTS.md"><img src="https://api.iconify.design/flag/es-4x3.svg?width=22" alt="Español" title="Español" /></a>
+<a href="docs/idiomas/ru/AGENTS.md"><img src="https://api.iconify.design/flag/ru-4x3.svg?width=22" alt="Русский" title="Русский" /></a>
+<a href="docs/idiomas/zh/AGENTS.md"><img src="https://api.iconify.design/flag/cn-4x3.svg?width=22" alt="中文" title="中文" /></a>
+</p>
+<!-- /idiomas -->
+
 # Guia para agentes de IA e para quem chega agora
 
 Leia isto antes de mexer. Ele diz o que o projeto é, onde cada coisa mora, como conferir uma mudança e o
@@ -35,6 +45,7 @@ powershell -File instalador\testes\testar_instalador.ps1      instala e remove n
 python servidor\testes\teste_instalador.py                    os comandos, numa cópia dos arquivos do kit
 python servidor\testes\teste_ponte.py                         a ponte com o servidor de partida
 python ferramentas\conferir.py                                dado pessoal, segredo e codificação
+python ferramentas\idiomas.py                                 as traduções acompanham os originais
 ```
 
 Todos terminam com `RESULTADO: tudo certo` ou dizem o que falhou. Rode os que a sua mudança toca, e o
@@ -66,18 +77,26 @@ Todos terminam com `RESULTADO: tudo certo` ou dizem o que falhou. Rode os que a 
   `CHANGELOG.md`.
 - Números medidos no lugar de adjetivos.
 
-## O README em cinco idiomas
+## A documentação em cinco idiomas
 
-O `README.md` da raiz é em português do Brasil. As traduções ficam em `docs/idiomas/`: `README.en.md`
-(inglês), `README.es.md` (espanhol), `README.ru.md` (russo) e `README.zh.md` (chinês simplificado).
+O original de cada documento é em português do Brasil e fica onde sempre ficou. As traduções para inglês,
+espanhol, russo e chinês simplificado ficam em `docs/idiomas/`:
 
-- **Mudou um, mude os cinco, no mesmo commit.** Tradução desatualizada é pior que tradução nenhuma: cada
-  leitor confia na que lê.
-- A fileira de bandeiras do alto é a mesma nos cinco, com o nome de cada idioma escrito no próprio idioma.
-- Os cinco têm as mesmas seções, na mesma ordem. Nos traduzidos, os caminhos sobem dois níveis (`../../`).
-- Escreva como um nativo escreveria, não palavra por palavra. A regra do travessão vale nos cinco.
+```
+docs/idiomas/README.en.md, README.es.md, README.ru.md, README.zh.md    o README
+docs/idiomas/en/, es/, ru/, zh/                                         os outros documentos, com o mesmo nome nos quatro
+```
+
+- **Mudou um documento, mude os cinco, no mesmo commit.** Tradução desatualizada é pior que tradução
+  nenhuma: cada leitor confia na que lê.
+- `python ferramentas\idiomas.py` confere se cada tradução tem a estrutura do original (títulos, blocos de
+  código, tabelas, listas) e se os links existem. Com `--atualizar` ele regrava a fileira de bandeiras de
+  cada documento e a tabela de documentos dos README: essas duas não se escrevem à mão.
+- Escreva como um nativo escreveria, não palavra por palavra. A regra do travessão vale nos cinco idiomas.
 - Nomes de comando, de arquivo e de pasta não se traduzem. Explique o que significam.
-- Os guias de `docs/` existem só em português: nos README traduzidos, diga isso ao lado do link.
+- `docs/ITENS.md` e `docs/WARBOX.md` são listas geradas com os nomes que o jogo mostra, em português: não
+  têm tradução.
+- Os modelos de issue e de pull request de `.github/` existem só em português: o GitHub usa um só.
 
 ## Armadilhas já pisadas
 

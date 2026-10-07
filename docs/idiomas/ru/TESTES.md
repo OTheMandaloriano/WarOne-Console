@@ -1,6 +1,17 @@
+<!-- idiomas -->
+<p align="right">
+<a href="../../TESTES.md"><img src="https://api.iconify.design/flag/br-4x3.svg?width=22" alt="Português" title="Português" /></a>
+<a href="../en/TESTES.md"><img src="https://api.iconify.design/flag/us-4x3.svg?width=22" alt="English" title="English" /></a>
+<a href="../es/TESTES.md"><img src="https://api.iconify.design/flag/es-4x3.svg?width=22" alt="Español" title="Español" /></a>
+<a href="TESTES.md"><img src="https://api.iconify.design/flag/ru-4x3.svg?width=22" alt="Русский" title="Русский" /></a>
+<a href="../zh/TESTES.md"><img src="https://api.iconify.design/flag/cn-4x3.svg?width=22" alt="中文" title="中文" /></a>
+</p>
+<!-- /idiomas -->
+
 # Тесты
 
-Четыре набора тестов работают без игры и без сервера. Пятый выполняется внутри игры по сценарию.
+Четыре набора тестов и две проверки работают без игры и без сервера. Пятый набор выполняется внутри
+игры по сценарию.
 
 | Тест | Команда | Что использует |
 |---|---|---|
@@ -9,6 +20,7 @@
 | Команды администратора | `python servidor\testes\teste_instalador.py` | Копию файлов набора и Node из набора |
 | Мост к выделенному серверу | `python servidor\testes\teste_ponte.py` | Имитацию движка игры |
 | Гигиена репозитория | `python ferramentas\conferir.py` | Только файлы репозитория |
+| Переводы | `python ferramentas\idiomas.py` | Только файлы репозитория |
 
 Все они заканчиваются строкой `RESULTADO: tudo certo` (результат: всё в порядке) и кодом выхода 0 либо
 сообщают, что не прошло.
@@ -88,6 +100,11 @@
 
 Имя пользователя и имя машины читаются из окружения в момент проверки: они нигде не записаны. Параметр
 `--corrigir` сам исправляет метку UTF-8 и окончания строк.
+
+`ferramentas\idiomas.py` проверяет документацию на пяти языках: каждый перевод должен существовать,
+иметь ту же структуру, что и португальский оригинал (заголовки, блоки кода, таблицы, списки и
+примечания), а его ссылки должны вести к существующим файлам. С параметром `--atualizar` он заново
+записывает ряд флагов в каждом документе и таблицу документов в README.
 
 ## Внутри игры
 

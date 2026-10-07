@@ -1,6 +1,17 @@
+<!-- idiomas -->
+<p align="right">
+<a href="../../TESTES.md"><img src="https://api.iconify.design/flag/br-4x3.svg?width=22" alt="Português" title="Português" /></a>
+<a href="TESTES.md"><img src="https://api.iconify.design/flag/us-4x3.svg?width=22" alt="English" title="English" /></a>
+<a href="../es/TESTES.md"><img src="https://api.iconify.design/flag/es-4x3.svg?width=22" alt="Español" title="Español" /></a>
+<a href="../ru/TESTES.md"><img src="https://api.iconify.design/flag/ru-4x3.svg?width=22" alt="Русский" title="Русский" /></a>
+<a href="../zh/TESTES.md"><img src="https://api.iconify.design/flag/cn-4x3.svg?width=22" alt="中文" title="中文" /></a>
+</p>
+<!-- /idiomas -->
+
 # Tests
 
-Four sets of tests run with no game and no server. A fifth one runs inside the game, driven by a script.
+Four sets of tests and two checks run with no game and no server. A fifth set runs inside the game,
+driven by a script.
 
 | Test | Command | What it uses |
 |---|---|---|
@@ -9,6 +20,7 @@ Four sets of tests run with no game and no server. A fifth one runs inside the g
 | The admin commands | `python servidor\testes\teste_instalador.py` | A copy of the kit files and the kit's Node |
 | The bridge to the dedicated server | `python servidor\testes\teste_ponte.py` | An imitation of the game engine |
 | Repository hygiene | `python ferramentas\conferir.py` | Only the repository files |
+| The translations | `python ferramentas\idiomas.py` | Only the repository files |
 
 All of them end with `RESULTADO: tudo certo` (result: all good) and exit code 0, or say what failed.
 
@@ -86,6 +98,11 @@ with the game engine imitated.
 
 The user name and the machine name are read from the environment at check time: they are not written
 anywhere. `--corrigir` fixes the UTF-8 mark and the line endings by itself.
+
+`ferramentas\idiomas.py` checks the documentation in the five languages: every translation has to exist,
+have the same structure as the Portuguese original (headings, code blocks, tables, lists and callouts)
+and links that lead to files that exist. With `--atualizar` it rewrites the row of flags in every
+document and the table of documents in the READMEs.
 
 ## Inside the game
 
