@@ -1,0 +1,156 @@
+# 安装
+
+本项目由两个部分组成，分别安装在不同的位置：
+
+| 部分 | 由谁安装 | 安装位置 |
+|---|---|---|
+| 控制台（`d3d9.dll`） | 每位团队成员 | 自己的游戏文件夹 |
+| 管理员命令 | 负责服务器的人，只需一次 | 服务器套件 |
+
+没有新命令，控制台也能使用，但这时只能用模拟器原有的命令，而且回复是俄语。
+
+## 控制台
+
+### 使用安装程序
+
+1. 下载该版本的安装包，并把整个文件夹解压出来。直接在压缩包里运行 `INSTALAR.bat` 是不行的：它需要
+   放在旁边的那些文件。
+2. 关闭游戏。
+3. 双击 `INSTALAR.bat`。
+
+安装程序按以下顺序查找游戏文件夹：先是安装包解压位置的各级上层文件夹（如果你把它解压在游戏文件夹里，
+它就能找到），然后是每个磁盘上的 `Level Up Local 3`、`WarOne`、`Jogos\WarOne` 和 `Games\WarOne`。
+找到不止一个时，它会问你用哪一个。一个都找不到时，会弹出窗口，让你选择里面有 `Bin32Release` 的文件夹。
+
+写入之前，它会显示将要执行的操作并请你确认。安装程序使用葡萄牙语；下面是它的输出，回答时输入 `S`
+（sim，即“是”）或 `Y`：
+
+```
+Console WarOne
+Pasta do jogo: D:\Jogo\Bin32Release
+
+A instalação da versão 1.1.0 vai:
+  copiar d3d9.dll (arquivo novo)
+  copiar ConsoleWarOne\dados.txt (itens, caixas e conquistas das listas de escolha)
+  copiar ConsoleWarOne\painel.txt (o painel padrão)
+  copiar ConsoleWarOne\config.txt (a configuração padrão)
+
+Instalar o console nesta pasta? Digite S e Enter para continuar, ou só Enter para desistir
+```
+
+| 选项 | 作用 |
+|---|---|
+| `INSTALAR.bat -Simular` | 模拟运行：显示将要执行的操作，不写入任何内容 |
+| `INSTALAR.bat -Jogo "D:\文件夹"` | 安装到指定的文件夹，不再查找 |
+| `REMOVER.bat` | 卸载，并把游戏文件夹恢复原状 |
+| `REMOVER.bat -Simular` | 显示将要删除的内容，不删除任何东西 |
+| `REMOVER.bat -GuardarPainel` | 删除之前，把你的 `painel.txt` 保存到 `REMOVER.bat` 旁边 |
+
+### 安装程序会检查什么
+
+| 情况 | 它的处理 |
+|---|---|
+| 游戏正在运行 | 停止，并要求先关闭游戏。游戏运行时 Windows 不允许替换 DLL |
+| `Game.exe` 不是 32 位 | 停止。把 32 位的 DLL 放进 64 位的游戏文件夹，会让游戏无法启动 |
+| `Game.exe` 不是经过验证的版本 | 给出警告后继续安装。控制台可以打开，但会提示无法识别游戏 |
+| 已经有其他程序的 `d3d9.dll` | 保存到 `ConsoleWarOne\original`，卸载时还原 |
+| 已经装有其他版本的控制台 | 替换 DLL 和数据 |
+| 你编辑过 `painel.txt` 或 `config.txt` | 保留你的文件，并把新的默认文件放在旁边，名为 `painel.padrao.txt` 或 `config.padrao.txt`，方便对比 |
+| 面板或配置是上一个版本的默认文件，没有编辑过 | 换成新版本的 |
+| 没有写入权限 | 停止，并提示以管理员身份运行 |
+
+### 手动安装
+
+安装只是复制文件。把安装包里的以下内容复制到游戏可执行文件所在的文件夹（`Bin32Release`）：
+
+```
+arquivos\d3d9.dll            ->  Bin32Release\d3d9.dll
+arquivos\ConsoleWarOne\      ->  Bin32Release\ConsoleWarOne\
+```
+
+卸载时，删除 `d3d9.dll` 和 `ConsoleWarOne` 文件夹即可。控制台不会在这个文件夹之外写入任何内容。
+
+### 在服务器套件中
+
+当游戏文件夹属于服务器套件时（往上两级的文件夹里有 `_scripts\GERAR-MANIFESTO.ps1` 和
+`_scripts\EMPACOTAR.ps1`），安装程序会在这两个脚本中各加入一个带标记的代码块：
+
+```powershell
+# >>> Console WarOne: ferramenta da equipe, nunca vai para os jogadores
+$forasDeSerie += 'd3d9.dll'
+$pastasDeFora += 'ConsoleWarOne'
+# <<< Console WarOne
+```
+
+这样，DLL 和控制台文件夹就永远不会进入启动器核对的文件清单，也不会进入客户端安装包。卸载时会去掉这个
+代码块，并用 SHA-256 核对脚本已经恢复原样。
+
+> [!WARNING]
+> 如果你用别的方式制作玩家的安装包，请手动把 `d3d9.dll` 和 `ConsoleWarOne` 文件夹排除在外。控制台是
+> 团队的工具。
+
+## 管理员命令
+
+服务器所在的机器需要 Python 3.8 或更高版本。在 `servidor` 文件夹中执行：
+
+```
+python instalar_ponte.py                      模拟安装（不写入任何内容）
+python instalar_ponte.py --aplicar            正式安装，并在 <kit>\_backups 中保存备份
+python instalar_ponte.py --remover            模拟卸载
+python instalar_ponte.py --remover --aplicar  撤销安装
+python instalar_ponte.py --kit "D:\其他文件夹" ...
+```
+
+不加 `--kit` 时，服务器套件默认为 `D:\Level Up Local 3`。要把已安装的版本换成另一个版本：先执行
+`--remover --aplicar`，再执行 `--aplicar`。
+
+### 安装做了什么，全部在服务器套件内
+
+| 步骤 | 文件 |
+|---|---|
+| 复制 5 个新文件 | `admin_ponte.lua` 放到 `Warface\Game\Scripts`；`admin_ponte.js`、`admin_ajuda.js`、`admin_nomes.js` 和 `admin_nomes.json` 放到 `IgEmulator\Masterserver\scripts` |
+| 创建请求文件夹 | `Warface\Game\Scripts\admin_ponte` |
+| 在游戏中启用脚本 | 在 `main.lua` 中增加一行 |
+| 翻译并扩充命令 | `modules\admin_cmd.js`：回复改为葡萄牙语，新增 6 条命令，增加出错保护 |
+| 翻译剩余的俄语 | 模拟器的 9 个文件，几乎都是注释或已停用的代码。不改变任何规则 |
+| 让请求文件夹不进入玩家的安装包 | 在 `_scripts\GERAR-MANIFESTO.ps1` 和 `_scripts\EMPACOTAR.ps1` 中各加一个带标记的代码块（服务器套件有这两个脚本时） |
+
+卸载会把每个文件恢复原样。如果有人在安装之后编辑过其中某个文件，卸载只撤销它自己写入的部分，并保留
+那些编辑；而对于加入了新内容的 `main.lua` 和 `admin_cmd.js`，它会停下并给出提示。
+
+### 安装或卸载之后
+
+需要先重启 Masterserver，再重启专用服务器（专用服务器可能不会自己重新注册）：
+
+```
+powershell -File ferramentas\reiniciar_masterservers.ps1 -Aplicar
+powershell -File ferramentas\reiniciar_servidores_de_partida.ps1 -Aplicar
+```
+
+这两个脚本都会用原来的参数重启每个进程，如果有游戏正在运行则拒绝执行。
+
+## 控制台的配置
+
+`ConsoleWarOne\config.txt` 文件在下次启动游戏时生效。
+
+| 键 | 默认值 | 说明 |
+|---|---|---|
+| `tecla_abrir` | `aspas` | 打开和关闭控制台的按键。名称：`aspas`（Esc 下方的按键）、`F1` 到 `F12`、`insert`、`home`、`end`、`pause`、`delete`、`nenhuma`（无），或按键的编号 |
+| `tecla_abrir_2` | `F1` | 第二个按键 |
+| `aviso_segundos` | `5` | 游戏启动时，按键提示在屏幕顶部显示多少秒。设为 `0` 则不显示 |
+| `escala` | `auto` | 文字大小：`auto`（根据屏幕高度）或 0.8 到 2.0 之间的数字 |
+| `opacidade` | `0.94` | 窗口的不透明度，0.3 到 1 |
+| `seta_do_mouse` | `auto` | `auto`：游戏显示 Windows 指针时使用 Windows 的指针，游戏隐藏指针时绘制控制台自己的指针。`console`：始终由控制台绘制。`sistema`：始终使用 Windows 的指针 |
+
+## 如果出了问题
+
+| 现象 | 检查什么 |
+|---|---|
+| 游戏启动时没有出现按键提示 | 游戏是用团队账号启动的吗？在其他账号上 DLL 会故意保持关闭。然后看看有没有 `ConsoleWarOne\registro.log`：如果没有，说明 DLL 没有被加载 |
+| 控制台打开后提示无法识别游戏 | `Game.exe` 不是 `1.11700.452.21500` 版本 |
+| 管理员命令没有回复 | 你是否在大厅中，并且使用的是管理员账号？新命令是否已经安装到服务器，服务器是否已经重启？ |
+| `pausar` 回复说专用服务器没有确认 | 安装命令之后没有重启专用服务器 |
+| 控制台打开时鼠标指针消失 | 在 `config.txt` 中写入 `seta_do_mouse = console`，并把情况连同 `registro.log` 一起反馈 |
+| 游戏因内存错误自行关闭 | 检查电脑的内存。客户端是 32 位的，当 Windows 没有内存可分配时就会关闭 |
+
+`registro.log` 在每次启动游戏时都会重写，记录控制台识别到了什么、哪些按键有效，以及由谁绘制鼠标指针。
