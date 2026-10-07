@@ -24,6 +24,16 @@
 控制台不分发任何字体。它从用户电脑的 Windows 字体文件夹加载 Segoe UI 和 Consolas；这两种字体属于
 Microsoft，系统已经自带。如果找不到，就使用 Dear ImGui 内置的字体。
 
+## 图标和国旗
+
+仓库的 `dll/terceiros/` 中有三份供控制台下一个版本使用的材料。1.1.0 版的 DLL 没有使用其中任何一份。
+
+| 材料 | 版本 | 许可证 | 位置 |
+|---|---|---|---|
+| [Font Awesome Free](https://fontawesome.com), Solid 图标字体 | 6.7.2 | 字体采用 SIL OFL 1.1，图标采用 CC BY 4.0 | `dll/terceiros/fontawesome/` |
+| [IconFontCppHeaders](https://github.com/juliettef/IconFontCppHeaders), 图标的码位 | commit `8a381189ecfe` | zlib | `dll/terceiros/iconfontcppheaders/` |
+| [flag-icons](https://github.com/lipis/flag-icons), 五面国旗 | 7.5.0 | MIT | `dll/terceiros/flag-icons/` |
+
 ## 游戏和模拟器
 
 本仓库中没有任何游戏文件或模拟器文件。

@@ -25,6 +25,17 @@ La consola no distribuye ninguna fuente. Carga, desde la carpeta de fuentes de W
 Segoe UI y Consolas, que son de Microsoft y ya vienen con el sistema. Si no existen, vale la fuente
 incluida en Dear ImGui.
 
+## Iconos y banderas
+
+El repositorio trae en `dll/terceiros/` tres materiales para la próxima versión de la consola. La DLL de
+la versión 1.1.0 no usa ninguno.
+
+| Material | Versión | Licencia | Dónde |
+|---|---|---|---|
+| [Font Awesome Free](https://fontawesome.com), fuente de iconos Solid | 6.7.2 | SIL OFL 1.1 en la fuente, CC BY 4.0 en los iconos | `dll/terceiros/fontawesome/` |
+| [IconFontCppHeaders](https://github.com/juliettef/IconFontCppHeaders), códigos de los iconos | commit `8a381189ecfe` | zlib | `dll/terceiros/iconfontcppheaders/` |
+| [flag-icons](https://github.com/lipis/flag-icons), cinco banderas | 7.5.0 | MIT | `dll/terceiros/flag-icons/` |
+
 ## El juego y el emulador
 
 Este repositorio no trae ningún archivo del juego ni del emulador.

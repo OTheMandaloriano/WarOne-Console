@@ -25,6 +25,17 @@
 пользователя; они принадлежат Microsoft и уже входят в систему. Если их нет, используется шрифт,
 встроенный в Dear ImGui.
 
+## Значки и флаги
+
+В папке `dll/terceiros/` лежат три набора материалов для следующей версии консоли. DLL версии 1.1.0
+не использует ни один из них.
+
+| Материал | Версия | Лицензия | Где |
+|---|---|---|---|
+| [Font Awesome Free](https://fontawesome.com), шрифт значков Solid | 6.7.2 | SIL OFL 1.1 для шрифта, CC BY 4.0 для значков | `dll/terceiros/fontawesome/` |
+| [IconFontCppHeaders](https://github.com/juliettef/IconFontCppHeaders), коды значков | commit `8a381189ecfe` | zlib | `dll/terceiros/iconfontcppheaders/` |
+| [flag-icons](https://github.com/lipis/flag-icons), пять флагов | 7.5.0 | MIT | `dll/terceiros/flag-icons/` |
+
 ## Игра и эмулятор
 
 В этом репозитории нет ни одного файла игры или эмулятора.

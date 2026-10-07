@@ -25,6 +25,17 @@ The console distributes no font at all. It loads Segoe UI and Consolas from the 
 whoever uses it; they belong to Microsoft and already ship with the system. If they are missing, the font
 built into Dear ImGui is used.
 
+## Icons and flags
+
+The repository carries three assets in `dll/terceiros/` for the next version of the console. The DLL of
+version 1.1.0 uses none of them.
+
+| Asset | Version | License | Where |
+|---|---|---|---|
+| [Font Awesome Free](https://fontawesome.com), Solid icon font | 6.7.2 | SIL OFL 1.1 for the font, CC BY 4.0 for the icons | `dll/terceiros/fontawesome/` |
+| [IconFontCppHeaders](https://github.com/juliettef/IconFontCppHeaders), icon codepoints | commit `8a381189ecfe` | zlib | `dll/terceiros/iconfontcppheaders/` |
+| [flag-icons](https://github.com/lipis/flag-icons), five flags | 7.5.0 | MIT | `dll/terceiros/flag-icons/` |
+
 ## The game and the emulator
 
 This repository has no file from the game or from the emulator.

@@ -25,6 +25,7 @@ import argparse, os, re, subprocess, sys
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TERCEIROS = ("dll/terceiros/",)     # código de terceiros: só dado pessoal, segredo e tamanho
 IMAGENS = (".png", ".jpg", ".jpeg", ".gif", ".ico", ".svg")
+FONTES = (".ttf",)                 # fonte de terceiros: só em dll/terceiros, com a licença ao lado
 BINARIOS = (".dll", ".exe", ".obj", ".pdb", ".lib", ".exp", ".res", ".zip", ".7z", ".rar", ".pak", ".bin", ".pyc", ".bmp")
 TAMANHO_MAXIMO = 1024 * 1024
 MARCA_UTF8 = b"\xef\xbb\xbf"
@@ -96,6 +97,10 @@ def conferir(corrigir):
         if tamanho > TAMANHO_MAXIMO:
             achados.append((rel, 0, "arquivo com mais de 1 MB (%d KB)" % (tamanho // 1024)))
         if extensao in IMAGENS:
+            continue
+        if extensao in FONTES:
+            if not de_terceiros:
+                achados.append((rel, 0, "fonte fora de dll/terceiros"))
             continue
 
         with open(caminho, "rb") as f:

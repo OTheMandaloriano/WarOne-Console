@@ -25,6 +25,17 @@ O console não distribui fonte nenhuma. Ele carrega, da pasta de fontes do Windo
 Segoe UI e a Consolas, que são da Microsoft e já vêm no sistema. Se elas não existirem, vale a fonte
 embutida da Dear ImGui.
 
+## Ícones e bandeiras
+
+O repositório traz em `dll/terceiros/` três materiais para a próxima versão do console. A DLL da versão
+1.1.0 não usa nenhum deles.
+
+| Material | Versão | Licença | Onde |
+|---|---|---|---|
+| [Font Awesome Free](https://fontawesome.com), fonte de ícones Solid | 6.7.2 | SIL OFL 1.1 na fonte, CC BY 4.0 nos ícones | `dll/terceiros/fontawesome/` |
+| [IconFontCppHeaders](https://github.com/juliettef/IconFontCppHeaders), códigos dos ícones | commit `8a381189ecfe` | zlib | `dll/terceiros/iconfontcppheaders/` |
+| [flag-icons](https://github.com/lipis/flag-icons), cinco bandeiras | 7.5.0 | MIT | `dll/terceiros/flag-icons/` |
+
 ## O jogo e o emulador
 
 Este repositório não traz arquivo do jogo nem do emulador.

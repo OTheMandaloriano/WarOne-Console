@@ -35,3 +35,4 @@ dll/dados/*.txt  -text
 docs/ITENS.md   text eol=lf
 docs/WARBOX.md  text eol=lf
 servidor/emulador/scripts/admin_nomes.json  text eol=lf
+*.ttf binary
