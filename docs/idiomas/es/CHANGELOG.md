@@ -13,6 +13,12 @@
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las versiones siguen el
 [versionado semántico](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### Cambiado
+
+- El puntero del ratón se comprobó en una partida de verdad y salió de la lista de limitaciones.
+
 ## [1.1.0] - 2026-10-06
 
 Primera versión publicada en este repositorio. Reúne la consola (la DLL) y los comandos de administrador

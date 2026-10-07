@@ -13,6 +13,12 @@
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o
 [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Mudado
+
+- A seta do mouse foi conferida numa partida de verdade e saiu da lista de limitações.
+
 ## [1.1.0] - 2026-10-06
 
 Primeira versão publicada neste repositório. Junta o console (a DLL) e os comandos de administrador do

@@ -149,11 +149,11 @@ Cliente `1.11700.452.21500`, janela de 1600 por 900, logado na conta 1, no sagu�
 | Movimento pelo DirectInput | O jogo lê o mouse pelo estado do dispositivo, e o console recebeu o movimento por aí |
 | Aviso das teclas | Aparece quando o jogo abre e não está mais na tela segundos depois |
 | Ponte com o servidor de partida | `pausar` e `soltar` executados nos quatro servidores de partida do kit |
+| Seta do mouse numa partida de verdade | Em 7 de outubro de 2026, numa partida PvE: a seta do console apareceu e acompanhou o mouse. Conferido por quem cuida do servidor; o registro mostra o console assumindo a seta quando o jogo escondeu a do Windows |
 
 O que **não** foi conferido:
 
 | O que | Por quê |
 |---|---|
-| A seta do mouse numa partida de verdade | O roteiro não consegue montar uma sala e iniciar uma partida. Foi conferido o caso equivalente, com a seta escondida por simulação |
 | `pausar` e `soltar` digitados dentro de uma partida | Os dois foram executados direto nos quatro servidores de partida, e já tinham sido usados pelo chat, numa partida, numa versão anterior |
 | `giveitem`, `kick`, `ban` e os outros que mudam uma conta | Só nos testes a seco: no jogo eles mudariam a conta de alguém |

@@ -150,11 +150,11 @@ Client `1.11700.452.21500`, a 1600 by 900 window, logged in on account 1, in the
 | Movement through DirectInput | The game reads the mouse from the device state, and the console received the movement that way |
 | Key hint | Shows when the game starts and is no longer on screen seconds later |
 | Bridge to the dedicated server | `pausar` and `soltar` run on the kit's four dedicated servers |
+| Mouse pointer in a real match | On 7 October 2026, in a PvE match: the console pointer showed up and followed the mouse. Checked by the server owner; the log shows the console taking over the pointer when the game hid the Windows one |
 
 What was **not** checked:
 
 | What | Why |
 |---|---|
-| The mouse pointer in a real match | The script cannot set up a room and start a match. The equivalent case was checked, with the pointer hidden by simulation |
 | `pausar` and `soltar` typed inside a match | Both were run directly on the four dedicated servers, and had already been used through chat, in a match, in an earlier version |
 | `giveitem`, `kick`, `ban` and the others that change an account | Only in the dry tests: in the game they would change someone's account |

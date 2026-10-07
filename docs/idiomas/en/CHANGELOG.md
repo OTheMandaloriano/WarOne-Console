@@ -13,6 +13,12 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the versions follow
 [semantic versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- The mouse pointer was checked in a real match and left the list of limitations.
+
 ## [1.1.0] - 2026-10-06
 
 First version published in this repository. It brings together the console (the DLL) and the server's

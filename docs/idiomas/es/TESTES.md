@@ -152,11 +152,11 @@ Cliente `1.11700.452.21500`, ventana de 1600 por 900, con la sesión iniciada en
 | Movimiento por DirectInput | El juego lee el ratón por el estado del dispositivo, y la consola recibió el movimiento por ahí |
 | Aviso de las teclas | Aparece al abrir el juego y ya no está en pantalla segundos después |
 | Puente con el servidor dedicado | `pausar` y `soltar` ejecutados en los cuatro servidores dedicados del kit |
+| Puntero del ratón en una partida de verdad | El 7 de octubre de 2026, en una partida PvE: el puntero de la consola apareció y siguió al ratón. Lo comprobó quien lleva el servidor; el registro muestra a la consola asumiendo el puntero cuando el juego escondió el de Windows |
 
 Lo que **no** se comprobó:
 
 | Qué | Por qué |
 |---|---|
-| El puntero del ratón en una partida real | El guion no puede armar una sala e iniciar una partida. Se comprobó el caso equivalente, con el puntero oculto por simulación |
 | `pausar` y `soltar` escritos dentro de una partida | Los dos se ejecutaron directamente en los cuatro servidores dedicados, y ya se habían usado por el chat, en una partida, en una versión anterior |
 | `giveitem`, `kick`, `ban` y los demás que cambian una cuenta | Solo en las pruebas en seco: en el juego cambiarían la cuenta de alguien |

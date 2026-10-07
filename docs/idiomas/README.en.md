@@ -277,7 +277,6 @@ The details, and what to do if the file leaks, are in [SECURITY.md](en/SECURITY.
 | Only the 32-bit `1.11700.452.21500` client | The console uses addresses from this version. On another one it opens and runs nothing |
 | 231 of the 1,749 variables cannot be changed | They are the game's protected ones: the game only lets them change in development mode. The console says so and the value stays as it was |
 | `pausar` and `soltar` need the emulator and the dedicated server on the same machine | The two talk to each other through a file |
-| The mouse pointer inside a match has not been checked in a real match | In the lobby the pointer is the Windows one, checked in the game. When the game hides the pointer, the console draws its own: this was checked inside the game with the pointer hidden by simulation, not in a match |
 | The console interface and the command replies are in Portuguese only | Switching languages from the panel is on the [roadmap](#roadmap) |
 | `screen` only makes the request | The emulator does not receive or store the image |
 | `d3d9.dll` is not signed | An antivirus may be suspicious of a DLL with that name. It identifies itself in the file properties as Console WarOne |
@@ -376,7 +375,6 @@ Every document exists in the five languages. The original is the Portuguese one.
 | What | Status |
 |---|---|
 | Console in five languages (Portuguese, English, Spanish, Russian and Chinese), switched from the panel itself | Planned for the next version |
-| Check the mouse pointer inside a real match | Pending |
 
 ---
 

@@ -266,7 +266,6 @@ Os detalhes e o que fazer se o arquivo vazar estão em [SECURITY.md](.github/SEC
 | Só o cliente `1.11700.452.21500`, de 32 bits | O console usa endereços dessa versão. Em outra ele abre e não executa nada |
 | 231 das 1.749 variáveis não mudam | São as protegidas do jogo: ele só deixa mudar em modo de desenvolvimento. O console avisa e o valor fica como estava |
 | `pausar` e `soltar` precisam do emulador e do servidor de partida na mesma máquina | A conversa entre os dois é por arquivo |
-| A seta do mouse dentro da partida não foi conferida numa partida de verdade | No saguão a seta é a do Windows, conferida no jogo. Quando o jogo esconde a seta, o console desenha a dele: isso foi conferido dentro do jogo com a seta escondida por simulação, não numa partida |
 | A interface do console e as respostas dos comandos estão só em português | A troca de idioma pelo painel está nos [próximos passos](#proximos-passos) |
 | `screen` só faz o pedido | O emulador não recebe nem guarda a imagem |
 | O `d3d9.dll` não é assinado | Um antivírus pode desconfiar de uma DLL com esse nome. Ela se identifica nas propriedades do arquivo como Console WarOne |
@@ -362,7 +361,6 @@ Cada documento existe nos cinco idiomas. O original é o em português.
 | O que | Situação |
 |---|---|
 | Console em cinco idiomas (português, inglês, espanhol, russo e chinês), com a troca pelo próprio painel | Planejado para a próxima versão |
-| Conferir a seta do mouse dentro de uma partida de verdade | Pendente |
 
 ---
 

@@ -278,7 +278,6 @@ Los detalles, y qué hacer si el archivo se filtra, están en [SECURITY.md](es/S
 | Solo el cliente `1.11700.452.21500`, de 32 bits | La consola usa direcciones de esa versión. En otra se abre y no ejecuta nada |
 | 231 de las 1.749 variables no se pueden cambiar | Son las protegidas del juego: solo deja cambiarlas en modo de desarrollo. La consola lo avisa y el valor queda como estaba |
 | `pausar` y `soltar` necesitan el emulador y el servidor dedicado en la misma máquina | Los dos se comunican mediante un archivo |
-| El puntero del ratón dentro de la partida no se comprobó en una partida real | En el lobby el puntero es el de Windows, comprobado en el juego. Cuando el juego oculta el puntero, la consola dibuja el suyo: eso se comprobó dentro del juego con el puntero oculto por simulación, no en una partida |
 | La interfaz de la consola y las respuestas de los comandos están solo en portugués | El cambio de idioma desde el panel está en los [próximos pasos](#roadmap) |
 | `screen` solo hace la petición | El emulador no recibe ni guarda la imagen |
 | `d3d9.dll` no está firmado | Un antivirus puede desconfiar de una DLL con ese nombre. Se identifica en las propiedades del archivo como Console WarOne |
@@ -377,7 +376,6 @@ Cada documento existe en los cinco idiomas. El original es el que está en portu
 | Qué | Estado |
 |---|---|
 | Consola en cinco idiomas (portugués, inglés, español, ruso y chino), con el cambio desde el propio panel | Previsto para la próxima versión |
-| Comprobar el puntero del ratón dentro de una partida real | Pendiente |
 
 ---
 
