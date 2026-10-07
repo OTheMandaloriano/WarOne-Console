@@ -56,6 +56,8 @@ Ela carrega a verdadeira e repassa tudo.
 | `dados.cpp` | Lê o `dados.txt`: itens, caixas e conquistas das listas de escolha |
 | `registro.cpp` | O `registro.log`, a configuração e utilidades de texto |
 | `roteiro.cpp` | O roteiro de teste, parado no uso normal |
+| `vigia.cpp` | A memória do Windows (mede, anota e avisa na tela) e a linha de falha no registro |
+| `tema.h` | As cores e as medidas da interface, num lugar só |
 | `versao.h`, `versao.rc` | A versão, num lugar só, e as propriedades do arquivo |
 
 ### Quando a DLL fica desligada

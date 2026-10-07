@@ -36,7 +36,7 @@ if errorlevel 1 (
 if not exist saida\obj mkdir saida\obj
 
 set "IMGUI=terceiros\imgui"
-set "OPCOES=/nologo /O2 /MT /EHsc /utf-8 /W3 /DNDEBUG /DIMGUI_IMPL_WIN32_DISABLE_GAMEPAD /D_CRT_SECURE_NO_WARNINGS /I%IMGUI% /Isrc"
+set "OPCOES=/nologo /O2 /MT /EHsc /utf-8 /W3 /DNDEBUG /DIMGUI_IMPL_WIN32_DISABLE_GAMEPAD /D_CRT_SECURE_NO_WARNINGS /I%IMGUI% /Isrc /Iterceiros\iconfontcppheaders"
 
 rem Propriedades do arquivo d3d9.dll (nome do produto e o texto de src\versao.h).
 rc /nologo /Isrc /fosaida\obj\versao.res src\versao.rc

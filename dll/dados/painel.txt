@@ -24,9 +24,9 @@
 [Partida]
 botao | Pausar inimigos | /remote pausar | Para os inimigos da partida da sua sala
 botao | Soltar inimigos | /remote soltar | Solta os inimigos que foram pausados
-botao | Trocar a missão da sala | /remote funmap {missão:missoes} | Escolha a missão pelo nome. Use antes de iniciar a partida
 botao | Virar dono da sala | /remote king
 botao | Jogadores conectados | /remote online
+botao | Trocar a missão da sala | /remote funmap {missão:missoes} | Escolha a missão pelo nome. Use antes de iniciar a partida
 
 [Itens]
 entrega | Entregar arma | armas

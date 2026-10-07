@@ -15,8 +15,16 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+### Adicionado
+
+- Aviso de memória: o console mede a memória do Windows e avisa no alto da tela quando ela está perto de acabar, antes de o jogo fechar sozinho. A chave `aviso_de_memoria` do `config.txt` define o limite em megabytes (1500 por padrão; 0 desliga).
+- O registro guarda a sessão anterior em `registro.anterior.log` e tem teto de 256 KB por sessão. Uma queda por exceção não tratada deixa uma linha com o código, o módulo, o endereço e a memória livre.
+- Ícones (Font Awesome 6 Free, embutida na DLL) nas abas, nos grupos e nas ações.
+
 ### Mudado
 
+- Visual novo da janela: a aba Painel ganha um trilho de grupos, separados em Equipe e Meu jogo; botões sem campo levam o nome da ação; a linha que vai ser enviada aparece embaixo da entrega; `ban` e `@all` pedem confirmação; um rodapé mostra o estado do jogo e a memória livre.
+- Contraste: a ação principal passa a ser âmbar com texto escuro, a aba ativa é marcada por um sublinhado e os campos têm borda. As cores e as medidas ficam em `dll/src/tema.h`.
 - A seta do mouse foi conferida numa partida de verdade e saiu da lista de limitações.
 
 ## [1.1.0] - 2026-10-06

@@ -56,6 +56,8 @@ juego. Carga la verdadera y lo reenvía todo.
 | `dados.cpp` | Lee `dados.txt`: objetos, cajas y logros de las listas de selección |
 | `registro.cpp` | El `registro.log`, la configuración y utilidades de texto |
 | `roteiro.cpp` | El guion de pruebas, detenido en el uso normal |
+| `vigia.cpp` | La memoria de Windows (mide, anota y avisa en pantalla) y la línea de fallo en el registro |
+| `tema.h` | Los colores y las medidas de la interfaz, en un solo lugar |
 | `versao.h`, `versao.rc` | La versión, en un solo lugar, y las propiedades del archivo |
 
 ### Cuándo queda apagada la DLL

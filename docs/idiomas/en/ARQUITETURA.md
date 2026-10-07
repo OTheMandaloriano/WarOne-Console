@@ -56,6 +56,8 @@ loads the real one and forwards everything.
 | `dados.cpp` | Reads `dados.txt`: items, boxes and achievements for the pick lists |
 | `registro.cpp` | `registro.log`, the settings and text utilities |
 | `roteiro.cpp` | The test script, idle in normal use |
+| `vigia.cpp` | Windows memory (measures, logs and warns on screen) and the crash line in the log |
+| `tema.h` | The colors and measures of the interface, in one place |
 | `versao.h`, `versao.rc` | The version, in one place only, and the file properties |
 
 ### When the DLL stays off

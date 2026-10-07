@@ -157,6 +157,7 @@ The file `ConsoleWarOne\config.txt` takes effect the next time the game starts.
 | `escala` | `auto` | Text size: `auto` (from the screen height) or a number from 0.8 to 2.0 |
 | `opacidade` | `0.94` | Window opacity, from 0.3 to 1 |
 | `seta_do_mouse` | `auto` | `auto` uses the Windows pointer when the game leaves it visible and draws the console's own when the game hides it. `console` always draws it. `sistema` always uses the Windows one |
+| `aviso_de_memoria` | `1500` | Warns on screen when Windows has fewer free megabytes than this number: below that the game may close by itself. With `0` it does not warn |
 
 ## If something does not work
 
@@ -170,4 +171,4 @@ The file `ConsoleWarOne\config.txt` takes effect the next time the game starts.
 | The game closes by itself with a memory error | Look at the computer's memory. The client is 32-bit and closes when Windows runs out of memory to hand out |
 
 `registro.log` is rewritten every time the game starts and says what the console recognized, which keys
-are active and who is drawing the mouse pointer.
+are active and who is drawing the mouse pointer. The one from the previous session is kept in `registro.anterior.log`, and each has a 256 KB cap.

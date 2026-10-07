@@ -159,6 +159,7 @@ El archivo `ConsoleWarOne\config.txt` vale la próxima vez que se abra el juego.
 | `escala` | `auto` | Tamaño de las letras: `auto` (según la altura de la pantalla) o un número de 0.8 a 2.0 |
 | `opacidade` | `0.94` | Opacidad de la ventana, de 0.3 a 1 |
 | `seta_do_mouse` | `auto` | `auto` usa el puntero de Windows cuando el juego lo deja visible y dibuja el de la consola cuando el juego lo oculta. `console` lo dibuja siempre. `sistema` usa siempre el de Windows |
+| `aviso_de_memoria` | `1500` | Avisa en pantalla cuando Windows tiene menos megabytes libres que este número: por debajo de eso el juego puede cerrarse solo. Con `0` no avisa |
 
 ## Si algo no funciona
 
@@ -172,4 +173,4 @@ El archivo `ConsoleWarOne\config.txt` vale la próxima vez que se abra el juego.
 | El juego se cierra solo con un error de memoria | Mira la memoria del equipo. El cliente es de 32 bits y se cierra cuando Windows se queda sin memoria que entregar |
 
 El `registro.log` se reescribe cada vez que se abre el juego y dice qué reconoció la consola, qué teclas
-valen y quién está dibujando el puntero del ratón.
+valen y quién está dibujando el puntero del ratón. El de la vez anterior queda guardado en `registro.anterior.log`, y cada uno tiene un tope de 256 KB.

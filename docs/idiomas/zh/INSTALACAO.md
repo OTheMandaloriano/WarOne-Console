@@ -151,6 +151,7 @@ powershell -File ferramentas\reiniciar_servidores_de_partida.ps1 -Aplicar
 | `escala` | `auto` | 文字大小：`auto`（根据屏幕高度）或 0.8 到 2.0 之间的数字 |
 | `opacidade` | `0.94` | 窗口的不透明度，0.3 到 1 |
 | `seta_do_mouse` | `auto` | `auto`：游戏显示 Windows 指针时使用 Windows 的指针，游戏隐藏指针时绘制控制台自己的指针。`console`：始终由控制台绘制。`sistema`：始终使用 Windows 的指针 |
+| `aviso_de_memoria` | `1500` | 当 Windows 的可用内存少于这个数值（MB）时在屏幕上提示：低于这个值游戏可能会自行关闭。设为 `0` 则不提示 |
 
 ## 如果出了问题
 
@@ -163,4 +164,4 @@ powershell -File ferramentas\reiniciar_servidores_de_partida.ps1 -Aplicar
 | 控制台打开时鼠标指针消失 | 在 `config.txt` 中写入 `seta_do_mouse = console`，并把情况连同 `registro.log` 一起反馈 |
 | 游戏因内存错误自行关闭 | 检查电脑的内存。客户端是 32 位的，当 Windows 没有内存可分配时就会关闭 |
 
-`registro.log` 在每次启动游戏时都会重写，记录控制台识别到了什么、哪些按键有效，以及由谁绘制鼠标指针。
+`registro.log` 在每次启动游戏时都会重写，记录控制台识别到了什么、哪些按键有效，以及由谁绘制鼠标指针。上一次的日志保存在 `registro.anterior.log` 中，每个文件上限为 256 KB。

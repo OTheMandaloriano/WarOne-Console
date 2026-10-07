@@ -155,6 +155,7 @@ O arquivo `ConsoleWarOne\config.txt` vale na próxima vez que o jogo abrir.
 | `escala` | `auto` | Tamanho das letras: `auto` (pela altura da tela) ou um número de 0.8 a 2.0 |
 | `opacidade` | `0.94` | Opacidade da janela, de 0.3 a 1 |
 | `seta_do_mouse` | `auto` | `auto` usa a seta do Windows quando o jogo a deixa à mostra e desenha a do console quando o jogo a esconde. `console` desenha sempre. `sistema` usa sempre a do Windows |
+| `aviso_de_memoria` | `1500` | Avisa na tela quando o Windows tem menos megabytes livres do que este número: abaixo disso o jogo pode fechar sozinho. Com `0` não avisa |
 
 ## Se alguma coisa não funcionar
 
@@ -168,4 +169,4 @@ O arquivo `ConsoleWarOne\config.txt` vale na próxima vez que o jogo abrir.
 | O jogo fecha sozinho com erro de memória | Olhe a memória do computador. O cliente é de 32 bits e fecha quando o Windows fica sem memória para entregar |
 
 O `registro.log` é reescrito cada vez que o jogo abre e diz o que o console reconheceu, que teclas valem
-e quem está desenhando a seta do mouse.
+e quem está desenhando a seta do mouse. O da vez anterior fica guardado em `registro.anterior.log`, e cada um tem teto de 256 KB.

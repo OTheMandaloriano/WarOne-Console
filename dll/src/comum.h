@@ -131,6 +131,7 @@ void Vigia_Iniciar();
 void Vigia_Encerrar();
 void Vigia_Quadro();                                // mede de tempos em tempos; barato e sem Direct3D
 int Vigia_Estado();
+int Vigia_LivresMb();                               // megabytes que o Windows ainda tem para entregar
 bool Vigia_Texto(char* texto, size_t tamanho);      // o aviso por extenso; falso com a memória boa
 bool Vigia_AvisoNaTela(float* opacidade);           // há aviso para desenhar com o console fechado?
 void Vigia_Fingir(int megasLivres);                 // roteiro de teste: finge a memória livre; negativo desfaz

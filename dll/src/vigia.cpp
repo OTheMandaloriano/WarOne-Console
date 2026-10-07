@@ -186,6 +186,10 @@ int Vigia_Estado() {
     return g_estado;
 }
 
+int Vigia_LivresMb() {
+    return g_livresMb;
+}
+
 // O texto do aviso, para a tela. Devolve falso quando a memória está boa.
 bool Vigia_Texto(char* texto, size_t tamanho) {
     if (g_estado == MEMORIA_BOA || tamanho == 0) {

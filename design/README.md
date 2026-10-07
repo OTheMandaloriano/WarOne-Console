@@ -10,9 +10,10 @@ for aprovado vira documentação em `docs/`, nos cinco idiomas.
 | `aprovado/` | A versão aprovada e a especificação dela (ainda vazia) |
 | `capturas/` | Capturas da DLL fora do jogo e dentro do jogo, para comparar com o aprovado (ainda vazia) |
 
-## Em avaliação
+## Integrada, com a direção aberta a ajustes
 
-**[Proposta v01](propostas/proposta-v01.md)**, de 7 de outubro de 2026, sobre o commit `c318ba6`.
+**[Proposta v01](propostas/proposta-v01.md)**, de 7 de outubro de 2026, sobre o commit `c318ba6`. Foi integrada à DLL
+no mesmo dia, a pedido de quem cuida do servidor. As capturas reais, tiradas dentro do jogo, estão em `docs/imagens/`.
 
 | Tela | Imagem |
 |---|---|

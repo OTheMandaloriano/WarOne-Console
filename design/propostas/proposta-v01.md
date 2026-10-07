@@ -1,6 +1,6 @@
 # Proposta visual v01 do Console WarOne
 
-Situação: **em avaliação**. Nada daqui foi integrado à DLL. As imagens são **mockups especificados**
+Situação: **integrada a pedido** de quem cuida do servidor, em 7 de outubro de 2026. A direção visual foi avaliada em jogo antes de comentar a proposta: a direção continua aberta a ajustes (as divergências estão no fim). As imagens desta pasta são **mockups especificados**
 (HTML desenhado nas medidas do console), não são capturas do produto.
 
 - Commit analisado: `c318ba6` (7 de outubro de 2026). O código confere com a tabela de partida do pedido:
@@ -233,3 +233,17 @@ ao do texto, alinhados pela linha de base, sempre acompanhados de texto nas aç�
 - Não há imagem sobre uma partida, só sobre o saguão.
 - Depois da aprovação: protótipo em `dll\testes\hospedeiro.exe`, capturas reais, comparação com estas imagens
   e medição do tempo de quadro.
+
+## 10. Integração, em 7 de outubro de 2026
+
+Integrado em `dll/src/interface.cpp`, com as cores e as medidas em `dll/src/tema.h`. Conferido fora do jogo
+(`rodar_teste.ps1`, tudo certo) e dentro do jogo, no saguão, em 1600 por 900: as capturas reais estão em
+`docs/imagens/`. Com o console aberto na aba Painel o jogo marcou 237 quadros por segundo.
+
+| Divergência em relação ao mockup | Motivo |
+|---|---|
+| O nome da variável fica à direita do controle, e não embaixo do rótulo | Mantém cada linha com uma altura só |
+| O aviso das teclas não desenha as teclas como teclas | Ficou para a próxima passagem |
+| Não há a faixa de idioma no título | Entra com a troca de idioma |
+| O verbo do botão e o ícone do grupo saem do comando da linha, e não de um atributo do `painel.txt` | Um arquivo antigo abre com o visual novo sem edição. O atributo opcional fica para depois |
+| A tela de chances das caixas não existe | É função nova: depende de comandos no servidor |

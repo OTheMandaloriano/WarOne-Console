@@ -5,6 +5,10 @@
 #include <winver.h>
 #include "versao.h"
 
+// A fonte de icones (Font Awesome 6 Free Solid, licenca em terceiros/fontawesome) vai dentro da DLL.
+// O caminho e relativo a pasta dll, de onde o compilar.bat chama o compilador de recursos.
+FONTE_DE_ICONES RCDATA "terceiros\\fontawesome\\fa-solid-900.ttf"
+
 VS_VERSION_INFO VERSIONINFO
 FILEVERSION     CONSOLE_VERSAO_NUMEROS
 PRODUCTVERSION  CONSOLE_VERSAO_NUMEROS
