@@ -206,6 +206,11 @@ ao do texto, alinhados pela linha de base, sempre acompanhados de texto nas aç�
 | Abas, trilho, ações, estados | Font Awesome 6 Free Solid | `ICON_FA_*` | `fa-solid-900.ttf` 6.7.2 | fontawesome.com, SIL OFL 1.1 (fonte) e CC BY 4.0 (ícones) | o do texto |
 | Códigos dos ícones | IconFontCppHeaders | `IconsFontAwesome6.h` | commit `8a381189ecfe` | github.com/juliettef/IconFontCppHeaders, zlib | não se aplica |
 | Bandeiras do idioma | flag-icons 4x3 | `br`, `us`, `es`, `ru`, `cn` | 7.5.0 | github.com/lipis/flag-icons, MIT | 20 x 15 |
+| Marca do título, só na proposta HTML | Boxicons, regular | `bx bx-terminal` | 2.1.4, lido do endereço público do Boxicons: não há arquivo dele no repositório | boxicons.com, MIT (código), SIL OFL 1.1 (fonte) e CC BY 4.0 (ícones) | 1,12 do texto |
+
+A marca ao lado de "Console WarOne" (no título e no aviso das teclas) era um raio. A pedido do dono virou um
+terminal: na proposta HTML é o do Boxicons, que precisa de internet para aparecer, e na DLL é o da Font
+Awesome (`ICON_FA_TERMINAL`), que já vai embutido.
 
 ## 8. Matriz de viabilidade
 

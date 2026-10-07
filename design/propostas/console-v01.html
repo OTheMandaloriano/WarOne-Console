@@ -10,6 +10,7 @@
   Uma tela só: console-v01.html?tela=painel-equipe&fundo=neutro   (telas: painel-equipe, painel-ajustes,
   console, warbox, estados, prancha; fundo: neutro ou jogo)
 -->
+<link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
 <style>
 @font-face { font-family: "FA6"; src: url("../../dll/terceiros/fontawesome/fa-solid-900.ttf") format("truetype"); }
 :root {
@@ -42,6 +43,7 @@ i[data-i] { font-family: "FA6"; font-style: normal; font-weight: 900; font-size:
 .titulo { height: 34px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 8px 0 12px; background: var(--surface); }
 .titulo .marca { font-weight: 700; font-size: 18px; }
 .titulo .marca i { color: var(--accent); margin-right: 4px; }
+i.bx-terminal { font-size: 1.12em; min-width: 1.15em; text-align: center; vertical-align: -0.14em; }
 .titulo .versao { color: var(--text2); font-size: 14px; }
 .titulo .vago { flex: 1; }
 .chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; border: 1px solid var(--divider); border-radius: 4px; color: var(--text2); font-size: 14px; }
@@ -176,7 +178,7 @@ function i(n) { return '<i data-i="' + n + '">' + String.fromCodePoint(parseInt(
 var ABAS = [["Console", "TERMINAL"], ["Painel", "SLIDERS"], ["Variáveis", "TABLE_LIST"], ["Ajuda", "CIRCLE_QUESTION"]];
 function janela(aba, corpo, rodape) {
   return '<div class="janela">' +
-    '<div class="titulo"><span class="marca">' + i("BOLT") + 'Console WarOne</span><span class="versao">1.1.0</span><span class="vago"></span>' +
+    '<div class="titulo"><span class="marca"><i class="bx bx-terminal"></i>Console WarOne</span><span class="versao">1.1.0</span><span class="vago"></span>' +
       '<span class="chip" title="troca de idioma: próxima versão"><img src="../../dll/terceiros/flag-icons/br.svg" alt="">Português ' + i("CHEVRON_DOWN") + '</span>' +
       '<span class="xis">' + i("XMARK") + '</span></div>' +
     '<div class="abas">' + ABAS.map(function (a) { return '<div class="aba' + (a[0] == aba ? ' ativa' : '') + '">' + i(a[1]) + a[0] + '</div>'; }).join("") + '</div>' +
@@ -274,7 +276,7 @@ TELAS["warbox"] = { titulo: "Função nova pedida (ainda não existe): chances d
 
 TELAS["estados"] = { titulo: "Estados de sistema", livre: true, altura: 760, html: function () {
   return '<div class="cartoes">' +
-    '<div class="cartao"><h4>Aviso das teclas (some sozinho em 5 s)</h4><div style="display:grid;place-items:center;height:92px"><div class="aviso-teclas">' + i("BOLT").replace("<i ", '<i style="color:var(--accent)" ') + '<b>Console WarOne</b><span class="sec">abre com</span><span class="tecla">\'</span><span class="sec">ou</span><span class="tecla">F1</span></div></div><div class="sec" style="font-size:14px">No alto da tela, centralizado. Esmaece nos últimos 1,2 s. Com <span class="mono">aviso_segundos = 0</span> não aparece.</div></div>' +
+    '<div class="cartao"><h4>Aviso das teclas (some sozinho em 5 s)</h4><div style="display:grid;place-items:center;height:92px"><div class="aviso-teclas"><i class="bx bx-terminal" style="color:var(--accent)"></i><b>Console WarOne</b><span class="sec">abre com</span><span class="tecla">\'</span><span class="sec">ou</span><span class="tecla">F1</span></div></div><div class="sec" style="font-size:14px">No alto da tela, centralizado. Esmaece nos últimos 1,2 s. Com <span class="mono">aviso_segundos = 0</span> não aparece.</div></div>' +
     '<div class="cartao"><h4>Lista de escolha com busca aberta</h4><div style="display:flex;gap:8px;align-items:flex-start">' + lista("Colete de assalto", "w250") + '<div class="popup" style="width:330px"><span class="campo foco" style="width:100%;margin-bottom:5px">' + i("MAGNIFYING_GLASS") + 'colete</span><div class="op sel"><span>Colete de assalto</span><span>33 de 171</span></div><div class="op"><span>Colete de engenheiro</span><span></span></div><div class="op"><span>Colete tático leve</span><span></span></div></div></div></div>' +
     '<div class="cartao"><h4>Jogo não reconhecido</h4><div class="faixa erro">' + i("CIRCLE_XMARK") + '<span>Não reconheci este jogo. O console serve à versão <span class="mono">1.11700.452.21500</span>.</span></div><div class="sec" style="font-size:14px">A faixa fica no alto das quatro abas. Botões que falam com o jogo aparecem desligados; nada é chamado. O rodapé mostra <span class="ponto erro" style="margin:0 5px 0 3px"></span>Jogo não reconhecido.</div></div>' +
     '<div class="cartao"><h4>Comando sem resposta do servidor</h4><div class="linha"><div class="btn cheio" style="width:220px">' + i("PAUSE") + 'Pausar inimigos</div><span class="marca-estado" style="color:var(--warn)">' + i("CLOCK") + 'enviado, esperando o servidor</span></div><div class="linha"><div class="btn cheio" style="width:220px">' + i("PAUSE") + 'Pausar inimigos</div><span class="marca-estado" style="color:var(--err)">' + i("CIRCLE_XMARK") + 'sem resposta em 3 s</span></div><div class="sec" style="font-size:14px">O estado aparece ao lado do controle que enviou e some no próximo envio. O texto completo fica na aba Console.</div></div>' +
