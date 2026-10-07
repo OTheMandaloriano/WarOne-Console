@@ -158,6 +158,7 @@ The file `ConsoleWarOne\config.txt` takes effect the next time the game starts.
 | `opacidade` | `0.94` | Window opacity, from 0.3 to 1 |
 | `seta_do_mouse` | `auto` | `auto` uses the Windows pointer when the game leaves it visible and draws the console's own when the game hides it. `console` always draws it. `sistema` always uses the Windows one |
 | `aviso_de_memoria` | `1500` | Warns on screen when Windows has fewer free megabytes than this number: below that the game may close by itself. With `0` it does not warn |
+| `idioma` | `pt` | Interface language: `pt`, `en`, `es`, `ru` or `zh`. It can also be switched with the flag button at the top of the window, and then it applies right away |
 
 ## If something does not work
 

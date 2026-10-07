@@ -17,12 +17,14 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 
 ### Añadido
 
+- Cambio de idioma en la propia ventana: portugués, inglés, español, ruso y chino, con el botón de la bandera arriba a la derecha. La elección se guarda en la clave `idioma` de `config.txt`. Las respuestas del servidor y los nombres de los objetos siguen en portugués.
 - Aviso de memoria: la consola mide la memoria de Windows y avisa en lo alto de la pantalla cuando está a punto de acabarse, antes de que el juego se cierre solo. La clave `aviso_de_memoria` de `config.txt` fija el límite en megabytes (1500 por defecto; 0 lo apaga).
 - El registro guarda la sesión anterior en `registro.anterior.log` y tiene un tope de 256 KB por sesión. Una caída por una excepción no tratada deja una línea con el código, el módulo, la dirección y la memoria libre.
 - Iconos (Font Awesome 6 Free, incluida dentro de la DLL) en las pestañas, los grupos y las acciones.
 
 ### Cambiado
 
+- El panel se ajusta a cualquier ancho de ventana: en una ventana estrecha el carril queda solo con los iconos, la etiqueta sube encima de los campos y el campo que no cabe baja de línea. El pie se convirtió en una barra de estado por segmentos, con icono y texto corto.
 - Nuevo aspecto de la ventana: la pestaña Painel gana un carril de grupos, separados en Equipe (equipo) y Meu jogo (mi juego); los botones sin campos llevan el nombre de la acción; la línea que se va a enviar aparece debajo de la entrega; `ban` y `@all` piden confirmación; un pie muestra el estado del juego y la memoria libre.
 - Contraste: la acción principal pasa a ser ámbar con texto oscuro, la pestaña activa se marca con un subrayado y los campos tienen borde. Los colores y las medidas están en `dll/src/tema.h`.
 - El puntero del ratón se comprobó en una partida de verdad y salió de la lista de limitaciones.

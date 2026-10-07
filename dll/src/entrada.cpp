@@ -603,25 +603,25 @@ bool Entrada_Instalar(HWND janela) {
 }
 
 const char* Entrada_NomeDaTecla() {
-    static char nome[64];
+    static char nome[200];
     const char* partes[2] = { "", "" };
-    static char buffers[2][24];
+    static char buffers[2][80];
     int configuradas[2] = { g_config.teclaAbrir1, g_config.teclaAbrir2 };
     for (int i = 0; i < 2; i++) {
         int tecla = configuradas[i];
         if (tecla == 0) {
-            strcpy_s(buffers[i], "aspas");
+            strcpy_s(buffers[i], T("aspas"));
         } else if (tecla >= VK_F1 && tecla <= VK_F12) {
             sprintf_s(buffers[i], "F%d", tecla - VK_F1 + 1);
         } else if (tecla > 0) {
-            sprintf_s(buffers[i], "tecla %d", tecla);
+            sprintf_s(buffers[i], T("tecla %d"), tecla);
         } else {
             buffers[i][0] = 0;
         }
         partes[i] = buffers[i];
     }
     if (partes[0][0] && partes[1][0]) {
-        sprintf_s(nome, "%s ou %s", partes[0], partes[1]);
+        sprintf_s(nome, "%s%s%s", partes[0], T(" ou "), partes[1]);
     } else {
         sprintf_s(nome, "%s%s", partes[0], partes[1]);
     }

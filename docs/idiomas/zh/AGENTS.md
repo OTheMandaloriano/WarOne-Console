@@ -91,6 +91,10 @@ docs/idiomas/en/, es/, ru/, zh/                                         其余�
 - 命令、文件和文件夹的名称不翻译。请解释它们的意思。
 - `docs/ITENS.md` 和 `docs/WARBOX.md` 是用游戏显示的葡萄牙语名称生成的列表：它们没有译文。
 - `.github/` 中的 issue 和 pull request 模板只有葡萄牙语：GitHub 只使用一份。
+- **屏幕上的文字同样有五种语言。** DLL 在窗口中写出的所有文字都经过 `T("texto em português")`，并在
+  `dll/src/idiomas.cpp` 的表格中有自己的一行，包含五个版本。表格中没有对应行的新文字，在其他语言下会
+  显示为葡萄牙语。选择器的国旗在 `dll/src/bandeiras.h` 中，不要手工修改：它由
+  `python ferramentas\gerar_bandeiras.py` 生成。
 
 ## 我们踩过的坑
 

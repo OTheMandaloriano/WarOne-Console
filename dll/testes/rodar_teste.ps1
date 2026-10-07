@@ -16,7 +16,7 @@ param(
     [switch]$SemCompilar
 )
 $roteiro = 'esperar=0.6;abrir;texto=pa;linha=cl_fov 80;linha=pausar;esperar=0.5;foto;aba=1;campo=Trocar a missão da sala|0|3;campo=Entregar arma|0|Fulano;campo=Entregar arma|1|mg07_gold01_shop;campo=Ver os prêmios e as chances|0|random_box_30;esperar=0.4;foto;aba=2;esperar=0.3;foto;aba=3;esperar=0.3;foto;fechar;esperar=0.3;foto;' +
-           'abrir;aba=0;seta=escondida;andar=1,1;esperar=0.2;mouse=400,300;andar=50,20;esperar=0.3;foto;seta=visivel;esperar=0.3;foto;seta=normal;fechar;esperar=5.5;foto;memoria=300;esperar=0.8;foto;memoria=-1;falha;esperar=0.3'
+           'abrir;aba=0;seta=escondida;andar=1,1;esperar=0.2;mouse=400,300;andar=50,20;esperar=0.3;foto;seta=visivel;esperar=0.3;foto;seta=normal;fechar;esperar=5.5;foto;memoria=300;esperar=0.8;foto;memoria=-1;falha;esperar=0.3;idioma=ru;abrir;aba=1;esperar=0.4;foto;idioma=zh;esperar=0.4;foto;idioma=pt;fechar;esperar=0.2'
 $dll = Split-Path -Parent $PSScriptRoot
 if (-not $SemCompilar) {
     $saida = & cmd.exe /c "`"$dll\compilar.bat`" teste 2>&1" | Out-String
@@ -33,7 +33,7 @@ Set-Content ConsoleWarOne\registro.log 'marca da sessao anterior' -Encoding asci
 
 '=== com a conta da equipe (-uid 1): o console liga'
 $env:WARONE_CONSOLE_TESTE = $roteiro
-& .\hospedeiro.exe 1500 . -uid 1 2>&1 | Select-Object -Last 9
+& .\hospedeiro.exe 1640 . -uid 1 2>&1 | Select-Object -Last 9
 $codigo = $LASTEXITCODE
 $env:WARONE_CONSOLE_TESTE = $null
 python "$dll\testes\bmp_para_png.py" "$dll\saida\ConsoleWarOne"
@@ -61,6 +61,12 @@ else { '  [FALHOU] a linha de falha não saiu como esperado'; $codigo = 1 }
 $comMemoria = (Get-Item ConsoleWarOne\foto_9.png -ErrorAction SilentlyContinue).Length
 if ($comMemoria -and $sem -and $comMemoria -gt $sem) { "  [ok] o aviso de memória aparece na tela (foto com o aviso: $comMemoria bytes; sem: $sem bytes)" }
 else { "  [FALHOU] o aviso de memória não apareceu (foto com o aviso: $comMemoria bytes; sem: $sem bytes)"; $codigo = 1 }
+
+# As fotos 10 e 11 são a aba Painel em russo e em chinês: têm de existir e ser diferentes uma da outra.
+$russo = (Get-Item ConsoleWarOne\foto_10.png -ErrorAction SilentlyContinue).Length
+$chines = (Get-Item ConsoleWarOne\foto_11.png -ErrorAction SilentlyContinue).Length
+if ($russo -and $chines -and $russo -ne $chines) { "  [ok] a troca de idioma redesenha o painel (russo: $russo bytes; chinês: $chines bytes)" }
+else { "  [FALHOU] a troca de idioma não redesenhou o painel (russo: $russo bytes; chinês: $chines bytes)"; $codigo = 1 }
 
 # O painel e a configuração padrão desta compilação viram os de dados\ no repositório.
 foreach ($nome in @('painel.txt', 'config.txt')) {

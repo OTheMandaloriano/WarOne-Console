@@ -196,12 +196,12 @@ bool Vigia_Texto(char* texto, size_t tamanho) {
         return false;
     }
     if (g_motivo == 1) {
-        _snprintf_s(texto, tamanho, _TRUNCATE, "O jogo está quase sem espaço de memória (%d MB livres). Reinicie o jogo quando puder.", g_enderecosMb);
+        _snprintf_s(texto, tamanho, _TRUNCATE, T("O jogo está quase sem espaço de memória (%d MB livres). Reinicie o jogo quando puder."), g_enderecosMb);
     } else if (g_livresMb >= 1000) {
-        _snprintf_s(texto, tamanho, _TRUNCATE, "Memória do Windows quase no fim: %d,%d GB livres. Feche programas pesados, ou o jogo pode fechar sozinho.",
+        _snprintf_s(texto, tamanho, _TRUNCATE, T("Memória do Windows quase no fim: %d,%d GB livres. Feche programas pesados, ou o jogo pode fechar sozinho."),
                     g_livresMb / 1000, (g_livresMb % 1000) / 100);
     } else {
-        _snprintf_s(texto, tamanho, _TRUNCATE, "Memória do Windows quase no fim: %d MB livres. Feche programas pesados, ou o jogo pode fechar sozinho.", g_livresMb);
+        _snprintf_s(texto, tamanho, _TRUNCATE, T("Memória do Windows quase no fim: %d MB livres. Feche programas pesados, ou o jogo pode fechar sozinho."), g_livresMb);
     }
     return true;
 }

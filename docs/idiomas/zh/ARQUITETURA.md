@@ -54,6 +54,7 @@ flowchart LR
 | `registro.cpp` | `registro.log`、配置和文本工具 |
 | `roteiro.cpp` | 测试脚本，正常使用时不运行 |
 | `vigia.cpp` | Windows 的内存（测量、记录并在屏幕上提示）以及日志中的崩溃记录行 |
+| `idiomas.cpp` | 五种语言的界面文字以及语言的选择 |
 | `tema.h` | 界面的颜色和尺寸，集中在一处 |
 | `versao.h`、`versao.rc` | 版本号（只写在一处）和文件属性 |
 

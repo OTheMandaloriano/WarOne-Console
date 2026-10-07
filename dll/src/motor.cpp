@@ -141,7 +141,7 @@ bool Motor_Reconhecido() {
         g_temConsole = true;
         g_temChat = nivel == 2;
         strcpy_s(g_estado, g_temChat ? "jogo reconhecido: console do motor e comandos de administrador"
-                                     : "jogo reconhecido em parte: só o console do motor");
+                                     : T("jogo reconhecido em parte: só o console do motor"));
         Registrar("motor: %s (console em %p)", g_estado, g_console);
         Motor_PedirLista();
     } else {
@@ -467,7 +467,7 @@ static void Listar() {
     std::vector<std::string> comandos;
     int n = ListarBruto((uintptr_t)g_console + DESL_VARIAVEIS, true, brutas, MAXIMO);
     if (n < 0) {
-        Console_Linha(COR_ERRO, "Não consegui ler a lista de variáveis do jogo.");
+        Console_Linha(COR_ERRO, T("Não consegui ler a lista de variáveis do jogo."));
         Registrar("motor: excecao ao ler a arvore de variaveis");
         return;
     }
@@ -564,7 +564,7 @@ static bool EhComandoDoJogo(const std::string& nome) {
 
 static void EnviarAoChat(const std::string& texto) {
     if (!g_temChat) {
-        Console_Linha(COR_ERRO, "Esta build não foi reconhecida para os comandos de administrador. Use o chat do jogo.");
+        Console_Linha(COR_ERRO, T("Esta build não foi reconhecida para os comandos de administrador. Use o chat do jogo."));
         return;
     }
     int feito = ChamarChat(texto.c_str());
@@ -572,9 +572,9 @@ static void EnviarAoChat(const std::string& texto) {
         g_esperandoResposta = true;
         g_esperandoDesde = GetTickCount();
     } else if (feito == 0) {
-        Console_Linha(COR_ERRO, "O jogo ainda não montou o chat. Entre no jogo com a sua conta e tente de novo.");
+        Console_Linha(COR_ERRO, T("O jogo ainda não montou o chat. Entre no jogo com a sua conta e tente de novo."));
     } else {
-        Console_Linha(COR_ERRO, "O jogo deu erro ao enviar o comando. Nada foi enviado.");
+        Console_Linha(COR_ERRO, T("O jogo deu erro ao enviar o comando. Nada foi enviado."));
         Registrar("motor: excecao ao enviar '%s' pelo chat", texto.c_str());
     }
 }
@@ -623,13 +623,13 @@ static void ExecutarLinha(const std::string& bruta) {
         }
         if (EhComandoDoJogo(primeira)) {
             if (ChamarExecutar(linha.c_str())) {
-                Console_Linha(COR_OK, "Comando %s enviado ao jogo.", primeira.c_str());
+                Console_Linha(COR_OK, T("Comando %s enviado ao jogo."), primeira.c_str());
             } else {
-                Console_Linha(COR_ERRO, "O jogo deu erro ao executar %s.", primeira.c_str());
+                Console_Linha(COR_ERRO, T("O jogo deu erro ao executar %s."), primeira.c_str());
             }
             return;
         }
-        Console_Linha(COR_ERRO, "O jogo não tem variável nem comando chamado %s. Procure na aba Variáveis.", primeira.c_str());
+        Console_Linha(COR_ERRO, T("O jogo não tem variável nem comando chamado %s. Procure na aba Variáveis."), primeira.c_str());
         return;
     }
 
@@ -651,30 +651,30 @@ static void ExecutarLinha(const std::string& bruta) {
     bool leu = Motor_Valor(variavel, antes, &numeroAntes);
     if (resto.empty()) {
         if (leu) {
-            Console_Linha(COR_NORMAL, "%s = %s%s", variavel.nome.c_str(), antes.c_str(), variavel.protegida ? "   (protegida)" : "");
+            Console_Linha(COR_NORMAL, "%s = %s%s", variavel.nome.c_str(), antes.c_str(), variavel.protegida ? T("   (protegida)") : "");
         } else {
-            Console_Linha(COR_AVISO, "%s existe, mas não consegui ler o valor.", variavel.nome.c_str());
+            Console_Linha(COR_AVISO, T("%s existe, mas não consegui ler o valor."), variavel.nome.c_str());
         }
         return;
     }
     if (!ChamarExecutar(linha.c_str())) {
-        Console_Linha(COR_ERRO, "O jogo deu erro ao executar a linha.");
+        Console_Linha(COR_ERRO, T("O jogo deu erro ao executar a linha."));
         return;
     }
     if (!Motor_Valor(variavel, depois, &numeroDepois)) {
-        Console_Linha(COR_OK, "Linha enviada ao jogo.");
+        Console_Linha(COR_OK, T("Linha enviada ao jogo."));
         return;
     }
     bool pediuOMesmo = variavel.tipo == VAR_TEXTO ? (resto == antes) : (atof(resto.c_str()) == numeroAntes);
     if (depois != antes) {
-        Console_Linha(COR_OK, "%s = %s   (era %s)", variavel.nome.c_str(), depois.c_str(), antes.c_str());
+        Console_Linha(COR_OK, T("%s = %s   (era %s)"), variavel.nome.c_str(), depois.c_str(), antes.c_str());
     } else if (pediuOMesmo) {
-        Console_Linha(COR_NORMAL, "%s já estava em %s.", variavel.nome.c_str(), depois.c_str());
+        Console_Linha(COR_NORMAL, T("%s já estava em %s."), variavel.nome.c_str(), depois.c_str());
     } else if (variavel.protegida) {
-        Console_Linha(COR_AVISO, "%s continua em %s. É variável protegida: o jogo só deixa mudar em modo de desenvolvimento.",
+        Console_Linha(COR_AVISO, T("%s continua em %s. É variável protegida: o jogo só deixa mudar em modo de desenvolvimento."),
                       variavel.nome.c_str(), depois.c_str());
     } else {
-        Console_Linha(COR_AVISO, "%s continua em %s. O jogo não aceitou o valor pedido.", variavel.nome.c_str(), depois.c_str());
+        Console_Linha(COR_AVISO, T("%s continua em %s. O jogo não aceitou o valor pedido."), variavel.nome.c_str(), depois.c_str());
     }
 }
 
@@ -707,7 +707,7 @@ void Motor_ProcessarFila() {
 
     if (!Motor_Reconhecido()) {
         if (!linhas.empty()) {
-            Console_Linha(COR_ERRO, "Não executei: %s.", Motor_Estado());
+            Console_Linha(COR_ERRO, T("Não executei: %s."), Tr(Motor_Estado()).c_str());
         }
         return;
     }
@@ -722,6 +722,6 @@ void Motor_ProcessarFila() {
 void Motor_Quadro() {
     if (g_esperandoResposta && GetTickCount() - g_esperandoDesde > 4000) {
         g_esperandoResposta = false;
-        Console_Linha(COR_AVISO, "Sem resposta do servidor em 4 segundos. Confira se você está conectado e se a conta é de administrador.");
+        Console_Linha(COR_AVISO, T("Sem resposta do servidor em 4 segundos. Confira se você está conectado e se a conta é de administrador."));
     }
 }

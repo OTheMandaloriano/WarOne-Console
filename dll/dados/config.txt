@@ -23,3 +23,6 @@ seta_do_mouse = auto
 # Aviso de memória. Quando o Windows tem menos megabytes livres do que este número, o console avisa na
 # tela: abaixo disso o jogo pode fechar sozinho. Com 0 ele não avisa.
 aviso_de_memoria = 1500
+#
+# Idioma da interface: pt, en, es, ru ou zh. Também se troca pelo botão com a bandeira, no alto da janela.
+idioma = pt

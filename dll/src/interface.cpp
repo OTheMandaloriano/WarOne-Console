@@ -5,6 +5,7 @@
 #include "imgui_impl_dx9.h"
 #include "imgui_impl_win32.h"
 #include "tema.h"
+#include "bandeiras.h"
 
 #include <cstdarg>
 #include <cstdio>
@@ -95,6 +96,7 @@ void Console_Linha(CorDaLinha cor, const char* formato, ...) {
 }
 
 static int g_abaPedida = -1;        // aba a selecionar nos próximos quadros (roteiro de teste)
+static void CriarBandeiras();
 static int g_quadrosDaAbaPedida = 0;
 static void Enviar(const std::string& bruta);
 
@@ -245,7 +247,8 @@ static const char* const ICONES_USADOS =
     ICON_FA_PLAY ICON_FA_CROWN ICON_FA_PAPER_PLANE ICON_FA_BAN ICON_FA_LOCK ICON_FA_ROTATE ICON_FA_MAGNIFYING_GLASS
     ICON_FA_TRIANGLE_EXCLAMATION ICON_FA_CIRCLE_XMARK ICON_FA_CIRCLE_INFO ICON_FA_CHECK ICON_FA_MEMORY ICON_FA_CLOCK ICON_FA_XMARK
     ICON_FA_ANGLE_RIGHT ICON_FA_ARROW_LEFT ICON_FA_CIRCLE ICON_FA_MAP ICON_FA_USER_SLASH ICON_FA_EYE ICON_FA_COINS ICON_FA_STAR
-    ICON_FA_DICE ICON_FA_GEAR ICON_FA_KEYBOARD ICON_FA_USER_SHIELD ICON_FA_CIRCLE_CHECK ICON_FA_GAMEPAD ICON_FA_LANGUAGE ICON_FA_IMAGE;
+    ICON_FA_DICE ICON_FA_GEAR ICON_FA_KEYBOARD ICON_FA_USER_SHIELD ICON_FA_CIRCLE_CHECK ICON_FA_GAMEPAD ICON_FA_LANGUAGE ICON_FA_IMAGE
+    ICON_FA_CHEVRON_DOWN;
 
 static ImVector<ImWchar> g_faixaDosIcones;
 static void* g_iconesDados = nullptr;
@@ -267,8 +270,24 @@ static void AcharIcones() {
     construtor.BuildRanges(&g_faixaDosIcones);
 }
 
-// Junta os ícones à letra que acabou de ser carregada, para ícone e texto saírem na mesma linha.
+// As letras que cada fonte carrega. O chinês tem milhares de caracteres: entram só os que a tabela de idiomas
+// usa, tirados da fonte do Windows (Microsoft YaHei). A folha de letras mora na memória de um jogo de 32 bits.
+static ImVector<ImWchar> g_faixaDeLetras, g_faixaChinesa;
+static std::string g_fonteChinesa;
+
+static void JuntarChines(float tamanho) {
+    if (g_fonteChinesa.empty() || g_faixaChinesa.empty()) {
+        return;
+    }
+    ImFontConfig opcoes;
+    opcoes.MergeMode = true;
+    opcoes.PixelSnapH = true;
+    ImGui::GetIO().Fonts->AddFontFromFileTTF(g_fonteChinesa.c_str(), tamanho, &opcoes, g_faixaChinesa.Data);
+}
+
+// Junta os ícones e o chinês à letra que acabou de ser carregada, para tudo sair na mesma linha de texto.
 static void JuntarIcones(float tamanho) {
+    JuntarChines(tamanho);
     if (!g_iconesDados) {
         return;
     }
@@ -286,7 +305,20 @@ static void CarregarFontes() {
     char pasta[MAX_PATH] = { 0 };
     GetWindowsDirectoryA(pasta, MAX_PATH);
     std::string fontes = std::string(pasta) + "\\Fonts\\";
-    const ImWchar* letras = io.Fonts->GetGlyphRangesDefault();      // latim básico e acentos do português
+    // latim com os acentos do português e do espanhol, e o cirílico do russo: as três fontes do Windows têm
+    ImFontGlyphRangesBuilder construtor;
+    construtor.AddRanges(io.Fonts->GetGlyphRangesDefault());
+    construtor.AddRanges(io.Fonts->GetGlyphRangesCyrillic());
+    construtor.BuildRanges(&g_faixaDeLetras);
+    const ImWchar* letras = g_faixaDeLetras.Data;
+    ImFontGlyphRangesBuilder chines;
+    chines.AddText(Idioma_Letras(IDIOMA_ZH).c_str());
+    chines.BuildRanges(&g_faixaChinesa);
+    if (ArquivoExiste(fontes + "msyh.ttc")) {
+        g_fonteChinesa = fontes + "msyh.ttc";
+    } else {
+        Registrar("aviso: sem a fonte Microsoft YaHei; o texto em chines aparece como interrogacao");
+    }
     std::string interfaceTtf = fontes + "segoeui.ttf", negritoTtf = fontes + "segoeuib.ttf", consoleTtf = fontes + "consola.ttf";
     AcharIcones();
     if (ArquivoExiste(interfaceTtf)) {
@@ -357,6 +389,21 @@ static std::string Maiuscula(const std::string& texto) {
     return saida;
 }
 
+// Monta um texto a partir de um formato, como o printf, e devolve numa cadeia.
+static std::string Formatar(const char* formato, ...) {
+    char texto[1024];
+    va_list argumentos;
+    va_start(argumentos, formato);
+    _vsnprintf_s(texto, sizeof(texto), _TRUNCATE, formato, argumentos);
+    va_end(argumentos);
+    return texto;
+}
+
+// Ícone e texto, com o espaço de sempre entre os dois.
+static std::string ComIcone(const char* icone, const char* texto) {
+    return std::string(icone) + "  " + texto;
+}
+
 bool Interface_Iniciar(IDirect3DDevice9* dispositivo, HWND janela) {
     Config_Carregar();
     IDirect3DSurface9* fundo = nullptr;
@@ -388,6 +435,7 @@ bool Interface_Iniciar(IDirect3DDevice9* dispositivo, HWND janela) {
     }
     g_dispositivo = dispositivo;
     g_janela = janela;
+    CriarBandeiras();
     if (!Entrada_Instalar(janela)) {
         return false;
     }
@@ -397,9 +445,9 @@ bool Interface_Iniciar(IDirect3DDevice9* dispositivo, HWND janela) {
     g_iniciadoEm = GetTickCount();
     Vigia_Iniciar();
     Console_Linha(COR_COMANDO, "Console WarOne %s", CONSOLE_VERSAO);
-    Console_Linha(COR_NORMAL, "Digite o nome de uma variável para ver o valor, ou nome e valor para mudar. Exemplo: cl_fov 80");
-    Console_Linha(COR_NORMAL, "Comandos de administrador vão para o servidor. Exemplos: pausar, soltar, item gold, ajuda");
-    Console_Linha(COR_NORMAL, "Tab completa o nome. Seta para cima repete o que já foi digitado. Esc ou %s fecha.", Entrada_NomeDaTecla());
+    Console_Linha(COR_NORMAL, T("Digite o nome de uma variável para ver o valor, ou nome e valor para mudar. Exemplo: cl_fov 80"));
+    Console_Linha(COR_NORMAL, T("Comandos de administrador vão para o servidor. Exemplos: pausar, soltar, item gold, ajuda"));
+    Console_Linha(COR_NORMAL, T("Tab completa o nome. Seta para cima repete o que já foi digitado. Esc ou %s fecha."), Entrada_NomeDaTecla());
     Registrar("interface pronta: escala %.2f, altura da tela %.0f", g_escala, altura);
     return true;
 }
@@ -534,7 +582,7 @@ static int AoEditarEntrada(ImGuiInputTextCallbackData* dados) {
 static void ProcurarVariaveis(const std::string& pedaco) {
     std::string busca = Minusculas(Aparar(pedaco));
     if (busca.empty()) {
-        Console_Linha(COR_AVISO, "Uso: procurar texto. Exemplo: procurar fov");
+        Console_Linha(COR_AVISO, T("Uso: procurar texto. Exemplo: procurar fov"));
         return;
     }
     int achadas = 0;
@@ -545,13 +593,13 @@ static void ProcurarVariaveis(const std::string& pedaco) {
         if (++achadas <= 40) {
             std::string valor;
             Motor_Valor(g_variaveis[i], valor, nullptr);
-            Console_Linha(COR_NORMAL, "  %s = %s%s", g_variaveis[i].nome.c_str(), valor.c_str(), g_variaveis[i].protegida ? "   (protegida)" : "");
+            Console_Linha(COR_NORMAL, "  %s = %s%s", g_variaveis[i].nome.c_str(), valor.c_str(), g_variaveis[i].protegida ? T("   (protegida)") : "");
         }
     }
     if (achadas == 0) {
-        Console_Linha(COR_AVISO, "Nenhuma variável do jogo tem %s no nome.", busca.c_str());
+        Console_Linha(COR_AVISO, T("Nenhuma variável do jogo tem %s no nome."), busca.c_str());
     } else if (achadas > 40) {
-        Console_Linha(COR_AVISO, "%d variáveis têm %s no nome; mostrei 40. A aba Variáveis mostra todas.", achadas, busca.c_str());
+        Console_Linha(COR_AVISO, T("%d variáveis têm %s no nome; mostrei 40. A aba Variáveis mostra todas."), achadas, busca.c_str());
     }
 }
 
@@ -637,7 +685,8 @@ static void AbaConsole() {
     ImGui::TextUnformatted(ICON_FA_ANGLE_RIGHT);
     ImGui::PopStyleColor();
     ImGui::SameLine();
-    const char* rotuloDeEnviar = ICON_FA_PAPER_PLANE "  Enviar";
+    std::string enviarComIcone = ComIcone(ICON_FA_PAPER_PLANE, T("Enviar"));
+    const char* rotuloDeEnviar = enviarComIcone.c_str();
     float larguraDoBotao = ImGui::CalcTextSize(rotuloDeEnviar).x + ImGui::GetStyle().FramePadding.x * 2.0f;
     ImGui::SetNextItemWidth(-(larguraDoBotao + ImGui::GetStyle().ItemSpacing.x));
     if (g_focarEntrada) {
@@ -648,7 +697,7 @@ static void AbaConsole() {
     bool enviar;
     {
         ComBorda borda;
-        enviar = ImGui::InputTextWithHint("##entrada", "Variável, comando do jogo ou comando de administrador", g_entrada, sizeof(g_entrada),
+        enviar = ImGui::InputTextWithHint("##entrada", T("Variável, comando do jogo ou comando de administrador"), g_entrada, sizeof(g_entrada),
                                           ImGuiInputTextFlags_EnterReturnsTrue | ImGuiInputTextFlags_CallbackCompletion | ImGuiInputTextFlags_CallbackHistory,
                                           AoEditarEntrada);
     }
@@ -681,7 +730,7 @@ static void AbaConsole() {
                 ImGui::TextColored(tema::Servidor, "%s", valor.c_str());
                 if (variavel->protegida) {
                     ImGui::SameLine();
-                    ImGui::TextDisabled(ICON_FA_LOCK " Protegida");
+                    ImGui::TextDisabled("%s", ComIcone(ICON_FA_LOCK, T("Protegida")).c_str());
                 }
             } else {
                 ImGui::TextUnformatted(g_sugestoes[i].c_str());
@@ -690,7 +739,7 @@ static void AbaConsole() {
                 for (int k = 0; COMANDOS_DE_ADMINISTRADOR[k]; k++) {
                     administrador = administrador || g_sugestoes[i] == COMANDOS_DE_ADMINISTRADOR[k];
                 }
-                ImGui::TextDisabled(administrador ? "Comando de administrador" : "Comando do jogo");
+                ImGui::TextDisabled(administrador ? T("Comando de administrador") : T("Comando do jogo"));
             }
         }
         ImGui::PopFont();
@@ -736,7 +785,7 @@ static void CampoDeTexto(Campo& campo, float largura) {
     char texto[128];
     strcpy_s(texto, campo.valor.size() < sizeof(texto) ? campo.valor.c_str() : "");
     ImGui::SetNextItemWidth(largura);
-    if (ImGui::InputTextWithHint("##texto", Maiuscula(campo.rotulo).c_str(), texto, sizeof(texto))) {
+    if (ImGui::InputTextWithHint("##texto", Tr(Maiuscula(campo.rotulo)).c_str(), texto, sizeof(texto))) {
         campo.valor = texto;
         campo.mostrado = texto;
     }
@@ -807,7 +856,7 @@ static void CampoDeEscolha(Controle& controle, Campo& campo, float largura) {
         AcertarMissaoEscolhida(campo);
     }
     bool semEscolha = campo.valor.empty();
-    std::string previa = semEscolha ? Maiuscula(campo.rotulo) : campo.mostrado;
+    std::string previa = Tr(semEscolha ? Maiuscula(campo.rotulo) : campo.mostrado);
     ImGui::SetNextItemWidth(largura);
     ImGui::SetNextWindowSizeConstraints(ImVec2(440.0f * g_escala, 0.0f), ImVec2(900.0f * g_escala, 420.0f * g_escala));
     if (semEscolha) {
@@ -823,7 +872,7 @@ static void CampoDeEscolha(Controle& controle, Campo& campo, float largura) {
 
     if (campo.tipo == CAMPO_OPCOES) {
         for (size_t i = 0; i < campo.opcoes.size(); i++) {
-            if (ImGui::Selectable(campo.opcoes[i].rotulo.c_str(), campo.opcoes[i].valor == campo.valor)) {
+            if (ImGui::Selectable(Tr(campo.opcoes[i].rotulo).c_str(), campo.opcoes[i].valor == campo.valor)) {
                 campo.valor = campo.opcoes[i].valor;
                 campo.mostrado = campo.opcoes[i].rotulo;
             }
@@ -833,15 +882,15 @@ static void CampoDeEscolha(Controle& controle, Campo& campo, float largura) {
         if (ImGui::IsWindowAppearing() && (!g_missoesPedidasEm || GetTickCount() - g_missoesPedidasEm > 30000)) {
             PedirMissoes();
         }
-        if (ImGui::Button("Atualizar a lista")) {
+        if (ImGui::Button(T("Atualizar a lista"))) {
             PedirMissoes();
         }
         ImGui::SameLine();
-        ImGui::TextDisabled("Missões de agora, vindas do servidor");
+        ImGui::TextDisabled(T("Missões de agora, vindas do servidor"));
         if (g_missoes.empty()) {
             bool esperando = g_missoesPedidasEm && GetTickCount() - g_missoesPedidasEm < 4000;
-            ImGui::TextWrapped("%s", esperando ? "Pedindo a lista ao servidor..."
-                                               : "O servidor não mandou a lista. É preciso estar no saguão do jogo com a conta de administrador.");
+            ImGui::TextWrapped("%s", esperando ? T("Pedindo a lista ao servidor...")
+                                               : T("O servidor não mandou a lista. É preciso estar no saguão do jogo com a conta de administrador."));
         }
         for (size_t i = 0; i < g_missoes.size(); i++) {
             ImGui::PushID((int)i);
@@ -854,13 +903,13 @@ static void CampoDeEscolha(Controle& controle, Campo& campo, float largura) {
     } else {
         const std::vector<Dado>& dados = Dados_Lista(campo.lista);
         if (dados.empty()) {
-            ImGui::TextWrapped("Lista vazia: falta o arquivo dados.txt na pasta ConsoleWarOne. Reinstale o console.");
+            ImGui::TextWrapped(T("Lista vazia: falta o arquivo dados.txt na pasta ConsoleWarOne. Reinstale o console."));
         } else {
             if (ImGui::IsWindowAppearing()) {
                 ImGui::SetKeyboardFocusHere();
             }
             ImGui::SetNextItemWidth(-1.0f);
-            ImGui::InputTextWithHint("##filtro", "Digite para procurar", campo.filtro, sizeof(campo.filtro));
+            ImGui::InputTextWithHint("##filtro", T("Digite para procurar"), campo.filtro, sizeof(campo.filtro));
             // todas as palavras digitadas têm de aparecer no nome
             std::vector<std::string> palavras;
             std::string busca = SemAcento(Aparar(campo.filtro));
@@ -886,7 +935,7 @@ static void CampoDeEscolha(Controle& controle, Campo& campo, float largura) {
                     visiveis.push_back((int)i);
                 }
             }
-            ImGui::TextDisabled("%d de %d", (int)visiveis.size(), (int)dados.size());
+            ImGui::TextDisabled(T("%d de %d"), (int)visiveis.size(), (int)dados.size());
             ImGui::BeginChild("##opcoes", ImVec2(0.0f, 300.0f * g_escala), false);
             ImGuiListClipper cortador;
             cortador.Begin((int)visiveis.size());
@@ -963,16 +1012,16 @@ static const char* IconeDaAcao(const std::string& alvo) {
 // O que o botão de uma linha com campos faz, dito no próprio botão.
 static const char* VerboDaLinha(const std::string& alvo) {
     std::string comando = ComandoDeAdministrador(alvo);
-    if (comando == "kick") return "Desconectar";
-    if (comando == "ban") return "Banir";
-    if (comando == "observer") return "Trocar";
-    if (comando == "funmap") return "Trocar missão";
-    if (comando == "premios" || comando == "premio") return "Ver prêmios";
-    if (comando == "caixas" || comando == "caixa") return "Ver contagem";
-    if (comando == "giveachievement") return "Entregar";
-    if (comando == "giveitem") return alvo.find(":caixas}") != std::string::npos ? "Abrir caixa" : "Dar";
-    if (comando == "item" || comando == "findachievements") return "Procurar";
-    return "Enviar";
+    if (comando == "kick") return T("Desconectar");
+    if (comando == "ban") return T("Banir");
+    if (comando == "observer") return T("Trocar");
+    if (comando == "funmap") return T("Trocar missão");
+    if (comando == "premios" || comando == "premio") return T("Ver prêmios");
+    if (comando == "caixas" || comando == "caixa") return T("Ver contagem");
+    if (comando == "giveachievement") return T("Entregar");
+    if (comando == "giveitem") return alvo.find(":caixas}") != std::string::npos ? T("Abrir caixa") : T("Dar");
+    if (comando == "item" || comando == "findachievements") return T("Procurar");
+    return T("Enviar");
 }
 
 // Linha que mexe em muita gente ou não tem volta por comando: pede confirmação antes de sair.
@@ -1046,14 +1095,14 @@ static void FaixaDeConfirmacao(ImGuiID controle, const std::string& linhaAtual) 
     size_t ultimo = linhaAtual.rfind(' ');
     std::string alvoDoBan = ultimo == std::string::npos ? "" : linhaAtual.substr(ultimo + 1);
     if (comando == "ban") {
-        pergunta = "Banir " + alvoDoBan + " por cerca de 10 anos? Não existe comando para desfazer.";
+        pergunta = Formatar(T("Banir %s por cerca de 10 anos? Não existe comando para desfazer."), alvoDoBan.c_str());
     } else {
-        pergunta = "Isto vale para TODAS as contas do servidor. Enviar mesmo assim?";
+        pergunta = T("Isto vale para TODAS as contas do servidor. Enviar mesmo assim?");
     }
-    std::string confirmar = comando == "ban" ? "Banir " + alvoDoBan : "Enviar a todos";
+    std::string confirmar = comando == "ban" ? Formatar(T("Banir %s"), alvoDoBan.c_str()) : std::string(T("Enviar a todos"));
     float e = g_escala, margem = 10.0f * e;
     float largura = ImGui::GetContentRegionAvail().x - margem * 2.0f;
-    float botoes = LarguraDoBotao(confirmar.c_str()) + LarguraDoBotao("Cancelar") + ImGui::GetStyle().ItemSpacing.x;
+    float botoes = LarguraDoBotao(confirmar.c_str()) + LarguraDoBotao(T("Cancelar")) + ImGui::GetStyle().ItemSpacing.x;
     float texto = ImGui::CalcTextSize((std::string(ICON_FA_TRIANGLE_EXCLAMATION "  ") + pergunta).c_str(), nullptr, false, largura).y;
     bool emDuasLinhas = ImGui::CalcTextSize(pergunta.c_str()).x + botoes + 60.0f * e > largura;
     float altura = (emDuasLinhas ? texto + ImGui::GetFrameHeightWithSpacing() : ImGui::GetFrameHeight()) + 14.0f * e;
@@ -1081,7 +1130,7 @@ static void FaixaDeConfirmacao(ImGuiID controle, const std::string& linhaAtual) 
     {
         ComBorda borda;
         ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0, 0, 0, 0));
-        if (ImGui::Button("Cancelar")) {
+        if (ImGui::Button(T("Cancelar"))) {
             g_confirmando = 0;
         }
         ImGui::PopStyleColor();
@@ -1114,7 +1163,7 @@ static void DesenharEntrega(Controle& controle, float coluna) {
     bool precisaDeValor = forma.valor == "e" || forma.valor == "q";
     if (precisaDeValor) {
         // só o prazo e a quantidade pedem um valor; nas formas definitivas o comando leva zero
-        valor.rotulo = forma.valor == "e" ? "Prazo: 7d, 12h, 1m" : "Quantidade";
+        valor.rotulo = forma.valor == "e" ? T("Prazo: 7d, 12h, 1m") : T("Quantidade");
         if (valor.valor == "0") {
             valor.valor.clear();
         }
@@ -1129,7 +1178,8 @@ static void DesenharEntrega(Controle& controle, float coluna) {
     std::string linha = controle.alvo + " " + quem + " " + item.valor + " " + forma.valor + " " + quanto;
     ImGuiID id = ImGui::GetID("entrega");
     // o botão vem logo depois do último campo, sem espaço vazio no meio
-    const char* rotuloDoBotao = ICON_FA_PAPER_PLANE "  Entregar";
+    std::string entregarComIcone = ComIcone(ICON_FA_PAPER_PLANE, T("Entregar"));
+    const char* rotuloDoBotao = entregarComIcone.c_str();
     MesmaLinhaSeCouber(LarguraDoBotao(rotuloDoBotao), coluna);
     ImGui::BeginDisabled(!completo);
     bool clicou = completo ? BotaoPrincipal(rotuloDoBotao) : ImGui::Button(rotuloDoBotao);
@@ -1139,14 +1189,14 @@ static void DesenharEntrega(Controle& controle, float coluna) {
     }
     // a linha de apoio só aparece quando a pessoa já começou a preencher: três avisos iguais numa tela vazia só atrapalham
     if (completo) {
-        LinhaDeApoio(coluna, tema::Servidor, "Vai enviar: " + linha);
+        LinhaDeApoio(coluna, tema::Servidor, Formatar(T("Vai enviar: %s"), linha.c_str()));
     } else if (!quem.empty() || !item.valor.empty()) {
         std::string falta;
-        if (quem.empty()) falta += "o apelido (ou @online, ou @all)";
-        if (item.valor.empty()) falta += std::string(falta.empty() ? "" : ", ") + "o item";
-        if (forma.valor.empty()) falta += std::string(falta.empty() ? "" : ", ") + "a forma da entrega";
-        if (precisaDeValor && quanto.empty()) falta += std::string(falta.empty() ? "" : ", ") + (forma.valor == "e" ? "o prazo" : "a quantidade");
-        LinhaDeApoio(coluna, tema::TextoDeApoio, "Falta preencher: " + falta + ".");
+        if (quem.empty()) falta += T("o apelido (ou @online, ou @all)");
+        if (item.valor.empty()) falta += std::string(falta.empty() ? "" : ", ") + T("o item");
+        if (forma.valor.empty()) falta += std::string(falta.empty() ? "" : ", ") + T("a forma da entrega");
+        if (precisaDeValor && quanto.empty()) falta += std::string(falta.empty() ? "" : ", ") + (forma.valor == "e" ? T("o prazo") : T("a quantidade"));
+        LinhaDeApoio(coluna, tema::TextoDeApoio, Formatar(T("Falta preencher: %s."), falta.c_str()));
     }
     FaixaDeConfirmacao(id, linha);
 }
@@ -1191,7 +1241,7 @@ static void DesenharBotao(Controle& controle, float coluna) {
     if (clicou) {
         PedirEnvio(id, linha);
     }
-    Dica(completo ? "Vai enviar: " + linha : std::string("Preencha os campos"));
+    Dica(completo ? Formatar(T("Vai enviar: %s"), linha.c_str()) : std::string(T("Preencha os campos")));
     if (!apoio.empty()) {
         // o que importa da caixa escolhida: a chance da arma definitiva e da Gold
         LinhaDeApoio(coluna, tema::Aviso, apoio);
@@ -1220,11 +1270,11 @@ static void GradeDeAcoes(Secao& secao, size_t de, size_t ate, int primeiroNumero
             ImGui::SameLine();
         }
         ImGuiID id = ImGui::GetID("acao");
-        std::string rotulo = std::string(IconeDaAcao(controle.alvo)) + "  " + controle.rotulo;
+        std::string rotulo = std::string(IconeDaAcao(controle.alvo)) + "  " + Tr(controle.rotulo);
         if (ImGui::Button(rotulo.c_str(), ImVec2(largura, 0.0f))) {
             PedirEnvio(id, controle.alvo);
         }
-        Dica(controle.dica.empty() ? "Vai enviar: " + controle.alvo : controle.dica);
+        Dica(controle.dica.empty() ? Formatar(T("Vai enviar: %s"), controle.alvo.c_str()) : Tr(controle.dica));
         if (g_confirmando == id) {
             pediuConfirmacao = id;
             linhaDaConfirmacao = controle.alvo;
@@ -1274,7 +1324,7 @@ static void DesenharControle(Controle& controle, int numero) {
 
     if (controle.tipo == CTL_NOTA) {
         ImGui::PushStyleColor(ImGuiCol_Text, tema::TextoDeApoio);
-        ImGui::TextWrapped("%s", controle.rotulo.c_str());
+        ImGui::TextWrapped("%s", Tr(controle.rotulo).c_str());
         ImGui::PopStyleColor();
         ImGui::PopID();
         return;
@@ -1282,16 +1332,16 @@ static void DesenharControle(Controle& controle, int numero) {
 
     if (empilhado) {
         ImGui::PushTextWrapPos(0.0f);
-        ImGui::TextUnformatted(controle.rotulo.c_str());
+        ImGui::TextUnformatted(Tr(controle.rotulo).c_str());
         ImGui::PopTextWrapPos();
-        Dica(controle.dica);
+        Dica(Tr(controle.dica));
     } else {
         // rótulo à esquerda; se não couber na coluna, quebra em duas linhas em vez de invadir os campos
         ImGui::AlignTextToFramePadding();
         ImGui::PushTextWrapPos(coluna - 10.0f * e);
-        ImGui::TextUnformatted(controle.rotulo.c_str());
+        ImGui::TextUnformatted(Tr(controle.rotulo).c_str());
         ImGui::PopTextWrapPos();
-        Dica(controle.dica);
+        Dica(Tr(controle.dica));
         ImGui::SameLine(coluna);
     }
 
@@ -1309,7 +1359,7 @@ static void DesenharControle(Controle& controle, int numero) {
     const Variavel* variavel = AcharVariavel(controle.alvo);
     if (!variavel) {
         ImGui::AlignTextToFramePadding();
-        ImGui::TextDisabled(Motor_Reconhecido() ? "O jogo não tem a variável %s" : "%s  (jogo não reconhecido)", controle.alvo.c_str());
+        ImGui::TextDisabled(Motor_Reconhecido() ? T("O jogo não tem a variável %s") : T("%s  (jogo não reconhecido)"), controle.alvo.c_str());
         ImGui::PopID();
         return;
     }
@@ -1317,7 +1367,7 @@ static void DesenharControle(Controle& controle, int numero) {
     double numeroAtual = 0;
     Motor_Valor(*variavel, atual, &numeroAtual);
     // ao lado do controle vão o valor (na barra) e o nome da variável; na janela estreita o nome fica só na dica
-    std::string aoLado = variavel->protegida ? std::string(ICON_FA_LOCK "  Protegida pelo jogo") : variavel->nome;
+    std::string aoLado = variavel->protegida ? ComIcone(ICON_FA_LOCK, T("Protegida pelo jogo")) : variavel->nome;
     float reserva = (controle.tipo == CTL_BARRA ? 70.0f * e : 0.0f) + (empilhado ? 0.0f : ImGui::CalcTextSize(aoLado.c_str()).x + 24.0f * e);
     float larguraDoControle = LarguraQueCabe(320.0f * e, coluna);
     float cabe = ImGui::GetContentRegionMax().x - coluna - reserva;
@@ -1343,7 +1393,7 @@ static void DesenharControle(Controle& controle, int numero) {
             ImGui::PopStyleColor(4);
         }
         ImGui::SameLine();
-        ImGui::TextUnformatted(ligada ? "Ligado" : "Desligado");
+        ImGui::TextUnformatted(ligada ? T("Ligado") : T("Desligado"));
     } else if (controle.tipo == CTL_BARRA) {
         // enquanto arrasta, vale o valor da barra; ao soltar, a linha vai para o jogo
         static std::map<ImGuiID, float> emEdicao;
@@ -1366,10 +1416,10 @@ static void DesenharControle(Controle& controle, int numero) {
         ImGui::AlignTextToFramePadding();
         ImGui::TextUnformatted(FormatarNumero(valor, controle.passo).c_str());
     } else if (controle.tipo == CTL_LISTA) {
-        std::string mostrado = "Outro valor: " + atual;
+        std::string mostrado = Formatar(T("Outro valor: %s"), atual.c_str());
         for (size_t i = 0; i < controle.opcoes.size(); i++) {
             if (MesmoValor(atual, controle.opcoes[i].valor)) {
-                mostrado = controle.opcoes[i].rotulo;
+                mostrado = Tr(controle.opcoes[i].rotulo);
             }
         }
         ComBorda borda;
@@ -1377,7 +1427,7 @@ static void DesenharControle(Controle& controle, int numero) {
         if (ImGui::BeginCombo("##lista", mostrado.c_str())) {
             for (size_t i = 0; i < controle.opcoes.size(); i++) {
                 bool escolhida = MesmoValor(atual, controle.opcoes[i].valor);
-                if (ImGui::Selectable(controle.opcoes[i].rotulo.c_str(), escolhida) && !escolhida) {
+                if (ImGui::Selectable(Tr(controle.opcoes[i].rotulo).c_str(), escolhida) && !escolhida) {
                     Motor_Enfileirar(controle.alvo + " " + controle.opcoes[i].valor);
                 }
             }
@@ -1394,8 +1444,8 @@ static void DesenharControle(Controle& controle, int numero) {
             enter = ImGui::InputTextWithHint("##texto", atual.c_str(), texto, sizeof(texto), ImGuiInputTextFlags_EnterReturnsTrue);
         }
         campo.valor = texto;
-        MesmaLinhaSeCouber(LarguraDoBotao("Aplicar"), coluna);
-        if ((ImGui::Button("Aplicar") || enter) && !Aparar(campo.valor).empty()) {
+        MesmaLinhaSeCouber(LarguraDoBotao(T("Aplicar")), coluna);
+        if ((ImGui::Button(T("Aplicar")) || enter) && !Aparar(campo.valor).empty()) {
             Motor_Enfileirar(controle.alvo + " " + Aparar(campo.valor));
             campo.valor.clear();
         }
@@ -1408,8 +1458,8 @@ static void DesenharControle(Controle& controle, int numero) {
         ImGui::AlignTextToFramePadding();
         ImGui::TextColored(variavel->protegida ? tema::TextoDesligado : tema::TextoDeApoio, "%s", aoLado.c_str());
     }
-    Dica(variavel->protegida ? "Variável protegida (CHEAT): o jogo só deixa mudar em modo de desenvolvimento. Variável: " + variavel->nome
-                             : (controle.dica.empty() ? "Variável do jogo: " + variavel->nome : controle.dica));
+    Dica(variavel->protegida ? Formatar(T("Variável protegida (CHEAT): o jogo só deixa mudar em modo de desenvolvimento. Variável: %s"), variavel->nome.c_str())
+                             : (controle.dica.empty() ? Formatar(T("Variável do jogo: %s"), variavel->nome.c_str()) : Tr(controle.dica)));
     ImGui::PopID();
 }
 
@@ -1446,7 +1496,7 @@ static void ItemDoTrilho(int indice, const Secao& secao, bool daEquipe, bool ati
     }
     bool sobOMouse = ImGui::IsItemHovered(), comFoco = ImGui::IsItemFocused() && ImGui::GetIO().NavVisible;
     if (compacto) {
-        Dica(secao.titulo);     // sem o nome ao lado, o nome do grupo aparece ao parar o mouse
+        Dica(Tr(secao.titulo));     // sem o nome ao lado, o nome do grupo aparece ao parar o mouse
     }
     ImDrawList* desenho = ImGui::GetWindowDrawList();
     ImVec2 fim(canto.x + tamanho.x, canto.y + tamanho.y);
@@ -1466,7 +1516,7 @@ static void ItemDoTrilho(int indice, const Secao& secao, bool daEquipe, bool ati
         desenho->AddText(ImVec2(canto.x + (tamanho.x - ImGui::CalcTextSize(icone).x) * 0.5f, y), corDoIcone, icone);
     } else {
         desenho->AddText(ImVec2(canto.x + 11.0f * e, y), corDoIcone, icone);
-        desenho->AddText(ImVec2(canto.x + 40.0f * e, y), ImGui::GetColorU32(ativo || sobOMouse ? tema::Texto : tema::TextoDeApoio), secao.titulo.c_str());
+        desenho->AddText(ImVec2(canto.x + 40.0f * e, y), ImGui::GetColorU32(ativo || sobOMouse ? tema::Texto : tema::TextoDeApoio), Tr(secao.titulo).c_str());
     }
     ImGui::PopID();
 }
@@ -1502,7 +1552,7 @@ static void AbaPainel() {
                 continue;
             }
             if (primeiro) {
-                RotuloDoTrilho(passada == 0 ? "EQUIPE" : "MEU JOGO", compacto);
+                RotuloDoTrilho(passada == 0 ? T("EQUIPE") : T("MEU JOGO"), compacto);
                 primeiro = false;
             }
             ItemDoTrilho((int)s, g_painel.secoes[s], daEquipe[s], (int)s == destacado, compacto);
@@ -1516,12 +1566,13 @@ static void AbaPainel() {
     ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0, 0, 0, 0));
     {
         ComBorda borda;
-        if (ImGui::Button(compacto ? ICON_FA_ROTATE "###recarregar" : ICON_FA_ROTATE "  Recarregar###recarregar", ImVec2(ImGui::GetContentRegionAvail().x, 0.0f))) {
+        std::string recarregar = compacto ? std::string(ICON_FA_ROTATE "###recarregar") : ComIcone(ICON_FA_ROTATE, T("Recarregar")) + "###recarregar";
+        if (ImGui::Button(recarregar.c_str(), ImVec2(ImGui::GetContentRegionAvail().x, 0.0f))) {
             Recarregar();
         }
     }
     ImGui::PopStyleColor();
-    Dica("Recarregar: lê de novo o painel.txt, os dados das listas e as variáveis do jogo. O arquivo fica em " + g_painel.caminho);
+    Dica(Formatar(T("Recarregar: lê de novo o painel.txt, os dados das listas e as variáveis do jogo. O arquivo fica em %s"), g_painel.caminho.c_str()));
     ImGui::EndChild();
     ImGui::PopStyleVar(3);
     ImGui::PopStyleColor();
@@ -1532,7 +1583,7 @@ static void AbaPainel() {
     ImGui::BeginChild("conteudo", ImVec2(0.0f, 0.0f), false, ImGuiWindowFlags_AlwaysUseWindowPadding);
     for (size_t i = 0; i < g_painel.erros.size(); i++) {
         ImGui::PushStyleColor(ImGuiCol_Text, tema::Erro);
-        ImGui::TextWrapped(ICON_FA_TRIANGLE_EXCLAMATION "  Não entendi a %s do painel.txt", g_painel.erros[i].c_str());
+        ImGui::TextWrapped("%s", ComIcone(ICON_FA_TRIANGLE_EXCLAMATION, Formatar(T("Não entendi a %s do painel.txt"), g_painel.erros[i].c_str()).c_str()).c_str());
         ImGui::PopStyleColor();
     }
     float rolagem = ImGui::GetScrollY();
@@ -1554,7 +1605,7 @@ static void AbaPainel() {
         ImGui::PushFont(g_fonteTitulo);
         ImGui::TextColored(tema::Destaque, "%s", IconeDoGrupo(secao, daEquipe[s]));
         ImGui::SameLine();
-        ImGui::TextUnformatted(secao.titulo.c_str());
+        ImGui::TextUnformatted(Tr(secao.titulo).c_str());
         ImGui::PopFont();
 
         size_t c = 0;
@@ -1624,10 +1675,10 @@ void Interface_PreencherCampo(const char* rotuloDoControle, int indice, const ch
 // ---- aba Variáveis -----------------------------------------------------------------------------------------------
 static const char* NomeDoTipo(TipoDeVariavel tipo) {
     switch (tipo) {
-        case VAR_INTEIRO: return "Inteiro";
-        case VAR_REAL: return "Número";
-        case VAR_TEXTO: return "Texto";
-        case VAR_GRUPO: return "Grupo";
+        case VAR_INTEIRO: return T("Inteiro");
+        case VAR_REAL: return T("Número");
+        case VAR_TEXTO: return T("Texto");
+        case VAR_GRUPO: return T("Grupo");
         default: return "?";
     }
 }
@@ -1637,12 +1688,12 @@ static void AbaVariaveis() {
     {
         ComBorda borda;
         ImGui::SetNextItemWidth(LarguraQueCabe(280.0f * g_escala, margem));
-        ImGui::InputTextWithHint("##filtro", "Procurar pelo nome", g_filtro, sizeof(g_filtro));
-        MesmaLinhaSeCouber(ImGui::CalcTextSize("Só as que dá para mudar").x + ImGui::GetFrameHeight() + 8.0f * g_escala, margem);
-        ImGui::Checkbox("Só as que dá para mudar", &g_soAsLivres);
+        ImGui::InputTextWithHint("##filtro", T("Procurar pelo nome"), g_filtro, sizeof(g_filtro));
+        MesmaLinhaSeCouber(ImGui::CalcTextSize(T("Só as que dá para mudar")).x + ImGui::GetFrameHeight() + 8.0f * g_escala, margem);
+        ImGui::Checkbox(T("Só as que dá para mudar"), &g_soAsLivres);
     }
-    MesmaLinhaSeCouber(LarguraDoBotao("Reler do jogo"), margem);
-    if (ImGui::Button("Reler do jogo")) {
+    MesmaLinhaSeCouber(LarguraDoBotao(T("Reler do jogo")), margem);
+    if (ImGui::Button(T("Reler do jogo"))) {
         Motor_PedirLista();
     }
     if (g_filtroAplicado != g_filtro || g_soAsLivresAplicado != g_soAsLivres) {
@@ -1661,16 +1712,16 @@ static void AbaVariaveis() {
     }
     MesmaLinhaSeCouber(150.0f * g_escala, margem);
     ImGui::AlignTextToFramePadding();
-    ImGui::TextDisabled("%d de %d variáveis", (int)g_filtradas.size(), (int)g_variaveis.size());
+    ImGui::TextDisabled(T("%d de %d variáveis"), (int)g_filtradas.size(), (int)g_variaveis.size());
 
     float alturaDoEditor = g_selecionada >= 0 ? ImGui::GetFrameHeightWithSpacing() * 2.0f + 6.0f * g_escala : 0.0f;
     ImGui::PushFont(g_fonteConsole);
     if (ImGui::BeginTable("variaveis", 3, ImGuiTableFlags_ScrollY | ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_Resizable |
                                           ImGuiTableFlags_NoSavedSettings, ImVec2(0, -alturaDoEditor))) {
         ImGui::TableSetupScrollFreeze(0, 1);
-        ImGui::TableSetupColumn("Nome", ImGuiTableColumnFlags_WidthStretch, 0.48f);
-        ImGui::TableSetupColumn("Valor", ImGuiTableColumnFlags_WidthStretch, 0.34f);
-        ImGui::TableSetupColumn("Tipo", ImGuiTableColumnFlags_WidthStretch, 0.18f);
+        ImGui::TableSetupColumn(T("Nome"), ImGuiTableColumnFlags_WidthStretch, 0.48f);
+        ImGui::TableSetupColumn(T("Valor"), ImGuiTableColumnFlags_WidthStretch, 0.34f);
+        ImGui::TableSetupColumn(T("Tipo"), ImGuiTableColumnFlags_WidthStretch, 0.18f);
         ImGui::TableHeadersRow();
         ImGuiListClipper cortador;
         cortador.Begin((int)g_filtradas.size());
@@ -1692,7 +1743,7 @@ static void AbaVariaveis() {
                 ImGui::TableSetColumnIndex(1);
                 ImGui::TextUnformatted(valor.c_str());
                 ImGui::TableSetColumnIndex(2);
-                ImGui::TextUnformatted(variavel.protegida ? "Protegida" : NomeDoTipo(variavel.tipo));
+                ImGui::TextUnformatted(variavel.protegida ? T("Protegida") : NomeDoTipo(variavel.tipo));
                 if (variavel.protegida) {
                     ImGui::PopStyleColor();
                 }
@@ -1710,16 +1761,16 @@ static void AbaVariaveis() {
         ImGui::AlignTextToFramePadding();
         ImGui::TextColored(COR_DESTAQUE, "%s", variavel.nome.c_str());
         ImGui::SameLine();
-        ImGui::TextDisabled("%s, agora em %s", NomeDoTipo(variavel.tipo), valor.c_str());
+        ImGui::TextDisabled(T("%s, agora em %s"), NomeDoTipo(variavel.tipo), valor.c_str());
         ImGui::BeginDisabled(variavel.protegida);
         ImGui::SetNextItemWidth(260.0f * g_escala);
         bool enter;
         {
             ComBorda borda;
-            enter = ImGui::InputTextWithHint("##valorNovo", "Valor novo", g_valorNovo, sizeof(g_valorNovo), ImGuiInputTextFlags_EnterReturnsTrue);
+            enter = ImGui::InputTextWithHint("##valorNovo", T("Valor novo"), g_valorNovo, sizeof(g_valorNovo), ImGuiInputTextFlags_EnterReturnsTrue);
         }
         ImGui::SameLine();
-        if ((ImGui::Button("Aplicar") || enter) && g_valorNovo[0]) {
+        if ((ImGui::Button(T("Aplicar")) || enter) && g_valorNovo[0]) {
             std::string linha = variavel.nome + " " + Aparar(g_valorNovo);
             Console_Linha(COR_COMANDO, "> %s", linha.c_str());
             Motor_Enfileirar(linha);
@@ -1727,10 +1778,10 @@ static void AbaVariaveis() {
         ImGui::EndDisabled();
         if (variavel.protegida) {
             ImGui::SameLine();
-            ImGui::TextDisabled("Variável protegida (CHEAT): o jogo só deixa mudar em modo de desenvolvimento.");
+            ImGui::TextDisabled(T("Variável protegida (CHEAT): o jogo só deixa mudar em modo de desenvolvimento."));
         } else {
             ImGui::SameLine();
-            ImGui::TextDisabled("O resultado aparece na aba Console.");
+            ImGui::TextDisabled(T("O resultado aparece na aba Console."));
         }
     }
 }
@@ -1743,46 +1794,160 @@ static void Topico(const char* titulo) {
     ImGui::PopFont();
 }
 
+static void Marcador(const char* texto) {
+    ImGui::Bullet();
+    ImGui::TextWrapped("%s", texto);
+}
+
 static void AbaAjuda() {
     ImGui::BeginChild("ajuda", ImVec2(0, 0), false);
-    Topico("Abrir e fechar");
-    ImGui::TextWrapped("Para abrir e fechar: %s (aspas é a tecla embaixo do Esc). Esc também fecha. Com o console aberto, Shift mais a "
-                       "tecla das aspas escreve as aspas em vez de fechar. Enquanto ele está aberto o jogo não recebe teclado nem mouse.",
+    Topico(T("Abrir e fechar"));
+    ImGui::TextWrapped(T("Para abrir e fechar: %s (aspas é a tecla embaixo do Esc). Esc também fecha. Com o console aberto, Shift mais a tecla das aspas escreve as aspas em vez de fechar. Enquanto ele está aberto o jogo não recebe teclado nem mouse."),
                        Entrada_NomeDaTecla());
-    ImGui::TextWrapped("A seta do mouse: no saguão é a do próprio Windows. Dentro da partida, onde o jogo esconde a seta para o mouse "
-                       "girar a câmera, o console desenha a dele. Para usar sempre a do console, escreva seta_do_mouse = console no "
-                       "arquivo config.txt da pasta ConsoleWarOne.");
-    Topico("Aba Console");
-    ImGui::BulletText("Nome de uma variável mostra o valor. Exemplo: cl_fov");
-    ImGui::BulletText("Nome e valor muda a variável. Exemplo: cl_fov 80");
-    ImGui::BulletText("Tab completa o nome. Seta para cima e para baixo repetem o que já foi digitado.");
-    ImGui::BulletText("procurar texto lista as variáveis que têm o texto no nome. limpar apaga a tela. fechar fecha o console.");
-    ImGui::BulletText("Variável protegida o jogo não deixa mudar: o console avisa e o valor fica como estava.");
-    Topico("Comandos de administrador");
-    ImGui::TextWrapped("Vão para o servidor pelo mesmo caminho do chat, e a resposta aparece aqui e no chat. Pode escrever só o nome "
-                       "(pausar) ou do jeito do chat (/remote pausar). Só as contas de administrador podem usar: em outra conta o "
-                       "servidor desconecta quem tentar.");
-    ImGui::BulletText("ajuda lista todos; ajuda nome explica um e mostra exemplos.");
-    ImGui::BulletText("pausar e soltar: param e soltam os inimigos da partida da sua sala.");
-    ImGui::BulletText("item texto: procura um item pelo nome. giveitem apelido item tipo valor: entrega.");
-    ImGui::BulletText("premios caixa: os prêmios de uma caixa e a chance de cada um. caixas apelido: a contagem da garantia.");
-    ImGui::BulletText("online, kick, ban, king, observer, funmap, findachievements, giveachievement, screen.");
-    Topico("Aba Painel");
-    ImGui::TextWrapped("Botões, caixas de marcar, barras e listas prontos para usar. Missão, arma, equipamento, caixa e conquista "
-                       "se escolhem numa lista com busca, pelo nome: só o apelido do jogador e os valores (quantidade, prazo) são digitados. "
-                       "Os controles vêm do arquivo abaixo, que você pode editar no Bloco de Notas: as instruções estão no começo dele. "
-                       "Depois de salvar, aperte Recarregar na aba Painel.");
-    ImGui::TextDisabled("%s", g_painel.caminho.c_str());
-    Topico("Aba Variáveis");
-    ImGui::TextWrapped("Todas as variáveis do console do jogo, com o valor de agora. Clique em uma para mudar. As protegidas aparecem apagadas.");
-    Topico("Estado");
-    ImGui::BulletText("%s", Motor_Estado());
-    ImGui::BulletText("%d variáveis lidas do jogo, %d protegidas, %d comandos do jogo", (int)g_variaveis.size(), Motor_ContarProtegidas(), (int)g_comandosDoJogo.size());
-    ImGui::BulletText(Entrada_BloqueioDoJogoAtivo() ? "Teclado e mouse do jogo seguros enquanto o console está aberto"
-                                                    : "Ainda não vi o jogo ler o teclado pelo DirectInput: pode ser que ele receba o que você digita");
-    ImGui::BulletText("Configuração, painel, dados e registro ficam na pasta ConsoleWarOne, ao lado do executável do jogo");
-    ImGui::TextDisabled("Console WarOne %s. Ferramenta da equipe: este arquivo não vai para os jogadores.", CONSOLE_VERSAO);
+    ImGui::TextWrapped("%s", T("A seta do mouse: no saguão é a do próprio Windows. Dentro da partida, onde o jogo esconde a seta para o mouse girar a câmera, o console desenha a dele. Para usar sempre a do console, escreva seta_do_mouse = console no arquivo config.txt da pasta ConsoleWarOne."));
+    Topico(T("Idioma"));
+    ImGui::TextWrapped("%s", T("O idioma da interface se troca no botão com a bandeira, no alto à direita. As respostas do servidor e os nomes dos itens continuam em português."));
+    Topico(T("Aba Console"));
+    Marcador(T("Nome de uma variável mostra o valor. Exemplo: cl_fov"));
+    Marcador(T("Nome e valor muda a variável. Exemplo: cl_fov 80"));
+    Marcador(T("Tab completa o nome. Seta para cima e para baixo repetem o que já foi digitado."));
+    Marcador(T("procurar texto lista as variáveis que têm o texto no nome. limpar apaga a tela. fechar fecha o console."));
+    Marcador(T("Variável protegida o jogo não deixa mudar: o console avisa e o valor fica como estava."));
+    Topico(T("Comandos de administrador"));
+    ImGui::TextWrapped("%s", T("Vão para o servidor pelo mesmo caminho do chat, e a resposta aparece aqui e no chat. Pode escrever só o nome (pausar) ou do jeito do chat (/remote pausar). Só as contas de administrador podem usar: em outra conta o servidor desconecta quem tentar."));
+    Marcador(T("ajuda lista todos; ajuda nome explica um e mostra exemplos."));
+    Marcador(T("pausar e soltar: param e soltam os inimigos da partida da sua sala."));
+    Marcador(T("item texto: procura um item pelo nome. giveitem apelido item tipo valor: entrega."));
+    Marcador(T("premios caixa: os prêmios de uma caixa e a chance de cada um. caixas apelido: a contagem da garantia."));
+    Marcador("online, kick, ban, king, observer, funmap, findachievements, giveachievement, screen.");
+    Topico(T("Aba Painel"));
+    ImGui::TextWrapped("%s", T("Botões, caixas de marcar, barras e listas prontos para usar. Missão, arma, equipamento, caixa e conquista se escolhem numa lista com busca, pelo nome: só o apelido do jogador e os valores (quantidade, prazo) são digitados. Os controles vêm do arquivo abaixo, que você pode editar no Bloco de Notas: as instruções estão no começo dele. Depois de salvar, aperte Recarregar na aba Painel."));
+    ImGui::PushStyleColor(ImGuiCol_Text, tema::TextoDeApoio);
+    ImGui::TextWrapped("%s", g_painel.caminho.c_str());
+    ImGui::PopStyleColor();
+    Topico(T("Aba Variáveis"));
+    ImGui::TextWrapped("%s", T("Todas as variáveis do console do jogo, com o valor de agora. Clique em uma para mudar. As protegidas aparecem apagadas."));
+    Topico(T("Estado"));
+    Marcador(Tr(Motor_Estado()).c_str());
+    Marcador(Formatar(T("%d variáveis lidas do jogo, %d protegidas, %d comandos do jogo"), (int)g_variaveis.size(), Motor_ContarProtegidas(),
+                      (int)g_comandosDoJogo.size()).c_str());
+    Marcador(T(Entrada_BloqueioDoJogoAtivo() ? "Teclado e mouse do jogo seguros enquanto o console está aberto"
+                                             : "Ainda não vi o jogo ler o teclado pelo DirectInput: pode ser que ele receba o que você digita"));
+    Marcador(T("Configuração, painel, dados e registro ficam na pasta ConsoleWarOne, ao lado do executável do jogo"));
+    ImGui::PushStyleColor(ImGuiCol_Text, tema::TextoDeApoio);
+    ImGui::TextWrapped(T("Console WarOne %s. Ferramenta da equipe: este arquivo não vai para os jogadores."), CONSOLE_VERSAO);
+    ImGui::PopStyleColor();
     ImGui::EndChild();
+}
+
+// ---- o seletor de idioma -------------------------------------------------------------------------------------------
+// As bandeiras são as do flag-icons, já desenhadas em pontos (bandeiras.h). Cada uma vira uma textura na criação
+// do console; a memória é gerenciada pelo Direct3D, então elas sobrevivem quando o jogo reinicia o vídeo.
+static IDirect3DTexture9* g_bandeiras[IDIOMAS] = { nullptr, nullptr, nullptr, nullptr, nullptr };
+
+static void CriarBandeiras() {
+    for (int i = 0; i < IDIOMAS; i++) {
+        if (g_bandeiras[i] || FAILED(g_dispositivo->CreateTexture(BANDEIRA_LARGURA, BANDEIRA_ALTURA, 1, 0, D3DFMT_A8R8G8B8, D3DPOOL_MANAGED,
+                                                                  &g_bandeiras[i], nullptr))) {
+            continue;
+        }
+        D3DLOCKED_RECT pontos;
+        if (SUCCEEDED(g_bandeiras[i]->LockRect(0, &pontos, nullptr, 0))) {
+            for (int y = 0; y < BANDEIRA_ALTURA; y++) {
+                memcpy((unsigned char*)pontos.pBits + y * pontos.Pitch, BANDEIRAS[i] + y * BANDEIRA_LARGURA * 4, BANDEIRA_LARGURA * 4);
+            }
+            g_bandeiras[i]->UnlockRect(0);
+        }
+    }
+}
+
+static void DesenharBandeira(int idioma, const ImVec2& canto, const ImVec2& tamanho) {
+    ImDrawList* desenho = ImGui::GetWindowDrawList();
+    ImVec2 fim(canto.x + tamanho.x, canto.y + tamanho.y);
+    if (idioma >= 0 && idioma < IDIOMAS && g_bandeiras[idioma]) {
+        desenho->AddImageRounded((ImTextureID)g_bandeiras[idioma], canto, fim, ImVec2(0, 0), ImVec2(1, 1), IM_COL32_WHITE, 2.0f * g_escala);
+    }
+    desenho->AddRect(canto, fim, ImGui::GetColorU32(tema::BordaDaJanela), 2.0f * g_escala);
+}
+
+static void EscolherIdioma(int idioma) {
+    if (idioma == g_idioma || idioma < 0 || idioma >= IDIOMAS) {
+        return;
+    }
+    g_idioma = idioma;
+    Config_GravarIdioma();
+    if (!g_painel.erros.empty()) {
+        Painel_Carregar(g_painel);      // os avisos de erro do painel.txt são escritos na hora da leitura
+    }
+    Console_Linha(COR_OK, "%s: %s", T("Idioma"), Idioma_Nome(idioma));
+}
+
+// Roteiro de teste: troca o idioma sem gravar no config.txt.
+void Interface_Idioma(const char* codigo) {
+    int idioma = Idioma_PeloCodigo(codigo ? codigo : "");
+    if (idioma >= 0) {
+        g_idioma = idioma;
+    }
+}
+
+static ImVec2 TamanhoDaBandeira() {
+    return ImVec2(26.0f * g_escala, 19.5f * g_escala);
+}
+
+static float LarguraDoSeletorDeIdioma(bool soBandeira) {
+    float e = g_escala;
+    float largura = TamanhoDaBandeira().x + 16.0f * e;
+    if (!soBandeira) {
+        largura += ImGui::CalcTextSize(Idioma_Nome(g_idioma)).x + ImGui::CalcTextSize(ICON_FA_CHEVRON_DOWN).x + 18.0f * e;
+    }
+    return largura;
+}
+
+static void SeletorDeIdioma(bool soBandeira) {
+    float e = g_escala, altura = ImGui::GetFrameHeight(), largura = LarguraDoSeletorDeIdioma(soBandeira);
+    ImVec2 bandeira = TamanhoDaBandeira(), canto = ImGui::GetCursorScreenPos();
+    if (ImGui::InvisibleButton("idioma", ImVec2(largura, altura))) {
+        ImGui::OpenPopup("idiomas");
+    }
+    bool sobOMouse = ImGui::IsItemHovered(), comFoco = ImGui::IsItemFocused() && ImGui::GetIO().NavVisible;
+    Dica(std::string(T("Idioma")) + ": " + Idioma_Nome(g_idioma));
+    ImDrawList* desenho = ImGui::GetWindowDrawList();
+    ImVec2 fim(canto.x + largura, canto.y + altura);
+    if (sobOMouse) {
+        desenho->AddRectFilled(canto, fim, ImGui::GetColorU32(tema::FundoElevado), 4.0f * e);
+    }
+    desenho->AddRect(canto, fim, ImGui::GetColorU32(comFoco ? tema::Foco : tema::BordaDaJanela), 4.0f * e);
+    DesenharBandeira(g_idioma, ImVec2(canto.x + 8.0f * e, canto.y + (altura - bandeira.y) * 0.5f), bandeira);
+    if (!soBandeira) {
+        float y = canto.y + (altura - ImGui::GetFontSize()) * 0.5f, x = canto.x + 8.0f * e + bandeira.x + 8.0f * e;
+        desenho->AddText(ImVec2(x, y), ImGui::GetColorU32(tema::Texto), Idioma_Nome(g_idioma));
+        desenho->AddText(ImVec2(fim.x - ImGui::CalcTextSize(ICON_FA_CHEVRON_DOWN).x - 8.0f * e, y), ImGui::GetColorU32(tema::TextoDeApoio), ICON_FA_CHEVRON_DOWN);
+    }
+
+    // a lista abre embaixo do botão, alinhada pela direita
+    ImGui::SetNextWindowPos(ImVec2(fim.x, fim.y + 3.0f * e), ImGuiCond_Always, ImVec2(1.0f, 0.0f));
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(6.0f * e, 6.0f * e));
+    ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(8.0f * e, 2.0f * e));
+    if (ImGui::BeginPopup("idiomas")) {
+        float larguraDaLinha = 190.0f * e;
+        for (int i = 0; i < IDIOMAS; i++) {
+            ImGui::PushID(i);
+            ImVec2 linha = ImGui::GetCursorScreenPos();
+            if (ImGui::Selectable("##idioma", i == g_idioma, 0, ImVec2(larguraDaLinha, altura))) {
+                EscolherIdioma(i);
+            }
+            ImDrawList* lista = ImGui::GetWindowDrawList();
+            DesenharBandeira(i, ImVec2(linha.x + 8.0f * e, linha.y + (altura - bandeira.y) * 0.5f), bandeira);
+            float y = linha.y + (altura - ImGui::GetFontSize()) * 0.5f;
+            lista->AddText(ImVec2(linha.x + 8.0f * e + bandeira.x + 10.0f * e, y), ImGui::GetColorU32(tema::Texto), Idioma_Nome(i));
+            if (i == g_idioma) {
+                lista->AddText(ImVec2(linha.x + larguraDaLinha - ImGui::CalcTextSize(ICON_FA_CHECK).x - 8.0f * e, y), ImGui::GetColorU32(tema::Destaque), ICON_FA_CHECK);
+            }
+            ImGui::PopID();
+        }
+        ImGui::EndPopup();
+    }
+    ImGui::PopStyleVar(2);
 }
 
 // ---- o rodapé de estado -------------------------------------------------------------------------------------------
@@ -1832,21 +1997,21 @@ static void Rodape() {
 
     std::vector<SegmentoDoRodape> esquerda, direita;
     SegmentoDoRodape jogo = { reconhecido ? ICON_FA_CIRCLE_CHECK : ICON_FA_CIRCLE_XMARK, reconhecido ? tema::Feito : tema::Erro,
-                              reconhecido ? "Jogo reconhecido" : "Jogo não reconhecido",
-                              reconhecido ? "O console reconheceu esta versão do jogo e lê as variáveis dele."
-                                          : "Este console serve ao cliente 1.11700.452.21500. Nada é enviado a um jogo que ele não reconhece." };
+                              reconhecido ? T("Jogo reconhecido") : T("Jogo não reconhecido"),
+                              reconhecido ? T("O console reconheceu esta versão do jogo e lê as variáveis dele.")
+                                          : T("Este console serve ao cliente 1.11700.452.21500. Nada é enviado a um jogo que ele não reconhece.") };
     esquerda.push_back(jogo);
     SegmentoDoRodape administrador = { ICON_FA_USER_SHIELD, chat ? tema::Feito : tema::Aviso,
-                                       chat ? "Comandos de administrador prontos" : "Comandos de administrador indisponíveis",
-                                       "Os comandos vão para o servidor pelo mesmo caminho do chat. Só as contas de administrador podem usar." };
+                                       chat ? T("Comandos de administrador prontos") : T("Comandos de administrador indisponíveis"),
+                                       T("Os comandos vão para o servidor pelo mesmo caminho do chat. Só as contas de administrador podem usar.") };
     esquerda.push_back(administrador);
 
-    _snprintf_s(texto, sizeof(texto), _TRUNCATE, "Memória livre: %d,%d GB", livres / 1000, (livres % 1000) / 100);
+    _snprintf_s(texto, sizeof(texto), _TRUNCATE, T("Memória livre: %d,%d GB"), livres / 1000, (livres % 1000) / 100);
     SegmentoDoRodape memoria = { ICON_FA_MEMORY, estado == MEMORIA_CRITICA ? tema::Erro : (estado == MEMORIA_BAIXA ? tema::Aviso : tema::TextoDeApoio), texto,
-                                 "Memória que o Windows ainda tem para entregar. Quando ela acaba, o jogo fecha sozinho: o console avisa antes." };
+                                 T("Memória que o Windows ainda tem para entregar. Quando ela acaba, o jogo fecha sozinho: o console avisa antes.") };
     direita.push_back(memoria);
-    _snprintf_s(texto, sizeof(texto), _TRUNCATE, "Painel: %d grupos, %d controles", (int)g_painel.secoes.size(), controles);
-    SegmentoDoRodape painel = { ICON_FA_SLIDERS, tema::TextoDeApoio, texto, "Lido de " + g_painel.caminho };
+    _snprintf_s(texto, sizeof(texto), _TRUNCATE, T("Painel: %d grupos, %d controles"), (int)g_painel.secoes.size(), controles);
+    SegmentoDoRodape painel = { ICON_FA_SLIDERS, tema::TextoDeApoio, texto, Formatar(T("Lido de %s"), g_painel.caminho.c_str()) };
     direita.push_back(painel);
 
     // o que não cabe sai da direita para a esquerda: primeiro o resumo do painel, depois a memória, depois o administrador
@@ -1902,7 +2067,7 @@ void Interface_Desenhar(float largura, float altura) {
             ImGui::PopStyleColor();
             ImGui::TextColored(COR_DESTAQUE, ICON_FA_TERMINAL "  Console WarOne");
             ImGui::SameLine();
-            ImGui::Text("Aperte %s para abrir", Entrada_NomeDaTecla());
+            ImGui::Text(T("Aperte %s para abrir"), Entrada_NomeDaTecla());
             topo += ImGui::GetWindowHeight() + 6.0f * g_escala;
             ImGui::End();
             ImGui::PopStyleVar();
@@ -1967,10 +2132,15 @@ void Interface_Desenhar(float largura, float altura) {
         ImGui::BeginChild("faixa", ImVec2(0.0f, tema::AlturaDaFaixaDeAbas * e), false,
                           ImGuiWindowFlags_AlwaysUseWindowPadding | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
         ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(8.0f * e, 8.0f * e));
+        // o seletor de idioma fica no fim da faixa, à direita; na janela estreita, só com a bandeira
+        bool soBandeira = ImGui::GetWindowWidth() < 720.0f * e;
+        float larguraDoIdioma = LarguraDoSeletorDeIdioma(soBandeira);
+        ImGui::BeginChild("abas", ImVec2(-(larguraDoIdioma + 8.0f * e), 0.0f), false, ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
         ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(14.0f * e, 7.0f * e));
         if (ImGui::BeginTabBar("abas", ImGuiTabBarFlags_NoTooltip)) {
-            static const char* const nomes[4] = { ICON_FA_TERMINAL "  Console###console", ICON_FA_SLIDERS "  Painel###painel",
-                                                  ICON_FA_TABLE_LIST "  Variáveis###variaveis", ICON_FA_CIRCLE_QUESTION "  Ajuda###ajuda" };
+            static const char* const icones[4] = { ICON_FA_TERMINAL, ICON_FA_SLIDERS, ICON_FA_TABLE_LIST, ICON_FA_CIRCLE_QUESTION };
+            static const char* const nomes[4] = { "Console", "Painel", "Variáveis", "Ajuda" };
+            static const char* const marcas[4] = { "###console", "###painel", "###variaveis", "###ajuda" };
             // no uso normal nenhuma aba é forçada; o roteiro de teste pede uma por alguns quadros
             int forcada = g_quadrosDaAbaPedida > 0 ? g_abaPedida : -1;
             if (g_quadrosDaAbaPedida > 0) {
@@ -1980,7 +2150,8 @@ void Interface_Desenhar(float largura, float altura) {
             for (int i = 0; i < 4; i++) {
                 // a aba que não está aberta fica na cor de apoio; a aberta, no texto claro com um sublinhado âmbar
                 ImGui::PushStyleColor(ImGuiCol_Text, i == abaAtual ? tema::Texto : tema::TextoDeApoio);
-                bool aberta = ImGui::BeginTabItem(nomes[i], nullptr, forcada == i ? ImGuiTabItemFlags_SetSelected : 0);
+                bool aberta = ImGui::BeginTabItem((ComIcone(icones[i], T(nomes[i])) + marcas[i]).c_str(), nullptr,
+                                                  forcada == i ? ImGuiTabItemFlags_SetSelected : 0);
                 ImGui::PopStyleColor();
                 if (aberta) {
                     escolhida = i;
@@ -1993,7 +2164,11 @@ void Interface_Desenhar(float largura, float altura) {
             abaAtual = escolhida;
             ImGui::EndTabBar();
         }
-        ImGui::PopStyleVar(2);
+        ImGui::PopStyleVar();
+        ImGui::EndChild();
+        ImGui::SameLine();
+        SeletorDeIdioma(soBandeira);
+        ImGui::PopStyleVar();
         ImGui::EndChild();
         ImGui::PopStyleVar(2);
         ImGui::PopStyleColor();
@@ -2007,7 +2182,7 @@ void Interface_Desenhar(float largura, float altura) {
             ImGui::BeginChild("avisos", ImVec2(0.0f, ImGui::GetTextLineHeightWithSpacing() * linhas + 12.0f * e), false,
                               ImGuiWindowFlags_AlwaysUseWindowPadding | ImGuiWindowFlags_NoScrollbar);
             if (semJogo) {
-                ImGui::TextColored(tema::Aviso, ICON_FA_TRIANGLE_EXCLAMATION "  Não reconheci este jogo. O console serve ao cliente 1.11700.452.21500.");
+                ImGui::TextColored(tema::Aviso, "%s", ComIcone(ICON_FA_TRIANGLE_EXCLAMATION, T("Não reconheci este jogo. O console serve ao cliente 1.11700.452.21500.")).c_str());
             }
             if (poucaMemoria) {
                 ImGui::TextColored(Vigia_Estado() == MEMORIA_CRITICA ? tema::Erro : tema::Aviso, ICON_FA_MEMORY "  %s", memoria);

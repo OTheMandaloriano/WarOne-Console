@@ -57,6 +57,7 @@ Ela carrega a verdadeira e repassa tudo.
 | `registro.cpp` | O `registro.log`, a configuração e utilidades de texto |
 | `roteiro.cpp` | O roteiro de teste, parado no uso normal |
 | `vigia.cpp` | A memória do Windows (mede, anota e avisa na tela) e a linha de falha no registro |
+| `idiomas.cpp` | Os textos da interface nos cinco idiomas e a escolha do idioma |
 | `tema.h` | As cores e as medidas da interface, num lugar só |
 | `versao.h`, `versao.rc` | A versão, num lugar só, e as propriedades do arquivo |
 

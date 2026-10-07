@@ -160,6 +160,7 @@ El archivo `ConsoleWarOne\config.txt` vale la próxima vez que se abra el juego.
 | `opacidade` | `0.94` | Opacidad de la ventana, de 0.3 a 1 |
 | `seta_do_mouse` | `auto` | `auto` usa el puntero de Windows cuando el juego lo deja visible y dibuja el de la consola cuando el juego lo oculta. `console` lo dibuja siempre. `sistema` usa siempre el de Windows |
 | `aviso_de_memoria` | `1500` | Avisa en pantalla cuando Windows tiene menos megabytes libres que este número: por debajo de eso el juego puede cerrarse solo. Con `0` no avisa |
+| `idioma` | `pt` | Idioma de la interfaz: `pt`, `en`, `es`, `ru` o `zh`. También se cambia con el botón de la bandera, en lo alto de la ventana, y entonces vale al instante |
 
 ## Si algo no funciona
 

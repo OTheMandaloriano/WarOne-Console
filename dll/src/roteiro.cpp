@@ -146,6 +146,8 @@ void Roteiro_Quadro() {
             Interface_Rolar((float)atof(passo.valor.c_str()));
         } else if (passo.nome == "seta") {
             Entrada_FingirSeta(passo.valor == "escondida" ? 0 : (passo.valor == "visivel" ? 1 : -1));
+        } else if (passo.nome == "idioma") {
+            Interface_Idioma(passo.valor.c_str());
         } else if (passo.nome == "janela") {
             size_t virgula = passo.valor.find(',');
             if (virgula != std::string::npos) {

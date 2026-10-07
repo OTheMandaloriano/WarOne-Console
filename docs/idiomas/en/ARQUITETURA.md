@@ -57,6 +57,7 @@ loads the real one and forwards everything.
 | `registro.cpp` | `registro.log`, the settings and text utilities |
 | `roteiro.cpp` | The test script, idle in normal use |
 | `vigia.cpp` | Windows memory (measures, logs and warns on screen) and the crash line in the log |
+| `idiomas.cpp` | The interface texts in the five languages and the language choice |
 | `tema.h` | The colors and measures of the interface, in one place |
 | `versao.h`, `versao.rc` | The version, in one place only, and the file properties |
 

@@ -221,7 +221,45 @@ static const char* const CONFIG_PADRAO =
     "#\r\n"
     "# Aviso de memória. Quando o Windows tem menos megabytes livres do que este número, o console avisa na\r\n"
     "# tela: abaixo disso o jogo pode fechar sozinho. Com 0 ele não avisa.\r\n"
-    "aviso_de_memoria = 1500\r\n";
+    "aviso_de_memoria = 1500\r\n"
+    "#\r\n"
+    "# Idioma da interface: pt, en, es, ru ou zh. Também se troca pelo botão com a bandeira, no alto da janela.\r\n"
+    "idioma = pt\r\n";
+
+// O idioma escolhido na tela vai para o config.txt: troca a linha da chave, ou acrescenta uma no fim.
+void Config_GravarIdioma() {
+    std::string caminho = PastaDoConsole() + "config.txt", conteudo, saida;
+    LerArquivo(caminho, conteudo);
+    std::string nova = std::string("idioma = ") + Idioma_Codigo(g_idioma);
+    bool trocou = false;
+    size_t inicio = 0;
+    while (inicio < conteudo.size()) {
+        size_t fim = conteudo.find('\n', inicio);
+        if (fim == std::string::npos) {
+            fim = conteudo.size();
+        }
+        std::string linha = conteudo.substr(inicio, fim - inicio);
+        if (!linha.empty() && linha[linha.size() - 1] == '\r') {
+            linha.erase(linha.size() - 1);
+        }
+        std::string aparada = Minusculas(Aparar(linha));
+        size_t igual = aparada.find('=');
+        if (!trocou && igual != std::string::npos && Aparar(aparada.substr(0, igual)) == "idioma") {
+            linha = nova;
+            trocou = true;
+        }
+        saida += linha + "\r\n";
+        inicio = fim + 1;
+    }
+    if (!trocou) {
+        saida += nova + "\r\n";
+    }
+    FILE* arquivo = nullptr;
+    if (fopen_s(&arquivo, caminho.c_str(), "wb") == 0 && arquivo) {
+        fwrite(saida.data(), 1, saida.size(), arquivo);
+        fclose(arquivo);
+    }
+}
 
 void Config_Carregar() {
     std::string caminho = PastaDoConsole() + "config.txt";
@@ -279,6 +317,11 @@ void Config_Carregar() {
         } else if (chave == "seta_do_mouse") {
             std::string escolha = Minusculas(valor);
             g_config.seta = escolha == "console" ? SETA_DO_CONSOLE : (escolha == "sistema" || escolha == "windows") ? SETA_DO_WINDOWS : SETA_AUTOMATICA;
+        } else if (chave == "idioma") {
+            int escolhido = Idioma_PeloCodigo(Minusculas(valor));
+            if (escolhido >= 0) {
+                g_idioma = escolhido;
+            }
         } else if (chave == "aviso_de_memoria") {
             int numero = atoi(valor.c_str());
             if (numero >= 0 && numero <= 65536) {

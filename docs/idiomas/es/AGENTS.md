@@ -97,6 +97,11 @@ docs/idiomas/en/, es/, ru/, zh/                                         los dem�
 - `docs/ITENS.md` y `docs/WARBOX.md` son listas generadas con los nombres que muestra el juego, en
   portugués: no tienen traducción.
 - Las plantillas de issue y de pull request de `.github/` existen solo en portugués: GitHub usa una sola.
+- **El texto de la pantalla también existe en los cinco idiomas.** Todo lo que la DLL escribe en la
+  ventana pasa por `T("texto em português")` y tiene su línea en la tabla de `dll/src/idiomas.cpp`, con las
+  cinco versiones. Un texto nuevo sin línea en la tabla aparece en portugués en los otros idiomas. Las
+  banderas del selector están en `dll/src/bandeiras.h`, que no se edita a mano: lo genera
+  `python ferramentas\gerar_bandeiras.py`.
 
 ## Trampas en las que ya caímos
 

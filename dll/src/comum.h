@@ -125,6 +125,17 @@ const std::vector<Dado>& Dados_Lista(ListaDeDados lista);
 ListaDeDados Dados_PeloNome(const std::string& nome);
 std::string Dados_Caminho();
 
+// ---- idiomas.cpp: os textos da interface em cinco idiomas ---------------------------------------------------
+enum { IDIOMA_PT = 0, IDIOMA_EN, IDIOMA_ES, IDIOMA_RU, IDIOMA_ZH, IDIOMAS };
+extern int g_idioma;
+const char* T(const char* pt);              // texto fixo do código, no idioma escolhido
+std::string Tr(const std::string& pt);      // texto vindo de arquivo (rótulo do painel.txt): o que não está na tabela volta igual
+const char* Idioma_Nome(int idioma);        // o nome do idioma, escrito nele mesmo
+const char* Idioma_Codigo(int idioma);      // pt, en, es, ru, zh
+int Idioma_PeloCodigo(const std::string& codigo);
+std::string Idioma_Letras(int idioma);      // todas as letras que a tabela usa nesse idioma
+void Config_GravarIdioma();                 // guarda o idioma escolhido no config.txt
+
 // ---- vigia.cpp: memória do Windows e registro de falha -----------------------------------------------------
 enum { MEMORIA_BOA = 0, MEMORIA_BAIXA = 1, MEMORIA_CRITICA = 2 };
 void Vigia_Iniciar();
@@ -156,6 +167,7 @@ void Interface_Clique();                    // roteiro de teste: clique do botã
 void Interface_Digitar(const char* texto);  // roteiro de teste: digita no campo que estiver com o teclado
 void Interface_Rolar(float passos);         // roteiro de teste: roda do mouse (negativo desce)
 void Interface_Tamanho(float largura, float altura);   // roteiro de teste: muda o tamanho da janela do console
+void Interface_Idioma(const char* codigo);              // roteiro de teste: troca o idioma (pt, en, es, ru, zh) sem gravar
 
 // ---- painel.cpp: controles definidos em arquivo de texto ---------------------------------------------------
 enum TipoDeControle { CTL_BOTAO, CTL_CAIXA, CTL_BARRA, CTL_LISTA, CTL_TEXTO, CTL_NOTA, CTL_ENTREGA };

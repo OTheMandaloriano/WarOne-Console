@@ -266,7 +266,7 @@ Os detalhes e o que fazer se o arquivo vazar estão em [SECURITY.md](.github/SEC
 | Só o cliente `1.11700.452.21500`, de 32 bits | O console usa endereços dessa versão. Em outra ele abre e não executa nada |
 | 231 das 1.749 variáveis não mudam | São as protegidas do jogo: ele só deixa mudar em modo de desenvolvimento. O console avisa e o valor fica como estava |
 | `pausar` e `soltar` precisam do emulador e do servidor de partida na mesma máquina | A conversa entre os dois é por arquivo |
-| A interface do console e as respostas dos comandos estão só em português | A troca de idioma pelo painel está nos [próximos passos](#proximos-passos) |
+| As respostas dos comandos e os nomes dos itens estão só em português | Vêm do servidor e dos textos do jogo. A interface do console troca de idioma no botão com a bandeira |
 | `screen` só faz o pedido | O emulador não recebe nem guarda a imagem |
 | O `d3d9.dll` não é assinado | Um antivírus pode desconfiar de uma DLL com esse nome. Ela se identifica nas propriedades do arquivo como Console WarOne |
 | Não convive com outro `d3d9.dll` na pasta | Só cabe um. O instalador guarda o que existia e devolve na remoção |
@@ -360,7 +360,8 @@ Cada documento existe nos cinco idiomas. O original é o em português.
 
 | O que | Situação |
 |---|---|
-| Console em cinco idiomas (português, inglês, espanhol, russo e chinês), com a troca pelo próprio painel | Planejado para a próxima versão |
+| Imagem da arma ou do item ao passar o mouse nas listas do painel | Em estudo: depende de tirar os ícones dos pacotes do jogo |
+| Catálogo completo de missões cooperativas, remoção de itens e funções de teste | Planejado |
 
 ---
 

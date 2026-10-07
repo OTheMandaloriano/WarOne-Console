@@ -17,12 +17,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Added
 
+- Language switch in the window itself: Portuguese, English, Spanish, Russian and Chinese, with the flag button at the top right. The choice is kept in the `idioma` key of `config.txt`. Server replies and item names stay in Portuguese.
 - Memory warning: the console measures Windows memory and warns at the top of the screen when it is about to run out, before the game closes by itself. The `aviso_de_memoria` key in `config.txt` sets the limit in megabytes (1500 by default; 0 turns it off).
 - The log keeps the previous session in `registro.anterior.log` and is capped at 256 KB per session. A crash from an unhandled exception leaves one line with the code, the module, the address and the free memory.
 - Icons (Font Awesome 6 Free, embedded in the DLL) on the tabs, the groups and the actions.
 
 ### Changed
 
+- The panel adapts to any window width: in a narrow window the rail keeps only the icons, the label moves above the fields and a field that does not fit drops to the next line. The footer became a status bar in segments, with icon and short text.
 - New look for the window: the Painel tab gets a rail of groups, split into Equipe (team) and Meu jogo (my game); buttons with no fields carry the name of the action; the line about to be sent shows under the delivery row; `ban` and `@all` ask for confirmation; a footer shows the game state and the free memory.
 - Contrast: the main action is now amber with dark text, the active tab is marked by an underline and fields have a border. Colors and measures live in `dll/src/tema.h`.
 - The mouse pointer was checked in a real match and left the list of limitations.

@@ -48,9 +48,9 @@ It has two parts that work together:
 | **The commands** ([servidor/](../../servidor/)) | In the emulator and in the dedicated server | 16 admin commands with built-in help and examples |
 
 > [!NOTE]
-> The console interface and the replies of the commands are in Brazilian Portuguese. Choosing the console
-> language from the panel is planned for the next version. The command names stay as they are: `ajuda`
-> means help, `pausar` pause, `soltar` release and `premios` prizes. The guides are available in the
+> The console interface comes in the five languages: pick one with the flag button at the top of the window.
+> The replies of the commands and the item names stay in Brazilian Portuguese, and so do the command names:
+> `ajuda` means help, `pausar` pause, `soltar` release and `premios` prizes. The guides are available in the
 > [five languages](#docs).
 
 **[Screenshots](#screenshots) · [Features](#features) · [Game version](#game-version) · [Install and uninstall](#install) · [Usage](#usage) · [Who has access](#access) · [Limitations](#limitations) · [Layout](#layout) · [Development](#development) · [Documentation](#docs) · [Roadmap](#roadmap)**
@@ -277,7 +277,7 @@ The details, and what to do if the file leaks, are in [SECURITY.md](en/SECURITY.
 | Only the 32-bit `1.11700.452.21500` client | The console uses addresses from this version. On another one it opens and runs nothing |
 | 231 of the 1,749 variables cannot be changed | They are the game's protected ones: the game only lets them change in development mode. The console says so and the value stays as it was |
 | `pausar` and `soltar` need the emulator and the dedicated server on the same machine | The two talk to each other through a file |
-| The console interface and the command replies are in Portuguese only | Switching languages from the panel is on the [roadmap](#roadmap) |
+| Command replies and item names are only in Portuguese | They come from the server and from the game's texts. The console interface switches language with the flag button |
 | `screen` only makes the request | The emulator does not receive or store the image |
 | `d3d9.dll` is not signed | An antivirus may be suspicious of a DLL with that name. It identifies itself in the file properties as Console WarOne |
 | It cannot share the folder with another `d3d9.dll` | There is room for only one. The installer keeps the one that was there and puts it back on uninstall |
@@ -374,7 +374,8 @@ Every document exists in the five languages. The original is the Portuguese one.
 
 | What | Status |
 |---|---|
-| Console in five languages (Portuguese, English, Spanish, Russian and Chinese), switched from the panel itself | Planned for the next version |
+| Picture of the weapon or item when hovering the panel lists | Under study: it depends on extracting the icons from the game packages |
+| Full catalog of co-op missions, item removal and test functions | Planned |
 
 ---
 

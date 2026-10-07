@@ -97,6 +97,10 @@ docs/idiomas/en/, es/, ru/, zh/                                         os outro
 - `docs/ITENS.md` e `docs/WARBOX.md` são listas geradas com os nomes que o jogo mostra, em português: não
   têm tradução.
 - Os modelos de issue e de pull request de `.github/` existem só em português: o GitHub usa um só.
+- **O texto da tela também existe nos cinco idiomas.** Tudo o que a DLL escreve na janela passa por
+  `T("texto em português")` e tem a sua linha na tabela de `dll/src/idiomas.cpp`, com as cinco versões.
+  Texto novo sem linha na tabela aparece em português nos outros idiomas. As bandeiras do seletor ficam em
+  `dll/src/bandeiras.h`, que não se edita à mão: quem gera é `python ferramentas\gerar_bandeiras.py`.
 
 ## Armadilhas já pisadas
 

@@ -169,7 +169,7 @@ static bool AcharCampos(Controle& controle, std::string& erro) {
         }
         size_t fecha = controle.alvo.find('}', abre);
         if (fecha == std::string::npos) {
-            erro = "falta fechar uma chave na linha de comando";
+            erro = T("falta fechar uma chave na linha de comando");
             return false;
         }
         std::string dentro = controle.alvo.substr(abre + 1, fecha - abre - 1);
@@ -186,7 +186,9 @@ static bool AcharCampos(Controle& controle, std::string& erro) {
             } else {
                 Campo campo = NovoCampo(marca, rotulo, CAMPO_OPCOES, LISTA_NENHUMA);
                 if (!LerOpcoes(tipo, campo.opcoes)) {
-                    erro = "não conheço a lista " + tipo + " (as prontas são armas, equipamentos, itens, caixas, conquistas e missoes)";
+                    char aviso[360];
+                    _snprintf_s(aviso, sizeof(aviso), _TRUNCATE, T("não conheço a lista %s (as prontas são armas, equipamentos, itens, caixas, conquistas e missoes)"), tipo.c_str());
+                    erro = aviso;
                     return false;
                 }
                 controle.campos.push_back(campo);
@@ -211,12 +213,12 @@ static bool Interpretar(const std::vector<std::string>& p, Controle& c, std::str
     }
     if (tipo == "entrega") {
         if (p.size() < 2 || p[1].empty()) {
-            erro = "a entrega precisa de um rótulo";
+            erro = T("a entrega precisa de um rótulo");
             return false;
         }
         ListaDeDados lista = p.size() > 2 && !p[2].empty() ? Dados_PeloNome(p[2]) : LISTA_ITENS;
         if (lista != LISTA_ITENS && lista != LISTA_ARMAS && lista != LISTA_EQUIPAMENTOS) {
-            erro = "a lista da entrega é armas, equipamentos ou itens";
+            erro = T("a lista da entrega é armas, equipamentos ou itens");
             return false;
         }
         c.tipo = CTL_ENTREGA;
@@ -232,7 +234,7 @@ static bool Interpretar(const std::vector<std::string>& p, Controle& c, std::str
         return true;
     }
     if (p.size() < 3 || p[1].empty() || p[2].empty()) {
-        erro = "faltam partes (tipo | rótulo | variável ou comando)";
+        erro = T("faltam partes (tipo | rótulo | variável ou comando)");
         return false;
     }
     c.rotulo = p[1];
@@ -243,7 +245,7 @@ static bool Interpretar(const std::vector<std::string>& p, Controle& c, std::str
         return AcharCampos(c, erro);
     }
     if (c.alvo.find(' ') != std::string::npos) {
-        erro = "o nome da variável não pode ter espaço";
+        erro = T("o nome da variável não pode ter espaço");
         return false;
     }
     if (tipo == "caixa") {
@@ -256,7 +258,7 @@ static bool Interpretar(const std::vector<std::string>& p, Controle& c, std::str
     if (tipo == "barra") {
         c.tipo = CTL_BARRA;
         if (p.size() < 5 || !Numero(p[3], &c.minimo) || !Numero(p[4], &c.maximo) || c.maximo <= c.minimo) {
-            erro = "a barra precisa de mínimo e máximo em número, com o máximo maior";
+            erro = T("a barra precisa de mínimo e máximo em número, com o máximo maior");
             return false;
         }
         size_t proxima = 5;
@@ -278,7 +280,7 @@ static bool Interpretar(const std::vector<std::string>& p, Controle& c, std::str
                     c.dica = p[i];
                     break;
                 }
-                erro = "cada opção da lista é Nome=valor";
+                erro = T("cada opção da lista é Nome=valor");
                 return false;
             }
             Opcao opcao;
@@ -287,7 +289,7 @@ static bool Interpretar(const std::vector<std::string>& p, Controle& c, std::str
             c.opcoes.push_back(opcao);
         }
         if (c.opcoes.size() < 2) {
-            erro = "a lista precisa de pelo menos duas opções";
+            erro = T("a lista precisa de pelo menos duas opções");
             return false;
         }
         return true;
@@ -298,7 +300,9 @@ static bool Interpretar(const std::vector<std::string>& p, Controle& c, std::str
         c.campos.push_back(NovoCampo("", "valor novo", CAMPO_TEXTO, LISTA_NENHUMA));
         return true;
     }
-    erro = "tipo de controle desconhecido: " + p[0];
+    char aviso[200];
+    _snprintf_s(aviso, sizeof(aviso), _TRUNCATE, T("tipo de controle desconhecido: %s"), p[0].c_str());
+    erro = aviso;
     return false;
 }
 
@@ -345,7 +349,7 @@ void Painel_Carregar(Painel& painel) {
         controle.linhaDoArquivo = numero;
         if (!Interpretar(Partes(linha), controle, erro)) {
             char aviso[500];
-            sprintf_s(aviso, "linha %d: %s", numero, erro.c_str());
+            sprintf_s(aviso, T("linha %d: %s"), numero, erro.c_str());
             painel.erros.push_back(aviso);
             continue;
         }

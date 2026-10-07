@@ -152,6 +152,7 @@ powershell -File ferramentas\reiniciar_servidores_de_partida.ps1 -Aplicar
 | `opacidade` | `0.94` | 窗口的不透明度，0.3 到 1 |
 | `seta_do_mouse` | `auto` | `auto`：游戏显示 Windows 指针时使用 Windows 的指针，游戏隐藏指针时绘制控制台自己的指针。`console`：始终由控制台绘制。`sistema`：始终使用 Windows 的指针 |
 | `aviso_de_memoria` | `1500` | 当 Windows 的可用内存少于这个数值（MB）时在屏幕上提示：低于这个值游戏可能会自行关闭。设为 `0` 则不提示 |
+| `idioma` | `pt` | 界面语言：`pt`、`en`、`es`、`ru` 或 `zh`。也可以用窗口顶部带国旗的按钮切换，这时立即生效 |
 
 ## 如果出了问题
 
