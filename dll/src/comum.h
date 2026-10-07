@@ -155,6 +155,7 @@ void Interface_PosicaoDoMouse(int* noQuadro, int* naJanela);
 void Interface_Clique();                    // roteiro de teste: clique do botão esquerdo onde o mouse do console está
 void Interface_Digitar(const char* texto);  // roteiro de teste: digita no campo que estiver com o teclado
 void Interface_Rolar(float passos);         // roteiro de teste: roda do mouse (negativo desce)
+void Interface_Tamanho(float largura, float altura);   // roteiro de teste: muda o tamanho da janela do console
 
 // ---- painel.cpp: controles definidos em arquivo de texto ---------------------------------------------------
 enum TipoDeControle { CTL_BOTAO, CTL_CAIXA, CTL_BARRA, CTL_LISTA, CTL_TEXTO, CTL_NOTA, CTL_ENTREGA };

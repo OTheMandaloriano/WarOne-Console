@@ -146,6 +146,11 @@ void Roteiro_Quadro() {
             Interface_Rolar((float)atof(passo.valor.c_str()));
         } else if (passo.nome == "seta") {
             Entrada_FingirSeta(passo.valor == "escondida" ? 0 : (passo.valor == "visivel" ? 1 : -1));
+        } else if (passo.nome == "janela") {
+            size_t virgula = passo.valor.find(',');
+            if (virgula != std::string::npos) {
+                Interface_Tamanho((float)atof(passo.valor.substr(0, virgula).c_str()), (float)atof(passo.valor.substr(virgula + 1).c_str()));
+            }
         } else if (passo.nome == "falha") {
             Vigia_FingirFalha();
         } else if (passo.nome == "memoria") {

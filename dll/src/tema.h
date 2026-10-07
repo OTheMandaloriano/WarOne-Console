@@ -45,8 +45,9 @@ static const ImVec4 Foco = COR_HEX(0xFFD08A);                   // focus.ring
 
 // Medidas, na escala 1.
 static const float LarguraDoTrilho = 238.0f;        // a lista de grupos da aba Painel
+static const float LarguraDoTrilhoCompacto = 54.0f; // a mesma lista só com os ícones, na janela estreita
 static const float LarguraDoRotulo = 238.0f;        // a coluna do rótulo de cada linha de controle
-static const float AlturaDoRodape = 31.0f;
+static const float AlturaDoRodape = 38.0f;
 static const float AlturaDaFaixaDeAbas = 40.0f;
 static const float AlturaDoItemDoTrilho = 33.0f;
 static const float LarguraMinimaDaAcao = 220.0f;    // cada botão da grade de ações
