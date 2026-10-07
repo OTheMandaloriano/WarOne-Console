@@ -291,6 +291,7 @@ bool Interface_Iniciar(IDirect3DDevice9* dispositivo, HWND janela) {
     Painel_Carregar(g_painel);
     g_painelCarregado = true;
     g_iniciadoEm = GetTickCount();
+    Vigia_Iniciar();
     Console_Linha(COR_COMANDO, "Console WarOne %s", CONSOLE_VERSAO);
     Console_Linha(COR_NORMAL, "Digite o nome de uma variável para ver o valor, ou nome e valor para mudar. Exemplo: cl_fov 80");
     Console_Linha(COR_NORMAL, "Comandos de administrador vão para o servidor. Exemplos: pausar, soltar, item gold, ajuda");
@@ -1197,12 +1198,13 @@ void Interface_Desenhar(float largura, float altura) {
     AtualizarListas();
 
     if (!g_aberto) {
+        float topo = 14.0f * g_escala;
         // aviso de que o console está carregado, nos primeiros segundos
         DWORD passado = GetTickCount() - g_iniciadoEm, duracao = DuracaoDoAviso();
         if (passado < duracao) {
             float alfa = duracao - passado < 1200 ? (duracao - passado) / 1200.0f : 1.0f;
             // no alto e no meio: os cantos costumam ter o contador de quadros ou o aviso de outro programa
-            ImGui::SetNextWindowPos(ImVec2(largura * 0.5f, 14.0f * g_escala), ImGuiCond_Always, ImVec2(0.5f, 0.0f));
+            ImGui::SetNextWindowPos(ImVec2(largura * 0.5f, topo), ImGuiCond_Always, ImVec2(0.5f, 0.0f));
             ImGui::SetNextWindowBgAlpha(0.80f * alfa);
             ImGui::PushStyleVar(ImGuiStyleVar_Alpha, alfa);
             ImGui::Begin("##aviso", nullptr, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoInputs | ImGuiWindowFlags_AlwaysAutoResize |
@@ -1210,6 +1212,20 @@ void Interface_Desenhar(float largura, float altura) {
             ImGui::TextColored(COR_DESTAQUE, "Console WarOne");
             ImGui::SameLine();
             ImGui::Text("aperte %s para abrir", Entrada_NomeDaTecla());
+            topo += ImGui::GetWindowHeight() + 6.0f * g_escala;
+            ImGui::End();
+            ImGui::PopStyleVar();
+        }
+        // aviso de memória: aparece quando o Windows está quase sem memória para entregar e some sozinho
+        float opacidade = 1.0f;
+        char memoria[256];
+        if (Vigia_AvisoNaTela(&opacidade) && Vigia_Texto(memoria, sizeof(memoria))) {
+            ImGui::SetNextWindowPos(ImVec2(largura * 0.5f, topo), ImGuiCond_Always, ImVec2(0.5f, 0.0f));
+            ImGui::SetNextWindowBgAlpha(0.88f * opacidade);
+            ImGui::PushStyleVar(ImGuiStyleVar_Alpha, opacidade);
+            ImGui::Begin("##memoria", nullptr, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoInputs | ImGuiWindowFlags_AlwaysAutoResize |
+                                               ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing | ImGuiWindowFlags_NoNav);
+            ImGui::TextColored(CORES_DAS_LINHAS[Vigia_Estado() == MEMORIA_CRITICA ? COR_ERRO : COR_AVISO], "%s", memoria);
             ImGui::End();
             ImGui::PopStyleVar();
         }
@@ -1236,6 +1252,12 @@ void Interface_Desenhar(float largura, float altura) {
     if (visivel) {
         if (!Motor_Reconhecido()) {
             ImGui::TextColored(CORES_DAS_LINHAS[COR_AVISO], "%s", Motor_Estado());
+        }
+        char memoria[256];
+        if (Vigia_Texto(memoria, sizeof(memoria))) {
+            ImGui::PushStyleColor(ImGuiCol_Text, CORES_DAS_LINHAS[Vigia_Estado() == MEMORIA_CRITICA ? COR_ERRO : COR_AVISO]);
+            ImGui::TextWrapped("%s", memoria);
+            ImGui::PopStyleColor();
         }
         if (ImGui::BeginTabBar("abas")) {
             // no uso normal nenhuma aba é forçada; o roteiro de teste pede uma por alguns quadros
@@ -1313,7 +1335,8 @@ void Quadro(IDirect3DDevice9* dispositivo) {
     Roteiro_Quadro();
     bool aberto = Entrada_Quadro();
     Motor_Quadro();
-    if (!aberto && GetTickCount() - g_iniciadoEm >= DuracaoDoAviso() && !Roteiro_Ativo()) {
+    Vigia_Quadro();
+    if (!aberto && GetTickCount() - g_iniciadoEm >= DuracaoDoAviso() && !Roteiro_Ativo() && !Vigia_AvisoNaTela(nullptr)) {
         return;             // fechado e sem aviso: nada a desenhar, custo zero para o jogo
     }
 

@@ -19,3 +19,7 @@ opacidade = 0.94
 # saguão) e desenha a do console quando o jogo a esconde (dentro da partida). console: sempre a seta
 # desenhada pelo console. sistema: sempre a do Windows.
 seta_do_mouse = auto
+#
+# Aviso de memória. Quando o Windows tem menos megabytes livres do que este número, o console avisa na
+# tela: abaixo disso o jogo pode fechar sozinho. Com 0 ele não avisa.
+aviso_de_memoria = 1500

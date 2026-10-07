@@ -19,6 +19,7 @@ static const int CONTAS_DA_EQUIPE[] = { 1, 2 };
 
 // ---- registro.cpp: registro em arquivo, utilidades e configuração ---------------------------------------
 void Registrar(const char* formato, ...);
+void Registro_Falha(const char* linha);     // para a hora de uma falha: acrescenta a linha sem memória nova e sem trava
 std::string PastaDoModulo();            // a pasta do executável do jogo, onde a DLL fica
 std::string PastaDoConsole();           // a subpasta ConsoleWarOne, com a configuração, o painel, os dados e o registro
 bool ArquivoExiste(const std::string& caminho);
@@ -36,6 +37,7 @@ struct Configuracao {
     float opacidade;            // 0.3 a 1
     float avisoSegundos;        // por quanto tempo o aviso de abertura aparece quando o jogo abre; 0 = não aparece
     int seta;                   // quem desenha a seta do mouse com o console aberto: uma das três opções abaixo
+    int avisoDeMemoria;         // avisa quando o Windows tem menos megabytes livres do que isto; 0 = não avisa
 };
 enum { SETA_AUTOMATICA = 0, SETA_DO_CONSOLE = 1, SETA_DO_WINDOWS = 2 };
 extern Configuracao g_config;
@@ -122,6 +124,17 @@ void Dados_Carregar();
 const std::vector<Dado>& Dados_Lista(ListaDeDados lista);
 ListaDeDados Dados_PeloNome(const std::string& nome);
 std::string Dados_Caminho();
+
+// ---- vigia.cpp: memória do Windows e registro de falha -----------------------------------------------------
+enum { MEMORIA_BOA = 0, MEMORIA_BAIXA = 1, MEMORIA_CRITICA = 2 };
+void Vigia_Iniciar();
+void Vigia_Encerrar();
+void Vigia_Quadro();                                // mede de tempos em tempos; barato e sem Direct3D
+int Vigia_Estado();
+bool Vigia_Texto(char* texto, size_t tamanho);      // o aviso por extenso; falso com a memória boa
+bool Vigia_AvisoNaTela(float* opacidade);           // há aviso para desenhar com o console fechado?
+void Vigia_Fingir(int megasLivres);                 // roteiro de teste: finge a memória livre; negativo desfaz
+void Vigia_FingirFalha();                           // roteiro de teste: anota uma falha de mentira, sem derrubar nada
 
 // ---- interface.cpp: o que aparece na tela ----------------------------------------------------------------
 enum CorDaLinha { COR_NORMAL, COR_COMANDO, COR_RESPOSTA, COR_ERRO, COR_AVISO, COR_OK };

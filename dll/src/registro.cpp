@@ -7,11 +7,16 @@
 #include <cstring>
 
 HMODULE g_modulo = nullptr;
-Configuracao g_config = { 0, VK_F1, 0.0f, 0.94f, 5.0f, SETA_AUTOMATICA };
+Configuracao g_config = { 0, VK_F1, 0.0f, 0.94f, 5.0f, SETA_AUTOMATICA, 1500 };
 
 static CRITICAL_SECTION g_travaRegistro;
 static bool g_registroPronto = false;
 static std::string g_caminhoRegistro;
+static char g_caminhoCru[MAX_PATH] = "";            // o mesmo caminho, para a hora de uma falha
+static const long TETO_DO_REGISTRO = 256 * 1024;    // bytes por sessão
+static const long FOLGA_DO_TETO = 32 * 1024;        // o que ainda cabe depois do teto, para memória, erro e falha
+static long g_gravados = 0;
+static bool g_avisouDoTeto = false;
 
 std::string PastaDoModulo() {
     char caminho[MAX_PATH] = { 0 };
@@ -103,7 +108,13 @@ void Registrar(const char* formato, ...) {
         InitializeCriticalSection(&g_travaRegistro);
         g_caminhoRegistro = PastaDoConsole() + "registro.log";
         g_registroPronto = true;
-        // Um registro novo a cada vez que o jogo abre: o arquivo nunca cresce sem limite.
+        strncpy_s(g_caminhoCru, g_caminhoRegistro.c_str(), _TRUNCATE);
+        // Um registro novo a cada vez que o jogo abre, e o da vez anterior fica guardado ao lado. São no máximo
+        // dois arquivos, cada um com teto de tamanho: depois de uma queda, o registro dela ainda está lá.
+        std::string anterior = PastaDoConsole() + "registro.anterior.log";
+        if (ArquivoExiste(g_caminhoRegistro)) {
+            MoveFileExA(g_caminhoRegistro.c_str(), anterior.c_str(), MOVEFILE_REPLACE_EXISTING);
+        }
         FILE* novo = nullptr;
         if (fopen_s(&novo, g_caminhoRegistro.c_str(), "w") == 0 && novo) {
             fclose(novo);
@@ -115,15 +126,47 @@ void Registrar(const char* formato, ...) {
     _vsnprintf_s(linha, sizeof(linha), _TRUNCATE, formato, argumentos);
     va_end(argumentos);
 
+    // Teto por sessão. Passou dele, só entram as linhas que explicam um problema: memória, erro e falha.
+    bool essencial = strncmp(linha, "memoria:", 8) == 0 || strncmp(linha, "ERRO", 4) == 0;
     SYSTEMTIME agora;
     GetLocalTime(&agora);
     EnterCriticalSection(&g_travaRegistro);
-    FILE* arquivo = nullptr;
-    if (fopen_s(&arquivo, g_caminhoRegistro.c_str(), "a") == 0 && arquivo) {
-        fprintf(arquivo, "%02d:%02d:%02d.%03d %s\n", agora.wHour, agora.wMinute, agora.wSecond, agora.wMilliseconds, linha);
-        fclose(arquivo);
+    bool cabe = g_gravados < TETO_DO_REGISTRO || (essencial && g_gravados < TETO_DO_REGISTRO + FOLGA_DO_TETO);
+    if (cabe || !g_avisouDoTeto) {
+        FILE* arquivo = nullptr;
+        if (fopen_s(&arquivo, g_caminhoRegistro.c_str(), "a") == 0 && arquivo) {
+            if (cabe) {
+                g_gravados += fprintf(arquivo, "%02d:%02d:%02d.%03d %s\n", agora.wHour, agora.wMinute, agora.wSecond, agora.wMilliseconds, linha);
+            } else {
+                g_avisouDoTeto = true;
+                g_gravados += fprintf(arquivo, "%02d:%02d:%02d.%03d registro: teto de %ld KB nesta sessao; daqui em diante so memoria, erro e falha\n",
+                                      agora.wHour, agora.wMinute, agora.wSecond, agora.wMilliseconds, TETO_DO_REGISTRO / 1024);
+            }
+            fclose(arquivo);
+        }
     }
     LeaveCriticalSection(&g_travaRegistro);
+}
+
+// Para a hora de uma falha: acrescenta a linha sem pedir memória e sem a trava do registro, que a própria
+// linha de execução em falha pode estar segurando.
+void Registro_Falha(const char* linha) {
+    if (!g_caminhoCru[0] || g_gravados >= TETO_DO_REGISTRO + FOLGA_DO_TETO) {
+        return;
+    }
+    HANDLE arquivo = CreateFileA(g_caminhoCru, FILE_APPEND_DATA, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr, OPEN_ALWAYS,
+                                 FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (arquivo == INVALID_HANDLE_VALUE) {
+        return;
+    }
+    SYSTEMTIME agora;
+    GetLocalTime(&agora);
+    char texto[640];
+    int tamanho = wsprintfA(texto, "%02d:%02d:%02d.%03d %s\r\n", agora.wHour, agora.wMinute, agora.wSecond, agora.wMilliseconds, linha);
+    DWORD escritos = 0;
+    WriteFile(arquivo, texto, (DWORD)tamanho, &escritos, nullptr);
+    CloseHandle(arquivo);
+    g_gravados += (long)escritos;
 }
 
 // Nome de tecla escrito no arquivo de configuração -> código de tecla virtual. 0 = a tecla embaixo do Esc.
@@ -174,7 +217,11 @@ static const char* const CONFIG_PADRAO =
     "# A seta do mouse com o console aberto. auto: usa a seta do Windows quando o jogo a deixa à mostra (no\r\n"
     "# saguão) e desenha a do console quando o jogo a esconde (dentro da partida). console: sempre a seta\r\n"
     "# desenhada pelo console. sistema: sempre a do Windows.\r\n"
-    "seta_do_mouse = auto\r\n";
+    "seta_do_mouse = auto\r\n"
+    "#\r\n"
+    "# Aviso de memória. Quando o Windows tem menos megabytes livres do que este número, o console avisa na\r\n"
+    "# tela: abaixo disso o jogo pode fechar sozinho. Com 0 ele não avisa.\r\n"
+    "aviso_de_memoria = 1500\r\n";
 
 void Config_Carregar() {
     std::string caminho = PastaDoConsole() + "config.txt";
@@ -232,9 +279,14 @@ void Config_Carregar() {
         } else if (chave == "seta_do_mouse") {
             std::string escolha = Minusculas(valor);
             g_config.seta = escolha == "console" ? SETA_DO_CONSOLE : (escolha == "sistema" || escolha == "windows") ? SETA_DO_WINDOWS : SETA_AUTOMATICA;
+        } else if (chave == "aviso_de_memoria") {
+            int numero = atoi(valor.c_str());
+            if (numero >= 0 && numero <= 65536) {
+                g_config.avisoDeMemoria = numero;
+            }
         }
     }
-    Registrar("config: tecla1=%d tecla2=%d escala=%.2f opacidade=%.2f aviso=%.1fs seta=%s", g_config.teclaAbrir1, g_config.teclaAbrir2,
+    Registrar("config: tecla1=%d tecla2=%d escala=%.2f opacidade=%.2f aviso=%.1fs seta=%s memoria=%dMB", g_config.teclaAbrir1, g_config.teclaAbrir2,
               g_config.escala, g_config.opacidade, g_config.avisoSegundos,
-              g_config.seta == SETA_DO_CONSOLE ? "console" : (g_config.seta == SETA_DO_WINDOWS ? "sistema" : "auto"));
+              g_config.seta == SETA_DO_CONSOLE ? "console" : (g_config.seta == SETA_DO_WINDOWS ? "sistema" : "auto"), g_config.avisoDeMemoria);
 }

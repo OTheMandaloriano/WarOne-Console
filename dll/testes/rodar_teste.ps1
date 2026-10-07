@@ -16,7 +16,7 @@ param(
     [switch]$SemCompilar
 )
 $roteiro = 'esperar=0.6;abrir;texto=pa;linha=cl_fov 80;linha=pausar;esperar=0.5;foto;aba=1;campo=Trocar a missão da sala|0|3;campo=Entregar arma|0|Fulano;campo=Entregar arma|1|mg07_gold01_shop;campo=Ver os prêmios e as chances|0|random_box_30;esperar=0.4;foto;aba=2;esperar=0.3;foto;aba=3;esperar=0.3;foto;fechar;esperar=0.3;foto;' +
-           'abrir;aba=0;seta=escondida;andar=1,1;esperar=0.2;mouse=400,300;andar=50,20;esperar=0.3;foto;seta=visivel;esperar=0.3;foto;seta=normal;fechar;esperar=5.5;foto'
+           'abrir;aba=0;seta=escondida;andar=1,1;esperar=0.2;mouse=400,300;andar=50,20;esperar=0.3;foto;seta=visivel;esperar=0.3;foto;seta=normal;fechar;esperar=5.5;foto;memoria=300;esperar=0.8;foto;memoria=-1;falha;esperar=0.3'
 $dll = Split-Path -Parent $PSScriptRoot
 if (-not $SemCompilar) {
     $saida = & cmd.exe /c "`"$dll\compilar.bat`" teste 2>&1" | Out-String
@@ -28,14 +28,16 @@ if (Test-Path ConsoleWarOne) { Remove-Item ConsoleWarOne -Recurse -Force -Confir
 Remove-Item quadro_*.bmp, quadro_*.png -ErrorAction SilentlyContinue
 New-Item -ItemType Directory ConsoleWarOne | Out-Null
 Copy-Item "$dll\dados\dados.txt" ConsoleWarOne\dados.txt
+# Um registro de mentira, como se o jogo já tivesse aberto antes: tem de aparecer guardado como o anterior.
+Set-Content ConsoleWarOne\registro.log 'marca da sessao anterior' -Encoding ascii
 
 '=== com a conta da equipe (-uid 1): o console liga'
 $env:WARONE_CONSOLE_TESTE = $roteiro
-& .\hospedeiro.exe 1400 . -uid 1 2>&1 | Select-Object -Last 9
+& .\hospedeiro.exe 1500 . -uid 1 2>&1 | Select-Object -Last 9
 $codigo = $LASTEXITCODE
 $env:WARONE_CONSOLE_TESTE = $null
 python "$dll\testes\bmp_para_png.py" "$dll\saida\ConsoleWarOne"
-Get-Content ConsoleWarOne\registro.log | Where-Object { $_ -match 'roteiro|dados:|painel:|mouse:|ERRO|aviso' }
+Get-Content ConsoleWarOne\registro.log | Where-Object { $_ -match 'roteiro|dados:|painel:|mouse:|ERRO|aviso|memoria:|falha:' }
 
 '=== a seta do mouse e o aviso de abertura'
 python "$dll\testes\conferir_seta.py" "$dll\saida\ConsoleWarOne" '6:450,320:sim' '7:450,320:nao'
@@ -45,6 +47,20 @@ $com = (Get-Item ConsoleWarOne\foto_5.png -ErrorAction SilentlyContinue).Length
 $sem = (Get-Item ConsoleWarOne\foto_8.png -ErrorAction SilentlyContinue).Length
 if ($com -and $sem -and $sem -lt $com) { "  [ok] o aviso das teclas some sozinho (foto com o aviso: $com bytes; depois: $sem bytes)" }
 else { "  [FALHOU] o aviso das teclas não sumiu (foto com o aviso: $com bytes; depois: $sem bytes)"; $codigo = 1 }
+
+'=== o registro e o aviso de memória'
+$anterior = Get-Content ConsoleWarOne\registro.anterior.log -ErrorAction SilentlyContinue
+if ("$anterior" -match 'marca da sessao anterior') { '  [ok] o registro da sessão anterior ficou guardado em registro.anterior.log' }
+else { '  [FALHOU] o registro da sessão anterior não foi guardado'; $codigo = 1 }
+$registro = (Get-Content ConsoleWarOne\registro.log) -join "`n"
+if ($registro -match 'memoria: de partida' -and $registro -match 'memoria: CRITICA' -and $registro -match 'memoria: boa') { '  [ok] o registro anota a memória de partida, a queda e a volta' }
+else { '  [FALHOU] faltam no registro as linhas de memória (de partida, CRITICA e boa)'; $codigo = 1 }
+if ($registro -match 'falha: excecao C0000005 \(leitura de 00000000\) em d3d9\.dll\+') { '  [ok] a linha de falha sai com o código, o módulo e o endereço' }
+else { '  [FALHOU] a linha de falha não saiu como esperado'; $codigo = 1 }
+# A foto 9 é tirada com a memória fingida em 300 MB e o console fechado: o aviso tem de estar na tela.
+$comMemoria = (Get-Item ConsoleWarOne\foto_9.png -ErrorAction SilentlyContinue).Length
+if ($comMemoria -and $sem -and $comMemoria -gt $sem) { "  [ok] o aviso de memória aparece na tela (foto com o aviso: $comMemoria bytes; sem: $sem bytes)" }
+else { "  [FALHOU] o aviso de memória não apareceu (foto com o aviso: $comMemoria bytes; sem: $sem bytes)"; $codigo = 1 }
 
 # O painel e a configuração padrão desta compilação viram os de dados\ no repositório.
 foreach ($nome in @('painel.txt', 'config.txt')) {

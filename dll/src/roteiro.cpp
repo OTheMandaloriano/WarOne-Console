@@ -146,6 +146,10 @@ void Roteiro_Quadro() {
             Interface_Rolar((float)atof(passo.valor.c_str()));
         } else if (passo.nome == "seta") {
             Entrada_FingirSeta(passo.valor == "escondida" ? 0 : (passo.valor == "visivel" ? 1 : -1));
+        } else if (passo.nome == "falha") {
+            Vigia_FingirFalha();
+        } else if (passo.nome == "memoria") {
+            Vigia_Fingir(atoi(passo.valor.c_str()));
         } else if (passo.nome == "foto") {
             g_fotoPendente = ++g_fotos;
         }

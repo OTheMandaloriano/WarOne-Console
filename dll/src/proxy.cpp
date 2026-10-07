@@ -293,6 +293,8 @@ BOOL WINAPI DllMain(HINSTANCE modulo, DWORD motivo, LPVOID) {
     if (motivo == DLL_PROCESS_ATTACH) {
         g_modulo = modulo;
         DisableThreadLibraryCalls(modulo);
+    } else if (motivo == DLL_PROCESS_DETACH) {
+        Vigia_Encerrar();
     }
     return TRUE;
 }
