@@ -359,6 +359,7 @@ Cada documento existe nos cinco idiomas. O original é o em português.
 | Comandos de administrador | [pt](docs/COMANDOS.md) | [en](docs/idiomas/en/COMANDOS.md) | [es](docs/idiomas/es/COMANDOS.md) | [ru](docs/idiomas/ru/COMANDOS.md) | [zh](docs/idiomas/zh/COMANDOS.md) |
 | Arquitetura | [pt](docs/ARQUITETURA.md) | [en](docs/idiomas/en/ARQUITETURA.md) | [es](docs/idiomas/es/ARQUITETURA.md) | [ru](docs/idiomas/ru/ARQUITETURA.md) | [zh](docs/idiomas/zh/ARQUITETURA.md) |
 | Testes | [pt](docs/TESTES.md) | [en](docs/idiomas/en/TESTES.md) | [es](docs/idiomas/es/TESTES.md) | [ru](docs/idiomas/ru/TESTES.md) | [zh](docs/idiomas/zh/TESTES.md) |
+| Estado e próximos passos | [pt](docs/ESTADO.md) | [en](docs/idiomas/en/ESTADO.md) | [es](docs/idiomas/es/ESTADO.md) | [ru](docs/idiomas/ru/ESTADO.md) | [zh](docs/idiomas/zh/ESTADO.md) |
 | Segurança | [pt](.github/SECURITY.md) | [en](docs/idiomas/en/SECURITY.md) | [es](docs/idiomas/es/SECURITY.md) | [ru](docs/idiomas/ru/SECURITY.md) | [zh](docs/idiomas/zh/SECURITY.md) |
 | Como contribuir | [pt](.github/CONTRIBUTING.md) | [en](docs/idiomas/en/CONTRIBUTING.md) | [es](docs/idiomas/es/CONTRIBUTING.md) | [ru](docs/idiomas/ru/CONTRIBUTING.md) | [zh](docs/idiomas/zh/CONTRIBUTING.md) |
 | Código de conduta | [pt](.github/CODE_OF_CONDUCT.md) | [en](docs/idiomas/en/CODE_OF_CONDUCT.md) | [es](docs/idiomas/es/CODE_OF_CONDUCT.md) | [ru](docs/idiomas/ru/CODE_OF_CONDUCT.md) | [zh](docs/idiomas/zh/CODE_OF_CONDUCT.md) |
@@ -379,8 +380,11 @@ Cada documento existe nos cinco idiomas. O original é o em português.
 
 | O que | Situação |
 |---|---|
-| Imagem da missão na lista de missões | Planejado: pede uma mudança no lado do servidor |
-| Catálogo completo de missões cooperativas, remoção de itens e funções de teste | Planejado |
+| Escolher a missão e iniciar pelo painel, com as cooperativas e a imagem de cada missão | Planejado |
+| Remover itens por jogador, por evento e por campanha | Planejado |
+| Funções de teste para a equipe (sem dano, concluir missão) | Em estudo |
+
+O detalhe de cada item, e o que falta além destes, está em [Estado e próximos passos](docs/ESTADO.md).
 
 ---
 

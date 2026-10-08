@@ -374,6 +374,7 @@ Every document exists in the five languages. The original is the Portuguese one.
 | Admin commands | [pt](../COMANDOS.md) | [en](en/COMANDOS.md) | [es](es/COMANDOS.md) | [ru](ru/COMANDOS.md) | [zh](zh/COMANDOS.md) |
 | Architecture | [pt](../ARQUITETURA.md) | [en](en/ARQUITETURA.md) | [es](es/ARQUITETURA.md) | [ru](ru/ARQUITETURA.md) | [zh](zh/ARQUITETURA.md) |
 | Tests | [pt](../TESTES.md) | [en](en/TESTES.md) | [es](es/TESTES.md) | [ru](ru/TESTES.md) | [zh](zh/TESTES.md) |
+| Status and next steps | [pt](../ESTADO.md) | [en](en/ESTADO.md) | [es](es/ESTADO.md) | [ru](ru/ESTADO.md) | [zh](zh/ESTADO.md) |
 | Security | [pt](../../.github/SECURITY.md) | [en](en/SECURITY.md) | [es](es/SECURITY.md) | [ru](ru/SECURITY.md) | [zh](zh/SECURITY.md) |
 | Contributing | [pt](../../.github/CONTRIBUTING.md) | [en](en/CONTRIBUTING.md) | [es](es/CONTRIBUTING.md) | [ru](ru/CONTRIBUTING.md) | [zh](zh/CONTRIBUTING.md) |
 | Code of conduct | [pt](../../.github/CODE_OF_CONDUCT.md) | [en](en/CODE_OF_CONDUCT.md) | [es](es/CODE_OF_CONDUCT.md) | [ru](ru/CODE_OF_CONDUCT.md) | [zh](zh/CODE_OF_CONDUCT.md) |
@@ -394,8 +395,11 @@ Every document exists in the five languages. The original is the Portuguese one.
 
 | What | Status |
 |---|---|
-| Picture of the mission in the mission list | Planned: it needs a change on the server side |
-| Full catalog of co-op missions, item removal and test functions | Planned |
+| Picking the mission and starting it from the panel, with the co-op missions and the picture of each mission | Planned |
+| Removing items by player, by event and by campaign | Planned |
+| Test functions for the staff (no damage, complete mission) | Under study |
+
+The detail of each item, and what else is missing, is in [Status and next steps](en/ESTADO.md).
 
 ---
 

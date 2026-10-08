@@ -373,6 +373,7 @@ Cada documento existe en los cinco idiomas. El original es el que está en portu
 | Comandos de administrador | [pt](../COMANDOS.md) | [en](en/COMANDOS.md) | [es](es/COMANDOS.md) | [ru](ru/COMANDOS.md) | [zh](zh/COMANDOS.md) |
 | Arquitectura | [pt](../ARQUITETURA.md) | [en](en/ARQUITETURA.md) | [es](es/ARQUITETURA.md) | [ru](ru/ARQUITETURA.md) | [zh](zh/ARQUITETURA.md) |
 | Pruebas | [pt](../TESTES.md) | [en](en/TESTES.md) | [es](es/TESTES.md) | [ru](ru/TESTES.md) | [zh](zh/TESTES.md) |
+| Estado y próximos pasos | [pt](../ESTADO.md) | [en](en/ESTADO.md) | [es](es/ESTADO.md) | [ru](ru/ESTADO.md) | [zh](zh/ESTADO.md) |
 | Seguridad | [pt](../../.github/SECURITY.md) | [en](en/SECURITY.md) | [es](es/SECURITY.md) | [ru](ru/SECURITY.md) | [zh](zh/SECURITY.md) |
 | Cómo contribuir | [pt](../../.github/CONTRIBUTING.md) | [en](en/CONTRIBUTING.md) | [es](es/CONTRIBUTING.md) | [ru](ru/CONTRIBUTING.md) | [zh](zh/CONTRIBUTING.md) |
 | Código de conducta | [pt](../../.github/CODE_OF_CONDUCT.md) | [en](en/CODE_OF_CONDUCT.md) | [es](es/CODE_OF_CONDUCT.md) | [ru](ru/CODE_OF_CONDUCT.md) | [zh](zh/CODE_OF_CONDUCT.md) |
@@ -393,8 +394,11 @@ Cada documento existe en los cinco idiomas. El original es el que está en portu
 
 | Qué | Estado |
 |---|---|
-| Imagen de la misión en la lista de misiones | Planeado: pide un cambio en el lado del servidor |
-| Catálogo completo de misiones cooperativas, eliminación de objetos y funciones de prueba | Planeado |
+| Elegir la misión e iniciarla desde el panel, con las cooperativas y la imagen de cada misión | Planeado |
+| Quitar objetos por jugador, por evento y por campaña | Planeado |
+| Funciones de prueba para el equipo (sin daño, completar misión) | En estudio |
+
+El detalle de cada punto, y lo que falta además de estos, está en [Estado y próximos pasos](es/ESTADO.md).
 
 ---
 

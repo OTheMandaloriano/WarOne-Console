@@ -374,6 +374,7 @@ powershell -File ferramentas\empacotar.ps1               собирает пак
 | Команды администратора | [pt](../COMANDOS.md) | [en](en/COMANDOS.md) | [es](es/COMANDOS.md) | [ru](ru/COMANDOS.md) | [zh](zh/COMANDOS.md) |
 | Архитектура | [pt](../ARQUITETURA.md) | [en](en/ARQUITETURA.md) | [es](es/ARQUITETURA.md) | [ru](ru/ARQUITETURA.md) | [zh](zh/ARQUITETURA.md) |
 | Тесты | [pt](../TESTES.md) | [en](en/TESTES.md) | [es](es/TESTES.md) | [ru](ru/TESTES.md) | [zh](zh/TESTES.md) |
+| Состояние и следующие шаги | [pt](../ESTADO.md) | [en](en/ESTADO.md) | [es](es/ESTADO.md) | [ru](ru/ESTADO.md) | [zh](zh/ESTADO.md) |
 | Безопасность | [pt](../../.github/SECURITY.md) | [en](en/SECURITY.md) | [es](es/SECURITY.md) | [ru](ru/SECURITY.md) | [zh](zh/SECURITY.md) |
 | Как внести вклад | [pt](../../.github/CONTRIBUTING.md) | [en](en/CONTRIBUTING.md) | [es](es/CONTRIBUTING.md) | [ru](ru/CONTRIBUTING.md) | [zh](zh/CONTRIBUTING.md) |
 | Правила поведения | [pt](../../.github/CODE_OF_CONDUCT.md) | [en](en/CODE_OF_CONDUCT.md) | [es](es/CODE_OF_CONDUCT.md) | [ru](ru/CODE_OF_CONDUCT.md) | [zh](zh/CODE_OF_CONDUCT.md) |
@@ -394,8 +395,11 @@ powershell -File ferramentas\empacotar.ps1               собирает пак
 
 | Что | Состояние |
 |---|---|
-| Изображение миссии в списке миссий | Запланировано: нужна правка на стороне сервера |
-| Полный каталог кооперативных миссий, удаление предметов и тестовые функции | Запланировано |
+| Выбор миссии и запуск из панели, с кооперативными миссиями и изображением каждой миссии | Запланировано |
+| Удаление предметов по игроку, по событию и по кампании | Запланировано |
+| Тестовые функции для команды (без урона, завершить миссию) | Изучается |
+
+Подробности по каждому пункту и остальное, чего не хватает, описаны в документе [Состояние и следующие шаги](ru/ESTADO.md).
 
 ---
 

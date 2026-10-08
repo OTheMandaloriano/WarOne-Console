@@ -366,6 +366,7 @@ powershell -File ferramentas\empacotar.ps1               在 pacotes\ 中生成�
 | 管理员命令 | [pt](../COMANDOS.md) | [en](en/COMANDOS.md) | [es](es/COMANDOS.md) | [ru](ru/COMANDOS.md) | [zh](zh/COMANDOS.md) |
 | 架构 | [pt](../ARQUITETURA.md) | [en](en/ARQUITETURA.md) | [es](es/ARQUITETURA.md) | [ru](ru/ARQUITETURA.md) | [zh](zh/ARQUITETURA.md) |
 | 测试 | [pt](../TESTES.md) | [en](en/TESTES.md) | [es](es/TESTES.md) | [ru](ru/TESTES.md) | [zh](zh/TESTES.md) |
+| 现状与后续计划 | [pt](../ESTADO.md) | [en](en/ESTADO.md) | [es](es/ESTADO.md) | [ru](ru/ESTADO.md) | [zh](zh/ESTADO.md) |
 | 安全 | [pt](../../.github/SECURITY.md) | [en](en/SECURITY.md) | [es](es/SECURITY.md) | [ru](ru/SECURITY.md) | [zh](zh/SECURITY.md) |
 | 如何贡献 | [pt](../../.github/CONTRIBUTING.md) | [en](en/CONTRIBUTING.md) | [es](es/CONTRIBUTING.md) | [ru](ru/CONTRIBUTING.md) | [zh](zh/CONTRIBUTING.md) |
 | 行为准则 | [pt](../../.github/CODE_OF_CONDUCT.md) | [en](en/CODE_OF_CONDUCT.md) | [es](es/CODE_OF_CONDUCT.md) | [ru](ru/CODE_OF_CONDUCT.md) | [zh](zh/CODE_OF_CONDUCT.md) |
@@ -386,8 +387,11 @@ powershell -File ferramentas\empacotar.ps1               在 pacotes\ 中生成�
 
 | 内容 | 状态 |
 |---|---|
-| 任务列表中的任务图片 | 计划中：需要修改服务器端 |
-| 完整的合作任务目录、物品移除和测试功能 | 计划中 |
+| 在面板中选择任务并开始，包含合作任务和每个任务的图片 | 计划中 |
+| 按玩家、按活动和按发放活动移除物品 | 计划中 |
+| 供团队使用的测试功能（不受伤害、完成任务） | 研究中 |
+
+每一项的细节，以及其他还缺的内容，见[现状与后续计划](zh/ESTADO.md)。
 
 ---
 
