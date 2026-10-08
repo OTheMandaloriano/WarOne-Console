@@ -1510,7 +1510,7 @@ static void ChancesDoServidorParaATela() {
 // O número com vírgula nos idiomas que usam vírgula, e com as casas que o tamanho dele pede.
 static std::string NumeroDaChance(double valor, bool comSinal) {
     char texto[48];
-    sprintf_s(texto, valor > 0.0 && valor < 0.1 ? "%.3f" : (valor < 10.0 ? "%.2f" : "%.1f"), valor);
+    sprintf_s(texto, valor > 0.0 && valor < 0.1 ? "%.3f" : "%.2f", valor);
     if (g_idioma == IDIOMA_PT || g_idioma == IDIOMA_ES || g_idioma == IDIOMA_RU) {
         for (char* p = texto; *p; p++) {
             if (*p == '.') *p = ',';
@@ -1519,15 +1519,31 @@ static std::string NumeroDaChance(double valor, bool comSinal) {
     return std::string(texto) + (comSinal ? "%" : "");
 }
 
+// "1 em 200", "1 em 82", "1 em 2,6": sem casas quando o número é grande, com uma quando é pequeno.
+static std::string NumeroDaMedia(double valor) {
+    char texto[48];
+    sprintf_s(texto, valor >= 10.0 ? "%.0f" : "%.1f", valor);
+    size_t tamanho = strlen(texto);
+    if (tamanho > 2 && texto[tamanho - 2] == '.' && texto[tamanho - 1] == '0') {
+        texto[tamanho - 2] = 0;
+    }
+    if (g_idioma == IDIOMA_PT || g_idioma == IDIOMA_ES || g_idioma == IDIOMA_RU) {
+        for (char* p = texto; *p; p++) {
+            if (*p == '.') *p = ',';
+        }
+    }
+    return texto;
+}
+
 static std::string FormaDoPremio(const std::string& forma) {
     if (forma.compare(0, 2, "q:") == 0) {
         return Formatar(T("%d unidades"), atoi(forma.c_str() + 2));
     }
     if (forma.compare(0, 2, "e:") == 0) {
         int quanto = atoi(forma.c_str() + 2);
-        if (forma.find("hour") != std::string::npos) return Formatar(T("Por %d h"), quanto);
-        if (forma.find("month") != std::string::npos) return Formatar(T("Por %d m"), quanto);
-        return Formatar(T("Por %d d"), quanto);
+        if (forma.find("hour") != std::string::npos) return Formatar(T(quanto == 1 ? "Por %d hora" : "Por %d horas"), quanto);
+        if (forma.find("month") != std::string::npos) return Formatar(T(quanto == 1 ? "Por %d mês" : "Por %d meses"), quanto);
+        return Formatar(T(quanto == 1 ? "Por %d dia" : "Por %d dias"), quanto);
     }
     return T("Definitiva");
 }
@@ -1632,6 +1648,36 @@ static void EditorDeChances() {
         ImGui::SameLine(coluna);
     }
     CampoDeEscolha(g_controleDasChances, caixa, LarguraQueCabe(380.0f * e, coluna));
+    // a caixa costuma ter um prêmio só com garantia: o número dela fica aqui, ao lado da caixa
+    int comGarantia = -1, quantasGarantias = 0;
+    if (g_chancesChegaram && g_caixaDasChances == caixa.valor) {
+        for (size_t i = 0; i < g_chancesDoServidor.premios.size(); i++) {
+            if (g_chancesDoServidor.premios[i].garantiaOriginal > 0) {
+                comGarantia = (int)i;
+                quantasGarantias++;
+            }
+        }
+    }
+    if (quantasGarantias != 1) {
+        comGarantia = -1;
+    } else {
+        MesmaLinhaSeCouber(ImGui::CalcTextSize(T("Garantia na caixa")).x + 140.0f * e, coluna);
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted(T("Garantia na caixa"));
+        ImGui::SameLine();
+        ComBorda borda;
+        ImGui::PushFont(g_fonteConsole);
+        ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(8.0f * e, ImGui::GetStyle().FramePadding.y + (g_fonteInterface->FontSize - g_fonteConsole->FontSize) * 0.5f));
+        ImGui::SetNextItemWidth(110.0f * e);
+        int garantia = g_garantiaAgora[comGarantia];
+        if (ImGui::InputInt("##garantiaDaCaixa", &garantia, 0, 0)) {
+            g_garantiaAgora[comGarantia] = garantia < 1 ? 1 : (garantia > 100000 ? 100000 : garantia);
+        }
+        ImGui::PopStyleVar();
+        ImGui::PopFont();
+        const ChanceDaCaixa& garantido = g_chancesDoServidor.premios[comGarantia];
+        Dica(Formatar("%s  (%s: %d)", garantido.rotulo.c_str(), T("Original"), garantido.garantiaOriginal));
+    }
 
     DWORD agora = GetTickCount();
     if (caixa.valor.empty()) {
@@ -1731,7 +1777,7 @@ static void EditorDeChances() {
         algumMudou = algumMudou || GrupoMudou(g);
         double somaOriginal = SomaDoGrupo(g, true);
         ImGui::PushID(g);
-        ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(10.0f * e, 4.0f * e));
+        ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(10.0f * e, 2.0f * e));
         if (ImGui::BeginTable("premios", 5, ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_SizingStretchProp)) {
             ImGui::TableSetupColumn(Formatar(T("Prêmio do grupo %d"), g + 1).c_str(), ImGuiTableColumnFlags_WidthStretch, 3.2f);
             ImGui::TableSetupColumn(T("Forma"), ImGuiTableColumnFlags_WidthStretch, 1.5f);
@@ -1770,8 +1816,9 @@ static void EditorDeChances() {
                     ImGuiID campo = ImGui::GetID("##agora");
                     float valor = emEdicao.count(campo) ? emEdicao[campo] : (float)g_chanceAgora[i];
                     ComBorda borda;
+                    float alturaDoCampo = ImGui::GetFrameHeight() - 4.0f * e;       // medida com a letra da interface, antes de trocar
                     ImGui::PushFont(g_fonteConsole);
-                    ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(8.0f * e, (ImGui::GetFrameHeight() - 6.0f * e - g_fonteConsole->FontSize) * 0.5f));
+                    ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(8.0f * e, (alturaDoCampo - g_fonteConsole->FontSize) * 0.5f));
                     if (diferente) {
                         ImGui::PushStyleColor(ImGuiCol_Text, tema::Destaque);
                         ImGui::PushStyleColor(ImGuiCol_Border, tema::Destaque);
@@ -1795,7 +1842,7 @@ static void EditorDeChances() {
                 ImGui::TableNextColumn();
                 ImGui::AlignTextToFramePadding();
                 ImGui::PushFont(g_fonteConsole);
-                TextoADireita(tema::TextoDeApoio, g_chanceAgora[i] > 0.0 ? Formatar(T("1 em %s"), NumeroDaChance(100.0 / g_chanceAgora[i], false).c_str()) : std::string("0"));
+                TextoADireita(tema::TextoDeApoio, g_chanceAgora[i] > 0.0 ? Formatar(T("1 em %s"), NumeroDaMedia(100.0 / g_chanceAgora[i]).c_str()) : std::string("0"));
                 ImGui::PopFont();
                 ImGui::PopID();
             }
@@ -1805,7 +1852,7 @@ static void EditorDeChances() {
         // a garantia do prêmio raro do grupo: na caixa de número tal ele sai, se não tiver saído antes
         for (size_t i = 0; i < g_chancesDoServidor.premios.size(); i++) {
             const ChanceDaCaixa& p = g_chancesDoServidor.premios[i];
-            if (p.grupo != g || p.garantiaOriginal <= 0) {
+            if (p.grupo != g || p.garantiaOriginal <= 0 || (int)i == comGarantia) {
                 continue;
             }
             ImGui::PushID((int)i);
@@ -1916,14 +1963,14 @@ static void DesenharEntrega(Controle& controle, float coluna) {
     float e = g_escala;
 
     ImGui::PushID(0);
-    CampoDeTexto(apelido, LarguraQueCabe(146.0f * e, coluna));
+    CampoDeTexto(apelido, LarguraQueCabe(138.0f * e, coluna));
     ImGui::PopID();
-    float larguraDoItem = LarguraQueCabe(250.0f * e, coluna);
+    float larguraDoItem = LarguraQueCabe(232.0f * e, coluna);
     MesmaLinhaSeCouber(larguraDoItem, coluna);
     ImGui::PushID(1);
     CampoDeEscolha(controle, item, larguraDoItem);
     ImGui::PopID();
-    float larguraDaForma = LarguraQueCabe(262.0f * e, coluna);
+    float larguraDaForma = LarguraQueCabe(252.0f * e, coluna);
     MesmaLinhaSeCouber(larguraDaForma, coluna);
     ImGui::PushID(2);
     CampoDeEscolha(controle, forma, larguraDaForma);
