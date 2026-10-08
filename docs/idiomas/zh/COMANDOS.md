@@ -23,7 +23,7 @@
 在游戏中，`/remote ajuda` 列出全部命令，`/remote ajuda 名称` 解释其中一条并给出示例。命令的名称和回复
 都是葡萄牙语。
 
-<img src="../../imagens/console.png" alt="Console 标签页中的命令列表" width="900" />
+<img src="../../imagens/zh/console-administrador.jpg" alt="Console 标签页中的命令列表" width="900" />
 
 ## 概览
 

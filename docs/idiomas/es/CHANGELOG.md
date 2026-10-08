@@ -28,6 +28,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 
 ### Cambiado
 
+- Las imágenes de la documentación existen ahora en cada uno de los cinco idiomas: 16 pantallas por idioma, tomadas dentro del juego con la consola en ese idioma.
 - La interfaz vuelve a ser la de la propuesta visual. Las letras salían un cuarto más pequeñas de lo dibujado (la biblioteca mide la letra por la altura de la línea, y la propuesta por el cuerpo): ahora salen del tamaño correcto. El título está dibujado, con la marca, la versión, el idioma y el botón de cerrar; el aviso de apertura muestra las teclas como teclas; las listas tienen la flecha fina; el nombre de la variable queda debajo de la etiqueta; el estado del envío (esperando, sin respuesta) aparece junto al control.
 - La lista de misiones dice el tipo con todas las letras (Cooperativa fácil, Supervivencia, Entrenamiento, Cyber Horde), y la búsqueda de las listas empieza vacía cada vez que se abre.
 - El panel se ajusta a cualquier ancho de ventana: en una ventana estrecha el carril queda solo con los iconos, la etiqueta sube encima de los campos y el campo que no cabe baja de línea. El pie se convirtió en una barra de estado por segmentos, con icono y texto corto.

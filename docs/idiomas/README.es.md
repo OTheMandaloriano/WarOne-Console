@@ -30,7 +30,7 @@
 
 <br>
 
-<img src="../imagens/painel.png" alt="La pestaña Painel de Console WarOne, abierta sobre el lobby del juego" width="900" />
+<img src="../imagens/es/painel.jpg" alt="La pestaña Painel de Console WarOne, abierta sobre el lobby del juego" width="900" />
 
 </div>
 
@@ -64,34 +64,44 @@ Tiene dos partes que trabajan juntas:
 
 Las capturas se tomaron dentro del juego, en el lobby, con el guion de pruebas de la propia consola.
 
-| Consola | Listas de selección con búsqueda |
+| Consola: comandos de administrador | Consola: variables del juego |
 |---|---|
-| <img src="../imagens/console.png" alt="Pestaña Console con la lista de comandos de administrador" /> | <img src="../imagens/painel-lista-de-itens.png" alt="Lista de equipamiento abierta, filtrada por la palabra colete (chaleco)" /> |
-| Variables del juego y comandos de administrador, con la respuesta del servidor. | Armas, equipamiento, cajas y logros se eligen por su nombre. |
+| <img src="../imagens/es/console-administrador.jpg" alt="Consola: comandos de administrador" /> | <img src="../imagens/es/console-variaveis.jpg" alt="Consola: variables del juego" /> |
 
-| Misiones recibidas del servidor | Barras, casillas y listas |
+| Panel | Probabilidades de las cajas |
 |---|---|
-| <img src="../imagens/painel-missoes.png" alt="Lista de misiones abierta en el panel" /> | <img src="../imagens/painel-ajustes.png" alt="Parte del panel con ajustes de imagen, sonido y ratón" /> |
-| La lista es la que el servidor tiene en ese momento, con la dificultad de cada misión. | Cada control muestra el valor que el juego tiene ahora y el nombre de la variable. |
+| <img src="../imagens/es/painel.jpg" alt="Panel" /> | <img src="../imagens/es/painel-chances.jpg" alt="Probabilidades de las cajas" /> |
 
-| Imagen del objeto bajo el ratón | Idioma por la bandera |
+| Armas con imagen | Otra arma |
 |---|---|
-| <img src="../imagens/painel-imagem.png" alt="Lista de armas abierta, con la imagen del arma de la línea bajo el ratón al lado" /> | <img src="../imagens/idiomas.png" alt="Selector de idioma abierto, con las cinco banderas" /> |
-| El arma, el objeto, la caja o el logro aparece al lado de la lista. | Portugués, inglés, español, ruso y chino, con efecto al instante. |
+| <img src="../imagens/es/painel-arma-1.jpg" alt="Armas con imagen" /> | <img src="../imagens/es/painel-arma-2.jpg" alt="Otra arma" /> |
+
+| Equipamiento con imagen | Otro equipamiento |
+|---|---|
+| <img src="../imagens/es/painel-equipamento-1.jpg" alt="Equipamiento con imagen" /> | <img src="../imagens/es/painel-equipamento-2.jpg" alt="Otro equipamiento" /> |
+
+| Cajas | Logros |
+|---|---|
+| <img src="../imagens/es/painel-caixa.jpg" alt="Cajas" /> | <img src="../imagens/es/painel-conquista.jpg" alt="Logros" /> |
+
+| Misiones que vienen del servidor | Cambio de idioma |
+|---|---|
+| <img src="../imagens/es/painel-missoes.jpg" alt="Misiones que vienen del servidor" /> | <img src="../imagens/es/idiomas.jpg" alt="Cambio de idioma" /> |
 
 <details>
-<summary><b>Más capturas: variables, ayuda y el aviso de inicio</b></summary>
+<summary><b>Más imágenes: ajustes, variables, ayuda y el aviso de apertura</b></summary>
 
 <br>
 
-| Variables | Ayuda |
+| Ajustes del juego | Variables |
 |---|---|
-| <img src="../imagens/variaveis.png" alt="Pestaña Variáveis con la lista de variables del juego" /> | <img src="../imagens/ajuda.png" alt="Pestaña Ajuda" /> |
+| <img src="../imagens/es/painel-ajustes.jpg" alt="Ajustes del juego" /> | <img src="../imagens/es/variaveis.jpg" alt="Variables" /> |
 
-El aviso de las teclas aparece en la parte superior de la pantalla al abrir el juego y desaparece solo a
-los 5 segundos:
+<img src="../imagens/es/ajuda.jpg" alt="Ayuda" width="900" />
 
-<img src="../imagens/aviso-de-abertura.png" alt="Aviso de las teclas en la parte superior de la pantalla" width="600" />
+El aviso de las teclas aparece en lo alto de la pantalla cuando se abre el juego y desaparece solo a los 5 segundos:
+
+<img src="../imagens/es/aviso-de-abertura.jpg" alt="Aviso de las teclas en lo alto de la pantalla" width="600" />
 
 </details>
 

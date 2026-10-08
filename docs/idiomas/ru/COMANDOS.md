@@ -24,7 +24,7 @@
 В игре `/remote ajuda` выводит все команды, а `/remote ajuda имя` объясняет одну, с примерами. Названия
 команд и ответы даны на португальском.
 
-<img src="../../imagens/console.png" alt="Список команд на вкладке Console" width="900" />
+<img src="../../imagens/ru/console-administrador.jpg" alt="Список команд на вкладке Console" width="900" />
 
 ## Кратко
 

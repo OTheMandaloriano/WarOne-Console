@@ -30,7 +30,7 @@
 
 <br>
 
-<img src="../imagens/painel.png" alt="Console WarOne 的 Painel（面板）标签页，显示在游戏大厅之上" width="900" />
+<img src="../imagens/zh/painel.jpg" alt="Console WarOne 的 Painel（面板）标签页，显示在游戏大厅之上" width="900" />
 
 </div>
 
@@ -62,33 +62,44 @@ Console WarOne 通过 Esc 下方的按键或 F1 在游戏画面上方打开，�
 
 这些截图是由控制台自带的测试脚本在游戏内的大厅中拍摄的。
 
-| 控制台 | 带搜索的选择列表 |
+| 控制台：管理员命令 | 控制台：游戏变量 |
 |---|---|
-| <img src="../imagens/console.png" alt="Console 标签页，显示管理员命令列表" /> | <img src="../imagens/painel-lista-de-itens.png" alt="打开的装备列表，按 colete（防弹衣）一词筛选" /> |
-| 游戏变量和管理员命令，以及服务器的回复。 | 武器、装备、箱子和成就都按名称选择。 |
+| <img src="../imagens/zh/console-administrador.jpg" alt="控制台：管理员命令" /> | <img src="../imagens/zh/console-variaveis.jpg" alt="控制台：游戏变量" /> |
 
-| 来自服务器的任务列表 | 滑块、复选框和列表 |
+| 面板 | 箱子概率 |
 |---|---|
-| <img src="../imagens/painel-missoes.png" alt="面板中打开的任务列表" /> | <img src="../imagens/painel-ajustes.png" alt="面板中的画面、声音和鼠标设置部分" /> |
-| 列表就是服务器当前拥有的任务，并标明每个任务的难度。 | 每个控件都显示游戏中的当前值和变量名称。 |
+| <img src="../imagens/zh/painel.jpg" alt="面板" /> | <img src="../imagens/zh/painel-chances.jpg" alt="箱子概率" /> |
 
-| 鼠标所指物品的图片 | 用国旗切换语言 |
+| 带图片的武器 | 另一把武器 |
 |---|---|
-| <img src="../imagens/painel-imagem.png" alt="打开的武器列表，旁边显示鼠标所指那一行武器的图片" /> | <img src="../imagens/idiomas.png" alt="打开的语言选择器，带五面国旗" /> |
-| 武器、物品、箱子或成就的图片显示在列表旁边。 | 葡萄牙语、英语、西班牙语、俄语和中文，立即生效。 |
+| <img src="../imagens/zh/painel-arma-1.jpg" alt="带图片的武器" /> | <img src="../imagens/zh/painel-arma-2.jpg" alt="另一把武器" /> |
+
+| 带图片的装备 | 另一件装备 |
+|---|---|
+| <img src="../imagens/zh/painel-equipamento-1.jpg" alt="带图片的装备" /> | <img src="../imagens/zh/painel-equipamento-2.jpg" alt="另一件装备" /> |
+
+| 箱子 | 成就 |
+|---|---|
+| <img src="../imagens/zh/painel-caixa.jpg" alt="箱子" /> | <img src="../imagens/zh/painel-conquista.jpg" alt="成就" /> |
+
+| 来自服务器的任务 | 切换语言 |
+|---|---|
+| <img src="../imagens/zh/painel-missoes.jpg" alt="来自服务器的任务" /> | <img src="../imagens/zh/idiomas.jpg" alt="切换语言" /> |
 
 <details>
-<summary><b>更多截图：变量、帮助和启动提示</b></summary>
+<summary><b>更多截图：设置、变量、帮助和启动提示</b></summary>
 
 <br>
 
-| 变量 | 帮助 |
+| 游戏设置 | 变量 |
 |---|---|
-| <img src="../imagens/variaveis.png" alt="Variáveis 标签页，列出游戏变量" /> | <img src="../imagens/ajuda.png" alt="Ajuda 标签页" /> |
+| <img src="../imagens/zh/painel-ajustes.jpg" alt="游戏设置" /> | <img src="../imagens/zh/variaveis.jpg" alt="变量" /> |
 
-游戏启动时，按键提示会出现在屏幕顶部，5 秒后自动消失：
+<img src="../imagens/zh/ajuda.jpg" alt="帮助" width="900" />
 
-<img src="../imagens/aviso-de-abertura.png" alt="屏幕顶部的按键提示" width="600" />
+按键提示在游戏启动时显示在屏幕顶部，5 秒后自动消失：
+
+<img src="../imagens/zh/aviso-de-abertura.jpg" alt="屏幕顶部的按键提示" width="600" />
 
 </details>
 

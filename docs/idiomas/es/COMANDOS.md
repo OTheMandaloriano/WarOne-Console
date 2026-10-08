@@ -24,7 +24,7 @@ intente es desconectada por el servidor.
 Dentro del juego, `/remote ajuda` los lista todos y `/remote ajuda nombre` explica uno, con ejemplos. Los
 nombres de los comandos y las respuestas están en portugués.
 
-<img src="../../imagens/console.png" alt="La lista de comandos en la pestaña Console" width="900" />
+<img src="../../imagens/es/console-administrador.jpg" alt="La lista de comandos en la pestaña Console" width="900" />
 
 ## Resumen
 

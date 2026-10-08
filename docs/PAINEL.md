@@ -16,7 +16,7 @@ precisa fechar o jogo.
 
 O painel padrão está em [dll/dados/painel.txt](../dll/dados/painel.txt).
 
-<img src="imagens/painel.png" alt="A aba Painel" width="900" />
+<img src="imagens/pt/painel.jpg" alt="A aba Painel" width="900" />
 
 ## Como o arquivo funciona
 
@@ -63,12 +63,12 @@ As listas prontas:
 Na lista aberta, digite um pedaço do nome para filtrar. Não precisa acento nem maiúscula, e duas
 palavras filtram pelas duas.
 
-<img src="imagens/painel-lista-de-itens.png" alt="Lista de equipamentos filtrada pela palavra colete" width="900" />
+<img src="imagens/pt/painel-equipamento-1.jpg" alt="Lista de equipamentos filtrada pela palavra colete" width="900" />
 
 A lista de missões é pedida ao servidor quando você abre a lista, sem escrever nada no chat. Ela só chega
 com o jogo no saguão e a conta de administrador.
 
-<img src="imagens/painel-missoes.png" alt="Lista de missões" width="900" />
+<img src="imagens/pt/painel-missoes.jpg" alt="Lista de missões" width="900" />
 
 ## A entrega de item
 
@@ -96,7 +96,7 @@ Passar o mouse no botão **Entregar** mostra a linha que vai ser enviada.
 `caixa`, `barra`, `lista` e `texto` mostram o valor que a variável tem no jogo agora e mudam a variável
 quando você mexe. O nome da variável aparece ao lado.
 
-<img src="imagens/painel-ajustes.png" alt="Barras, caixas de marcar e listas de variáveis" width="900" />
+<img src="imagens/pt/painel-ajustes.jpg" alt="Barras, caixas de marcar e listas de variáveis" width="900" />
 
 Variável protegida o jogo não deixa mudar: o painel mostra o controle apagado. A aba **Variáveis** lista
 todas e diz quais são protegidas.

@@ -30,7 +30,7 @@
 
 <br>
 
-<img src="../imagens/painel.png" alt="The Panel tab of Console WarOne, open on top of the game lobby" width="900" />
+<img src="../imagens/en/painel.jpg" alt="The Panel tab of Console WarOne, open on top of the game lobby" width="900" />
 
 </div>
 
@@ -64,33 +64,44 @@ It has two parts that work together:
 
 The screenshots were taken inside the game, in the lobby, by the console's own test script.
 
-| Console | Searchable pick lists |
+| Console: admin commands | Console: game variables |
 |---|---|
-| <img src="../imagens/console.png" alt="Console tab showing the list of admin commands" /> | <img src="../imagens/painel-lista-de-itens.png" alt="Gear list open, filtered by the word colete (vest)" /> |
-| Game variables and admin commands, with the server's reply. | Weapons, gear, boxes and achievements are picked by name. |
+| <img src="../imagens/en/console-administrador.jpg" alt="Console: admin commands" /> | <img src="../imagens/en/console-variaveis.jpg" alt="Console: game variables" /> |
 
-| Missions straight from the server | Sliders, checkboxes and lists |
+| Panel | Box odds |
 |---|---|
-| <img src="../imagens/painel-missoes.png" alt="Mission list open in the panel" /> | <img src="../imagens/painel-ajustes.png" alt="Part of the panel with video, sound and mouse settings" /> |
-| The list is the one the server has right now, with the difficulty of each mission. | Each control shows the value the game has now and the name of the variable. |
+| <img src="../imagens/en/painel.jpg" alt="Panel" /> | <img src="../imagens/en/painel-chances.jpg" alt="Box odds" /> |
 
-| Picture of the item under the mouse | Language by flag |
+| Weapons with picture | Another weapon |
 |---|---|
-| <img src="../imagens/painel-imagem.png" alt="Weapon list open, with the picture of the hovered weapon next to it" /> | <img src="../imagens/idiomas.png" alt="Language selector open, with the five flags" /> |
-| The weapon, item, box or achievement shows up next to the list. | Portuguese, English, Spanish, Russian and Chinese, applied right away. |
+| <img src="../imagens/en/painel-arma-1.jpg" alt="Weapons with picture" /> | <img src="../imagens/en/painel-arma-2.jpg" alt="Another weapon" /> |
+
+| Gear with picture | Another piece of gear |
+|---|---|
+| <img src="../imagens/en/painel-equipamento-1.jpg" alt="Gear with picture" /> | <img src="../imagens/en/painel-equipamento-2.jpg" alt="Another piece of gear" /> |
+
+| Boxes | Achievements |
+|---|---|
+| <img src="../imagens/en/painel-caixa.jpg" alt="Boxes" /> | <img src="../imagens/en/painel-conquista.jpg" alt="Achievements" /> |
+
+| Missions straight from the server | Language switch |
+|---|---|
+| <img src="../imagens/en/painel-missoes.jpg" alt="Missions straight from the server" /> | <img src="../imagens/en/idiomas.jpg" alt="Language switch" /> |
 
 <details>
-<summary><b>More screenshots: variables, help and the startup hint</b></summary>
+<summary><b>More screenshots: settings, variables, help and the startup hint</b></summary>
 
 <br>
 
-| Variables | Help |
+| Game settings | Variables |
 |---|---|
-| <img src="../imagens/variaveis.png" alt="Variables tab listing the game variables" /> | <img src="../imagens/ajuda.png" alt="Help tab" /> |
+| <img src="../imagens/en/painel-ajustes.jpg" alt="Game settings" /> | <img src="../imagens/en/variaveis.jpg" alt="Variables" /> |
+
+<img src="../imagens/en/ajuda.jpg" alt="Help" width="900" />
 
 The key hint shows at the top of the screen when the game starts and goes away by itself after 5 seconds:
 
-<img src="../imagens/aviso-de-abertura.png" alt="Key hint at the top of the screen" width="600" />
+<img src="../imagens/en/aviso-de-abertura.jpg" alt="Key hint at the top of the screen" width="600" />
 
 </details>
 

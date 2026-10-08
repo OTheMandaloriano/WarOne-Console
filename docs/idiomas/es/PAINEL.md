@@ -16,7 +16,7 @@ carpeta del ejecutable del juego. Se edita con el Bloc de notas, se guarda y se 
 
 El panel por defecto está en [dll/dados/painel.txt](../../../dll/dados/painel.txt).
 
-<img src="../../imagens/painel.png" alt="La pestaña Painel" width="900" />
+<img src="../../imagens/es/painel.jpg" alt="La pestaña Painel" width="900" />
 
 ## Cómo funciona el archivo
 
@@ -64,12 +64,12 @@ Las listas preparadas:
 Con la lista abierta, escribe una parte del nombre para filtrar. No hacen falta acentos ni mayúsculas, y
 dos palabras filtran por las dos.
 
-<img src="../../imagens/painel-lista-de-itens.png" alt="Lista de equipamiento filtrada por la palabra colete (chaleco)" width="900" />
+<img src="../../imagens/es/painel-equipamento-1.jpg" alt="Lista de equipamiento filtrada por la palabra colete (chaleco)" width="900" />
 
 La lista de misiones se pide al servidor cuando abres la lista, sin escribir nada en el chat. Solo llega
 con el juego en el lobby y la cuenta de administrador.
 
-<img src="../../imagens/painel-missoes.png" alt="Lista de misiones" width="900" />
+<img src="../../imagens/es/painel-missoes.jpg" alt="Lista de misiones" width="900" />
 
 ## La entrega de un objeto
 
@@ -97,7 +97,7 @@ Pasar el ratón por el botón **Entregar** muestra la línea que se va a enviar.
 `caixa`, `barra`, `lista` y `texto` muestran el valor que la variable tiene ahora en el juego y cambian la
 variable cuando los mueves. El nombre de la variable aparece al lado.
 
-<img src="../../imagens/painel-ajustes.png" alt="Barras, casillas y listas de variables" width="900" />
+<img src="../../imagens/es/painel-ajustes.jpg" alt="Barras, casillas y listas de variables" width="900" />
 
 El juego no deja cambiar una variable protegida: el panel muestra el control atenuado. La pestaña
 **Variáveis** (variables) las lista todas y dice cuáles están protegidas.

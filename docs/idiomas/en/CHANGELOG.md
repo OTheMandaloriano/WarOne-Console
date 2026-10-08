@@ -28,6 +28,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ### Changed
 
+- The documentation screenshots now exist in each of the five languages: 16 screens per language, taken inside the game with the console in that language.
 - The interface is back to the visual proposal. The letters came out a quarter smaller than drawn (the library measures a font by its line height, the proposal by its body): now they come out at the right size. The title is drawn, with the mark, the version, the language and the close button; the opening notice shows the keys as keys; the lists have the thin arrow; the variable name sits under the label; the state of a request (waiting, no reply) shows next to the control.
 - The mission list spells out the type (Co-op easy, Survival, Training, Cyber Horde), and the search of the lists starts empty every time one opens.
 - The panel adapts to any window width: in a narrow window the rail keeps only the icons, the label moves above the fields and a field that does not fit drops to the next line. The footer became a status bar in segments, with icon and short text.

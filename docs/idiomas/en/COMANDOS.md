@@ -24,7 +24,7 @@ disconnected by the server.
 Inside the game, `/remote ajuda` lists all of them and `/remote ajuda name` explains one, with examples.
 The command names and the replies are in Portuguese.
 
-<img src="../../imagens/console.png" alt="The command list in the Console tab" width="900" />
+<img src="../../imagens/en/console-administrador.jpg" alt="The command list in the Console tab" width="900" />
 
 ## Summary
 

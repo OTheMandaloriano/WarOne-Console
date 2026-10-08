@@ -30,7 +30,7 @@
 
 <br>
 
-<img src="docs/imagens/painel.png" alt="A aba Painel do Console WarOne, aberta por cima do saguão do jogo" width="900" />
+<img src="docs/imagens/pt/painel.jpg" alt="A aba Painel do Console WarOne, aberta por cima do saguão do jogo" width="900" />
 
 </div>
 
@@ -58,33 +58,44 @@ Ele tem duas partes, que funcionam juntas:
 
 As imagens foram tiradas dentro do jogo, no saguão, pelo roteiro de teste do próprio console.
 
-| Console | Listas de escolha com busca |
+| Console: comandos de administrador | Console: variáveis do jogo |
 |---|---|
-| <img src="docs/imagens/console.png" alt="Aba Console com a lista de comandos de administrador" /> | <img src="docs/imagens/painel-lista-de-itens.png" alt="Lista de equipamentos aberta, filtrada pela palavra colete" /> |
-| Variáveis do jogo e comandos de administrador, com a resposta do servidor. | Arma, equipamento, caixa e conquista se escolhem pelo nome. |
+| <img src="docs/imagens/pt/console-administrador.jpg" alt="Console: comandos de administrador" /> | <img src="docs/imagens/pt/console-variaveis.jpg" alt="Console: variáveis do jogo" /> |
 
-| Missões vindas do servidor | Barras, caixas de marcar e listas |
+| Painel | Chances das caixas |
 |---|---|
-| <img src="docs/imagens/painel-missoes.png" alt="Lista de missões aberta no painel" /> | <img src="docs/imagens/painel-ajustes.png" alt="Parte do painel com ajustes de imagem, som e mouse" /> |
-| A lista é a que o servidor tem na hora, com a dificuldade de cada missão. | Cada controle mostra o valor que o jogo tem agora e o nome da variável. |
+| <img src="docs/imagens/pt/painel.jpg" alt="Painel" /> | <img src="docs/imagens/pt/painel-chances.jpg" alt="Chances das caixas" /> |
 
-| Imagem do item sob o mouse | Idioma pela bandeira |
+| Armas com imagem | Outra arma |
 |---|---|
-| <img src="docs/imagens/painel-imagem.png" alt="Lista de armas aberta, com a imagem da arma da linha sob o mouse ao lado" /> | <img src="docs/imagens/idiomas.png" alt="Seletor de idioma aberto, com as cinco bandeiras" /> |
-| A arma, o item, a caixa ou a conquista aparece ao lado da lista. | Português, inglês, espanhol, russo e chinês, com efeito na hora. |
+| <img src="docs/imagens/pt/painel-arma-1.jpg" alt="Armas com imagem" /> | <img src="docs/imagens/pt/painel-arma-2.jpg" alt="Outra arma" /> |
+
+| Equipamentos com imagem | Outro equipamento |
+|---|---|
+| <img src="docs/imagens/pt/painel-equipamento-1.jpg" alt="Equipamentos com imagem" /> | <img src="docs/imagens/pt/painel-equipamento-2.jpg" alt="Outro equipamento" /> |
+
+| Caixas | Conquistas |
+|---|---|
+| <img src="docs/imagens/pt/painel-caixa.jpg" alt="Caixas" /> | <img src="docs/imagens/pt/painel-conquista.jpg" alt="Conquistas" /> |
+
+| Missões vindas do servidor | Troca de idioma |
+|---|---|
+| <img src="docs/imagens/pt/painel-missoes.jpg" alt="Missões vindas do servidor" /> | <img src="docs/imagens/pt/idiomas.jpg" alt="Troca de idioma" /> |
 
 <details>
-<summary><b>Mais imagens: variáveis, ajuda e o aviso de abertura</b></summary>
+<summary><b>Mais imagens: ajustes, variáveis, ajuda e o aviso de abertura</b></summary>
 
 <br>
 
-| Variáveis | Ajuda |
+| Ajustes do jogo | Variáveis |
 |---|---|
-| <img src="docs/imagens/variaveis.png" alt="Aba Variáveis com a lista das variáveis do jogo" /> | <img src="docs/imagens/ajuda.png" alt="Aba Ajuda" /> |
+| <img src="docs/imagens/pt/painel-ajustes.jpg" alt="Ajustes do jogo" /> | <img src="docs/imagens/pt/variaveis.jpg" alt="Variáveis" /> |
+
+<img src="docs/imagens/pt/ajuda.jpg" alt="Ajuda" width="900" />
 
 O aviso das teclas aparece no alto da tela quando o jogo abre e some sozinho em 5 segundos:
 
-<img src="docs/imagens/aviso-de-abertura.png" alt="Aviso das teclas no alto da tela" width="600" />
+<img src="docs/imagens/pt/aviso-de-abertura.jpg" alt="Aviso das teclas no alto da tela" width="600" />
 
 </details>
 

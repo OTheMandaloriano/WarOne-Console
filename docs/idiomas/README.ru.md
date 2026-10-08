@@ -30,7 +30,7 @@
 
 <br>
 
-<img src="../imagens/painel.png" alt="Вкладка Painel в Console WarOne, открытая поверх лобби игры" width="900" />
+<img src="../imagens/ru/painel.jpg" alt="Вкладка Painel в Console WarOne, открытая поверх лобби игры" width="900" />
 
 </div>
 
@@ -65,33 +65,44 @@ Console WarOne открывается поверх игры клавишей п�
 
 Скриншоты сделаны внутри игры, в лобби, тестовым сценарием самой консоли.
 
-| Консоль | Списки выбора с поиском |
+| Консоль: команды администратора | Консоль: переменные игры |
 |---|---|
-| <img src="../imagens/console.png" alt="Вкладка Console со списком команд администратора" /> | <img src="../imagens/painel-lista-de-itens.png" alt="Открытый список снаряжения с фильтром по слову colete (бронежилет)" /> |
-| Переменные игры и команды администратора с ответом сервера. | Оружие, снаряжение, коробки и достижения выбираются по названию. |
+| <img src="../imagens/ru/console-administrador.jpg" alt="Консоль: команды администратора" /> | <img src="../imagens/ru/console-variaveis.jpg" alt="Консоль: переменные игры" /> |
 
-| Миссии, полученные от сервера | Ползунки, флажки и списки |
+| Панель | Шансы коробок |
 |---|---|
-| <img src="../imagens/painel-missoes.png" alt="Открытый список миссий в панели" /> | <img src="../imagens/painel-ajustes.png" alt="Часть панели с настройками изображения, звука и мыши" /> |
-| Список именно тот, который сейчас есть на сервере, со сложностью каждой миссии. | Каждый элемент показывает текущее значение в игре и имя переменной. |
+| <img src="../imagens/ru/painel.jpg" alt="Панель" /> | <img src="../imagens/ru/painel-chances.jpg" alt="Шансы коробок" /> |
 
-| Изображение предмета под мышью | Язык по флагу |
+| Оружие с изображением | Другое оружие |
 |---|---|
-| <img src="../imagens/painel-imagem.png" alt="Открытый список оружия, рядом изображение оружия из строки под мышью" /> | <img src="../imagens/idiomas.png" alt="Открытый переключатель языка с пятью флагами" /> |
-| Оружие, предмет, коробка или достижение показываются рядом со списком. | Португальский, английский, испанский, русский и китайский, смена действует сразу. |
+| <img src="../imagens/ru/painel-arma-1.jpg" alt="Оружие с изображением" /> | <img src="../imagens/ru/painel-arma-2.jpg" alt="Другое оружие" /> |
+
+| Снаряжение с изображением | Другое снаряжение |
+|---|---|
+| <img src="../imagens/ru/painel-equipamento-1.jpg" alt="Снаряжение с изображением" /> | <img src="../imagens/ru/painel-equipamento-2.jpg" alt="Другое снаряжение" /> |
+
+| Коробки | Достижения |
+|---|---|
+| <img src="../imagens/ru/painel-caixa.jpg" alt="Коробки" /> | <img src="../imagens/ru/painel-conquista.jpg" alt="Достижения" /> |
+
+| Миссии с сервера | Смена языка |
+|---|---|
+| <img src="../imagens/ru/painel-missoes.jpg" alt="Миссии с сервера" /> | <img src="../imagens/ru/idiomas.jpg" alt="Смена языка" /> |
 
 <details>
-<summary><b>Ещё скриншоты: переменные, справка и подсказка при запуске</b></summary>
+<summary><b>Ещё снимки: настройки, переменные, справка и стартовая подсказка</b></summary>
 
 <br>
 
-| Переменные | Справка |
+| Настройки игры | Переменные |
 |---|---|
-| <img src="../imagens/variaveis.png" alt="Вкладка Variáveis со списком переменных игры" /> | <img src="../imagens/ajuda.png" alt="Вкладка Ajuda" /> |
+| <img src="../imagens/ru/painel-ajustes.jpg" alt="Настройки игры" /> | <img src="../imagens/ru/variaveis.jpg" alt="Переменные" /> |
+
+<img src="../imagens/ru/ajuda.jpg" alt="Справка" width="900" />
 
 Подсказка о клавишах появляется вверху экрана при запуске игры и сама исчезает через 5 секунд:
 
-<img src="../imagens/aviso-de-abertura.png" alt="Подсказка о клавишах вверху экрана" width="600" />
+<img src="../imagens/ru/aviso-de-abertura.jpg" alt="Подсказка о клавишах вверху экрана" width="600" />
 
 </details>
 

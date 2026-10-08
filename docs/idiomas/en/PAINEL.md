@@ -16,7 +16,7 @@ need to close the game.
 
 The default panel is in [dll/dados/painel.txt](../../../dll/dados/painel.txt).
 
-<img src="../../imagens/painel.png" alt="The Painel tab" width="900" />
+<img src="../../imagens/en/painel.jpg" alt="The Painel tab" width="900" />
 
 ## How the file works
 
@@ -63,12 +63,12 @@ The ready-made lists:
 With the list open, type part of the name to filter. Accents and capital letters do not matter, and two
 words filter by both.
 
-<img src="../../imagens/painel-lista-de-itens.png" alt="Gear list filtered by the word colete (vest)" width="900" />
+<img src="../../imagens/en/painel-equipamento-1.jpg" alt="Gear list filtered by the word colete (vest)" width="900" />
 
 The mission list is requested from the server when you open the list, without writing anything in chat. It
 only arrives with the game in the lobby and the administrator account.
 
-<img src="../../imagens/painel-missoes.png" alt="Mission list" width="900" />
+<img src="../../imagens/en/painel-missoes.jpg" alt="Mission list" width="900" />
 
 ## Giving an item
 
@@ -96,7 +96,7 @@ Hovering the **Entregar** (give) button shows the line that will be sent.
 `caixa`, `barra`, `lista` and `texto` show the value the variable has in the game right now and change the
 variable when you move them. The name of the variable is shown next to it.
 
-<img src="../../imagens/painel-ajustes.png" alt="Sliders, checkboxes and lists for variables" width="900" />
+<img src="../../imagens/en/painel-ajustes.jpg" alt="Sliders, checkboxes and lists for variables" width="900" />
 
 The game does not let a protected variable be changed: the panel shows the control greyed out. The
 **Variáveis** (variables) tab lists all of them and says which are protected.

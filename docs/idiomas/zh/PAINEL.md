@@ -16,7 +16,7 @@
 
 默认面板见 [dll/dados/painel.txt](../../../dll/dados/painel.txt)。
 
-<img src="../../imagens/painel.png" alt="Painel 标签页" width="900" />
+<img src="../../imagens/zh/painel.jpg" alt="Painel 标签页" width="900" />
 
 ## 文件的写法
 
@@ -62,12 +62,12 @@
 列表打开后，输入名称的一部分即可筛选。不需要重音符号，也不区分大小写；输入两个词时，会同时按两个词
 筛选。
 
-<img src="../../imagens/painel-lista-de-itens.png" alt="按 colete（防弹衣）一词筛选的装备列表" width="900" />
+<img src="../../imagens/zh/painel-equipamento-1.jpg" alt="按 colete（防弹衣）一词筛选的装备列表" width="900" />
 
 任务列表是在你打开列表时向服务器请求的，不会在聊天中写入任何内容。只有游戏处于大厅并且使用管理员账号时，
 列表才会返回。
 
-<img src="../../imagens/painel-missoes.png" alt="任务列表" width="900" />
+<img src="../../imagens/zh/painel-missoes.jpg" alt="任务列表" width="900" />
 
 ## 发放物品
 
@@ -93,7 +93,7 @@ entrega | Entregar arma | armas
 `caixa`、`barra`、`lista` 和 `texto` 会显示变量在游戏中的当前值，你一动控件，变量就随之改变。变量的
 名称显示在旁边。
 
-<img src="../../imagens/painel-ajustes.png" alt="变量的滑块、复选框和列表" width="900" />
+<img src="../../imagens/zh/painel-ajustes.jpg" alt="变量的滑块、复选框和列表" width="900" />
 
 受保护的变量游戏不允许修改：面板会把对应的控件显示为灰色。**Variáveis**（变量）标签页列出全部变量，
 并标明哪些是受保护的。

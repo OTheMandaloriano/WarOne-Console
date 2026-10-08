@@ -23,7 +23,7 @@ desconectada pelo servidor.
 
 Dentro do jogo, `/remote ajuda` lista todos e `/remote ajuda nome` explica um, com exemplos.
 
-<img src="imagens/console.png" alt="A lista de comandos na aba Console" width="900" />
+<img src="imagens/pt/console-administrador.jpg" alt="A lista de comandos na aba Console" width="900" />
 
 ## Resumo
 
