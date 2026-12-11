@@ -56,7 +56,7 @@ juego. Carga la verdadera y lo reenvía todo.
 | `dados.cpp` | Lee `dados.txt`: objetos, cajas y logros de las listas de selección |
 | `registro.cpp` | El `registro.log`, la configuración y utilidades de texto |
 | `roteiro.cpp` | El guion de pruebas, detenido en el uso normal |
-| `vigia.cpp` | La memoria de Windows (mide, anota y avisa en pantalla) y la línea de fallo en el registro |
+| `vigia.cpp` | Margen de commit de Windows, RAM física y espacio virtual de Game; mide, registra y avisa en pantalla |
 | `idiomas.cpp` | Los textos de la interfaz en los cinco idiomas y la elección del idioma |
 | `imagens.cpp` | La imagen de la opción bajo el ratón en las listas del panel: lee el índice de `imagens.bin` y crea la textura en el momento |
 | `tema.h` | Los colores y las medidas de la interfaz, en un solo lugar |

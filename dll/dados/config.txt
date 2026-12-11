@@ -20,8 +20,8 @@ opacidade = 0.94
 # desenhada pelo console. sistema: sempre a do Windows.
 seta_do_mouse = auto
 #
-# Aviso de memória. Quando o Windows tem menos megabytes livres do que este número, o console avisa na
-# tela: abaixo disso o jogo pode fechar sozinho. Com 0 ele não avisa.
+# Limite da margem de commit disponível no Windows, em MB. Não é a RAM física livre.
+# O console avisa quando novas alocações podem falhar. Com 0 ele não avisa.
 aviso_de_memoria = 1500
 #
 # Imagem do item, da caixa ou da conquista ao lado da lista do painel, quando o mouse passa por uma

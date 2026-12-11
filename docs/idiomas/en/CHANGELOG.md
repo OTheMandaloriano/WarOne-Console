@@ -13,6 +13,38 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the versions follow
 [semantic versioning](https://semver.org/).
 
+## [2.0.0] - 2026-12-10
+
+### Added
+
+- Separate x64 target for Warface DEV20 `1.22400.5519.45100`, with PE identity, hashes, image sizes, and RVAs validated in `dll/src/dev20_build.h`.
+- Dynamic CVar enumeration through `IConsole::VisitVariables`, command listing from the current console tree, and execution through `IConsole::ExecuteString`; the game's `CHEAT` protections remain active.
+- DEV20 XMPP `admin_cmd` handler connected to the console and response callback, preserving Masterserver authorization.
+- x64 build and package in `dll/saida/DEV20-x64`, with panel data generated from current DEV20 catalogs.
+- DEV20 panel search by label/CVar/command, a Cheats tab and searchable `IConsole` tree view, 13 groups and 118 controls; short toasts distinguish queued commands from confirmed success. The default hotkeys retain quote/Ё and F1.
+- Per-build Markdown catalog in `catalogos/dev20/1.22400.5519.45100/`, with panel actions, Masterserver commands, testmode presets, and 1,823 unique PAK CVar candidates; the runtime list is labeled separately.
+
+### Fixed
+- Overlay initialization/rendering is serialized across D3D9 device Present, WndProc, and Reset; an SEH fault logs address/thread and disables later overlay attempts.
+- Present across multiple D3D9 devices, the ImGui WndProc handler and Reset now share a recursive critical section; an overlay SEH fault logs its address/thread and disables later render attempts.
+- Toasts now stay within the screen, wrap their text, and distinguish queued, sent, confirmed, rejected, local failure, and timeout states. The panel starts its admin wait only when the local dispatcher is ready and matches the reply to the corresponding command.
+- The odds panel now separates a local send failure from a missing server reply; each `admin_cmd` callback mismatch has its own log reason.
+- `admin_cmd` validation now checks the bound `this` and invoker fields at `+0x60`, `+0x68`, `+0x98`, and `+0xA0`; `+0x50` and `+0x88` are internal wrapper fields, not `this`.
+
+- `giveitem` uses DEV20 handlers for currency, keys and `meta_game`; unsupported item types are rejected instead of reporting success. The `d` form is no longer inferred from XML alone, and box/package opening counts are validated.
+- `pausar` and `soltar` use the local bridge with `sys_AI` confirmation, per-server serialization and restoration when the mission changes. The DEV20 installer preserves the compiled Lua PAK bootstrap and integrates `WarOneTweaks.lua`, which loads the original Tweaks script before the bridge.
+- Admin replies are matched by command name before reaching the parser; duplicate requests for the same command are serialized, and an unrelated timeout cannot clear another pending request.
+- The DEV20 proxy does not depend on a local `-uid`: it validates the build/hash and leaves admin authorization to the Masterserver. WndProc setup no longer reads the window title synchronously inside `Present`.
+- Vtable copying walks adjacent regions in the same allocation, up to 2,048 executable entries, and logs whether each device hook was installed.
+- Local `admin_cmd` readiness is checked every 500 ms and logs its failure reason; administrative requests wait up to 15 seconds.
+- `funmap` now consumes only the successful list header and numbered rows. Server errors remain visible and do not clear the list.
+
+### Limitations
+
+- `pausar` and `soltar` use `admin_ponte.js` with Lua confirmation through `sys_AI`. The reversible DEV20 installer patches one Lua 5.1 PAK string to load `WarOneTweaks.lua`, which preserves the original Tweaks script and then loads the bridge. Two dedicated logs confirmed bridge startup; the actual `sys_AI` effect still needs a match test. `screen` only sends the request, and the backend does not return or store the image.
+- Runtime validation confirmed that `/remote help` returns the list and a reply toast. State-changing actions still need individual validation.
+- The PvE list depends on the `warface.cache` document with `_id: "missions_pve"`; the Masterserver needs that list before `funmap` can populate the menu. Commands under **Under review**, `?hack`, and the infinite-ammo apostrophe remain independently unverified.
+
 ## [Unreleased]
 
 ### Added
@@ -22,8 +54,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - **Clear** button on the Console tab, next to Send.
 - Picture of the weapon, item, box or achievement in the panel lists: it shows next to the list when the mouse is over a line, and next to the pointer when the field already has something chosen. The pictures come from the `imagens.bin` file, which each installation builds from the game's own files with `ferramentas\gerar_imagens.py` (the file does not ship with the console). Only the index stays in memory: a picture is read when the mouse passes over it and only the last 12 are kept. The `imagens` key of `config.txt` turns it off.
 - Language switch in the window itself: Portuguese, English, Spanish, Russian and Chinese, with the flag button at the top right. The choice is kept in the `idioma` key of `config.txt`. Server replies and item names stay in Portuguese.
-- Memory warning: the console measures Windows memory and warns at the top of the screen when it is about to run out, before the game closes by itself. The `aviso_de_memoria` key in `config.txt` sets the limit in megabytes (1500 by default; 0 turns it off).
-- The log keeps the previous session in `registro.anterior.log` and is capped at 256 KB per session. A crash from an unhandled exception leaves one line with the code, the module, the address and the free memory.
+- Memory monitor: the console reports physical RAM separately from Windows commit headroom; `aviso_de_memoria` tracks headroom for new allocations, not free physical RAM.
+- The log keeps the previous session in `registro.anterior.log` and is capped at 256 KB per session. An unhandled exception leaves a line with the code, module, address, commit headroom and available physical RAM.
 - Icons (Font Awesome 6 Free, embedded in the DLL) on the tabs, the groups and the actions.
 
 ### Changed
@@ -32,9 +64,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - The interface is back to the visual proposal. The letters came out a quarter smaller than drawn (the library measures a font by its line height, the proposal by its body): now they come out at the right size. The title is drawn, with the mark, the version, the language and the close button; the opening notice shows the keys as keys; the lists have the thin arrow; the variable name sits under the label; the state of a request (waiting, no reply) shows next to the control.
 - The mission list spells out the type (Co-op easy, Survival, Training, Cyber Horde), and the search of the lists starts empty every time one opens.
 - The panel adapts to any window width: in a narrow window the rail keeps only the icons, the label moves above the fields and a field that does not fit drops to the next line. The footer became a status bar in segments, with icon and short text.
-- New look for the window: the Painel tab gets a rail of groups, split into Equipe (team) and Meu jogo (my game); buttons with no fields carry the name of the action; the line about to be sent shows under the delivery row; `ban` and `@all` ask for confirmation; a footer shows the game state and the free memory.
+- New look for the window: the Painel tab gets a rail of groups, split into Equipe (team) and Meu jogo (my game); buttons with no fields carry the name of the action; the line about to be sent shows under the delivery row; `ban` and `@all` ask for confirmation; a footer shows the game state and commit headroom.
 - Contrast: the main action is now amber with dark text, the active tab is marked by an underline and fields have a border. Colors and measures live in `dll/src/tema.h`.
 - The mouse pointer was checked in a real match and left the list of limitations.
+- The DEV20 panel now builds filters from XML class, `item_category`, `root_type`, slots and compatibility relations; local switches wait for readback and Magnet uses a slider. Unverified actions show a warning, and long labels wrap.
+- Long console output wraps; the Logs tab separates up to 512 recent lines from `GameClient\\Game.log`. `DedicatedServer.exe` stdout is a separate process and is not included.
+- Box-odds queries now carry a per-request ID and confirm only after all expected chunks arrive. The Masterserver handler was updated on disk; active processes were not restarted in this change.
+- CVars marked `CHEAT` remain protected by the game and are shown as read-only.
 
 ## [1.1.0] - 2026-10-06
 

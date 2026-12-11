@@ -9,8 +9,9 @@ gera o seu, a partir dos arquivos do próprio jogo.
 
     python ferramentas\\gerar_imagens.py GAMEDATA --saida "...\\Bin32Release\\ConsoleWarOne\\imagens.bin"
 
-GAMEDATA é o GameData do jogo já aberto: um arquivo .zip comum ou uma pasta. O GameData.pak do jogo vem cifrado
-e este repositório não traz ferramenta para abri-lo.
+GAMEDATA é o GameData do jogo já aberto: um arquivo .zip comum ou uma pasta. O GameData.pak do DEV20
+1.22400.5519.45100 é um ZIP comum e pode ser lido diretamente. Outros builds podem usar PAK customizado;
+este script não descriptografa esses formatos.
 
     python ferramentas\\gerar_imagens.py --teste --saida ARQUIVO
 
@@ -251,7 +252,7 @@ def main():
     try:
         fonte = Fonte(args.gamedata)
     except zipfile.BadZipFile:
-        print("FALHOU: o arquivo não é um .zip comum. O GameData.pak do jogo vem cifrado: abra-o antes.")
+        print("FALHOU: o arquivo não é um .zip comum. Este script não abre PAK customizado.")
         return 1
 
     mapas = ler_mapas(fonte)

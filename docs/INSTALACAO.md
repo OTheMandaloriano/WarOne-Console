@@ -150,12 +150,12 @@ O arquivo `ConsoleWarOne\config.txt` vale na próxima vez que o jogo abrir.
 | Chave | Padrão | O que é |
 |---|---|---|
 | `tecla_abrir` | `aspas` | Tecla que abre e fecha. Nomes: `aspas` (a tecla embaixo do Esc), `F1` a `F12`, `insert`, `home`, `end`, `pause`, `delete`, `nenhuma`, ou o número da tecla |
-| `tecla_abrir_2` | `F1` | Uma segunda tecla |
+| `tecla_abrir_2` | `F1` | Segunda tecla padrão; também pode ser `nenhuma` para desligá-la |
 | `aviso_segundos` | `5` | Por quantos segundos o aviso das teclas aparece no alto da tela quando o jogo abre. Com `0` ele não aparece |
 | `escala` | `auto` | Tamanho das letras: `auto` (pela altura da tela) ou um número de 0.8 a 2.0 |
 | `opacidade` | `0.94` | Opacidade da janela, de 0.3 a 1 |
 | `seta_do_mouse` | `auto` | `auto` usa a seta do Windows quando o jogo a deixa à mostra e desenha a do console quando o jogo a esconde. `console` desenha sempre. `sistema` usa sempre a do Windows |
-| `aviso_de_memoria` | `1500` | Avisa na tela quando o Windows tem menos megabytes livres do que este número: abaixo disso o jogo pode fechar sozinho. Com `0` não avisa |
+| `aviso_de_memoria` | `1500` | Limite da margem de commit disponível no Windows, em MB, não da RAM física livre. Avisa quando novas alocações podem falhar. Com `0` não avisa |
 | `idioma` | `pt` | Idioma da interface: `pt`, `en`, `es`, `ru` ou `zh`. Também se troca pelo botão com a bandeira, no alto da janela, e aí vale na hora |
 | `imagens` | `sim` | Mostra a imagem do item, da caixa ou da conquista nas listas do painel. `nao` desliga. Precisa do arquivo `imagens.bin` (ver abaixo) |
 
@@ -172,8 +172,7 @@ arquivos do próprio jogo.
 python ferramentas\gerar_imagens.py GAMEDATA --saida "D:\Jogo\Bin32Release\ConsoleWarOne\imagens.bin"
 ```
 
-- `GAMEDATA` é o `GameData.pak` do jogo já aberto: um `.zip` comum ou uma pasta. O pacote do jogo vem cifrado
-  e este repositório não traz ferramenta para abri-lo.
+- `GAMEDATA` é o `GameData.pak` do jogo: um `.zip` comum ou uma pasta. No DEV20 `1.22400.5519.45100`, o arquivo é um ZIP padrão e pode ser usado diretamente. Outros builds podem usar PAK customizado, que este script não descriptografa.
 - Precisa de Python com o pacote Pillow numa versão que grave DXT5 (conferido com a 12.2).
 - O arquivo fica com cerca de 19 MB: 917 dos 922 itens, as 27 caixas e as 432 conquistas. Na memória fica só
   o índice. A imagem é lida quando o mouse passa, e só as 12 últimas ficam guardadas.

@@ -1,9 +1,8 @@
 // Vigia da memória do Windows e registro de falha.
 //
-// O jogo é um processo de 32 bits e fecha sozinho quando o Windows fica sem memória para entregar (o limite de
-// compromisso), mesmo usando pouco. O vigia mede isso de tempos em tempos, anota no registro e põe um aviso na
-// tela antes de o jogo cair. Também anota uma linha quando o processo cai por uma exceção que ninguém tratou,
-// com o endereço e a memória livre na hora. Nada aqui chama o Direct3D nem o motor do jogo.
+// O vigia mede separadamente RAM física livre, margem de compromisso do Windows e espaço virtual do processo.
+// A margem de compromisso pode acabar mesmo com RAM física disponível. O registro e o aviso mostram as duas
+// métricas para não confundir o limite de commit com memória física. Nada aqui chama o Direct3D nem o motor.
 #include "comum.h"
 
 #define PSAPI_VERSION 2
@@ -28,14 +27,17 @@ static volatile LONG g_dentroDoFiltro = 0;
 static volatile LONG g_falhas = 0;
 static DWORD g_ultimaMedida = 0, g_avisoDesde = 0, g_ultimoAviso = 0, g_ultimaLinha = 0;
 static bool g_avisoNaTela = false;
-static int g_estado = MEMORIA_BOA, g_motivo = 0;        // motivo: 0 = a memória do Windows, 1 = o espaço do próprio jogo
-static int g_livresMb = 0, g_totalMb = 0, g_doJogoMb = 0, g_enderecosMb = 0;
+static int g_estado = MEMORIA_BOA, g_motivo = 0;        // motivo: 0 = margem de commit, 1 = espaço virtual do Game
+static int g_livresMb = 0, g_totalMb = 0, g_ramFisicaLivreMb = 0, g_ramFisicaTotalMb = 0;
+static int g_doJogoMb = 0, g_enderecosMb = 0;
 static int g_fingidaMb = -1;
 
 static void Medir() {
     MEMORYSTATUSEX memoria;
     memoria.dwLength = sizeof(memoria);
     if (GlobalMemoryStatusEx(&memoria)) {
+        g_ramFisicaLivreMb = (int)(memoria.ullAvailPhys >> 20);
+        g_ramFisicaTotalMb = (int)(memoria.ullTotalPhys >> 20);
         g_livresMb = (int)(memoria.ullAvailPageFile >> 20);
         g_totalMb = (int)(memoria.ullTotalPageFile >> 20);
         g_enderecosMb = (int)(memoria.ullAvailVirtual >> 20);
@@ -70,8 +72,8 @@ static void Avaliar(DWORD agora) {
     int motivo = 0, estado = Classificar(&motivo);
     bool piorou = estado > g_estado;
     if (estado != g_estado || (estado != MEMORIA_BOA && agora - g_ultimaLinha >= REPETIR_NO_REGISTRO)) {
-        Registrar("memoria: %s; Windows com %d MB livres de %d MB; jogo usando %d MB, com %d MB de enderecos livres",
-                  NOMES[estado], g_livresMb, g_totalMb, g_doJogoMb, g_enderecosMb);
+        Registrar("memoria: %s; compromisso livre %d/%d MB; RAM fisica livre %d/%d MB; Game commit %d MB; espaco virtual livre %d MB",
+                  NOMES[estado], g_livresMb, g_totalMb, g_ramFisicaLivreMb, g_ramFisicaTotalMb, g_doJogoMb, g_enderecosMb);
         g_ultimaLinha = agora;
     }
     if (estado != MEMORIA_BOA && (piorou || agora - g_ultimoAviso >= REPETIR_O_AVISO)) {
@@ -119,8 +121,9 @@ static void Anotar(EXCEPTION_POINTERS* dados) {
 
     Medir();
     char linha[512];
-    wsprintfA(linha, "falha: excecao %08lX%s em %s+%08lX; Windows com %d MB livres de %d MB; jogo usando %d MB, com %d MB de enderecos livres",
-              (unsigned long)codigo, acesso, nome, (unsigned long)deslocamento, g_livresMb, g_totalMb, g_doJogoMb, g_enderecosMb);
+    wsprintfA(linha, "falha: excecao %08lX%s em %s+%08lX; compromisso livre %d/%d MB; RAM fisica livre %d/%d MB; Game commit %d MB; espaco virtual livre %d MB",
+              (unsigned long)codigo, acesso, nome, (unsigned long)deslocamento, g_livresMb, g_totalMb,
+              g_ramFisicaLivreMb, g_ramFisicaTotalMb, g_doJogoMb, g_enderecosMb);
     Registro_Falha(linha);
 }
 
@@ -152,8 +155,8 @@ void Vigia_Iniciar() {
     }
     g_ligado = true;
     Medir();
-    Registrar("memoria: de partida; Windows com %d MB livres de %d MB; jogo usando %d MB, com %d MB de enderecos livres; aviso abaixo de %d MB",
-              g_livresMb, g_totalMb, g_doJogoMb, g_enderecosMb, g_config.avisoDeMemoria);
+    Registrar("memoria: inicio; compromisso livre %d/%d MB; RAM fisica livre %d/%d MB; Game commit %d MB; espaco virtual livre %d MB; aviso de commit abaixo de %d MB",
+              g_livresMb, g_totalMb, g_ramFisicaLivreMb, g_ramFisicaTotalMb, g_doJogoMb, g_enderecosMb, g_config.avisoDeMemoria);
     ArmarFiltro();
 }
 
@@ -186,8 +189,12 @@ int Vigia_Estado() {
     return g_estado;
 }
 
-int Vigia_LivresMb() {
+int Vigia_CompromissoLivreMb() {
     return g_livresMb;
+}
+
+int Vigia_RamFisicaLivreMb() {
+    return g_ramFisicaLivreMb;
 }
 
 // O texto do aviso, para a tela. Devolve falso quando a memória está boa.
@@ -196,12 +203,14 @@ bool Vigia_Texto(char* texto, size_t tamanho) {
         return false;
     }
     if (g_motivo == 1) {
-        _snprintf_s(texto, tamanho, _TRUNCATE, T("O jogo está quase sem espaço de memória (%d MB livres). Reinicie o jogo quando puder."), g_enderecosMb);
+        _snprintf_s(texto, tamanho, _TRUNCATE, T("O espaço virtual do Game está baixo (%d MB). RAM física livre: %d MB; Windows ainda pode reservar %d MB."),
+                    g_enderecosMb, g_ramFisicaLivreMb, g_livresMb);
     } else if (g_livresMb >= 1000) {
-        _snprintf_s(texto, tamanho, _TRUNCATE, T("Memória do Windows quase no fim: %d,%d GB livres. Feche programas pesados, ou o jogo pode fechar sozinho."),
-                    g_livresMb / 1000, (g_livresMb % 1000) / 100);
+        _snprintf_s(texto, tamanho, _TRUNCATE, T("O Windows está perto do limite de memória que pode reservar: %d,%d GB; RAM física livre: %d MB. Feche programas pesados."),
+                    g_livresMb / 1000, (g_livresMb % 1000) / 100, g_ramFisicaLivreMb);
     } else {
-        _snprintf_s(texto, tamanho, _TRUNCATE, T("Memória do Windows quase no fim: %d MB livres. Feche programas pesados, ou o jogo pode fechar sozinho."), g_livresMb);
+        _snprintf_s(texto, tamanho, _TRUNCATE, T("O Windows está perto do limite de memória que pode reservar: %d MB; RAM física livre: %d MB. Feche programas pesados."),
+                    g_livresMb, g_ramFisicaLivreMb);
     }
     return true;
 }
@@ -232,9 +241,9 @@ void Vigia_FingirFalha() {
     Anotar(&dados);
 }
 
-// Roteiro de teste: finge quanta memória o Windows tem livre (em MB) e mede na hora; negativo desfaz.
-void Vigia_Fingir(int megasLivres) {
-    g_fingidaMb = megasLivres;
+// Roteiro de teste: finge a margem de compromisso livre do Windows (em MB); valor negativo desfaz.
+void Vigia_Fingir(int compromissoLivreMb) {
+    g_fingidaMb = compromissoLivreMb;
     if (g_ligado) {
         g_ultimaMedida = GetTickCount() ? GetTickCount() : 1;
         Avaliar(g_ultimaMedida);

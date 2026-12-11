@@ -180,6 +180,7 @@ function AdminPonte.Passo()
 			return
 		end
 		AdminPonte.portas = portasDesteServidor()
+		registrar("ponte ativa; portas=" .. table.concat(AdminPonte.portas, ","))
 		AdminPonte.InstalarPulsos()
 	end
 

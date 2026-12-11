@@ -154,12 +154,12 @@ El archivo `ConsoleWarOne\config.txt` vale la próxima vez que se abra el juego.
 | Clave | Por defecto | Qué es |
 |---|---|---|
 | `tecla_abrir` | `aspas` | La tecla que abre y cierra. Nombres: `aspas` (la tecla debajo de Esc), `F1` a `F12`, `insert`, `home`, `end`, `pause`, `delete`, `nenhuma` (ninguna), o el número de la tecla |
-| `tecla_abrir_2` | `F1` | Una segunda tecla |
+| `tecla_abrir_2` | `F1` | Segundo atajo predeterminado; usa `nenhuma` para desactivarlo |
 | `aviso_segundos` | `5` | Durante cuántos segundos aparece el aviso de las teclas en la parte superior de la pantalla al abrir el juego. Con `0` no aparece |
 | `escala` | `auto` | Tamaño de las letras: `auto` (según la altura de la pantalla) o un número de 0.8 a 2.0 |
 | `opacidade` | `0.94` | Opacidad de la ventana, de 0.3 a 1 |
 | `seta_do_mouse` | `auto` | `auto` usa el puntero de Windows cuando el juego lo deja visible y dibuja el de la consola cuando el juego lo oculta. `console` lo dibuja siempre. `sistema` usa siempre el de Windows |
-| `aviso_de_memoria` | `1500` | Avisa en pantalla cuando Windows tiene menos megabytes libres que este número: por debajo de eso el juego puede cerrarse solo. Con `0` no avisa |
+| `aviso_de_memoria` | `1500` | Umbral de margen de commit en MB, no de RAM física libre. Avisa cuando puedan fallar nuevas asignaciones. Con `0` no avisa |
 | `idioma` | `pt` | Idioma de la interfaz: `pt`, `en`, `es`, `ru` o `zh`. También se cambia con el botón de la bandera, en lo alto de la ventana, y entonces vale al instante |
 | `imagens` | `sim` | Muestra la imagen del objeto, de la caja o del logro en las listas del panel. `nao` lo desactiva. Necesita el archivo `imagens.bin` (ver abajo) |
 

@@ -14,6 +14,8 @@
 
 **Консоль и панель управления прямо в игре для команды частного сервера Warface**
 
+> **Цель DEV20:** для сборки `1.22400.5519.45100` есть отдельная цель x64. См. [статус, сборку и ограничения](ru/DEV20.md). Далее описан устаревший клиент x86 2015 года.
+
 [![C++](https://img.shields.io/badge/C%2B%2B-MSVC_x86-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](../../dll/)
 [![Dear ImGui](https://img.shields.io/badge/Dear_ImGui-1.89.9-1F6FEB?style=for-the-badge)](ru/NOTICE.md)
 [![Direct3D 9](https://img.shields.io/badge/Direct3D-9-0078D6?style=for-the-badge&logo=windows11&logoColor=white)](ru/ARQUITETURA.md)

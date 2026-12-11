@@ -152,12 +152,12 @@ The file `ConsoleWarOne\config.txt` takes effect the next time the game starts.
 | Key | Default | What it is |
 |---|---|---|
 | `tecla_abrir` | `aspas` | The key that opens and closes. Names: `aspas` (the key below Esc), `F1` to `F12`, `insert`, `home`, `end`, `pause`, `delete`, `nenhuma` (none), or the key number |
-| `tecla_abrir_2` | `F1` | A second key |
+| `tecla_abrir_2` | `F1` | Default second hotkey; set to `nenhuma` to disable it |
 | `aviso_segundos` | `5` | For how many seconds the key hint shows at the top of the screen when the game starts. With `0` it does not show |
 | `escala` | `auto` | Text size: `auto` (from the screen height) or a number from 0.8 to 2.0 |
 | `opacidade` | `0.94` | Window opacity, from 0.3 to 1 |
 | `seta_do_mouse` | `auto` | `auto` uses the Windows pointer when the game leaves it visible and draws the console's own when the game hides it. `console` always draws it. `sistema` always uses the Windows one |
-| `aviso_de_memoria` | `1500` | Warns on screen when Windows has fewer free megabytes than this number: below that the game may close by itself. With `0` it does not warn |
+| `aviso_de_memoria` | `1500` | Commit headroom threshold in MB, not free physical RAM. Warns when new allocations may fail. With `0` it does not warn |
 | `idioma` | `pt` | Interface language: `pt`, `en`, `es`, `ru` or `zh`. It can also be switched with the flag button at the top of the window, and then it applies right away |
 | `imagens` | `sim` | Shows the picture of the item, box or achievement in the panel lists. `nao` turns it off. It needs the `imagens.bin` file (see below) |
 

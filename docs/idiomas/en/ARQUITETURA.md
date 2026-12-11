@@ -56,7 +56,7 @@ loads the real one and forwards everything.
 | `dados.cpp` | Reads `dados.txt`: items, boxes and achievements for the pick lists |
 | `registro.cpp` | `registro.log`, the settings and text utilities |
 | `roteiro.cpp` | The test script, idle in normal use |
-| `vigia.cpp` | Windows memory (measures, logs and warns on screen) and the crash line in the log |
+| `vigia.cpp` | Windows commit headroom, physical RAM and Game virtual address space; measures, logs and warns on screen |
 | `idiomas.cpp` | The interface texts in the five languages and the language choice |
 | `imagens.cpp` | The picture of the option under the mouse in the panel lists: reads the index of `imagens.bin` and creates the texture on demand |
 | `tema.h` | The colors and measures of the interface, in one place |

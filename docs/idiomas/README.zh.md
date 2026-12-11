@@ -14,6 +14,8 @@
 
 **为 Warface 私人服务器管理团队打造的游戏内控制台与操作面板**
 
+> **DEV20 目标：**为版本 `1.22400.5519.45100` 提供了独立的 x64 目标。请查看[状态、构建和限制](zh/DEV20.md)。下文介绍的是 2015 年的旧版 x86 客户端。
+
 [![C++](https://img.shields.io/badge/C%2B%2B-MSVC_x86-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](../../dll/)
 [![Dear ImGui](https://img.shields.io/badge/Dear_ImGui-1.89.9-1F6FEB?style=for-the-badge)](zh/NOTICE.md)
 [![Direct3D 9](https://img.shields.io/badge/Direct3D-9-0078D6?style=for-the-badge&logo=windows11&logoColor=white)](zh/ARQUITETURA.md)

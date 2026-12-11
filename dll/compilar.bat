@@ -46,7 +46,7 @@ if errorlevel 1 (
 )
 
 cl %OPCOES% /LD /Fosaida\obj\ /Fesaida\d3d9.dll ^
-    src\proxy.cpp src\registro.cpp src\entrada.cpp src\motor.cpp src\dados.cpp src\painel.cpp src\interface.cpp src\roteiro.cpp src\vigia.cpp src\idiomas.cpp src\imagens.cpp ^
+    src\proxy.cpp src\registro.cpp src\entrada.cpp src\motor.cpp src\dados.cpp src\painel.cpp src\interface.cpp src\roteiro.cpp src\vigia.cpp src\idiomas.cpp src\imagens.cpp src\logs_dev20.cpp ^
     %IMGUI%\imgui.cpp %IMGUI%\imgui_draw.cpp %IMGUI%\imgui_tables.cpp %IMGUI%\imgui_widgets.cpp ^
     %IMGUI%\imgui_impl_dx9.cpp %IMGUI%\imgui_impl_win32.cpp saida\obj\versao.res ^
     /link /DEF:src\d3d9.def /MACHINE:X86 /SUBSYSTEM:WINDOWS /OPT:REF /OPT:ICF user32.lib gdi32.lib

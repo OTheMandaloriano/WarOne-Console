@@ -14,6 +14,8 @@
 
 **Consola y panel dentro del juego para el equipo de un servidor privado de Warface**
 
+> **Objetivo DEV20:** hay un destino x64 separado para la versión `1.22400.5519.45100`. Consulta [estado, compilación y límites](es/DEV20.md). El contenido siguiente describe el cliente x86 heredado de 2015.
+
 [![C++](https://img.shields.io/badge/C%2B%2B-MSVC_x86-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](../../dll/)
 [![Dear ImGui](https://img.shields.io/badge/Dear_ImGui-1.89.9-1F6FEB?style=for-the-badge)](es/NOTICE.md)
 [![Direct3D 9](https://img.shields.io/badge/Direct3D-9-0078D6?style=for-the-badge&logo=windows11&logoColor=white)](es/ARQUITETURA.md)

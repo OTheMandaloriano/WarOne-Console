@@ -13,6 +13,38 @@
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las versiones siguen el
 [versionado semántico](https://semver.org/lang/es/).
 
+## [2.0.0] - 2026-12-10
+
+### Añadido
+
+- Destino x64 separado para Warface DEV20 `1.22400.5519.45100`, con identidad PE, hashes, tamaños de imagen y RVA validados en `dll/src/dev20_build.h`.
+- Enumeración dinámica de CVars mediante `IConsole::VisitVariables`, listado de comandos desde el árbol actual de la consola y ejecución mediante `IConsole::ExecuteString`; se mantienen las protecciones `CHEAT` del juego.
+- Handler XMPP `admin_cmd` de DEV20 conectado a la consola y al callback de respuesta, conservando la autorización del Masterserver.
+- Compilación y paquete x64 en `dll/saida/DEV20-x64`, con datos del panel generados desde los catálogos DEV20 actuales.
+- Búsqueda del panel DEV20 por etiqueta/CVar/comando, pestaña Cheats y árbol `IConsole` buscable, 13 grupos y 118 controles; los toasts distinguen comandos en cola de éxitos confirmados. El atajo predeterminado conserva comillas/Ё y F1.
+- Catálogo Markdown por build en `catalogos/dev20/1.22400.5519.45100/`, con acciones del panel, comandos de Masterserver, presets testmode y 1.823 CVar candidatas únicas de los PAK; la lista runtime se marca por separado.
+
+### Corregido
+- La inicialización/renderizado del overlay se serializa entre Present, WndProc y Reset de los dispositivos D3D9; un fallo SEH registra dirección/hilo y desactiva nuevos intentos del overlay.
+- Present en varios dispositivos D3D9, el handler WndProc de ImGui y Reset ahora comparten una sección crítica recursiva; un fallo SEH del overlay registra dirección/hilo y desactiva nuevos intentos de renderizado.
+- Los toasts ahora respetan el ancho de la pantalla, ajustan el texto y distinguen cola, envío, confirmación, rechazo, fallo local y timeout. El panel solo espera la respuesta admin cuando el dispatcher local está listo y asocia la respuesta al comando correspondiente.
+- El panel de probabilidades ahora separa un fallo de envío local de la falta de respuesta del servidor; cada incompatibilidad del callback `admin_cmd` tiene un motivo propio en el registro.
+- La validación de `admin_cmd` ahora comprueba el `this` capturado y los invocadores en `+0x60`, `+0x68`, `+0x98` y `+0xA0`; `+0x50` y `+0x88` son campos internos del wrapper, no el `this`.
+
+- `giveitem` usa los handlers DEV20 para monedas, llaves y `meta_game`; rechaza los tipos de objeto sin handler en lugar de informar falsamente que se entregaron. La forma `d` ya no se deduce solo del XML, y se valida la cantidad de aperturas de cajas o paquetes.
+- `pausar` y `soltar` usan el puente local con confirmación de `sys_AI`, serialización por servidor y restauración al cambiar de misión. El instalador DEV20 conserva el bootstrap Lua compilado del PAK e integra `WarOneTweaks.lua`, que carga el Tweaks original y después el puente.
+- Las respuestas administrativas se asocian al nombre del comando antes de llegar al parser; las solicitudes repetidas del mismo comando se serializan y un timeout ajeno no elimina otra solicitud pendiente.
+- El proxy DEV20 no depende de `-uid` local: valida la build/hash y deja la autorización administrativa en el Masterserver. La inicialización de WndProc ya no consulta sincrónicamente el título de la ventana dentro de `Present`.
+- La copia de la vtable recorre regiones adyacentes de la misma asignación, hasta 2.048 entradas ejecutables, y registra si se instaló cada hook de dispositivo.
+- La disponibilidad local de `admin_cmd` se comprueba cada 500 ms y registra el motivo del fallo; las solicitudes administrativas esperan hasta 15 segundos.
+- `funmap` ahora procesa solo el encabezado correcto y las filas numeradas. Los errores del servidor quedan visibles y no borran la lista.
+
+### Limitaciones
+
+- `pausar` y `soltar` usan `admin_ponte.js` con confirmación Lua mediante `sys_AI`. El instalador reversible DEV20 cambia una constante Lua 5.1 del PAK para cargar `WarOneTweaks.lua`, que conserva el Tweaks original y después carga el puente. Dos logs de dedicados confirmaron el inicio de la puente; su efecto real en `sys_AI` aún requiere una prueba en partida. `screen` solo envía la solicitud y el backend no devuelve ni almacena la imagen.
+- Una validación de runtime confirmó que `/remote help` devuelve la lista y un toast de respuesta. Las acciones que cambian el estado aún requieren validación individual.
+- La lista PvE depende del documento `warface.cache` con `_id: "missions_pve"`; el Masterserver necesita esa lista para que `funmap` complete el menú. Los comandos de **En observación**, `?hack` y el apóstrofo de munición infinita siguen sin verificación independiente.
+
 ## [Sin publicar]
 
 ### Añadido
@@ -22,8 +54,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 - Botón **Limpiar** en la pestaña Consola, al lado de Enviar.
 - Imagen del arma, del objeto, de la caja o del logro en las listas del panel: aparece al lado de la lista cuando el ratón pasa por una línea, y junto al puntero cuando el campo ya tiene algo elegido. Las imágenes vienen del archivo `imagens.bin`, que cada instalación genera a partir de los archivos del propio juego con `ferramentas\gerar_imagens.py` (el archivo no viene con la consola). En memoria solo queda el índice: la imagen se lee cuando pasa el ratón y solo se guardan las 12 últimas. La clave `imagens` de `config.txt` lo desactiva.
 - Cambio de idioma en la propia ventana: portugués, inglés, español, ruso y chino, con el botón de la bandera arriba a la derecha. La elección se guarda en la clave `idioma` de `config.txt`. Las respuestas del servidor y los nombres de los objetos siguen en portugués.
-- Aviso de memoria: la consola mide la memoria de Windows y avisa en lo alto de la pantalla cuando está a punto de acabarse, antes de que el juego se cierre solo. La clave `aviso_de_memoria` de `config.txt` fija el límite en megabytes (1500 por defecto; 0 lo apaga).
-- El registro guarda la sesión anterior en `registro.anterior.log` y tiene un tope de 256 KB por sesión. Una caída por una excepción no tratada deja una línea con el código, el módulo, la dirección y la memoria libre.
+- Monitor de memoria: la consola muestra por separado la RAM física libre y el margen de commit de Windows; `aviso_de_memoria` vigila el margen para nuevas asignaciones, no la RAM física libre.
+- El registro guarda la sesión anterior en `registro.anterior.log` y tiene un tope de 256 KB por sesión. Una excepción no controlada deja una línea con código, módulo, dirección, margen de commit y RAM física disponible.
 - Iconos (Font Awesome 6 Free, incluida dentro de la DLL) en las pestañas, los grupos y las acciones.
 
 ### Cambiado
@@ -32,9 +64,13 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 - La interfaz vuelve a ser la de la propuesta visual. Las letras salían un cuarto más pequeñas de lo dibujado (la biblioteca mide la letra por la altura de la línea, y la propuesta por el cuerpo): ahora salen del tamaño correcto. El título está dibujado, con la marca, la versión, el idioma y el botón de cerrar; el aviso de apertura muestra las teclas como teclas; las listas tienen la flecha fina; el nombre de la variable queda debajo de la etiqueta; el estado del envío (esperando, sin respuesta) aparece junto al control.
 - La lista de misiones dice el tipo con todas las letras (Cooperativa fácil, Supervivencia, Entrenamiento, Cyber Horde), y la búsqueda de las listas empieza vacía cada vez que se abre.
 - El panel se ajusta a cualquier ancho de ventana: en una ventana estrecha el carril queda solo con los iconos, la etiqueta sube encima de los campos y el campo que no cabe baja de línea. El pie se convirtió en una barra de estado por segmentos, con icono y texto corto.
-- Nuevo aspecto de la ventana: la pestaña Painel gana un carril de grupos, separados en Equipe (equipo) y Meu jogo (mi juego); los botones sin campos llevan el nombre de la acción; la línea que se va a enviar aparece debajo de la entrega; `ban` y `@all` piden confirmación; un pie muestra el estado del juego y la memoria libre.
+- Nuevo aspecto de la ventana: la pestaña Painel gana un carril de grupos, separados en Equipe (equipo) y Meu jogo (mi juego); los botones sin campos llevan el nombre de la acción; la línea que se va a enviar aparece debajo de la entrega; `ban` y `@all` piden confirmación; el pie muestra el estado del juego y el margen de commit.
 - Contraste: la acción principal pasa a ser ámbar con texto oscuro, la pestaña activa se marca con un subrayado y los campos tienen borde. Los colores y las medidas están en `dll/src/tema.h`.
 - El puntero del ratón se comprobó en una partida de verdad y salió de la lista de limitaciones.
+- El panel DEV20 genera filtros desde clase XML, `item_category`, `root_type`, slots y relaciones de compatibilidad; los toggles locales esperan la lectura de vuelta y Magnet usa un deslizador. Las acciones sin validar muestran una alerta y las etiquetas largas saltan de línea.
+- La salida larga del Console se ajusta en varias líneas; la pestaña Logs separa hasta 512 líneas recientes de `GameClient\\Game.log`. El stdout de `DedicatedServer.exe` pertenece a otro proceso y no está incluido.
+- Las consultas de probabilidades llevan un ID por petición y solo confirman al recibir todos los bloques esperados. El handler del Masterserver se actualizó en disco; los procesos activos no se reiniciaron en este cambio.
+- Las CVars marcadas `CHEAT` siguen protegidas por el juego y aparecen como solo lectura.
 
 ## [1.1.0] - 2026-10-06
 

@@ -15,8 +15,8 @@
 
 ## 一句话介绍项目
 
-为 Warface 私人服务器（2015 年的客户端，版本 `1.11700.452.21500`，32 位）的管理团队提供的游戏内控制台
-和操作面板，以及模拟器中的葡萄牙语管理员命令。
+为 Warface 私人服务器管理团队提供游戏内控制台和操作面板。仓库保留了 2015 年的旧版 x86 客户端
+（`1.11700.452.21500`）和单独的 DEV20 x64 目标（`1.22400.5519.45100`），以及模拟器中的葡萄牙语管理员命令。
 
 ## 每样东西在哪里
 
@@ -24,23 +24,32 @@
 |---|---|
 | 屏幕上显示的内容（标签页、控件、文字） | `dll/src/interface.cpp` |
 | 按键、对游戏输入的拦截、鼠标指针 | `dll/src/entrada.cpp` |
-| 与游戏的通信（变量、命令、回复） | `dll/src/motor.cpp` |
+| 与游戏的通信（变量、命令、回复） | `dll/src/motor.cpp`（旧版）、`dll/src/motor_dev20.cpp`（DEV20） |
 | 默认面板和 `painel.txt` 的读取 | `dll/src/painel.cpp` |
 | 默认配置和日志 | `dll/src/registro.cpp` |
-| 哪些账号会启用控制台 | `dll/src/comum.h` 中的 `CONTAS_DA_EQUIPE` |
-| 版本号 | `dll/src/versao.h`（只在这里） |
-| 命令的说明和示例 | `servidor/emulador/scripts/admin_ajuda.js` |
-| 模拟器命令的回复 | `servidor/instalar_ponte.py` 中的 `TROCAS_CMD` |
+| overlay 的账号门控 | 旧版：`dll/src/comum.h` 中的 `CONTAS_DA_EQUIPE`；DEV20：proxy 校验 build/hash，Masterserver 授权 `admin_cmd` |
+| 版本号 | `dll/src/versao.h`（旧版）、`dll/src/versao_dev20.h`（DEV20） |
+| 命令的说明和示例 | 旧版：`servidor/emulador/scripts/admin_ajuda.js`；DEV20：`XmppServer/Masterserver/modules/admin_cmd.js` |
+| 模拟器命令的回复 | 旧版：`servidor/instalar_ponte.py` 中的 `TROCAS_CMD`；DEV20：`XmppServer/Masterserver/modules/admin_cmd.js` |
 | 对局用的新命令 | [SERVIDOR.md](SERVIDOR.md)，“如何添加对局用的命令”一节 |
-| 物品、箱子和成就的列表 | 不要手动编辑：用 `servidor/ferramentas/gerar_lista_de_itens.py` 生成 |
+| 物品、箱子和成就的列表 | 旧版：`servidor/ferramentas/gerar_lista_de_itens.py`；DEV20：`ferramentas/gerar_dados_dev20.py` |
 | 控制台的安装和卸载 | `instalador/Instalar-Console.ps1` |
 
 各部分之间如何衔接，见 [ARQUITETURA.md](ARQUITETURA.md)。
+
+## 客户端目标
+
+- `dll/compilar.bat` 构建旧版 x86 客户端。`dll/compilar-dev20.bat` 构建 DEV20 x64 并打包到 `dll/saida/DEV20-x64`。
+- `proxy.cpp` 和 `motor.cpp` 仍只用于旧版。当前目标使用 `proxy_dev20.cpp`、`proxy64_thunks.asm` 和 `motor_dev20.cpp`。
+- DEV20 的身份、哈希、映像大小、RVA 和已确认的槽位都在 `dll/src/dev20_build.h`。不要复制 x86 版本的地址。
+- DEV20 面板数据从 `<workspace>\XmppServer\Masterserver\cache_json\items.json`、DEV20 XML 和 `Portuguese.pak` 生成；不要复用旧版的 `dll/dados/dados.txt`。
+- 当前 dispatcher 是 `XmppServer/Masterserver/modules/admin_cmd.js`。`pausar` 和 `soltar` 需要经过验证的专用服务器桥接；桥接出现前不要称其可执行。
 
 ## 如何验证改动
 
 ```
 powershell -File dll\testes\rodar_teste.ps1                   编译 DLL 并在游戏外测试
+.\dll\compilar-dev20.bat                                    编译并打包 DEV20 x64 目标
 powershell -File instalador\testes\testar_instalador.ps1      在假的游戏文件夹中安装和卸载
 python servidor\testes\teste_instalador.py                    命令，在服务器套件文件的副本上
 python servidor\testes\teste_ponte.py                         与专用服务器之间的桥接

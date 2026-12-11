@@ -146,12 +146,12 @@ powershell -File ferramentas\reiniciar_servidores_de_partida.ps1 -Aplicar
 | 键 | 默认值 | 说明 |
 |---|---|---|
 | `tecla_abrir` | `aspas` | 打开和关闭控制台的按键。名称：`aspas`（Esc 下方的按键）、`F1` 到 `F12`、`insert`、`home`、`end`、`pause`、`delete`、`nenhuma`（无），或按键的编号 |
-| `tecla_abrir_2` | `F1` | 第二个按键 |
+| `tecla_abrir_2` | `F1` | 默认第二个快捷键；设为 `nenhuma` 可关闭 |
 | `aviso_segundos` | `5` | 游戏启动时，按键提示在屏幕顶部显示多少秒。设为 `0` 则不显示 |
 | `escala` | `auto` | 文字大小：`auto`（根据屏幕高度）或 0.8 到 2.0 之间的数字 |
 | `opacidade` | `0.94` | 窗口的不透明度，0.3 到 1 |
 | `seta_do_mouse` | `auto` | `auto`：游戏显示 Windows 指针时使用 Windows 的指针，游戏隐藏指针时绘制控制台自己的指针。`console`：始终由控制台绘制。`sistema`：始终使用 Windows 的指针 |
-| `aviso_de_memoria` | `1500` | 当 Windows 的可用内存少于这个数值（MB）时在屏幕上提示：低于这个值游戏可能会自行关闭。设为 `0` 则不提示 |
+| `aviso_de_memoria` | `1500` | commit 可用余量阈值（MB），不是物理 RAM 空闲量。新内存分配可能失败时提示。设为 `0` 则不提示 |
 | `idioma` | `pt` | 界面语言：`pt`、`en`、`es`、`ru` 或 `zh`。也可以用窗口顶部带国旗的按钮切换，这时立即生效 |
 | `imagens` | `sim` | 在面板列表中显示物品、箱子或成就的图片。`nao` 关闭。需要 `imagens.bin` 文件（见下文） |
 
@@ -166,8 +166,7 @@ powershell -File ferramentas\reiniciar_servidores_de_partida.ps1 -Aplicar
 python ferramentas\gerar_imagens.py GAMEDATA --saida "D:\Game\Bin32Release\ConsoleWarOne\imagens.bin"
 ```
 
-- `GAMEDATA` 是已经解开的游戏 `GameData.pak`：一个普通的 `.zip` 或一个文件夹。游戏的资源包是加密的，本仓库不提供
-  解开它的工具。
+- `GAMEDATA` 是游戏的 `GameData.pak`：一个普通的 `.zip` 或一个文件夹。DEV20 `1.22400.5519.45100` 中的文件是标准 ZIP，可直接使用。其他版本可能使用自定义加密 PAK；本脚本不会解密这种格式。
 - 需要 Python 以及能写出 DXT5 的 Pillow 版本（已用 12.2 验证）。
 - 文件约 19 MB：922 个物品中的 917 个、27 个箱子和 432 个成就。内存中只保留索引。鼠标经过时才读取图片，并且
   只保留最近的 12 张。

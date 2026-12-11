@@ -136,7 +136,7 @@ The console has a test script, idle in normal use. It only runs if the environme
 | `andar=dx,dy` | Pretends a mouse movement read through DirectInput |
 | `idioma=code` | Switches the interface language (`pt`, `en`, `es`, `ru`, `zh`) without writing to `config.txt` |
 | `janela=width,height` | Gives the console window that size |
-| `memoria=megabytes` | Pretends Windows has that much free memory (a negative number undoes it) |
+| `memoria=megabytes` | Fakes available Windows commit headroom (a negative number undoes it) |
 | `falha` | Writes a sample crash line to the log |
 | `foto` | Saves the finished frame as `ConsoleWarOne\foto_N.bmp` |
 

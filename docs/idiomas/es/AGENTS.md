@@ -15,8 +15,9 @@ qué no hacer nunca.
 
 ## El proyecto en una frase
 
-Consola y panel dentro del juego para el equipo de un servidor privado de Warface (cliente de 2015,
-versión `1.11700.452.21500`, 32 bits), más los comandos de administrador en portugués en el emulador.
+Consola y panel dentro del juego para el equipo de un servidor privado de Warface. El repositorio conserva el
+cliente x86 heredado de 2015 (`1.11700.452.21500`) y un destino DEV20 x64 separado (`1.22400.5519.45100`),
+además de los comandos administrativos en portugués de los emuladores.
 
 ## Dónde está cada cosa
 
@@ -24,23 +25,32 @@ versión `1.11700.452.21500`, 32 bits), más los comandos de administrador en po
 |---|---|
 | Lo que aparece en pantalla (pestañas, controles, textos) | `dll/src/interface.cpp` |
 | Teclas, bloqueo del juego, puntero del ratón | `dll/src/entrada.cpp` |
-| La conversación con el juego (variables, comandos, respuestas) | `dll/src/motor.cpp` |
+| La conversación con el juego (variables, comandos, respuestas) | `dll/src/motor.cpp` (legado), `dll/src/motor_dev20.cpp` (DEV20) |
 | El panel por defecto y la lectura de `painel.txt` | `dll/src/painel.cpp` |
 | La configuración por defecto y el registro | `dll/src/registro.cpp` |
-| Qué cuentas activan la consola | `CONTAS_DA_EQUIPE`, en `dll/src/comum.h` |
-| La versión | `dll/src/versao.h` (solo ahí) |
-| La descripción y los ejemplos de un comando | `servidor/emulador/scripts/admin_ajuda.js` |
-| Las respuestas de los comandos del emulador | `TROCAS_CMD`, en `servidor/instalar_ponte.py` |
+| Control de cuenta para el overlay | Legado: `CONTAS_DA_EQUIPE` en `dll/src/comum.h`; DEV20: validación de build/hash en el proxy y autorización de `admin_cmd` en el Masterserver |
+| La versión | `dll/src/versao.h` (legado), `dll/src/versao_dev20.h` (DEV20) |
+| La descripción y los ejemplos de un comando | Legado: `servidor/emulador/scripts/admin_ajuda.js`; DEV20: `XmppServer/Masterserver/modules/admin_cmd.js` |
+| Las respuestas de los comandos del emulador | Legado: `TROCAS_CMD`, en `servidor/instalar_ponte.py`; DEV20: `XmppServer/Masterserver/modules/admin_cmd.js` |
 | Un comando de partida nuevo | [SERVIDOR.md](SERVIDOR.md), sección "Añadir un comando de partida" |
-| Las listas de objetos, cajas y logros | No las edites: genéralas con `servidor/ferramentas/gerar_lista_de_itens.py` |
+| Las listas de objetos, cajas y logros | Legado: `servidor/ferramentas/gerar_lista_de_itens.py`; DEV20: `ferramentas/gerar_dados_dev20.py` |
 | Instalar y quitar la consola | `instalador/Instalar-Console.ps1` |
 
 Cómo encajan las piezas está explicado en [ARQUITETURA.md](ARQUITETURA.md).
+
+## Destinos de cliente
+
+- `dll/compilar.bat` compila el cliente x86 heredado. `dll/compilar-dev20.bat` compila el cliente DEV20 x64 y empaqueta `dll/saida/DEV20-x64`.
+- `proxy.cpp` y `motor.cpp` siguen siendo solo para la build antigua. El destino actual usa `proxy_dev20.cpp`, `proxy64_thunks.asm` y `motor_dev20.cpp`.
+- La identidad DEV20, sus hashes, tamaños de imagen, RVA y slots confirmados están en `dll/src/dev20_build.h`. No copies direcciones de la build x86.
+- Los datos DEV20 del panel se generan desde `<workspace>\XmppServer\Masterserver\cache_json\items.json`, los XML DEV20 y `Portuguese.pak`; no reutilices `dll/dados/dados.txt` del cliente heredado.
+- El dispatcher activo es `XmppServer/Masterserver/modules/admin_cmd.js`. `pausar` y `soltar` requieren un puente validado en el servidor dedicado; no los describas como ejecutables hasta que exista.
 
 ## Cómo comprobar un cambio
 
 ```
 powershell -File dll\testes\rodar_teste.ps1                   compila la DLL y prueba fuera del juego
+.\dll\compilar-dev20.bat                                    compila y empaqueta el destino DEV20 x64
 powershell -File instalador\testes\testar_instalador.ps1      instala y quita en una carpeta falsa
 python servidor\testes\teste_instalador.py                    los comandos, en una copia de los archivos del kit
 python servidor\testes\teste_ponte.py                         el puente con el servidor dedicado

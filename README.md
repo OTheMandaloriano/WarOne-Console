@@ -14,6 +14,8 @@
 
 **Console e painel na tela do jogo para a equipe de um servidor privado de Warface**
 
+> **Alvo DEV20:** há um alvo x64 separado para a build `1.22400.5519.45100`. Veja [estado, compilação e limites](docs/DEV20.md). O conteúdo abaixo descreve o cliente legado x86 de 2015.
+
 [![C++](https://img.shields.io/badge/C%2B%2B-MSVC_x86-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](dll/)
 [![Dear ImGui](https://img.shields.io/badge/Dear_ImGui-1.89.9-1F6FEB?style=for-the-badge)](NOTICE.md)
 [![Direct3D 9](https://img.shields.io/badge/Direct3D-9-0078D6?style=for-the-badge&logo=windows11&logoColor=white)](docs/ARQUITETURA.md)

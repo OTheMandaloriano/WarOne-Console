@@ -136,7 +136,7 @@ O console tem um roteiro de teste, parado no uso normal. Ele só roda se a vari�
 | `andar=dx,dy` | Finge um movimento do mouse lido pelo DirectInput |
 | `idioma=código` | Troca o idioma da interface (`pt`, `en`, `es`, `ru`, `zh`) sem gravar no `config.txt` |
 | `janela=largura,altura` | Dá esse tamanho à janela do console |
-| `memoria=megabytes` | Finge essa memória livre no Windows (número negativo desfaz) |
+| `memoria=megabytes` | Finge a margem de commit disponível no Windows (número negativo desfaz) |
 | `falha` | Escreve no registro uma linha de falha de exemplo |
 | `foto` | Grava o quadro pronto em `ConsoleWarOne\foto_N.bmp` |
 

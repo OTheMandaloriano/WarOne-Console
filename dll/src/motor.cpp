@@ -385,8 +385,8 @@ static void PedirChancesEmSilencio(const std::string& caixa) {
     }
 }
 
-void Motor_PedirChances(const std::string& caixa) {
-    Motor_Enfileirar(PEDIDO_DE_CHANCES + caixa);
+bool Motor_PedirChances(const std::string& caixa) {
+    return Motor_Enfileirar(PEDIDO_DE_CHANCES + caixa);
 }
 
 static void AnotarResposta(const char* c, const char* r) {
@@ -773,13 +773,14 @@ static void ExecutarLinha(const std::string& bruta) {
     }
 }
 
-void Motor_Enfileirar(const std::string& linha) {
+bool Motor_Enfileirar(const std::string& linha) {
     g_trava.Entrar();
     g_fila.push_back(linha);
     g_trava.Sair();
     if (g_janela) {
         Motor_AcordarJanela(g_janela);
     }
+    return true;
 }
 
 void Motor_PedirLista() {

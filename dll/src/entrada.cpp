@@ -1,12 +1,9 @@
 // Janela, teclado e mouse.
 //
-// O jogo lê teclado e mouse pelo DirectInput antigo (DINPUT.dll, modo não exclusivo), e as mensagens normais
-// da janela continuam chegando. Então:
-//   - o console recebe as mensagens da janela (letras, teclas, cliques), entrando na frente do tratamento do jogo;
-//   - enquanto o console está aberto, o que o jogo lê pelo DirectInput volta vazio, para o personagem não andar
-//     nem o chat abrir com o que está sendo digitado. As teclas que estavam apertadas são soltas para o jogo.
-// O acompanhamento do DirectInput é feito na tabela de funções do dispositivo, que fica na DINPUT.dll;
-// nenhum código do jogo é alterado.
+// O overlay consome as mensagens normais da janela enquanto está aberto e reserva as teclas configuradas em
+// WM_INPUT antes de o Present abrir o menu. A sonda DirectInput abaixo cria um dispositivo de consulta próprio;
+// ela não prova que o dispositivo DirectInput usado pelo jogo foi interceptado. Nesta build DINPUT.dll não
+// carregou, então o bloqueio de polling direto permanece indisponível. Nenhum código do jogo é alterado.
 #include "comum.h"
 
 #include "imgui.h"
@@ -228,7 +225,7 @@ static bool AcompanharDirectInput() {
             tabela[DI_DADOS] = (void*)&MeuDados;
             VirtualProtect(&tabela[DI_ESTADO], sizeof(void*) * 2, protecao, &protecao);
             feito = true;
-            Registrar("dinput: tabela do dispositivo em %p acompanhada", tabela);
+            Registrar("dinput: sonda local no dispositivo de consulta %p instalada; dispositivo do jogo nao confirmado", tabela);
         } else {
             Registrar("dinput: nao consegui liberar a escrita na tabela (erro %lu)", GetLastError());
         }
@@ -262,6 +259,22 @@ static bool EhTeclaDeAbrir(WPARAM tecla, LPARAM dados) {
         return true;
     }
     return (g_config.teclaAbrir1 > 0 && (int)tecla == g_config.teclaAbrir1) || (g_config.teclaAbrir2 > 0 && (int)tecla == g_config.teclaAbrir2);
+}
+
+// Reserva as teclas configuradas também na rota Raw Input. O jogo pode processar WM_INPUT antes do próximo
+// Present, que é quando Entrada_Quadro abre o overlay; consumir só WM_KEYDOWN deixava a ação do jogo disparar.
+static bool RawInputEhTeclaDeAbrir(LPARAM lParam) {
+    RAWINPUT entrada{};
+    UINT tamanho = sizeof(entrada);
+    if (GetRawInputData(reinterpret_cast<HRAWINPUT>(lParam), RID_INPUT, &entrada, &tamanho,
+                        sizeof(RAWINPUTHEADER)) != sizeof(RAWINPUT) || entrada.header.dwType != RIM_TYPEKEYBOARD) {
+        return false;
+    }
+    const RAWKEYBOARD& tecla = entrada.data.keyboard;
+    const bool sobOEsc = !(tecla.Flags & (RI_KEY_E0 | RI_KEY_E1)) && tecla.MakeCode == CODIGO_DA_TECLA_SOB_O_ESC;
+    return ((g_config.teclaAbrir1 == 0 || g_config.teclaAbrir2 == 0) && sobOEsc) ||
+           (g_config.teclaAbrir1 > 0 && tecla.VKey == g_config.teclaAbrir1) ||
+           (g_config.teclaAbrir2 > 0 && tecla.VKey == g_config.teclaAbrir2);
 }
 
 // A tecla sob o Esc, no teclado brasileiro, é tecla de acento: sem limpar, a próxima letra sairia acentuada.
@@ -322,6 +335,20 @@ bool Entrada_Quadro() {
     }
     apertadaAntes = apertada;
     return g_aberto;
+}
+
+static bool CopiarEstadoAberto() {
+    if (!Interface_TravarRender()) return false;
+    const bool aberto = g_aberto;
+    Interface_DestravarRender();
+    return aberto;
+}
+
+static bool IgnorarLetraAgora() {
+    if (!Interface_TravarRender()) return false;
+    const bool ignorar = static_cast<LONG>(GetTickCount() - g_ignorarLetraAte) < 0;
+    Interface_DestravarRender();
+    return ignorar;
 }
 
 // ---- a seta do mouse -------------------------------------------------------------------------------------------
@@ -500,6 +527,46 @@ static LRESULT ChamarOriginal(HWND janela, UINT mensagem, WPARAM wParam, LPARAM 
                            : CallWindowProcA(g_tratamentoOriginal, janela, mensagem, wParam, lParam);
 }
 
+static LONG FalhaHandlerImGui(EXCEPTION_POINTERS* excecao) {
+    const DWORD codigo = excecao && excecao->ExceptionRecord ? excecao->ExceptionRecord->ExceptionCode : 0;
+    const void* endereco = excecao && excecao->ExceptionRecord ? excecao->ExceptionRecord->ExceptionAddress : nullptr;
+    Interface_DesativarAposExcecao();
+    Registrar("entrada: excecao 0x%08lx em %p no WndProc ImGui; overlay desativado", codigo, endereco);
+    return EXCEPTION_EXECUTE_HANDLER;
+}
+
+static void ChamarHandlerImGuiSeguro(HWND janela, UINT mensagem, WPARAM wParam, LPARAM lParam) {
+    if (!Interface_TravarRender()) return;
+    __try {
+        if (Interface_RenderDisponivel()) {
+            __try {
+                ImGui_ImplWin32_WndProcHandler(janela, mensagem, wParam, lParam);
+            } __except (FalhaHandlerImGui(GetExceptionInformation())) {
+            }
+        }
+    } __finally {
+        Interface_DestravarRender();
+    }
+}
+
+static void AlternarSeguro(bool abrir) {
+    if (!Interface_TravarRender()) return;
+    __try {
+        if (Interface_RenderDisponivel() && g_aberto != abrir) Alternar(false);
+    } __finally {
+        Interface_DestravarRender();
+    }
+}
+
+static void ZerarMouseSeguro() {
+    if (!Interface_TravarRender()) return;
+    __try {
+        ZerarMouse();
+    } __finally {
+        Interface_DestravarRender();
+    }
+}
+
 static bool EhMensagemDeEntrada(UINT mensagem) {
     if (mensagem >= WM_KEYFIRST && mensagem <= WM_KEYLAST) {
         return true;
@@ -524,8 +591,11 @@ static LRESULT CALLBACK MeuTratamento(HWND janela, UINT mensagem, WPARAM wParam,
         ScreenToClient(janela, &ponto);
         GetClientRect(janela, &cliente);
         if (PtInRect(&cliente, ponto) && GetForegroundWindow() == janela) {
-            if (g_aberto) {
-                AcertarSetaDoSistema();
+            if (CopiarEstadoAberto()) {
+                if (Interface_TravarRender()) {
+                    AcertarSetaDoSistema();
+                    Interface_DestravarRender();
+                }
             } else {
                 ChamarOriginal(janela, WM_SETCURSOR, (WPARAM)janela, MAKELPARAM(HTCLIENT, WM_MOUSEMOVE));
             }
@@ -533,16 +603,27 @@ static LRESULT CALLBACK MeuTratamento(HWND janela, UINT mensagem, WPARAM wParam,
         return 0;
     }
 
+    // F1 e a tecla sob Esc são reservadas ao WarOne mesmo quando o overlay está fechado. O DefWindowProc faz
+    // a limpeza exigida para RIM_INPUT; o WndProc do jogo não recebe o evento que pode acionar uma ação nativa.
+    if (mensagem == WM_INPUT && GetForegroundWindow() == janela && RawInputEhTeclaDeAbrir(lParam)) {
+        if (GET_RAWINPUT_CODE_WPARAM(wParam) == RIM_INPUT) {
+            return g_janelaUnicode ? DefWindowProcW(janela, mensagem, wParam, lParam)
+                                   : DefWindowProcA(janela, mensagem, wParam, lParam);
+        }
+        return 0;
+    }
+
     // A tecla de abrir nunca chega ao jogo nem ao campo de texto (a não ser as aspas com Shift, de console aberto).
     if (mensagem == WM_KEYDOWN || mensagem == WM_KEYUP || mensagem == WM_SYSKEYDOWN || mensagem == WM_SYSKEYUP) {
         if (EhTeclaDeAbrir(wParam, lParam)) {
-            bool aspasComShift = g_aberto && EhATeclaSobOEsc(wParam, lParam) && (GetKeyState(VK_SHIFT) & 0x8000);
+            bool aspasComShift = CopiarEstadoAberto() && EhATeclaSobOEsc(wParam, lParam) &&
+                                  (GetKeyState(VK_SHIFT) & 0x8000);
             if (!aspasComShift) {
                 return 0;
             }
         }
     }
-    if ((mensagem == WM_CHAR || mensagem == WM_DEADCHAR) && GetTickCount() < g_ignorarLetraAte) {
+    if ((mensagem == WM_CHAR || mensagem == WM_DEADCHAR) && IgnorarLetraAgora()) {
         return 0;       // a letra da própria tecla de abrir
     }
 
@@ -550,12 +631,12 @@ static LRESULT CALLBACK MeuTratamento(HWND janela, UINT mensagem, WPARAM wParam,
     if (Roteiro_Ativo() && EhMensagemDeEntrada(mensagem)) {
         return 0;
     }
-    if (!g_aberto) {
+    if (!CopiarEstadoAberto()) {
         return ChamarOriginal(janela, mensagem, wParam, lParam);
     }
 
     if (mensagem == WM_KEYDOWN && wParam == VK_ESCAPE) {
-        Alternar(false);
+        AlternarSeguro(false);
         return 0;
     }
     // Alt+F4 e as outras combinações de sistema continuam com o jogo.
@@ -566,18 +647,29 @@ static LRESULT CALLBACK MeuTratamento(HWND janela, UINT mensagem, WPARAM wParam,
     // A seta do Windows em cima da área do jogo é escolhida aqui enquanto o console está aberto; nas bordas e
     // na barra de título continua valendo a do sistema.
     if (mensagem == WM_SETCURSOR && LOWORD(lParam) == HTCLIENT) {
-        AcertarSetaDoSistema();
+        if (Interface_TravarRender()) {
+            __try {
+                AcertarSetaDoSistema();
+            } __finally {
+                Interface_DestravarRender();
+            }
+        }
         return TRUE;
     }
     // Com a posição vindo do DirectInput, o movimento que a janela informa (o da seta do Windows) não conta.
-    if (!(g_pelaDirectInput && mensagem == WM_MOUSEMOVE)) {
-        ImGui_ImplWin32_WndProcHandler(janela, mensagem, wParam, lParam);
+    bool ignorarMouseMove = false;
+    if (Interface_TravarRender()) {
+        ignorarMouseMove = g_pelaDirectInput && mensagem == WM_MOUSEMOVE;
+        Interface_DestravarRender();
+    }
+    if (!ignorarMouseMove) {
+        ChamarHandlerImGuiSeguro(janela, mensagem, wParam, lParam);
     }
     if (EhMensagemDeEntrada(mensagem)) {
         return 0;
     }
     if (mensagem == WM_KILLFOCUS || (mensagem == WM_ACTIVATE && LOWORD(wParam) == WA_INACTIVE)) {
-        ZerarMouse();       // ao voltar para o jogo, a situação da seta é conferida de novo
+        ZerarMouseSeguro(); // ao voltar para o jogo, a situação da seta é conferida de novo
     }
     return ChamarOriginal(janela, mensagem, wParam, lParam);
 }
@@ -596,9 +688,8 @@ bool Entrada_Instalar(HWND janela) {
     }
     Motor_DefinirJanela(janela);
     g_dinputAcompanhado = AcompanharDirectInput();
-    char titulo[128] = { 0 };
-    GetWindowTextA(janela, titulo, sizeof(titulo));
-    Registrar("janela %p (%s, %s) acompanhada; tecla de abrir: %s", janela, titulo, g_janelaUnicode ? "unicode" : "ansi", Entrada_NomeDaTecla());
+    // Interface_Iniciar roda no caminho do Present; GetWindowText pode enviar WM_GETTEXT sincrono a outra thread e travar o frame.
+    Registrar("janela %p (%s) acompanhada; tecla de abrir: %s", janela, g_janelaUnicode ? "unicode" : "ansi", Entrada_NomeDaTecla());
     return true;
 }
 

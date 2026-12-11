@@ -53,7 +53,7 @@ flowchart LR
 | `dados.cpp` | 读取 `dados.txt`：选择列表所用的物品、箱子和成就 |
 | `registro.cpp` | `registro.log`、配置和文本工具 |
 | `roteiro.cpp` | 测试脚本，正常使用时不运行 |
-| `vigia.cpp` | Windows 的内存（测量、记录并在屏幕上提示）以及日志中的崩溃记录行 |
+| `vigia.cpp` | Windows commit 余量、物理 RAM 和 Game 虚拟地址空间；测量、记录并在屏幕上提示 |
 | `idiomas.cpp` | 五种语言的界面文字以及语言的选择 |
 | `imagens.cpp` | 面板列表中鼠标所指选项的图片：读取 `imagens.bin` 的索引，并在需要时创建纹理 |
 | `tema.h` | 界面的颜色和尺寸，集中在一处 |

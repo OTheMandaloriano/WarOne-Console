@@ -15,9 +15,10 @@ var path = require('path');
 // Comando do chat -> linhas executadas no console do servidor de partida.
 // O script do servidor só aceita as variáveis da lista dele (PERMITIDAS).
 var COMANDOS = {
-    pausar: { linhas: ["sys_AI 0"], feito: "Inimigos pausados nesta partida" },
-    soltar: { linhas: ["sys_AI 1"], feito: "Inimigos soltos nesta partida" }
+    pausar: { linhas: ["sys_AI 0"], sysAI: 0, feito: "Inimigos pausados nesta partida" },
+    soltar: { linhas: ["sys_AI 1"], sysAI: 1, feito: "Inimigos soltos nesta partida" }
 };
+var pedidosAtivos = Object.create(null);
 
 // O contador vai para o servidor de partida como número de script, que nesta
 // versão do jogo só guarda inteiros exatos até 16 milhões.
@@ -29,10 +30,12 @@ var INTERVALO_MS = 150;
 
 function pasta() {
     if (global.config && global.config.admin_ponte && global.config.admin_ponte.pasta) {
-        return global.config.admin_ponte.pasta;
+        return path.resolve(global.config.admin_ponte.pasta);
     }
-    // .../IgEmulator/Masterserver/scripts -> .../Warface/Game/Scripts/admin_ponte
-    return path.resolve(__dirname, "..", "..", "..", "Warface", "Game", "Scripts", "admin_ponte");
+    var raiz = path.resolve(__dirname, "..", "..", "..");
+    var dev20 = path.join(raiz, "GameClient", "Game", "Scripts", "admin_ponte");
+    if (fs.existsSync(dev20)) return dev20;
+    return path.join(raiz, "Warface", "Game", "Scripts", "admin_ponte");
 }
 
 function proximoSeq(arquivo) {
@@ -96,10 +99,13 @@ exports.pedir = function (porta, nome) {
         return { ok: false, erro: "Comando desconhecido" };
     }
 
-    porta = String(porta);
-
-    if (!/^\d{1,5}$/.test(porta)) {
+    var numeroPorta = Number(porta);
+    if (!Number.isInteger(numeroPorta) || numeroPorta < 1 || numeroPorta > 100000) {
         return { ok: false, erro: "O servidor de partida não informou a porta" };
+    }
+    porta = String(numeroPorta);
+    if (pedidosAtivos[porta] != null) {
+        return { ok: false, erro: "Já existe um comando aguardando confirmação deste servidor" };
     }
 
     var dir = pasta();
@@ -114,7 +120,9 @@ exports.pedir = function (porta, nome) {
     }
 
     try {
-        fs.mkdirSync(dir, { recursive: true });
+        if (!fs.existsSync(dir)) {
+            return { ok: false, erro: "A pasta da ponte não existe. Instale admin_ponte.lua no servidor dedicado e configure admin_ponte.pasta" };
+        }
 
         var seq = proximoSeq(arquivo);
         var linhas = comando.linhas.map(function (linha) { return '"' + linha + '"'; }).join(", ");
@@ -125,7 +133,8 @@ exports.pedir = function (porta, nome) {
             "-- Arquivo gerado pelo emulador (scripts/admin_ponte.js).\r\n" +
             'AdminPonte_Pedido = { porta = "' + porta + '", seq = ' + seq + ', linhas = { ' + linhas + ' }, resposta = "' + respostaNoScript + '" }\r\n');
 
-        return { ok: true, texto: comando.feito, seq: seq, arquivo: arquivo, resposta: resposta };
+        pedidosAtivos[porta] = seq;
+        return { ok: true, porta: porta, texto: comando.feito, seq: seq, sysAI: comando.sysAI, arquivo: arquivo, resposta: resposta };
     } catch (e) {
         return { ok: false, erro: "Não consegui gravar o pedido (" + e.code + ")" };
     }
@@ -135,17 +144,26 @@ exports.pedir = function (porta, nome) {
 exports.esperar = function (pedido, pronto) {
 
     var inicio = Date.now();
+    var terminou = false;
+
+    function finalizar(confirmado, resposta) {
+        if (terminou) return;
+        terminou = true;
+        if (pedidosAtivos[String(pedido.porta)] === pedido.seq) delete pedidosAtivos[String(pedido.porta)];
+        pronto(confirmado, resposta);
+    }
 
     function conferir() {
         var resposta = lerResposta(pedido.resposta);
 
         if (resposta && resposta.seq === pedido.seq) {
-            pronto(resposta.executadas > 0 && resposta.recusadas === 0, resposta);
+            var confirmouEstado = resposta.sys_AI === pedido.sysAI;
+            finalizar(resposta.executadas > 0 && resposta.recusadas === 0 && confirmouEstado, resposta);
             return;
         }
 
         if (Date.now() - inicio >= ESPERA_MS) {
-            pronto(false, null);
+            finalizar(false, null);
             return;
         }
 

@@ -15,8 +15,9 @@
 
 ## Проект в одном предложении
 
-Консоль и панель управления прямо в игре для команды частного сервера Warface (клиент 2015 года, версия
-`1.11700.452.21500`, 32 бита), а также команды администратора на португальском в эмуляторе.
+Консоль и панель управления прямо в игре для команды частного сервера Warface. В репозитории сохранены
+устаревший клиент x86 2015 года (`1.11700.452.21500`) и отдельная цель DEV20 x64 (`1.22400.5519.45100`),
+а также команды администратора на португальском для эмуляторов.
 
 ## Где что лежит
 
@@ -24,23 +25,32 @@
 |---|---|
 | То, что видно на экране (вкладки, элементы, тексты) | `dll/src/interface.cpp` |
 | Клавиши, блокировку игры, указатель мыши | `dll/src/entrada.cpp` |
-| Общение с игрой (переменные, команды, ответы) | `dll/src/motor.cpp` |
+| Общение с игрой (переменные, команды, ответы) | `dll/src/motor.cpp` (устаревшая версия), `dll/src/motor_dev20.cpp` (DEV20) |
 | Стандартную панель и чтение `painel.txt` | `dll/src/painel.cpp` |
 | Стандартные настройки и журнал | `dll/src/registro.cpp` |
-| Какие учётные записи включают консоль | `CONTAS_DA_EQUIPE` в `dll/src/comum.h` |
-| Версию | `dll/src/versao.h` (только там) |
-| Описание и примеры команды | `servidor/emulador/scripts/admin_ajuda.js` |
-| Ответы команд эмулятора | `TROCAS_CMD` в `servidor/instalar_ponte.py` |
+| Проверка учётной записи для overlay | Старая версия: `CONTAS_DA_EQUIPE` в `dll/src/comum.h`; DEV20: проверка build/hash в proxy и авторизация `admin_cmd` в Masterserver |
+| Версию | `dll/src/versao.h` (устаревшая версия), `dll/src/versao_dev20.h` (DEV20) |
+| Описание и примеры команды | Устаревшая версия: `servidor/emulador/scripts/admin_ajuda.js`; DEV20: `XmppServer/Masterserver/modules/admin_cmd.js` |
+| Ответы команд эмулятора | Устаревшая версия: `TROCAS_CMD` в `servidor/instalar_ponte.py`; DEV20: `XmppServer/Masterserver/modules/admin_cmd.js` |
 | Новую команду для матча | [SERVIDOR.md](SERVIDOR.md), раздел «Как добавить команду для матча» |
-| Списки предметов, коробок и достижений | Не редактируйте: создавайте их сценарием `servidor/ferramentas/gerar_lista_de_itens.py` |
+| Списки предметов, коробок и достижений | Устаревшая версия: `servidor/ferramentas/gerar_lista_de_itens.py`; DEV20: `ferramentas/gerar_dados_dev20.py` |
 | Установку и удаление консоли | `instalador/Instalar-Console.ps1` |
 
 Как части связаны между собой, объяснено в [ARQUITETURA.md](ARQUITETURA.md).
+
+## Цели клиента
+
+- `dll/compilar.bat` собирает устаревший клиент x86. `dll/compilar-dev20.bat` собирает DEV20 x64 и пакет `dll/saida/DEV20-x64`.
+- `proxy.cpp` и `motor.cpp` остаются для старой сборки. Текущая цель использует `proxy_dev20.cpp`, `proxy64_thunks.asm` и `motor_dev20.cpp`.
+- Идентичность DEV20, хеши, размеры образов, RVA и подтверждённые слоты находятся в `dll/src/dev20_build.h`. Не переносите адреса из x86-сборки.
+- Данные панели DEV20 создаются из `<workspace>\XmppServer\Masterserver\cache_json\items.json`, XML DEV20 и `Portuguese.pak`; не используйте старый `dll/dados/dados.txt`.
+- Активный dispatcher: `XmppServer/Masterserver/modules/admin_cmd.js`. Для `pausar` и `soltar` нужен проверенный мост к выделенному серверу; не называйте их рабочими до его появления.
 
 ## Как проверить изменение
 
 ```
 powershell -File dll\testes\rodar_teste.ps1                   собирает DLL и тестирует вне игры
+.\dll\compilar-dev20.bat                                    собирает и упаковывает цель DEV20 x64
 powershell -File instalador\testes\testar_instalador.ps1      устанавливает и удаляет в поддельной папке
 python servidor\testes\teste_instalador.py                    команды, на копии файлов набора
 python servidor\testes\teste_ponte.py                         мост к выделенному серверу

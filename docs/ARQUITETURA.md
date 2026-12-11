@@ -56,7 +56,7 @@ Ela carrega a verdadeira e repassa tudo.
 | `dados.cpp` | Lê o `dados.txt`: itens, caixas e conquistas das listas de escolha |
 | `registro.cpp` | O `registro.log`, a configuração e utilidades de texto |
 | `roteiro.cpp` | O roteiro de teste, parado no uso normal |
-| `vigia.cpp` | A memória do Windows (mede, anota e avisa na tela) e a linha de falha no registro |
+| `vigia.cpp` | Margem de commit, RAM física e espaço virtual do Game; mede, registra e avisa na tela |
 | `idiomas.cpp` | Os textos da interface nos cinco idiomas e a escolha do idioma |
 | `imagens.cpp` | A imagem da opção sob o mouse nas listas do painel: lê o índice do `imagens.bin` e cria a textura na hora |
 | `tema.h` | As cores e as medidas da interface, num lugar só |

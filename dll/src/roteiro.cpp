@@ -5,7 +5,7 @@
 //   esperar=segundos      espera
 //   esperarjogo           espera o jogo ser reconhecido e o chat existir (no máximo 3 minutos)
 //   abrir / fechar        abre ou fecha o console
-//   aba=0..3              Console, Painel, Variáveis, Ajuda
+//   aba=0..5              Console, Painel, Cheats, Variáveis, Ajuda, Logs
 //   texto=...             deixa o texto digitado no campo do console
 //   linha=...             envia a linha, como se fosse digitada
 //   campo=Rótulo|N|valor  preenche o campo N (a partir de 0) do controle do painel com esse rótulo

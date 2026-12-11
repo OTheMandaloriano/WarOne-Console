@@ -127,7 +127,7 @@
 | `andar=dx,dy` | 假装一次由 DirectInput 读取的鼠标移动 |
 | `idioma=代码` | 切换界面语言（`pt`、`en`、`es`、`ru`、`zh`），不写入 `config.txt` |
 | `janela=宽,高` | 把控制台窗口设为这个大小 |
-| `memoria=兆字节` | 假装 Windows 只剩这么多可用内存（负数取消） |
+| `memoria=兆字节` | 模拟 Windows 可用的 commit 余量（负数取消） |
 | `falha` | 在日志中写入一行示例故障记录 |
 | `foto` | 把完成的画面保存到 `ConsoleWarOne\foto_N.bmp` |
 

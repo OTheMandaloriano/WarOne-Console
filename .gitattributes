@@ -16,6 +16,8 @@
 # instalador compara o SHA-256 deles para saber se alguém editou, então os
 # bytes têm de ser sempre os mesmos, em qualquer máquina: sem conversão.
 dll/dados/*.txt  -text
+# config.txt usa CRLF intencional; trate CR como fim de linha no diff sem normalizar os bytes do pacote.
+dll/dados/config.txt whitespace=cr-at-eol
 
 # Planilha: o Excel espera CRLF.
 *.csv  text eol=crlf

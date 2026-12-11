@@ -15,8 +15,9 @@ change and what never to do.
 
 ## The project in one sentence
 
-An in-game console and control panel for the staff of a Warface private server (2015 client, version
-`1.11700.452.21500`, 32-bit), plus the admin commands in Portuguese in the emulator.
+An in-game console and control panel for the staff of a Warface private server. The repository keeps the
+legacy 2015 x86 client (`1.11700.452.21500`) and a separate DEV20 x64 target (`1.22400.5519.45100`), plus
+the administrator commands in Portuguese in the emulators.
 
 ## Where each thing lives
 
@@ -24,23 +25,32 @@ An in-game console and control panel for the staff of a Warface private server (
 |---|---|
 | What shows on screen (tabs, controls, texts) | `dll/src/interface.cpp` |
 | Keys, blocking the game, the mouse pointer | `dll/src/entrada.cpp` |
-| The conversation with the game (variables, commands, replies) | `dll/src/motor.cpp` |
+| The conversation with the game (variables, commands, replies) | `dll/src/motor.cpp` (legacy), `dll/src/motor_dev20.cpp` (DEV20) |
 | The default panel and the reading of `painel.txt` | `dll/src/painel.cpp` |
 | The default settings and the log | `dll/src/registro.cpp` |
-| Which accounts turn the console on | `CONTAS_DA_EQUIPE`, in `dll/src/comum.h` |
-| The version | `dll/src/versao.h` (only there) |
-| The description and the examples of a command | `servidor/emulador/scripts/admin_ajuda.js` |
-| The replies of the emulator's commands | `TROCAS_CMD`, in `servidor/instalar_ponte.py` |
+| Account gate for the overlay | Legacy: `CONTAS_DA_EQUIPE` in `dll/src/comum.h`; DEV20: proxy build/hash check, with `admin_cmd` authorization in the Masterserver |
+| The version | `dll/src/versao.h` (legacy), `dll/src/versao_dev20.h` (DEV20) |
+| The description and examples of a command | Legacy: `servidor/emulador/scripts/admin_ajuda.js`; DEV20: `XmppServer/Masterserver/modules/admin_cmd.js` |
+| The emulator command replies | Legacy: `TROCAS_CMD` in `servidor/instalar_ponte.py`; DEV20: `XmppServer/Masterserver/modules/admin_cmd.js` |
 | A new match command | [SERVIDOR.md](SERVIDOR.md), section "Adding a match command" |
-| The lists of items, boxes and achievements | Do not edit them: generate with `servidor/ferramentas/gerar_lista_de_itens.py` |
+| The lists of items, boxes and achievements | Legacy: `servidor/ferramentas/gerar_lista_de_itens.py`; DEV20: `ferramentas/gerar_dados_dev20.py` |
 | Installing and uninstalling the console | `instalador/Instalar-Console.ps1` |
 
 How the pieces fit together is explained in [ARQUITETURA.md](ARQUITETURA.md).
+
+## Client targets
+
+- `dll/compilar.bat` builds the legacy x86 client. `dll/compilar-dev20.bat` builds the DEV20 x64 client and packages `dll/saida/DEV20-x64`.
+- `proxy.cpp` and `motor.cpp` remain for the old build. The current target uses `proxy_dev20.cpp`, `proxy64_thunks.asm`, and `motor_dev20.cpp`.
+- DEV20 identity, hashes, image sizes, RVAs, and confirmed slots live in `dll/src/dev20_build.h`. Never copy addresses from the x86 build.
+- The DEV20 panel data is generated from `<workspace>\XmppServer\Masterserver\cache_json\items.json`, DEV20 XML files, and `Portuguese.pak`; do not reuse the legacy `dll/dados/dados.txt`.
+- The active dispatcher is `XmppServer/Masterserver/modules/admin_cmd.js`. `pausar` and `soltar` require a validated dedicated-server bridge; do not describe them as executable until it exists.
 
 ## How to check a change
 
 ```
 powershell -File dll\testes\rodar_teste.ps1                   builds the DLL and tests outside the game
+.\dll\compilar-dev20.bat                                    builds and packages the DEV20 x64 target
 powershell -File instalador\testes\testar_instalador.ps1      installs and uninstalls in a fake folder
 python servidor\testes\teste_instalador.py                    the commands, on a copy of the kit files
 python servidor\testes\teste_ponte.py                         the bridge to the dedicated server

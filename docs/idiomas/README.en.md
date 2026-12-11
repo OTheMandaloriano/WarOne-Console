@@ -14,6 +14,8 @@
 
 **In-game console and control panel for the staff of a Warface private server**
 
+> **DEV20 target:** a separate x64 target exists for build `1.22400.5519.45100`. See [status, build, and limits](en/DEV20.md). The content below describes the legacy 2015 x86 client.
+
 [![C++](https://img.shields.io/badge/C%2B%2B-MSVC_x86-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](../../dll/)
 [![Dear ImGui](https://img.shields.io/badge/Dear_ImGui-1.89.9-1F6FEB?style=for-the-badge)](en/NOTICE.md)
 [![Direct3D 9](https://img.shields.io/badge/Direct3D-9-0078D6?style=for-the-badge&logo=windows11&logoColor=white)](en/ARQUITETURA.md)

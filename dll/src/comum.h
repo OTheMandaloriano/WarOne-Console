@@ -10,12 +10,20 @@
 #include <string>
 #include <vector>
 
+#if defined(WARONE_DEV20)
+#include "versao_dev20.h"
+#else
 #include "versao.h"
+#endif
 
-// Contas em que o console liga. São os mesmos logins que o servidor aceita como administrador
-// (modules/admin_cmd.js do emulador). Em qualquer outra conta a DLL só repassa o Direct3D e não faz nada:
-// não desenha, não acompanha teclado e não escreve arquivo.
+// Contas administrativas do emulador. O cliente legado usa este array para decidir se liga o overlay.
+// No DEV20, a DLL valida build/hash e o Masterserver continua sendo a autoridade para admin_cmd;
+// não se usa -uid na linha de comando porque o launcher normal não fornece esse argumento.
+#if defined(WARONE_DEV20)
+static const int CONTAS_DA_EQUIPE[] = { 1 };
+#else
 static const int CONTAS_DA_EQUIPE[] = { 1, 2 };
+#endif
 
 // ---- registro.cpp: registro em arquivo, utilidades e configuração ---------------------------------------
 void Registrar(const char* formato, ...);
@@ -88,9 +96,12 @@ struct Opcao {
 };
 
 bool Motor_Reconhecido();                       // é a build esperada e o jogo já montou o console
+#if defined(WARONE_DEV20)
+bool Motor_GameBuildValido();                    // identidade do executável antes de instalar hooks de apresentação
+#endif
 const char* Motor_Estado();                     // texto curto sobre o que foi reconhecido
 // Pede a execução de uma linha. A execução acontece na linha de execução principal do jogo, na bomba de mensagens.
-void Motor_Enfileirar(const std::string& linha);
+bool Motor_Enfileirar(const std::string& linha); // false se a linha não coube na fila ou passou do limite
 void Motor_PedirLista();                        // pede para reler a lista de variáveis e comandos
 void Motor_ProcessarFila();                     // chamada pela janela do jogo (linha principal)
 void Motor_DefinirJanela(HWND janela);
@@ -98,6 +109,9 @@ void Motor_AcordarJanela(HWND janela);          // entrada.cpp: põe na fila da 
 void Motor_Quadro();                            // uma vez por quadro: avisa quando um comando de administrador ficou sem resposta
 int Motor_ContarProtegidas();
 bool Motor_ChatPronto();                        // o jogo já montou o executor dos comandos do chat
+#if defined(WARONE_DEV20)
+unsigned long long Motor_RespostaAdmin(std::string& comando, std::string& resultado);
+#endif
 // Cópia da lista lida do jogo. Devolve a versão da lista, que muda quando ela é relida.
 unsigned Motor_Listas(std::vector<Variavel>& variaveis, std::vector<std::string>& comandos);
 unsigned Motor_VersaoDasListas();               // para saber se mudou sem copiar nada
@@ -122,22 +136,42 @@ struct ChancesDaCaixa {
     std::string caixa, por, em;             // quem ajustou e quando; vazios se a caixa está como no jogo
     std::vector<ChanceDaCaixa> premios;
 };
-void Motor_PedirChances(const std::string& caixa);      // em silêncio, como a lista de missões
+enum EstadoConsultaChances { CHANCES_SEM_PEDIDO, CHANCES_NA_FILA, CHANCES_AGUARDANDO, CHANCES_RECEBENDO, CHANCES_CONCLUIDA, CHANCES_FALHA, CHANCES_EXPIRADA };
+struct ProgressoChances {
+    EstadoConsultaChances estado;
+    std::string caixa;
+    std::size_t recebidas, esperadas;
+};
+bool Motor_PedirChances(const std::string& caixa);      // em silêncio, como a lista de missões
+void Motor_ProgressoChances(ProgressoChances& progresso);
 unsigned Motor_VersaoDasChances();                      // muda a cada resposta que chega inteira
 void Motor_Chances(ChancesDaCaixa& chances);
 
 // ---- dados.cpp: itens, caixas e conquistas para as listas de escolha do painel ------------------------------
+struct CompatibilidadeDeDado {
+    std::string armaBase;
+    std::string socket;
+};
+
 struct Dado {
     std::string valor;          // o que vai para o comando: nome interno do item ou da caixa, número da conquista
     std::string rotulo;         // nome no jogo
     std::string grupo;          // itens: o que é (Fuzil de assalto, Colete...)
     std::string extra;          // itens: entrega sugerida (d 0, e 7d, q 5, u 0); caixas: o que importa da caixa
     std::string busca;          // rótulo e valor sem acento e em minúsculas, para o filtro
+    std::string classesXml;     // códigos brutos do XML; combinações são associação múltipla
+    std::string categoriaXml;   // item_category bruta
+    std::string tipoRaizXml;    // type bruta da definição XML
+    std::vector<std::string> slotsXml;              // nomes explícitos em <slots><slot name=...>
+    std::vector<CompatibilidadeDeDado> compatibilidades; // relações <socket>/<support> do XML
+    std::vector<std::string> ofertasVisuaisArma;    // vínculo shop_item/skin_content do XML
 };
 enum ListaDeDados { LISTA_NENHUMA, LISTA_ITENS, LISTA_ARMAS, LISTA_EQUIPAMENTOS, LISTA_CAIXAS, LISTA_CONQUISTAS, LISTA_MISSOES };
 void Dados_Carregar();
 const std::vector<Dado>& Dados_Lista(ListaDeDados lista);
 ListaDeDados Dados_PeloNome(const std::string& nome);
+bool Dados_CompatibilidadeEncontrada(const Dado& item, const std::string& armaBase);
+bool Dados_VinculoVisualEncontrado(const Dado& item, const std::string& ofertaArma);
 std::string Dados_Caminho();
 
 // ---- imagens.cpp: a imagem do item, da caixa ou da conquista sob o mouse, nas listas do painel -------------
@@ -170,19 +204,26 @@ void Vigia_Iniciar();
 void Vigia_Encerrar();
 void Vigia_Quadro();                                // mede de tempos em tempos; barato e sem Direct3D
 int Vigia_Estado();
-int Vigia_LivresMb();                               // megabytes que o Windows ainda tem para entregar
+int Vigia_CompromissoLivreMb();                     // MB de commit que o Windows ainda pode conceder
+int Vigia_RamFisicaLivreMb();                        // MB de RAM física disponível neste instante
 bool Vigia_Texto(char* texto, size_t tamanho);      // o aviso por extenso; falso com a memória boa
 bool Vigia_AvisoNaTela(float* opacidade);           // há aviso para desenhar com o console fechado?
-void Vigia_Fingir(int megasLivres);                 // roteiro de teste: finge a memória livre; negativo desfaz
+void Vigia_Fingir(int compromissoLivreMb);          // roteiro de teste: finge o commit livre; negativo desfaz
 void Vigia_FingirFalha();                           // roteiro de teste: anota uma falha de mentira, sem derrubar nada
 
 // ---- interface.cpp: o que aparece na tela ----------------------------------------------------------------
 enum CorDaLinha { COR_NORMAL, COR_COMANDO, COR_RESPOSTA, COR_ERRO, COR_AVISO, COR_OK };
+enum EstadoToastWarOne { TOAST_NA_FILA, TOAST_ENVIADO, TOAST_SUCESSO, TOAST_PARCIAL, TOAST_RECUSADO, TOAST_FALHA_LOCAL, TOAST_SEM_RESPOSTA, TOAST_RESPOSTA };
 void Console_Linha(CorDaLinha cor, const char* formato, ...);
+void Interface_NotificarToast(EstadoToastWarOne estado, bool servidor = false, bool alteracao = false, const std::string& detalhe = {});
 bool Interface_Iniciar(IDirect3DDevice9* dispositivo, HWND janela);
+bool Interface_TravarRender();             // seção crítica recursiva para Present, WndProc e Reset
+void Interface_DestravarRender();
+void Interface_DesativarAposExcecao();      // desarma novas chamadas ao overlay depois de falha SEH
+bool Interface_RenderDisponivel();           // deve ser consultado sob a trava de render
 void Interface_Desenhar(float largura, float altura);
 void Interface_AoAbrir();
-void Interface_SelecionarAba(int aba);   // 0 Console, 1 Painel, 2 Variáveis, 3 Ajuda
+void Interface_SelecionarAba(int aba);   // 0 Console, 1 Painel, 2 Cheats, 3 Variáveis, 4 Ajuda, 5 Logs
 void Interface_Texto(const char* texto);
 void Interface_Enviar(const char* linha);
 // Roteiro de teste: preenche um campo de um controle do painel (pelo rótulo do controle e a posição do campo).
@@ -206,6 +247,11 @@ enum TipoDeCampo { CAMPO_TEXTO, CAMPO_DADOS, CAMPO_OPCOES };
 
 // Um campo de um botão: o que estava entre chaves na linha de comando.
 struct Campo {
+    std::string filtroClasseXml, filtroCategoriaXml, filtroTipoXml, filtroSlotXml, filtroCompatibilidade;
+    char filtroArmaBase[96]{};
+    char filtroOfertaVisual[96]{};
+    std::vector<Opcao> classesDisponiveis, categoriasDisponiveis, tiposDisponiveis, slotsDisponiveis;
+    bool filtrosXmlCarregados;
     std::string marca;          // o trecho inteiro entre chaves, como está na linha de comando
     std::string rotulo;         // o que aparece como dica dentro do campo
     TipoDeCampo tipo;

@@ -1,0 +1,34 @@
+// Recursos do Console WarOne DEV20. Compilado somente pelo alvo x64.
+#include <winver.h>
+#include "versao_dev20.h"
+
+FONTE_DE_ICONES RCDATA "terceiros\\fontawesome\\fa-solid-900.ttf"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     CONSOLE_VERSAO_NUMEROS
+PRODUCTVERSION  CONSOLE_VERSAO_NUMEROS
+FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
+FILEFLAGS       0x0L
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_DLL
+FILESUBTYPE     VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "041604B0"
+        BEGIN
+            VALUE "CompanyName",      "WarOne"
+            VALUE "FileDescription",  "Console WarOne DEV20 x64"
+            VALUE "FileVersion",      CONSOLE_VERSAO
+            VALUE "InternalName",     "ConsoleWarOne"
+            VALUE "LegalCopyright",   "Copyright (c) 2026 OTheMandaloriano. MIT."
+            VALUE "OriginalFilename", "d3d9.dll"
+            VALUE "ProductName",      "Console WarOne"
+            VALUE "ProductVersion",   CONSOLE_VERSAO
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x416, 1200
+    END
+END

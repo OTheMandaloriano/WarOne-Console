@@ -138,7 +138,7 @@ La consola tiene un guion de pruebas, detenido en el uso normal. Solo se ejecuta
 | `andar=dx,dy` | Finge un movimiento del ratón leído por DirectInput |
 | `idioma=código` | Cambia el idioma de la interfaz (`pt`, `en`, `es`, `ru`, `zh`) sin escribir en `config.txt` |
 | `janela=ancho,alto` | Da ese tamaño a la ventana de la consola |
-| `memoria=megabytes` | Finge esa memoria libre en Windows (un número negativo lo deshace) |
+| `memoria=megabytes` | Simula el margen de commit disponible de Windows (un número negativo lo deshace) |
 | `falha` | Escribe en el registro una línea de fallo de ejemplo |
 | `foto` | Guarda el cuadro terminado como `ConsoleWarOne\foto_N.bmp` |
 
