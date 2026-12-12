@@ -28,6 +28,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - O estado sem sala agora informa que o Masterserver não associou a sessão a uma sala; o toggle permanece bloqueado para evitar enviar comandos a um dedicado não vinculado.
 - Busca do painel alinhada à coluna dos controles, com ícone e campo integrados.
 - Valor positivo de `cl_hack_recoil` bloqueado após o fechamento do `Game.exe`; a imortalidade agora identifica o readback como estado da CVar no dedicado, sem afirmar efeito no jogador. Toasts passam a exibir o detalhe de retorno.
+- `cl_ds_command` com CVar remota só é enviado após leitura recente de uma sala/dedicado; toggles remotos ficam desabilitados enquanto o estado é desconhecido ou antigo.
 
 ### Limitações
 

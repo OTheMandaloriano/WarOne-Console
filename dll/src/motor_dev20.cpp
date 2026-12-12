@@ -1523,6 +1523,23 @@ void ProcessarLinha(const std::string& entrada) {
     const std::size_t espaco = linha.find(' ');
     const std::string primeira = espaco == std::string::npos ? linha : linha.substr(0, espaco);
     const std::string resto = espaco == std::string::npos ? std::string() : Aparar(linha.substr(espaco + 1));
+    if (Minusculas(primeira) == "cl_ds_command" && !resto.empty()) {
+        const std::size_t separadorCVar = resto.find(' ');
+        const std::string nomeCVarRemota = Minusculas(resto.substr(0, separadorCVar));
+        const std::string argumentosCVar = separadorCVar == std::string::npos ? std::string() : Aparar(resto.substr(separadorCVar + 1));
+        if (CVarRemotaPermitida(nomeCVarRemota) && !argumentosCVar.empty() && argumentosCVar != "?") {
+            std::string valorRemoto;
+            DWORD iniciouEm = 0, atualizadoEm = 0;
+            const bool lido = Motor_EstadoCVarRemota(nomeCVarRemota, valorRemoto, iniciouEm, atualizadoEm);
+            const bool leituraRecente = lido && iniciouEm && atualizadoEm && GetTickCount() - atualizadoEm <= 8000;
+            if (Motor_MotivoEstadoRemoto() != 0 || !leituraRecente) {
+                const char* mensagem = T("Não enviei: confirme uma sala e uma leitura recente do dedicado.");
+                Console_Linha(COR_ERRO, "%s", mensagem);
+                Interface_NotificarToast(TOAST_FALHA_LOCAL, true, false, mensagem);
+                return;
+            }
+        }
+    }
     if (Minusculas(primeira) == "cl_hack_recoil" && !resto.empty() && resto != "?") {
         char* fim = nullptr;
         const double valor = std::strtod(resto.c_str(), &fim);

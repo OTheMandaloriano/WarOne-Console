@@ -3074,7 +3074,7 @@ static void DesenharControle(Controle& controle, int numero) {
         }
 
         const bool visualLigado = estado.temPedido ? estado.pedidoLigado : estadoAtual;
-        ImGui::BeginDisabled(leituraRemota && (motivoRemoto == 1 || motivoRemoto == 2));
+        ImGui::BeginDisabled(leituraRemota && (motivoRemoto != 0 || !leituraDisponivel));
         if (ToggleDoPainel("##toggleComando", visualLigado, !leituraDisponivel, estado.temPedido)) {
             const bool destinoLigado = estado.temPedido ? !estado.pedidoLigado : (leituraDisponivel ? !estadoAtual : true);
             const std::string& comando = destinoLigado ? controle.alvo : controle.comandoDesligado;
