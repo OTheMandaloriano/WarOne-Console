@@ -143,6 +143,14 @@ void ConsumirPedidoAdmin(const std::string& comando) {
     }
 }
 
+bool ExistePedidoAdmin(const std::string& comando) {
+    if (comando.empty()) return false;
+    PedidoAdminLock lock;
+    return std::any_of(g_pedidosAdmin.begin(), g_pedidosAdmin.end(), [&](const PedidoAdminPendente& pendente) {
+        return pendente.comando == comando;
+    });
+}
+
 std::vector<std::string> ExpirarPedidosAdmin(DWORD agora) {
     std::vector<std::string> expirados;
     PedidoAdminLock lock;
@@ -860,7 +868,7 @@ bool ExtrairMarcadorChances(const std::string& linha, std::string& token, std::s
     return true;
 }
 
-bool EhRespostaPrincipalAdmin(const char* comando, const char* resultado) {
+bool EhRespostaPrincipalAdmin(const char* comando, const char* resultado, bool pedidoPendente) {
     if (!comando || !resultado) return false;
     const std::string nome = Minusculas(comando);
     const std::string texto = Aparar(resultado);
@@ -868,6 +876,9 @@ bool EhRespostaPrincipalAdmin(const char* comando, const char* resultado) {
     for (const char* prefixo : prefixos) {
         if (texto.compare(0, std::strlen(prefixo), prefixo) == 0) return true;
     }
+    // Alguns dispatchers legados devolvem texto sem prefixo de status. Correlacione-o só quando há
+    // pedido pendente desse mesmo comando e mantenha o toast como resposta, nunca como sucesso.
+    if (pedidoPendente && !texto.empty()) return true;
     // /remote help com argumento devolve uma frase sem status; as linhas extras usam "comando: descrição".
     return nome == "help" && texto.find(':') == std::string::npos;
 }
@@ -1055,7 +1066,8 @@ bool RegistrarResposta(const char* comando, const char* resultado) {
             }
         }
     }
-    const bool respostaPrincipal = !respostaTokenizada && EhRespostaPrincipalAdmin(c, r);
+    const bool pedidoPendente = ExistePedidoAdmin(Minusculas(c));
+    const bool respostaPrincipal = !respostaTokenizada && EhRespostaPrincipalAdmin(c, r, pedidoPendente);
     if (respostaPrincipal) {
         ConsumirPedidoAdmin(Minusculas(c));
         PublicarRespostaAdmin(c, r);
@@ -1071,7 +1083,9 @@ bool RegistrarResposta(const char* comando, const char* resultado) {
         else if (comecaCom("[Não executado]") || comecaCom("[Bloqueado]")) estadoToast = TOAST_RECUSADO;
         else if (comecaCom("[Sem resposta]") || comecaCom("[Não confirmado]")) estadoToast = TOAST_SEM_RESPOSTA;
         std::string detalhe;
-        if (estadoToast == TOAST_SUCESSO || estadoToast == TOAST_RESPOSTA || estadoToast == TOAST_PARCIAL) {
+        if (estadoToast == TOAST_RESPOSTA) {
+            detalhe = T("Dados recebidos, confira o Console");
+        } else if (estadoToast == TOAST_SUCESSO || estadoToast == TOAST_PARCIAL) {
             if (std::strcmp(c, "help") == 0) detalhe = T("Comandos recebidos");
             else if (std::strcmp(c, "item") == 0) detalhe = T("Busca de itens concluída");
             else if (std::strcmp(c, "giveitem") == 0) detalhe = estadoToast == TOAST_PARCIAL ? T("Entrega parcial; confira o Console") : T("Entrega de item concluída");
