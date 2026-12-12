@@ -3933,7 +3933,7 @@ static void AbaCheats() {
                     const Variavel& variavel = g_variaveis[static_cast<size_t>(entrada.indiceVariavel)];
                     std::string valor;
                     if (Motor_Valor(variavel, valor, nullptr) && !valor.empty()) ImGui::TextUnformatted(valor.c_str());
-                    else ImGui::TextDisabled("—");
+                    else ImGui::TextDisabled("?");
                     ImGui::TableSetColumnIndex(2);
                     if (variavel.protegida) ImGui::TextColored(tema::Aviso, "%s", T("Sim · protegida"));
                     else ImGui::TextDisabled("%s", T("Não"));

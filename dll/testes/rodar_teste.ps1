@@ -55,8 +55,8 @@ $anterior = Get-Content ConsoleWarOne\registro.anterior.log -ErrorAction Silentl
 if ("$anterior" -match 'marca da sessao anterior') { '  [ok] o registro da sessão anterior ficou guardado em registro.anterior.log' }
 else { '  [FALHOU] o registro da sessão anterior não foi guardado'; $codigo = 1 }
 $registro = (Get-Content ConsoleWarOne\registro.log) -join "`n"
-if ($registro -match 'memoria: de partida' -and $registro -match 'memoria: CRITICA' -and $registro -match 'memoria: boa') { '  [ok] o registro anota a memória de partida, a queda e a volta' }
-else { '  [FALHOU] faltam no registro as linhas de memória (de partida, CRITICA e boa)'; $codigo = 1 }
+if ($registro -match 'memoria: inicio' -and $registro -match 'memoria: CRITICA' -and $registro -match 'memoria: boa') { '  [ok] o registro anota o início, a queda e a recuperação da memória' }
+else { '  [FALHOU] faltam no registro as linhas de memória (inicio, CRITICA e boa)'; $codigo = 1 }
 if ($registro -match 'falha: excecao C0000005 \(leitura de 00000000\) em d3d9\.dll\+') { '  [ok] a linha de falha sai com o código, o módulo e o endereço' }
 else { '  [FALHOU] a linha de falha não saiu como esperado'; $codigo = 1 }
 # A foto 9 é tirada com a memória fingida em 300 MB e o console fechado: o aviso tem de estar na tela.

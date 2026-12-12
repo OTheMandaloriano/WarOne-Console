@@ -62,7 +62,7 @@ nota | Munição infinita: o apóstrofo simples foi relatado como atalho; os pre
 [Bots]
 nota | Comandos candidatos. cl_ds_command aparece em presets de testmode; os demais são tentativas locais e dependem do registro da CVar no build.
 caixa | Magnet | g_hack_magnet | 0 | 1 | O estado acompanha a leitura da CVar nesta sessão.
-barra | Magnet · distância dos bots | g_hack_magnet_offset | 0 | 10 | 0.1 | Em validação: escala visual 0–10; limite do motor desconhecido.
+barra | Magnet · distância dos bots | g_hack_magnet_offset | 0 | 10 | 0.1 | Em validação: escala visual de 0 a 10; limite do motor desconhecido.
 caixa | Wallshot | cl_hack_wallshot | 0 | 2 | Em validação: Relato de teste; efeito não confirmado independentemente; depende de CVar registrada e sessão compatível.
 caixa | Raycast de projéteis | g_ray_bullet_hack | 0 | 1 | Em validação: comando relatado; efeito não identificado.
 botao | Teste de position hack | g_position_hack_test | Em validação: comando observado; efeito sem documentação.
