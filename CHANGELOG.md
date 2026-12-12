@@ -18,6 +18,11 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 ### Corrigido
 
 - Toggles remotos distinguem estado ligado, desligado, pendente e sem leitura; pedidos sem confirmação saem do estado pendente e a consulta automática não polui o console com timeouts internos.
+- Marcador de estado pendente dos toggles agora contrasta com o trilho âmbar; consultas de chances usam o prefixo reservado corretamente e não passam pela busca de comandos nativos.
+- Readback do dedicado remove o rótulo `estado :` antes de interpretar os valores; respostas de chances agora carregam um único token de correlação.
+- Prefixo interno de chances foi separado para impedir que `\x01c` seja compilado como um único byte; o marcador pendente do toggle agora usa trilho escuro e pino claro.
+- Enumeração de `IConsole` não se repete a cada 15 segundos; WER registrou fast-fail dois segundos após a última enumeração, sem dump que prove causalidade.
+- A enumeração completa de `IConsole` deixou de rodar em intervalos fixos; a leitura inicial e o botão **Reler do jogo** continuam disponíveis.
 - Busca do painel alinhada à coluna dos controles, com ícone e campo integrados.
 
 ## [2.0.0] - 2026-12-10

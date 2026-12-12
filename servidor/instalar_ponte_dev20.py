@@ -62,9 +62,9 @@ HELP_REPLACEMENTS = (
 
 CHANCES_HANDLER_START = "function handlerCommandChances(stanza, profileObject) {"
 CHANCES_HANDLER_END = "\nfunction criarStanzaNativa("
-CHANCES_HANDLER_MARKER = "// WarOne chances tokenized-query errors v2."
-CHANCES_HANDLER_V2 = r'''function handlerCommandChances(stanza, profileObject) {
-    // WarOne chances tokenized-query errors v2.
+CHANCES_HANDLER_MARKER = "// WarOne chances tokenized-query errors v3."
+CHANCES_HANDLER_V3 = r'''function handlerCommandChances(stanza, profileObject) {
+    // WarOne chances tokenized-query errors v3.
     var partes = argumentos(stanza).split(/\s+/).filter(Boolean);
     var tokenConsulta = null;
     var posicaoToken = -1;
@@ -170,8 +170,7 @@ CHANCES_HANDLER_V2 = r'''function handlerCommandChances(stanza, profileObject) {
             });
         });
 
-        var sufixoToken = tokenConsulta ? " [w1id=" + tokenConsulta + "]" : "";
-        responderConsultaChances("[Executado] Chances de " + caixa.name + ": " + quantidade + " prêmios" + sufixoToken);
+        responderConsultaChances("[Executado] Chances de " + caixa.name + ": " + quantidade + " prêmios");
         linhas.forEach(function (linha) { linhaAvulsa(stanza, "chances", prefixoToken + linha); });
     } catch (erroConsulta) {
         responderConsultaChances("[Não executado] Não foi possível consultar as chances: " + String(erroConsulta.message || erroConsulta).slice(0, 120));
@@ -319,7 +318,7 @@ def patch_admin_cmd(data):
     if CHANCES_HANDLER_MARKER not in handler:
         if "var quantidade = caixa.randomInfo.reduce" not in handler or 'linhaAvulsa(stanza, "chances"' not in handler:
             raise BridgeInstallError("O handler chances de admin_cmd.js diverge da versão DEV20 esperada.")
-        normalized = normalized[:start] + CHANCES_HANDLER_V2 + normalized[end:]
+        normalized = normalized[:start] + CHANCES_HANDLER_V3 + normalized[end:]
         changed = True
 
     if ESTADO_REMOTO_MARKER not in normalized:

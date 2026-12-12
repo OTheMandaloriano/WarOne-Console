@@ -2756,11 +2756,15 @@ static bool ToggleDoPainel(const char* id, bool ligado, bool semLeitura = false,
     const float raio = tamanho.y * 0.5f;
     ImDrawList* desenho = ImGui::GetWindowDrawList();
     const bool estadoDesconhecido = semLeitura && !pedidoPendente;
-    const ImVec4 trilho = semLeitura
-        ? (pedidoPendente ? (sobre ? tema::DestaqueVivo : tema::Aviso) : (sobre ? tema::FundoBotaoVivo : tema::FundoCampo))
-        : (ligado ? (sobre ? tema::DestaqueVivo : tema::Destaque) : (sobre ? tema::FundoBotaoVivo : tema::FundoCampo));
+    const bool pendente = semLeitura && pedidoPendente;
+    const ImVec4 trilho = pendente
+        ? (sobre ? tema::FundoBotaoVivo : tema::FundoCampo)
+        : (semLeitura ? (sobre ? tema::FundoBotaoVivo : tema::FundoCampo)
+                      : (ligado ? (sobre ? tema::DestaqueVivo : tema::Destaque)
+                                : (sobre ? tema::FundoBotaoVivo : tema::FundoCampo)));
+    const ImVec4 corBorda = pendente ? tema::Aviso : (focado ? tema::Foco : tema::BordaDoCampo);
     desenho->AddRectFilled(canto, fim, ImGui::GetColorU32(trilho), raio);
-    desenho->AddRect(canto, fim, ImGui::GetColorU32(focado ? tema::Foco : tema::BordaDoCampo), raio, 0, focado ? 1.5f * e : 1.0f * e);
+    desenho->AddRect(canto, fim, ImGui::GetColorU32(corBorda), raio, 0, focado ? 1.5f * e : 1.0f * e);
     const float margem = 2.0f * e;
     if (estadoDesconhecido) {
         // Sem readback, não desenha um cursor central que pareça uma posição válida.
@@ -2769,9 +2773,10 @@ static bool ToggleDoPainel(const char* id, bool ligado, bool semLeitura = false,
                          ImGui::GetColorU32(tema::TextoDeApoio), 2.0f * e);
     } else {
         const float centroX = ligado ? fim.x - raio : canto.x + raio;
+        const ImVec4 corPino = pedidoPendente ? tema::TextoNoDestaque
+            : (ligado ? tema::TextoNoDestaque : tema::TextoDeApoio);
         desenho->AddCircleFilled(ImVec2(centroX, canto.y + raio), raio - margem,
-                                 ImGui::GetColorU32(semLeitura ? tema::Aviso
-                                                               : (ligado ? tema::TextoNoDestaque : tema::TextoDeApoio)));
+                                 ImGui::GetColorU32(corPino));
     }
     return clicou;
 }

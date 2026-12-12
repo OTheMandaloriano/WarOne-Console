@@ -28,10 +28,11 @@ namespace {
 constexpr std::size_t MAX_CVARS = 8192;
 constexpr std::size_t MAX_LINHA = 4096;
 constexpr DWORD INTERVALO_CONFERENCIA = 700;
-constexpr DWORD INTERVALO_LISTA = 15000;
 constexpr DWORD INTERVALO_RESOLUCAO_ADMIN = 500;
 constexpr DWORD PRAZO_RESPOSTA_ADMIN = 15000;
 constexpr DWORD PRAZO_CHANCES = 20000;
+constexpr char PREFIXO_PEDIDO_CHANCES[] = "\x01" "chances ";
+static_assert(sizeof(PREFIXO_PEDIDO_CHANCES) == 10, "Prefixo reservado de chances deve ter 9 bytes");
 constexpr unsigned char SIG_VISIT[] = { 0x48,0x89,0x5C,0x24,0x08,0x48,0x89,0x6C,0x24,0x10,0x48,0x89,0x74,0x24,0x18,0x57 };
 constexpr unsigned char SIG_GET_CVAR[] = { 0x48,0x89,0x5C,0x24,0x08,0x48,0x89,0x6C,0x24,0x10,0x48,0x89,0x74,0x24,0x18,0x57 };
 constexpr unsigned char SIG_EXECUTE[] = { 0x44,0x88,0x44,0x24,0x18,0x48,0x89,0x4C,0x24,0x08,0x53,0x57,0x41,0x55,0x41,0x56 };
@@ -53,7 +54,6 @@ EngineState g_engine;
 ModuleCache g_gameCache, g_systemCache, g_crygameCache, g_onlineCache;
 HWND g_janela = nullptr;
 std::atomic<DWORD> g_ultimaConferencia{ 0 };
-std::atomic<DWORD> g_ultimaLista{ 0 };
 std::atomic<DWORD> g_ultimaResolucaoAdmin{ 0 };
 std::atomic<int> g_falhaAdminLogada{ -1 };
 std::string g_estado = "o jogo ainda não foi conferido";
@@ -531,7 +531,6 @@ bool ListarVariaveis() {
         g_arvoreDeComandosValida = arvoreValida;
         g_listaCVarsCompleta = cvarsCompletas;
         g_versaoDaLista++;
-        g_ultimaLista.store(GetTickCount());
         quantidadeCVars = (int)g_variaveis.size();
         quantidadeNomes = (int)g_comandos.size();
     }
@@ -1133,7 +1132,13 @@ bool RegistrarResposta(const char* comando, const char* resultado) {
         }
     }
     const bool pedidoPendente = ExistePedidoAdmin(Minusculas(c));
-    const bool respostaEstadoRemota = std::strcmp(c, "estado") == 0 && ProcessarRespostaEstadoCVarRemota(r);
+    std::string resultadoEstadoRemoto = Aparar(r);
+    constexpr char prefixoEstadoRemoto[] = "estado : ";
+    if (resultadoEstadoRemoto.compare(0, sizeof(prefixoEstadoRemoto) - 1, prefixoEstadoRemoto) == 0) {
+        resultadoEstadoRemoto = Aparar(resultadoEstadoRemoto.substr(sizeof(prefixoEstadoRemoto) - 1));
+    }
+    const bool respostaEstadoRemota = std::strcmp(c, "estado") == 0 &&
+        ProcessarRespostaEstadoCVarRemota(resultadoEstadoRemoto.c_str());
     const bool respostaPrincipal = !respostaTokenizada &&
         (respostaEstadoRemota || EhRespostaPrincipalAdmin(c, r, pedidoPendente));
     if (respostaPrincipal) {
@@ -1415,9 +1420,8 @@ void ProcessarLinha(const std::string& entrada) {
         if (!EnviarChat("/remote funmap")) g_missoesEmSilencioAte.store(0);
         return;
     }
-    constexpr char pedidoChances[] = "\x01" "chances ";
-    if (entrada.compare(0, sizeof(pedidoChances) - 1, pedidoChances) == 0) {
-        const std::string pedido = Aparar(entrada.substr(sizeof(pedidoChances) - 1));
+    if (entrada.compare(0, sizeof(PREFIXO_PEDIDO_CHANCES) - 1, PREFIXO_PEDIDO_CHANCES) == 0) {
+        const std::string pedido = Aparar(entrada.substr(sizeof(PREFIXO_PEDIDO_CHANCES) - 1));
         const std::size_t separador = pedido.find('|');
         const std::string caixa = separador == std::string::npos ? std::string() : pedido.substr(0, separador);
         const std::string token = separador == std::string::npos ? std::string() : pedido.substr(separador + 1);
@@ -1619,14 +1623,7 @@ void Motor_ProcessarFila() {
 }
 
 void Motor_Quadro() {
-    if (g_temConsole.load()) {
-        const DWORD agora = GetTickCount();
-        const DWORD anterior = g_ultimaLista.load();
-        if (!anterior || agora - anterior >= INTERVALO_LISTA) {
-            g_ultimaLista.store(agora ? agora : 1);
-            Motor_PedirLista();
-        }
-    }
+    // The engine inventory is loaded on recognition and only refreshed on explicit reload.
     for (const PedidoAdminExpirado& pedido : ExpirarPedidosAdmin(GetTickCount())) {
         if (pedido.silencioso) continue;
         Console_Linha(COR_AVISO, T("Sem resposta do servidor em 15 segundos. Confira a conexão e o registro do Masterserver."));
@@ -1792,7 +1789,7 @@ bool Motor_PedirChances(const std::string& caixa) {
     g_pedidoChances.caixa = nome;
     g_pedidoChances.estado = CHANCES_NA_FILA;
     ReleaseSRWLockExclusive(&g_lockChances);
-    if (Motor_Enfileirar(std::string("\x01chances ") + nome + "|" + token)) return true;
+    if (Motor_Enfileirar(std::string(PREFIXO_PEDIDO_CHANCES) + nome + "|" + token)) return true;
     AcquireSRWLockExclusive(&g_lockChances);
     if (g_pedidoChances.token == token) g_pedidoChances.estado = CHANCES_FALHA;
     ReleaseSRWLockExclusive(&g_lockChances);
