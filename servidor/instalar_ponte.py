@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Instala (ou remove) os comandos de administrador em português no kit do Level Up Local 3.
+"""Instala (ou remove) os comandos de administrador em português no kit legado de Warface.
 
 Sem argumento, só SIMULA: mostra o que mudaria e não grava nada.
 
@@ -8,7 +8,7 @@ Sem argumento, só SIMULA: mostra o que mudaria e não grava nada.
     python instalar_ponte.py --remover            simula a remoção
     python instalar_ponte.py --remover --aplicar  desfaz a instalação
     python instalar_ponte.py --resumo ...         não mostra as diferenças linha a linha
-    python instalar_ponte.py --kit "D:\\Outra pasta" ...
+    python instalar_ponte.py --kit "<kit legado>" ...
 
 Para trocar uma versão instalada por outra: --remover --aplicar e depois --aplicar.
 
@@ -31,7 +31,7 @@ se o admin_ponte.lua mudou ou se é a primeira instalação.
 import argparse, difflib, hashlib, io, json, os, re, shutil, sys, time
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-KIT_PADRAO = r"D:\Level Up Local 3"
+KIT_PADRAO = os.environ.get("WARONE_LEGACY_KIT")
 VERSAO = 4
 
 SCRIPTS = os.path.join("IgEmulator", "Masterserver", "scripts")
@@ -897,9 +897,11 @@ if __name__ == "__main__":
         except Exception:
             pass
     ap = argparse.ArgumentParser(description="Instala ou remove os comandos de administrador (simula se não pedir --aplicar).")
-    ap.add_argument("--kit", default=KIT_PADRAO, help="pasta do kit (padrão: %s)" % KIT_PADRAO)
+    ap.add_argument("--kit", default=KIT_PADRAO, help="pasta do kit legado (ou WARONE_LEGACY_KIT)")
     ap.add_argument("--aplicar", action="store_true", help="grava de verdade")
     ap.add_argument("--remover", action="store_true", help="desfaz a instalação")
     ap.add_argument("--resumo", action="store_true", help="não mostra as diferenças linha a linha")
     a = ap.parse_args()
+    if not a.kit:
+        ap.error("informe --kit ou defina WARONE_LEGACY_KIT")
     sys.exit(remover(a.kit, a.aplicar) if a.remover else instalar(a.kit, a.aplicar, a.resumo))

@@ -14,7 +14,7 @@
 
 **In-game console and control panel for the staff of a Warface private server**
 
-> **DEV20 target:** a separate x64 target exists for build `1.22400.5519.45100`. See [status, build, and limits](en/DEV20.md). The content below describes the legacy 2015 x86 client.
+> **Two targets:** the universal installer detects the `Game.exe` build and installs the matching DLL. V1 is x86; DEV20 is x64. Install once per game folder to use both. See [DEV20](en/DEV20.md) and [Installation](en/INSTALACAO.md).
 
 [![C++](https://img.shields.io/badge/C%2B%2B-MSVC_x86-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](../../dll/)
 [![Dear ImGui](https://img.shields.io/badge/Dear_ImGui-1.89.9-1F6FEB?style=for-the-badge)](en/NOTICE.md)
@@ -23,8 +23,8 @@
 [![Python](https://img.shields.io/badge/Python-tooling-3776AB?style=for-the-badge&logo=python&logoColor=white)](../../servidor/ferramentas/)
 [![PowerShell](https://img.shields.io/badge/PowerShell-installer-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](../../instalador/)
 
-[![Version](https://img.shields.io/badge/version-1.1.0-00D96A?style=flat-square)](en/CHANGELOG.md)
-[![Game](https://img.shields.io/badge/game-1.11700.452.21500_(32--bit)-F97316?style=flat-square)](#game-version)
+[![Package](https://img.shields.io/badge/package-2.0.0--rc.3-00D96A?style=flat-square)](en/CHANGELOG.md)
+[![Game](https://img.shields.io/badge/game-V1_x86_%7C_DEV20_x64-F97316?style=flat-square)](#game-version)
 [![Platform](https://img.shields.io/badge/platform-Windows_10_%7C_11-0078D6?style=flat-square)](en/INSTALACAO.md)
 [![Tests](https://img.shields.io/badge/tests-DLL_%7C_installer_%7C_server-22C55E?style=flat-square)](en/TESTES.md)
 [![Languages](https://img.shields.io/badge/languages-PT_%7C_EN_%7C_ES_%7C_RU_%7C_ZH-8B5CF6?style=flat-square)](./)
@@ -46,7 +46,8 @@ It has two parts that work together:
 
 | Part | Where it runs | What it is |
 |---|---|---|
-| **The console** ([dll/](../../dll/)) | In the game of each staff member | A `d3d9.dll` that draws the console and the panel on screen |
+| **Console V1** ([dll/](../../dll/)) | Legacy Warface x86 | `d3d9.dll` 1.1.0 for `1.11700.452.21500` |
+| **Console DEV20** ([en/DEV20.md](en/DEV20.md)) | Warface DEV20 x64 | `d3d9.dll` 2.0.0 for `1.22400.5519.45100` |
 | **The commands** ([servidor/](../../servidor/)) | In the emulator and in the dedicated server | 17 admin commands with built-in help and examples |
 
 > [!NOTE]
@@ -171,6 +172,16 @@ The key hint shows at the top of the screen when the game starts and goes away b
 
 <h2><img src="https://api.iconify.design/solar/target-bold.svg?color=%23F97316&width=26" align="top" /> &nbsp;Game version</h2>
 
+| Target | Build | Architecture | Folder |
+|---|---|---|---|
+| V1 1.1.0 | `1.11700.452.21500` | x86 | `Bin32Release` |
+| DEV20 2.0.0 | `1.22400.5519.45100` | x64 | `GameClient/Bin64` |
+
+The table below gives the detailed V1 identity.
+
+### Legacy V1 client details
+
+
 | | |
 |---|---|
 | **Game** | Warface, the 2015 client distributed in Brazil |
@@ -179,9 +190,7 @@ The key hint shows at the top of the screen when the game starts and goes away b
 | **Server** | IgEmulator, with the emulator and the dedicated server on the same machine |
 
 > [!IMPORTANT]
-> The console talks to the game through addresses that are only valid in this version. It checks the
-> version before using any of them: on another client the console opens, says it did not recognize the
-> game and runs nothing. The installer also warns when `Game.exe` is not the verified one.
+> Each DLL validates its own build before using game addresses. The installer checks the PE architecture and `Game.exe` SHA-256; unknown builds are rejected before files are written.
 
 ---
 
@@ -200,10 +209,17 @@ The key hint shows at the top of the screen when the game starts and goes away b
 To remove it, double-click **`REMOVER.bat`** (uninstall). The game folder goes back to exactly what it
 was before.
 
+The installer detects V1 x86 or DEV20 x64 from the selected game folder. To use both, run it once for each folder. You can also select a target explicitly with `-Alvo Legado` or `-Alvo DEV20`; the architecture and hashes still have to match.
+
+```text
+INSTALAR.bat -Alvo Legado -Jogo "<Bin32Release folder>"
+INSTALAR.bat -Alvo DEV20 -Jogo "<Bin64 folder>"
+```
+
 > [!NOTE]
 > The installer speaks Portuguese. When it asks for confirmation, type `S` (sim) or `Y` and press Enter.
 
-Only this goes into the game folder:
+Only this goes into the selected game folder. This example shows V1; DEV20 uses `Bin64` instead of `Bin32Release`:
 
 ```
 Bin32Release\
@@ -221,8 +237,10 @@ Bin32Release\
 Needs Python 3. Inside the `servidor` folder:
 
 ```
-python instalar_ponte.py                 dry run: shows what would change
-python instalar_ponte.py --aplicar       installs, with a backup in <kit>\_backups
+python instalar_ponte.py --kit "<legacy kit>"             dry run: shows what would change
+python instalar_ponte.py --kit "<legacy kit>" --aplicar installs with a reversible backup
+
+Set `WARONE_LEGACY_KIT` or pass `--kit` to identify the server kit.
 ```
 
 After that, restart the Masterservers and then the dedicated servers.
@@ -295,7 +313,7 @@ The details, and what to do if the file leaks, are in [SECURITY.md](en/SECURITY.
 
 | Limitation | Why |
 |---|---|
-| Only the 32-bit `1.11700.452.21500` client | The console uses addresses from this version. On another one it opens and runs nothing |
+| Only builds in `instalador/alvos.json` | The installer verifies architecture and SHA-256 and refuses unsupported builds |
 | 231 of the 1,749 variables cannot be changed | They are the game's protected ones: the game only lets them change in development mode. The console says so and the value stays as it was |
 | `pausar` and `soltar` need the emulator and the dedicated server on the same machine | The two talk to each other through a file |
 | The help of the commands (`ajuda`) and the item names are only in Portuguese | They come from the server and from the game's texts. The console shows the interface and the command replies in the chosen language |
@@ -318,14 +336,15 @@ dll/                        the console: the DLL that runs inside the game
   dados/                    what goes into the game folder: lists, default panel and default settings
   terceiros/imgui/          Dear ImGui 1.89.9, unmodified
   testes/                   a program that imitates the game, and a script that photographs each tab
-  compilar.bat              build script
+  compilar.bat              builds the legacy V1 x86 target
+  compilar-dev20.bat        builds the DEV20 x64 target
 servidor/                   the admin commands
   emulador/scripts/         new emulator files (help, names, bridge)
   jogo/Scripts/             the script that runs inside the dedicated server
   instalar_ponte.py         installs and uninstalls in the server kit, with a backup
   ferramentas/              generate the lists and the guides, restart the servers
   testes/                   dry tests, with no game and no server
-instalador/                 the script that INSTALAR.bat and REMOVER.bat call, and its test
+instalador/                 universal installer, alvos.json target manifest and installer test
 ferramentas/                repository hygiene check, translation check and release packaging
 docs/                       usage guides, architecture, tests and the screenshots
   idiomas/                  the README and the guides in English, Spanish, Russian and Chinese
@@ -340,16 +359,17 @@ tools, `testes` tests, `dados` data, `terceiros` third party, `idiomas` language
 
 <h2><img src="https://api.iconify.design/solar/code-square-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;Development</h2>
 
-Needs Visual Studio with the 32-bit C++ tools, and Python 3.
+Needs Visual Studio with x86/x64 C++, MASM, and Python 3 for the DEV20 data build.
 
 ```
-dll\compilar.bat                                         builds dll\saida\d3d9.dll
+dll\compilar.bat                                         builds the legacy V1 x86 target
+dll\compilar-dev20.bat "<workspace>"                    builds the DEV20 x64 target
 powershell -File dll\testes\rodar_teste.ps1              builds and tests outside the game
 powershell -File instalador\testes\testar_instalador.ps1 tests install and uninstall in a fake game folder
-python servidor\testes\teste_instalador.py               tests the commands on a copy of the kit files
+python servidor\testes\teste_instalador.py --kit "<kit>" tests commands on a kit copy
 python ferramentas\conferir.py                           checks for personal data, secrets and encoding
 python ferramentas\idiomas.py                            checks that the translations keep up with the originals
-powershell -File ferramentas\empacotar.ps1               builds the release package in pacotes\
+powershell -File ferramentas\empacotar.ps1               builds the universal package and its SHA-256
 ```
 
 | Document | What for |

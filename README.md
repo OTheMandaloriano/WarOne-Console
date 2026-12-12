@@ -14,7 +14,7 @@
 
 **Console e painel na tela do jogo para a equipe de um servidor privado de Warface**
 
-> **Alvo DEV20:** há um alvo x64 separado para a build `1.22400.5519.45100`. Veja [estado, compilação e limites](docs/DEV20.md). O conteúdo abaixo descreve o cliente legado x86 de 2015.
+> **Dois alvos:** o pacote universal detecta a build do `Game.exe` e instala a DLL compatível. O V1 usa x86; o DEV20 usa x64. Para ter os dois, instale em cada pasta de jogo separadamente. Veja [DEV20](docs/DEV20.md) e [Instalação](docs/INSTALACAO.md).
 
 [![C++](https://img.shields.io/badge/C%2B%2B-MSVC_x86-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](dll/)
 [![Dear ImGui](https://img.shields.io/badge/Dear_ImGui-1.89.9-1F6FEB?style=for-the-badge)](NOTICE.md)
@@ -23,8 +23,8 @@
 [![Python](https://img.shields.io/badge/Python-ferramentas-3776AB?style=for-the-badge&logo=python&logoColor=white)](servidor/ferramentas/)
 [![PowerShell](https://img.shields.io/badge/PowerShell-instalador-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](instalador/)
 
-[![Versão](https://img.shields.io/badge/vers%C3%A3o-1.1.0-00D96A?style=flat-square)](CHANGELOG.md)
-[![Jogo](https://img.shields.io/badge/jogo-1.11700.452.21500_(32_bits)-F97316?style=flat-square)](#a-qual-jogo-serve)
+[![Pacote](https://img.shields.io/badge/pacote-2.0.0--rc.3-00D96A?style=flat-square)](CHANGELOG.md)
+[![Jogo](https://img.shields.io/badge/jogo-V1_x86_%7C_DEV20_x64-F97316?style=flat-square)](#a-qual-jogo-serve)
 [![Plataforma](https://img.shields.io/badge/plataforma-Windows_10_%7C_11-0078D6?style=flat-square)](docs/INSTALACAO.md)
 [![Testes](https://img.shields.io/badge/testes-DLL_%7C_instalador_%7C_servidor-22C55E?style=flat-square)](docs/TESTES.md)
 [![Idiomas](https://img.shields.io/badge/idiomas-PT_%7C_EN_%7C_ES_%7C_RU_%7C_ZH-8B5CF6?style=flat-square)](docs/idiomas/)
@@ -47,7 +47,8 @@ Ele tem duas partes, que funcionam juntas:
 
 | Parte | Onde roda | O que é |
 |---|---|---|
-| **O console** ([dll/](dll/)) | No jogo de quem é da equipe | Um `d3d9.dll` que desenha o console e o painel na tela |
+| **Console V1** ([dll/](dll/)) | Warface legado x86 | `d3d9.dll` 1.1.0 para `1.11700.452.21500` |
+| **Console DEV20** ([docs/DEV20.md](docs/DEV20.md)) | Warface DEV20 x64 | `d3d9.dll` 2.0.0 para `1.22400.5519.45100` |
 | **Os comandos** ([servidor/](servidor/)) | No emulador e no servidor de partida | 17 comandos de administrador em português, com ajuda e exemplos |
 
 **[Imagens](#imagens) · [O que faz](#o-que-faz) · [A qual jogo serve](#a-qual-jogo-serve) · [Instalar e remover](#instalar-e-remover) · [Como usar](#como-usar) · [Quem tem acesso](#quem-tem-acesso) · [Limitações](#limitacoes) · [Organização](#organizacao) · [Para quem desenvolve](#para-quem-desenvolve) · [Documentação](#documentacao) · [Próximos passos](#proximos-passos)**
@@ -163,6 +164,15 @@ O aviso das teclas aparece no alto da tela quando o jogo abre e some sozinho em 
 
 <h2><img src="https://api.iconify.design/solar/target-bold.svg?color=%23F97316&width=26" align="top" /> &nbsp;A qual jogo serve</h2>
 
+| Alvo | Build | Arquitetura | Pasta do executável |
+|---|---|---|---|
+| Console V1 1.1.0 | `1.11700.452.21500` | x86 | `Bin32Release` |
+| Console DEV20 2.0.0 | `1.22400.5519.45100` | x64 | `GameClient/Bin64` |
+
+O instalador escolhe o alvo pela identidade do `Game.exe`. A tabela seguinte detalha o alvo V1 legado.
+
+### Detalhes do cliente legado V1
+
 | | |
 |---|---|
 | **Jogo** | Warface, cliente de 2015 distribuído no Brasil |
@@ -171,9 +181,7 @@ O aviso das teclas aparece no alto da tela quando o jogo abre e some sozinho em 
 | **Servidor** | IgEmulator, com o emulador e o servidor de partida na mesma máquina |
 
 > [!IMPORTANT]
-> O console conversa com o jogo por endereços que só valem nessa versão. Ele confere a versão antes
-> de usar qualquer um: em outro cliente o console abre, avisa que não reconheceu o jogo e não executa
-> nada. O instalador também avisa quando o `Game.exe` não é o conferido.
+> Cada DLL valida a identidade da própria build antes de usar endereços do jogo. O instalador confere a arquitetura e o SHA-256 do `Game.exe`; builds desconhecidas são recusadas sem alterar a pasta.
 
 ---
 
@@ -191,7 +199,15 @@ O aviso das teclas aparece no alto da tela quando o jogo abre e some sozinho em 
 
 Para tirar: dois cliques em **`REMOVER.bat`**. A pasta do jogo volta a ser exatamente o que era antes.
 
-O que entra na pasta do jogo é só isto:
+O instalador detecta V1 x86 ou DEV20 x64 pela build selecionada. Para ter os dois consoles, rode-o uma vez para cada pasta de jogo. A seleção pode ser explícita:
+
+```
+INSTALAR.bat -Alvo Legado -Jogo "<pasta Bin32Release>"
+INSTALAR.bat -Alvo DEV20 -Jogo "<pasta Bin64>"
+INSTALAR.bat -Alvo Auto -Jogo "<pasta do jogo>"
+```
+
+O que entra na pasta selecionada é só isto. O exemplo mostra a V1; no DEV20, a pasta base é `Bin64`:
 
 ```
 Bin32Release\
@@ -209,8 +225,8 @@ Bin32Release\
 Precisa de Python 3. Dentro da pasta `servidor`:
 
 ```
-python instalar_ponte.py                 simula e mostra o que mudaria
-python instalar_ponte.py --aplicar       instala, com cópia de segurança em <kit>\_backups
+python instalar_ponte.py --kit "<kit>"                 simula e mostra o que mudaria
+python instalar_ponte.py --kit "<kit>" --aplicar       instala com backup reversível em <kit>\_backups
 ```
 
 Depois é preciso reiniciar os Masterservers e, em seguida, os servidores de partida.
@@ -283,7 +299,7 @@ Os detalhes e o que fazer se o arquivo vazar estão em [SECURITY.md](.github/SEC
 
 | Limitação | Por quê |
 |---|---|
-| Só o cliente `1.11700.452.21500`, de 32 bits | O console usa endereços dessa versão. Em outra ele abre e não executa nada |
+| Só as builds listadas em `instalador/alvos.json` | O instalador confere arquitetura e SHA-256. Builds fora do manifesto são recusadas antes de gravar |
 | 231 das 1.749 variáveis não mudam | São as protegidas do jogo: ele só deixa mudar em modo de desenvolvimento. O console avisa e o valor fica como estava |
 | `pausar` e `soltar` precisam do emulador e do servidor de partida na mesma máquina | A conversa entre os dois é por arquivo |
 | A ajuda dos comandos (`ajuda`) e os nomes dos itens estão só em português | Vêm do servidor e dos textos do jogo. A interface e as respostas dos comandos o console mostra no idioma escolhido |
@@ -306,14 +322,15 @@ dll/                        o console: a DLL que roda dentro do jogo
   dados/                    o que vai para a pasta do jogo: listas, painel e configuração padrão
   terceiros/imgui/          Dear ImGui 1.89.9, sem alteração
   testes/                   programa que imita o jogo e roteiro que fotografa cada aba
-  compilar.bat
+  compilar.bat              alvo legado x86
+  compilar-dev20.bat        alvo DEV20 x64, workspace informado ou detectado
 servidor/                   os comandos de administrador
   emulador/scripts/         arquivos novos do emulador (ajuda, nomes, ponte)
   jogo/Scripts/             o script que roda dentro do servidor de partida
   instalar_ponte.py         instala e remove no kit, com cópia de segurança
   ferramentas/              gera as listas e os guias, reinicia os servidores
   testes/                   testes a seco, sem jogo e sem servidor
-instalador/                 o roteiro que o INSTALAR.bat e o REMOVER.bat chamam, e o teste dele
+instalador/                 instalador universal, manifesto alvos.json e teste
 ferramentas/                conferência de higiene, conferência das traduções e montagem do pacote de versão
 docs/                       guias de uso, arquitetura, testes e as imagens
   idiomas/                  o README e os guias em inglês, espanhol, russo e chinês
@@ -325,16 +342,17 @@ docs/                       guias de uso, arquitetura, testes e as imagens
 
 <h2><img src="https://api.iconify.design/solar/code-square-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;Para quem desenvolve</h2>
 
-Precisa do Visual Studio com as ferramentas de C++ de 32 bits e de Python 3.
+Precisa do Visual Studio com C++ x86 e x64, MASM e Python 3. O build DEV20 aceita a pasta do workspace como argumento; se o checkout estiver ao lado de `GameClient` e `XmppServer`, ele a detecta.
 
 ```
-dll\compilar.bat                                         gera dll\saida\d3d9.dll
+dll\compilar.bat                                         gera o alvo legado x86
+dll\compilar-dev20.bat "<workspace>"                    gera o alvo DEV20 x64
 powershell -File dll\testes\rodar_teste.ps1              compila e testa fora do jogo
 powershell -File instalador\testes\testar_instalador.ps1 testa instalar e remover numa pasta de mentira
-python servidor\testes\teste_instalador.py               testa os comandos numa cópia dos arquivos do kit
+python servidor\testes\teste_instalador.py --kit "<kit>" testa os comandos numa cópia do kit
 python ferramentas\conferir.py                           confere dado pessoal, segredo e codificação
 python ferramentas\idiomas.py                            confere se as traduções acompanham os originais
-powershell -File ferramentas\empacotar.ps1               monta o pacote de versão em pacotes\
+powershell -File ferramentas\empacotar.ps1               monta o pacote universal e o SHA-256 em pacotes\
 ```
 
 | Documento | Para quê |

@@ -27,8 +27,10 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - O inventário DEV20 é relido após `admin_cmd` ficar pronto, ao abrir Painel/Cheats/Variáveis e uma vez quando a sala local responde; ausências são descritas como falta no inventário atual. Toggles remotos explicam quando ainda não há sala ou dedicado.
 - O estado sem sala agora informa que o Masterserver não associou a sessão a uma sala; o toggle permanece bloqueado para evitar enviar comandos a um dedicado não vinculado.
 - Busca do painel alinhada à coluna dos controles, com ícone e campo integrados.
+- Instalador universal detecta V1 x86 ou DEV20 x64 por arquitetura e hash; `-Alvo` permite escolha explícita. O empacotador gera um ZIP com ambas as DLLs separadas e omite PAKs e `imagens.bin`.
 - Valor positivo de `cl_hack_recoil` bloqueado após o fechamento do `Game.exe`; a imortalidade agora identifica o readback como estado da CVar no dedicado, sem afirmar efeito no jogador. Toasts passam a exibir o detalhe de retorno.
 - `cl_ds_command` com CVar remota só é enviado após leitura recente de uma sala/dedicado; toggles remotos ficam desabilitados enquanto o estado é desconhecido ou antigo.
+- O pacote universal e o instalador detectam V1 x86 ou DEV20 x64 pelo manifesto; uma pasta recebe somente a DLL compatível, e o pacote omite PAKs e `imagens.bin`.
 
 ### Limitações
 

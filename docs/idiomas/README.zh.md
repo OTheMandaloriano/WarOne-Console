@@ -14,7 +14,7 @@
 
 **为 Warface 私人服务器管理团队打造的游戏内控制台与操作面板**
 
-> **DEV20 目标：**为版本 `1.22400.5519.45100` 提供了独立的 x64 目标。请查看[状态、构建和限制](zh/DEV20.md)。下文介绍的是 2015 年的旧版 x86 客户端。
+> **两个目标：**通用安装程序会检测 `Game.exe` build 并安装匹配的 DLL。V1 使用 x86，DEV20 使用 x64。若要两者都用，请分别安装到各自的游戏目录。详见 [DEV20](zh/DEV20.md) 和[安装](zh/INSTALACAO.md)。
 
 [![C++](https://img.shields.io/badge/C%2B%2B-MSVC_x86-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](../../dll/)
 [![Dear ImGui](https://img.shields.io/badge/Dear_ImGui-1.89.9-1F6FEB?style=for-the-badge)](zh/NOTICE.md)
@@ -23,8 +23,8 @@
 [![Python](https://img.shields.io/badge/Python-%E5%B7%A5%E5%85%B7-3776AB?style=for-the-badge&logo=python&logoColor=white)](../../servidor/ferramentas/)
 [![PowerShell](https://img.shields.io/badge/PowerShell-%E5%AE%89%E8%A3%85%E7%A8%8B%E5%BA%8F-5391FE?style=for-the-badge&logo=powershell&logoColor=white)](../../instalador/)
 
-[![版本](https://img.shields.io/badge/%E7%89%88%E6%9C%AC-1.1.0-00D96A?style=flat-square)](zh/CHANGELOG.md)
-[![游戏](https://img.shields.io/badge/%E6%B8%B8%E6%88%8F-1.11700.452.21500_(32_%E4%BD%8D)-F97316?style=flat-square)](#game-version)
+[![安装包](https://img.shields.io/badge/%E5%AE%89%E8%A3%85%E5%8C%85-2.0.0--rc.3-00D96A?style=flat-square)](zh/CHANGELOG.md)
+[![游戏](https://img.shields.io/badge/%E6%B8%B8%E6%88%8F-V1_x86_%7C_DEV20_x64-F97316?style=flat-square)](#game-version)
 [![平台](https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows_10_%7C_11-0078D6?style=flat-square)](zh/INSTALACAO.md)
 [![测试](https://img.shields.io/badge/%E6%B5%8B%E8%AF%95-DLL_%7C_%E5%AE%89%E8%A3%85%E7%A8%8B%E5%BA%8F_%7C_%E6%9C%8D%E5%8A%A1%E5%99%A8-22C55E?style=flat-square)](zh/TESTES.md)
 [![语言](https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-PT_%7C_EN_%7C_ES_%7C_RU_%7C_ZH-8B5CF6?style=flat-square)](./)
@@ -46,7 +46,8 @@ Console WarOne 通过 Esc 下方的按键或 F1 在游戏画面上方打开，�
 
 | 部分 | 运行位置 | 说明 |
 |---|---|---|
-| **控制台**（[dll/](../../dll/)） | 每位团队成员的游戏中 | 一个 `d3d9.dll`，负责在屏幕上绘制控制台和面板 |
+| **V1 控制台**（[dll/](../../dll/)） | 旧版 Warface x86 | `d3d9.dll` 1.1.0，对应 `1.11700.452.21500` |
+| **DEV20 控制台**（[zh/DEV20.md](zh/DEV20.md)） | Warface DEV20 x64 | `d3d9.dll` 2.0.0，对应 `1.22400.5519.45100` |
 | **命令**（[servidor/](../../servidor/)） | 模拟器和专用服务器中 | 17 条管理员命令，自带帮助和示例 |
 
 > [!NOTE]
@@ -167,6 +168,15 @@ Console WarOne 通过 Esc 下方的按键或 F1 在游戏画面上方打开，�
 
 <h2><img src="https://api.iconify.design/solar/target-bold.svg?color=%23F97316&width=26" align="top" /> &nbsp;适用的游戏版本</h2>
 
+| 目标 | 游戏 build | 架构 | 可执行文件目录 |
+|---|---|---|---|
+| V1 1.1.0 控制台 | `1.11700.452.21500` | x86 | `Bin32Release` |
+| DEV20 2.0.0 控制台 | `1.22400.5519.45100` | x64 | `GameClient/Bin64` |
+
+下表详细说明 V1。
+
+### V1 旧版客户端详情
+
 | | |
 |---|---|
 | **游戏** | Warface，2015 年在巴西发行的客户端 |
@@ -175,9 +185,7 @@ Console WarOne 通过 Esc 下方的按键或 F1 在游戏画面上方打开，�
 | **服务器** | IgEmulator，模拟器和专用服务器位于同一台机器上 |
 
 > [!IMPORTANT]
-> 控制台通过只在这个版本中有效的地址与游戏通信。在使用任何地址之前，它都会先核对版本：在其他客户端上，
-> 控制台可以打开，但会提示无法识别游戏，并且不会执行任何操作。当 `Game.exe` 不是经过验证的版本时，安装
-> 程序也会给出警告。
+> 每个 DLL 都会先验证自身对应的游戏 build，再使用游戏地址。安装程序会检查 PE 架构和 `Game.exe` 的 SHA-256；未知 build 会在写入文件前被拒绝。
 
 ---
 
@@ -195,10 +203,19 @@ Console WarOne 通过 Esc 下方的按键或 F1 在游戏画面上方打开，�
 
 卸载时，双击 **`REMOVER.bat`**（卸载）。游戏文件夹会恢复到与安装前完全相同的状态。
 
+安装程序会从所选游戏目录检测 V1 x86 或 DEV20 x64。要使用两种 build，请分别对每个游戏目录运行一次。也可以使用 `-Alvo Legado` 或 `-Alvo DEV20` 明确选择，但架构和哈希仍必须匹配。
+
 > [!NOTE]
 > 安装程序使用葡萄牙语。当它请求确认时，输入 `S`（sim，即“是”）或 `Y`，然后按 Enter。
 
-进入游戏文件夹的只有以下内容：
+命令行显式选择示例：
+
+```text
+INSTALAR.bat -Alvo Legado -Jogo "<Bin32Release 文件夹>"
+INSTALAR.bat -Alvo DEV20 -Jogo "<Bin64 文件夹>"
+```
+
+进入游戏文件夹的只有以下内容。下例是 V1；DEV20 的基础目录为 `Bin64`：
 
 ```
 Bin32Release\
@@ -216,8 +233,10 @@ Bin32Release\
 需要 Python 3。在 `servidor` 文件夹中执行：
 
 ```
-python instalar_ponte.py                 模拟运行，只显示将要发生的改动
-python instalar_ponte.py --aplicar       正式安装，并在 <kit>\_backups 中保存备份
+python instalar_ponte.py --kit "<服务器套件>"             模拟运行，只显示将要发生的改动
+python instalar_ponte.py --kit "<服务器套件>" --aplicar 正式安装并保存可恢复备份
+
+设置 `WARONE_LEGACY_KIT` 或通过 `--kit` 指定服务器套件。
 ```
 
 之后需要先重启 Masterserver，再重启专用服务器。
@@ -287,7 +306,7 @@ premios m249                    显示该箱子的奖品以及每件奖品的概
 
 | 限制 | 原因 |
 |---|---|
-| 只支持 32 位的 `1.11700.452.21500` 客户端 | 控制台使用的是这个版本的地址。在其他版本上它可以打开，但不会执行任何操作 |
+| 仅支持 `instalador/alvos.json` 中的 build | 安装程序会校验架构和 SHA-256，并拒绝未知 build |
 | 1749 个变量中有 231 个无法修改 | 它们是游戏的受保护变量：游戏只允许在开发模式下修改。控制台会给出提示，变量值保持不变 |
 | `pausar` 和 `soltar` 要求模拟器和专用服务器在同一台机器上 | 两者之间通过文件通信 |
 | 命令的帮助（`ajuda`）和物品名称只有葡萄牙语 | 它们来自服务器和游戏文本。界面和命令的回复，控制台会用所选语言显示 |
@@ -310,14 +329,16 @@ dll/                        控制台：在游戏内运行的 DLL
   dados/                    放入游戏文件夹的内容：列表、默认面板和默认配置
   terceiros/imgui/          Dear ImGui 1.89.9，未作修改
   testes/                   模拟游戏的程序，以及为每个标签页拍照的脚本
-  compilar.bat              编译 DLL
+compilar.bat              编译 V1 x86 客户端
+  compilar-dev20.bat        编译 DEV20 x64 客户端
+compilar-dev20.bat        编译 DEV20 x64 客户端
 servidor/                   管理员命令
   emulador/scripts/         模拟器的新增文件（帮助、名称、桥接）
   jogo/Scripts/             在专用服务器内运行的脚本
   instalar_ponte.py         在服务器套件中安装和卸载，并保存备份
   ferramentas/              生成列表和指南，重启服务器
   testes/                   离线测试，不需要游戏和服务器
-instalador/                 INSTALAR.bat 和 REMOVER.bat 所调用的脚本及其测试
+instalador/                 通用安装程序、目标清单 alvos.json 和安装测试
 ferramentas/                仓库卫生检查、译文检查和发布包的打包脚本
 docs/                       使用指南、架构、测试和截图
   idiomas/                  README 和指南的英语、西班牙语、俄语和中文版本
@@ -332,16 +353,18 @@ docs/                       使用指南、架构、测试和截图
 
 <h2><img src="https://api.iconify.design/solar/code-square-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;开发</h2>
 
-需要安装带 32 位 C++ 工具的 Visual Studio，以及 Python 3。
+需要 Visual Studio 的 C++ x86/x64 工具、MASM，以及用于生成 DEV20 数据的 Python 3。
 
 ```
-dll\compilar.bat                                         生成 dll\saida\d3d9.dll
+dll\compilar.bat                                         构建 V1 x86 目标
+dll\compilar-dev20.bat "<workspace>"                    构建 DEV20 x64 目标
+dll\compilar-dev20.bat "<workspace>"                    构建 DEV20 x64 目标
 powershell -File dll\testes\rodar_teste.ps1              编译并在游戏外测试
 powershell -File instalador\testes\testar_instalador.ps1 在模拟的游戏文件夹中测试安装和卸载
-python servidor\testes\teste_instalador.py               在服务器套件文件的副本上测试命令
+python servidor\testes\teste_instalador.py --kit "<kit>" 在套件副本上测试命令
 python ferramentas\conferir.py                           检查个人数据、密钥和编码问题
 python ferramentas\idiomas.py                            检查译文是否跟上原文
-powershell -File ferramentas\empacotar.ps1               在 pacotes\ 中生成发布包
+powershell -File ferramentas\empacotar.ps1               生成通用安装包和 SHA-256
 ```
 
 | 文档 | 用途 |

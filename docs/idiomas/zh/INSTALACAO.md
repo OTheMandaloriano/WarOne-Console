@@ -17,6 +17,15 @@
 | 控制台（`d3d9.dll`） | 每位团队成员 | 自己的游戏文件夹 |
 | 管理员命令 | 负责服务器的人，只需一次 | 服务器套件 |
 
+通用安装包包含两个目标。安装程序根据 `Game.exe` 的架构和 SHA-256 选择对应版本：
+
+| 控制台 | 游戏版本 | 架构 | 可执行文件目录 |
+|---|---|---|---|
+| V1 1.1.0 | `1.11700.452.21500` | x86 | `Bin32Release` |
+| DEV20 2.0.0 | `1.22400.5519.45100` | x64 | `GameClient/Bin64` |
+
+如果要使用两个版本，请分别对每个游戏目录运行安装程序。每个目录只能放置一个 D3D9 DLL。
+
 没有新命令，控制台也能使用，但这时只能用模拟器原有的命令，而且回复是俄语。
 
 ## 控制台
@@ -28,9 +37,7 @@
 2. 关闭游戏。
 3. 双击 `INSTALAR.bat`。
 
-安装程序按以下顺序查找游戏文件夹：先是安装包解压位置的各级上层文件夹（如果你把它解压在游戏文件夹里，
-它就能找到），然后是每个磁盘上的 `Level Up Local 3`、`WarOne`、`Jogos\WarOne` 和 `Games\WarOne`。
-找到不止一个时，它会问你用哪一个。一个都找不到时，会弹出窗口，让你选择里面有 `Bin32Release` 的文件夹。
+安装程序会在解压目录的上层和常见游戏位置查找。如果找到多个，会让你选择；找不到时会打开文件夹选择窗口。随后显示检测到的目标，V1 x86 或 DEV20 x64。
 
 写入之前，它会显示将要执行的操作并请你确认。安装程序使用葡萄牙语；下面是它的输出，回答时输入 `S`
 （sim，即“是”）或 `Y`：
@@ -38,6 +45,8 @@
 ```
 Console WarOne
 Pasta do jogo: D:\Jogo\Bin32Release
+Alvo detectado: Legado x86, Warface 1.11700.452.21500
+Console WarOne 1.1.0, SHA-256 de Game.exe confirmado.
 
 A instalação da versão 1.1.0 vai:
   copiar d3d9.dll (arquivo novo)
@@ -51,6 +60,9 @@ Instalar o console nesta pasta? Digite S e Enter para continuar, ou só Enter pa
 | 选项 | 作用 |
 |---|---|
 | `INSTALAR.bat -Simular` | 模拟运行：显示将要执行的操作，不写入任何内容 |
+| `INSTALAR.bat -Alvo Auto -Jogo "D:\游戏目录"` | 检测 `Game.exe` 的架构和 build |
+| `INSTALAR.bat -Alvo Legado` | 选择 V1 x86，架构和哈希必须匹配 |
+| `INSTALAR.bat -Alvo DEV20` | 选择 DEV20 x64，架构和模块哈希必须匹配 |
 | `INSTALAR.bat -Jogo "D:\文件夹"` | 安装到指定的文件夹，不再查找 |
 | `REMOVER.bat` | 卸载，并把游戏文件夹恢复原状 |
 | `REMOVER.bat -Simular` | 显示将要删除的内容，不删除任何东西 |
@@ -61,15 +73,16 @@ Instalar o console nesta pasta? Digite S e Enter para continuar, ou só Enter pa
 | 情况 | 它的处理 |
 |---|---|
 | 游戏正在运行 | 停止，并要求先关闭游戏。游戏运行时 Windows 不允许替换 DLL |
-| `Game.exe` 不是 32 位 | 停止。把 32 位的 DLL 放进 64 位的游戏文件夹，会让游戏无法启动 |
-| `Game.exe` 不是经过验证的版本 | 给出警告后继续安装。控制台可以打开，但会提示无法识别游戏 |
+| 架构与所选目标不匹配 | 写入文件前停止 |
+| `Game.exe` 的哈希未知 | 停止，不安装不兼容的 DLL |
+| DEV20 模块哈希不匹配 | `CrySystem.dll`、`CryGame.dll` 或 `CryOnline.dll` 与验证过的版本不同时停止 |
 | 已经有其他程序的 `d3d9.dll` | 保存到 `ConsoleWarOne\original`，卸载时还原 |
 | 已经装有其他版本的控制台 | 替换 DLL 和数据 |
 | 你编辑过 `painel.txt` 或 `config.txt` | 保留你的文件，并把新的默认文件放在旁边，名为 `painel.padrao.txt` 或 `config.padrao.txt`，方便对比 |
 | 面板或配置是上一个版本的默认文件，没有编辑过 | 换成新版本的 |
 | 没有写入权限 | 停止，并提示以管理员身份运行 |
 
-### 手动安装
+### 手动安装，V1 x86
 
 安装只是复制文件。把安装包里的以下内容复制到游戏可执行文件所在的文件夹（`Bin32Release`）：
 
@@ -79,6 +92,8 @@ arquivos\ConsoleWarOne\      ->  Bin32Release\ConsoleWarOne\
 ```
 
 卸载时，删除 `d3d9.dll` 和 `ConsoleWarOne` 文件夹即可。控制台不会在这个文件夹之外写入任何内容。
+
+DEV20 x64 请把 `arquivos/dev20-x64` 中的文件复制到游戏的 `Bin64` 文件夹。安装包将两个 DLL 分开放置，也不包含 `imagens.bin`，图标库需要从本地游戏数据生成。
 
 ### 在服务器套件中
 
@@ -104,14 +119,14 @@ $pastasDeFora += 'ConsoleWarOne'
 服务器所在的机器需要 Python 3.8 或更高版本。在 `servidor` 文件夹中执行：
 
 ```
-python instalar_ponte.py                      模拟安装（不写入任何内容）
-python instalar_ponte.py --aplicar            正式安装，并在 <kit>\_backups 中保存备份
-python instalar_ponte.py --remover            模拟卸载
-python instalar_ponte.py --remover --aplicar  撤销安装
+python instalar_ponte.py --kit "<服务器套件>"             模拟安装，不写入文件
+python instalar_ponte.py --kit "<服务器套件>" --aplicar 安装并创建可恢复备份
+python instalar_ponte.py --kit "<服务器套件>" --remover 模拟卸载
+python instalar_ponte.py --kit "<服务器套件>" --remover --aplicar 撤销安装
 python instalar_ponte.py --kit "D:\其他文件夹" ...
 ```
 
-不加 `--kit` 时，服务器套件默认为 `D:\Level Up Local 3`。要把已安装的版本换成另一个版本：先执行
+设置 `WARONE_LEGACY_KIT`，或在每条命令中传入 `--kit`。替换已安装版本时：
 `--remover --aplicar`，再执行 `--aplicar`。
 
 ### 安装做了什么，全部在服务器套件内
@@ -133,7 +148,7 @@ python instalar_ponte.py --kit "D:\其他文件夹" ...
 需要先重启 Masterserver，再重启专用服务器（专用服务器可能不会自己重新注册）：
 
 ```
-powershell -File ferramentas\reiniciar_masterservers.ps1 -Aplicar
+powershell -File ferramentas\reiniciar_masterservers.ps1 -Kit "<kit>" -Aplicar
 powershell -File ferramentas\reiniciar_servidores_de_partida.ps1 -Aplicar
 ```
 

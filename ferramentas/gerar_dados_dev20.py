@@ -15,6 +15,21 @@ from xml.etree import ElementTree as ET
 
 
 LOGGER = logging.getLogger("warone.dev20.data")
+
+
+def workspace_padrao():
+    configurado = os.environ.get("WARONE_DEV20_WORKSPACE")
+    if configurado:
+        return Path(configurado).expanduser()
+    repo = Path(__file__).resolve().parents[1]
+    for candidato in (repo, repo.parent):
+        if (candidato / "GameClient" / "Bin64" / "Game.exe").is_file() and (
+            candidato / "XmppServer" / "Masterserver"
+        ).is_dir():
+            return candidato
+    return None
+
+
 GROUPS = {
     "assault_rifle": "Fuzil de assalto",
     "assaultrifle": "Fuzil de assalto",
@@ -365,7 +380,8 @@ def write_atomic(path: Path, contents: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Gera dados.txt a partir dos catálogos atuais do DEV20.")
-    parser.add_argument("--workspace", type=Path, default=Path(r"<workspace>"), help="Pasta <workspace> (padrão: <workspace>)")
+    parser.add_argument("--workspace", type=Path, default=workspace_padrao(),
+                        help="Raiz que contém GameClient e XmppServer (ou WARONE_DEV20_WORKSPACE)")
     parser.add_argument("--output", type=Path, default=None, help="Arquivo de saída (padrão: dll/saida/DEV20-x64/ConsoleWarOne/dados.txt)")
     parser.add_argument("--server-names-output", type=Path, default=None,
                         help="JSON local para nomes do dispatcher XmppServer (padrão: Masterserver/scripts/admin_nomes_dev20.json)")
@@ -373,6 +389,8 @@ def main() -> int:
     parser.add_argument("--debug", action="store_true", help="Ativa log de arquivos XML ignorados")
     parser.add_argument("--dry-run", action="store_true", help="Conta itens e caixas sem gravar o arquivo")
     args = parser.parse_args()
+    if args.workspace is None:
+        parser.error("informe --workspace ou defina WARONE_DEV20_WORKSPACE")
     logging.basicConfig(level=logging.DEBUG if args.debug else (logging.INFO if args.verbose else logging.WARNING), format="%(levelname)s: %(message)s")
 
     root = args.workspace.resolve()

@@ -2,14 +2,17 @@
 #
 # No uso normal quem chama este roteiro são o INSTALAR.bat e o REMOVER.bat da raiz. Direto pelo PowerShell:
 #
-#   Instalar-Console.ps1                      instala (procura a pasta do jogo; se não achar, abre uma janela para escolher)
-#   Instalar-Console.ps1 -Jogo "D:\Jogo"      instala nessa pasta
+#   Instalar-Console.ps1                      detecta a build e instala o alvo compatível
+#   Instalar-Console.ps1 -Alvo Auto           detecta arquitetura e hash do Game.exe
+#   Instalar-Console.ps1 -Alvo Legado         seleciona V1 x86 e valida a build
+#   Instalar-Console.ps1 -Jogo "D:\Jogo\Bin64" escolhe a pasta do jogo explicitamente
+#   Instalar-Console.ps1 -Alvo DEV20           seleciona o alvo x64, que ainda tem de combinar com o Game.exe
 #   Instalar-Console.ps1 -Remover             remove e devolve a pasta do jogo ao que era antes
 #   Instalar-Console.ps1 -Simular             só mostra o que faria, sem gravar nada (vale junto com -Remover)
 #   Instalar-Console.ps1 -SemPerguntar        não pergunta nada (para ser chamado por outro roteiro)
 #   Instalar-Console.ps1 -Remover -GuardarPainel    antes de apagar, guarda o painel.txt ao lado do INSTALAR.bat
 #
-# O que a instalação põe na pasta do executável do jogo (Bin32Release):
+# O que a instalação põe na pasta do executável do jogo (Bin32Release ou Bin64):
 #   d3d9.dll                        a DLL do console
 #   ConsoleWarOne\dados.txt         itens, caixas e conquistas das listas de escolha do painel
 #   ConsoleWarOne\painel.txt        o painel padrão      (um arquivo que você editou não é trocado: o padrão
@@ -25,6 +28,9 @@
 # pasta do console nunca entrarem no manifesto nem no pacote dos jogadores. A remoção tira o bloco.
 param(
     [string]$Jogo = '',
+    [ValidateSet('Auto', 'Legado', 'DEV20')]
+    [string]$Alvo = 'Auto',
+    [string]$ManifestoAlvos = '',
     [switch]$Remover,
     [switch]$Simular,
     [switch]$GuardarPainel,
@@ -32,10 +38,16 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+Import-Module Microsoft.PowerShell.Utility -ErrorAction Stop
 $Raiz = Split-Path -Parent $PSScriptRoot
 $Produto = 'Console WarOne'
-# SHA-256 do Game.exe com que o console foi conferido: cliente 1.11700.452.21500, de 32 bits.
-$JogoConferido = '2aad61eed6c52ad4f3badd25e9cb520a3669a83bf04d83caa29f624f03be4ee9'
+$ArquivoAlvos = if ($ManifestoAlvos) { $ManifestoAlvos } else { Join-Path $PSScriptRoot 'alvos.json' }
+$Alvos = $null
+if (Test-Path -LiteralPath $ArquivoAlvos) {
+    $Alvos = Get-Content -LiteralPath $ArquivoAlvos -Raw -Encoding UTF8 | ConvertFrom-Json
+} elseif (-not $Remover) {
+    throw "Falta o manifesto de builds: $ArquivoAlvos"
+}
 
 function Dizer($texto, $cor = 'Gray') { Write-Host $texto -ForegroundColor $cor }
 
@@ -56,14 +68,21 @@ function VersaoDe($caminho) {
     try { return [string][System.Diagnostics.FileVersionInfo]::GetVersionInfo($caminho).ProductVersion } catch { return '' }
 }
 
-function De32Bits($caminho) {
+function ArquiteturaDoExe($caminho) {
     $arquivo = [System.IO.File]::Open($caminho, 'Open', 'Read', 'ReadWrite')
     try {
         $leitor = New-Object System.IO.BinaryReader($arquivo)
+        if ($arquivo.Length -lt 0x40) { return '' }
         $arquivo.Position = 0x3C
         $cabecalho = $leitor.ReadInt32()
-        $arquivo.Position = $cabecalho + 4
-        return ($leitor.ReadUInt16() -eq 0x14C)
+        if ($cabecalho -lt 0x40 -or $cabecalho -gt ($arquivo.Length - 6)) { return '' }
+        $arquivo.Position = $cabecalho
+        if ($leitor.ReadUInt32() -ne 0x00004550) { return '' }
+        switch ($leitor.ReadUInt16()) {
+            0x014C { return 'x86' }
+            0x8664 { return 'x64' }
+            default { return '' }
+        }
     } finally { $arquivo.Close() }
 }
 
@@ -73,24 +92,26 @@ function Confirmar($pergunta) {
     return ($resposta -match '^\s*[sSyY]')
 }
 
-# ---- de onde vêm os arquivos: pacote de versão (arquivos\) ou repositório (dll\saida e dll\dados) -----------
+# ---- localizar arquivos: pacote universal ou árvore do repositório -------------------------------------------
 function Primeiro($caminhos) { $caminhos | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1 }
-$origemDll = Primeiro @("$Raiz\arquivos\d3d9.dll", "$Raiz\dll\saida\d3d9.dll")
-$origemDados = Primeiro @("$Raiz\arquivos\ConsoleWarOne\dados.txt", "$Raiz\dll\dados\dados.txt")
-# Os dois arquivos que quem usa pode editar. Vão no pacote exatamente como a DLL os cria.
-$editaveis = @(
-    @{ Nome = 'painel.txt'; OQueE = 'o painel'; Origem = (Primeiro @("$Raiz\arquivos\ConsoleWarOne\painel.txt", "$Raiz\dll\dados\painel.txt")) },
-    @{ Nome = 'config.txt'; OQueE = 'a configuração'; Origem = (Primeiro @("$Raiz\arquivos\ConsoleWarOne\config.txt", "$Raiz\dll\dados\config.txt")) }
-)
 
 # ---- achar a pasta do executável do jogo ---------------------------------------------------------------------
-# Aceita a própria Bin32Release, a pasta que a contém, a pasta do kit ou uma subpasta da Bin32Release.
+# Aceita Bin32Release, Bin64, GameClient, a pasta que contém o jogo ou uma pasta acima dela.
 function PastaDoExecutavel($caminho) {
     if (-not $caminho) { return $null }
     $caminho = $caminho.Trim().Trim('"').TrimEnd('\')
     if (-not $caminho) { return $null }
     $mae = Split-Path -Parent $caminho
-    foreach ($tentativa in @($caminho, "$caminho\Bin32Release", "$caminho\Warface\Bin32Release", $mae)) {
+    foreach ($tentativa in @(
+        $caminho,
+        "$caminho\Bin32Release",
+        "$caminho\Bin64",
+        "$caminho\GameClient\Bin32Release",
+        "$caminho\GameClient\Bin64",
+        "$caminho\Warface\Bin32Release",
+        "$caminho\Warface\Bin64",
+        $mae
+    )) {
         if ($tentativa -and (Test-Path -LiteralPath "$tentativa\Game.exe")) { return (Resolve-Path -LiteralPath $tentativa).Path.TrimEnd('\') }
     }
     return $null
@@ -103,7 +124,7 @@ function ProcurarJogo {
     for ($i = 0; $i -lt 5 -and $pasta; $i++) { $tentar += $pasta; $pasta = Split-Path -Parent $pasta }
     # 2. os lugares de costume, em qualquer disco
     foreach ($disco in (Get-PSDrive -PSProvider FileSystem -ErrorAction SilentlyContinue | Where-Object { $_.Used -gt 0 })) {
-        foreach ($nome in @('Level Up Local 3', 'WarOne', 'Jogos\WarOne', 'Games\WarOne')) { $tentar += ($disco.Root + $nome) }
+        foreach ($nome in @('Level Up Local 3', 'WarOne', 'Jogos\WarOne', 'Games\WarOne', 'GameClient')) { $tentar += ($disco.Root + $nome) }
     }
     $achadas = @()
     foreach ($t in $tentar) {
@@ -129,11 +150,11 @@ if ($Jogo) {
         else { Parar 'número inválido.' }
     }
     if (-not $bin -and -not $SemPerguntar) {
-        Dizer 'Não achei a pasta do jogo sozinho. Escolha na janela que vai abrir a pasta do jogo' 'Yellow'
-        Dizer '(a que tem dentro a pasta Bin32Release, ou a própria Bin32Release).' 'Yellow'
+        Dizer 'Não achei a pasta do jogo sozinho. Escolha a pasta que contém o Game.exe' 'Yellow'
+        Dizer '(Bin32Release para V1 ou Bin64 para DEV20).' 'Yellow'
         Add-Type -AssemblyName System.Windows.Forms
         $janela = New-Object System.Windows.Forms.FolderBrowserDialog
-        $janela.Description = 'Escolha a pasta do jogo (a que tem dentro a pasta Bin32Release)'
+        $janela.Description = 'Escolha a pasta do jogo (Bin32Release para V1 ou Bin64 para DEV20)'
         $janela.ShowNewFolderButton = $false
         $dona = New-Object System.Windows.Forms.Form -Property @{ TopMost = $true }
         if ($janela.ShowDialog($dona) -eq [System.Windows.Forms.DialogResult]::OK) {
@@ -143,7 +164,7 @@ if ($Jogo) {
         $dona.Dispose()
     }
 }
-if (-not $bin) { Parar 'não achei a pasta do jogo (a que tem Bin32Release\Game.exe). Diga qual com -Jogo "pasta".' }
+if (-not $bin) { Parar 'não achei a pasta do jogo. Diga qual com -Jogo "pasta".' }
 
 $exe = Join-Path $bin 'Game.exe'
 $dll = Join-Path $bin 'd3d9.dll'
@@ -271,11 +292,67 @@ if ($Remover) {
 }
 
 # ================================================== INSTALAR ==================================================
-if (-not $origemDll) { Parar 'não achei o d3d9.dll do console (em arquivos\ ou, no repositório, em dll\saida\: compile antes com dll\compilar.bat).' }
-if (-not $origemDados) { Parar 'não achei o dados.txt do console (em arquivos\ConsoleWarOne\ ou, no repositório, em dll\dados\).' }
+if (-not (Test-Path -LiteralPath $exe)) { Parar 'não achei Game.exe na pasta escolhida.' }
+$arquitetura = ArquiteturaDoExe $exe
+$alvoDetectado = switch ($arquitetura) {
+    'x86' { 'Legado' }
+    'x64' { 'DEV20' }
+    default { '' }
+}
+if (-not $alvoDetectado) { Parar 'Game.exe não é PE x86 ou x64 reconhecido pelo instalador.' }
+if ($Alvo -ne 'Auto' -and $Alvo -ne $alvoDetectado) {
+    Parar "Alvo pedido $Alvo não combina com Game.exe $arquitetura; a build detectada é $alvoDetectado."
+}
+$alvoFinal = $alvoDetectado
+$definicaoAlvo = $Alvos.targets.$alvoFinal
+if (-not $definicaoAlvo) { Parar "o manifesto não define o alvo $alvoFinal." }
+$shaJogo = Sha $exe
+if ($shaJogo -ne $definicaoAlvo.gameSha256.ToLowerInvariant()) {
+    Parar "Game.exe é $arquitetura, mas o SHA-256 não corresponde à build $($definicaoAlvo.gameVersion)."
+}
+if ($definicaoAlvo.modules) {
+    foreach ($modulo in $definicaoAlvo.modules.PSObject.Properties) {
+        $caminhoModulo = Join-Path $bin $modulo.Name
+        if (-not (Test-Path -LiteralPath $caminhoModulo)) { Parar "falta o módulo validado $($modulo.Name) para DEV20." }
+        if ((Sha $caminhoModulo) -ne ([string]$modulo.Value).ToLowerInvariant()) {
+            Parar "$($modulo.Name) não corresponde à build DEV20 validada."
+        }
+    }
+}
+if ($Alvo -ne 'Auto' -and $Alvo -ne $alvoFinal) { Parar 'o alvo pedido não corresponde à build detectada.' }
+
+if ($alvoFinal -eq 'Legado') {
+    $pastaAlvo = $definicaoAlvo.packageFolder
+    $origemDll = Primeiro @(
+        "$Raiz\arquivos\$pastaAlvo\d3d9.dll",
+        "$Raiz\arquivos\d3d9.dll",
+        "$Raiz\dll\saida\d3d9.dll"
+    )
+    $origemDados = Primeiro @(
+        "$Raiz\arquivos\$pastaAlvo\ConsoleWarOne\dados.txt",
+        "$Raiz\arquivos\ConsoleWarOne\dados.txt",
+        "$Raiz\dll\dados\dados.txt"
+    )
+    $editaveis = @(
+        @{ Nome = 'painel.txt'; OQueE = 'o painel'; Origem = (Primeiro @("$Raiz\arquivos\$pastaAlvo\ConsoleWarOne\painel.txt", "$Raiz\arquivos\ConsoleWarOne\painel.txt", "$Raiz\dll\dados\painel.txt")) },
+        @{ Nome = 'config.txt'; OQueE = 'a configuração'; Origem = (Primeiro @("$Raiz\arquivos\$pastaAlvo\ConsoleWarOne\config.txt", "$Raiz\arquivos\ConsoleWarOne\config.txt", "$Raiz\dll\dados\config.txt")) }
+    )
+} else {
+    $pastaAlvo = $definicaoAlvo.packageFolder
+    $origemDll = Primeiro @("$Raiz\arquivos\$pastaAlvo\d3d9.dll", "$Raiz\dll\saida\DEV20-x64\d3d9.dll")
+    $origemDados = Primeiro @("$Raiz\arquivos\$pastaAlvo\ConsoleWarOne\dados.txt", "$Raiz\dll\saida\DEV20-x64\ConsoleWarOne\dados.txt")
+    $editaveis = @(
+        @{ Nome = 'painel.txt'; OQueE = 'o painel'; Origem = (Primeiro @("$Raiz\arquivos\$pastaAlvo\ConsoleWarOne\painel.txt", "$Raiz\dll\saida\DEV20-x64\ConsoleWarOne\painel.txt")) },
+        @{ Nome = 'config.txt'; OQueE = 'a configuração'; Origem = (Primeiro @("$Raiz\arquivos\$pastaAlvo\ConsoleWarOne\config.txt", "$Raiz\dll\saida\DEV20-x64\ConsoleWarOne\config.txt")) }
+    )
+}
+if (-not $origemDll) { Parar "não achei a DLL do alvo $alvoFinal; compile e empacote esse alvo antes de instalar." }
+if (-not $origemDados) { Parar "não achei dados.txt do alvo $alvoFinal." }
 if (-not (EhDoConsole $origemDll)) { Parar "o arquivo $origemDll não é a DLL do console." }
-if (-not (De32Bits $exe)) { Parar 'o Game.exe desta pasta não é de 32 bits. O console é só para o cliente de 32 bits (Bin32Release).' }
 $versao = VersaoDe $origemDll
+if ($versao -ne $definicaoAlvo.consoleVersion) {
+    Parar "a DLL encontrada é $versao, mas o manifesto espera $($definicaoAlvo.consoleVersion) para $alvoFinal."
+}
 $nova = Sha $origemDll
 
 $situacao = 'nova'
@@ -314,6 +391,8 @@ if ($ehKit) {
     }
 }
 
+Dizer "Alvo detectado: $alvoFinal $arquitetura, Warface $($definicaoAlvo.gameVersion)"
+Dizer "Console WarOne $versao, SHA-256 de Game.exe confirmado."
 Dizer "A instalação da versão $versao vai:"
 switch ($situacao) {
     'nova'   { Dizer '  copiar d3d9.dll (arquivo novo)' }
@@ -331,10 +410,6 @@ foreach ($e in $editaveis) {
 }
 foreach ($relativo in $kitNovo.Keys) { Dizer "  acrescentar a $relativo o bloco que deixa a DLL e a pasta do console fora do que vai para os jogadores" }
 if ($ehKit -and $kitNovo.Count -eq 0) { Dizer '  manter os roteiros do kit (o bloco do console já está neles)' }
-if ((Sha $exe) -ne $JogoConferido) {
-    Dizer '  AVISO: o Game.exe desta pasta não é o do cliente com que o console foi conferido (1.11700.452.21500).' 'Yellow'
-    Dizer '  Nesse caso o console abre, avisa que não reconheceu o jogo e não executa comando nenhum.' 'Yellow'
-}
 $semMudancaNosEditaveis = @($editaveis | Where-Object { $_.Acao -ne 'nada' }).Count -eq 0
 if ($situacao -eq 'igual' -and $dadosIguais -and $semMudancaNosEditaveis -and $kitNovo.Count -eq 0 -and $anterior) {
     Dizer ''; Dizer 'O console já está instalado nesta pasta, nesta versão. Nada a fazer.' 'Green'; exit 0
@@ -373,7 +448,10 @@ try {
 
     $ficha = [ordered]@{
         produto       = $Produto
+        alvo          = $alvoFinal
         versao        = $versao
+        versao_jogo   = [string]$definicaoAlvo.gameVersion
+        game_sha256   = $shaJogo
         instalado_em  = (Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
         dll_sha256    = $nova
         dados_sha256  = (Sha $origemDados)

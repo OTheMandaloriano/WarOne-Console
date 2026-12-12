@@ -27,7 +27,7 @@ Las tres que más importan:
 1. cambia el código
 2. powershell -File dll\testes\rodar_teste.ps1                   si tocaste la DLL
    powershell -File instalador\testes\testar_instalador.ps1      si tocaste el instalador
-   python servidor\testes\teste_instalador.py                    si tocaste los comandos
+python servidor\testes\teste_instalador.py --kit "<kit>" si tocaste los comandos
    python servidor\testes\teste_ponte.py                         si tocaste el puente
 3. python ferramentas\conferir.py                                siempre
 4. actualiza la documentación, en los cinco idiomas, y CHANGELOG.md

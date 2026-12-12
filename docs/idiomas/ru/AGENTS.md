@@ -29,7 +29,8 @@
 | Стандартную панель и чтение `painel.txt` | `dll/src/painel.cpp` |
 | Стандартные настройки и журнал | `dll/src/registro.cpp` |
 | Проверка учётной записи для overlay | Старая версия: `CONTAS_DA_EQUIPE` в `dll/src/comum.h`; DEV20: проверка build/hash в proxy и авторизация `admin_cmd` в Masterserver |
-| Версию | `dll/src/versao.h` (устаревшая версия), `dll/src/versao_dev20.h` (DEV20) |
+| Версии консолей | `dll/src/versao.h` (V1), `dll/src/versao_dev20.h` (DEV20) |
+| Поддерживаемые сборки и версия пакета | `instalador/alvos.json` |
 | Описание и примеры команды | Устаревшая версия: `servidor/emulador/scripts/admin_ajuda.js`; DEV20: `XmppServer/Masterserver/modules/admin_cmd.js` |
 | Ответы команд эмулятора | Устаревшая версия: `TROCAS_CMD` в `servidor/instalar_ponte.py`; DEV20: `XmppServer/Masterserver/modules/admin_cmd.js` |
 | Новую команду для матча | [SERVIDOR.md](SERVIDOR.md), раздел «Как добавить команду для матча» |
@@ -40,19 +41,21 @@
 
 ## Цели клиента
 
-- `dll/compilar.bat` собирает устаревший клиент x86. `dll/compilar-dev20.bat` собирает DEV20 x64 и пакет `dll/saida/DEV20-x64`.
+- `dll/compilar.bat` собирает клиент V1 x86. `dll/compilar-dev20.bat` собирает DEV20 x64 и принимает путь workspace; при соседнем checkout находит его автоматически.
+- `ferramentas/empacotar.ps1` создаёт единый пакет V1/DEV20; PAK и `imagens.bin` в него не входят.
 - `proxy.cpp` и `motor.cpp` остаются для старой сборки. Текущая цель использует `proxy_dev20.cpp`, `proxy64_thunks.asm` и `motor_dev20.cpp`.
 - Идентичность DEV20, хеши, размеры образов, RVA и подтверждённые слоты находятся в `dll/src/dev20_build.h`. Не переносите адреса из x86-сборки.
-- Данные панели DEV20 создаются из `<workspace>\XmppServer\Masterserver\cache_json\items.json`, XML DEV20 и `Portuguese.pak`; не используйте старый `dll/dados/dados.txt`.
+- Данные панели DEV20 создаются из `<workspace>/XmppServer/Masterserver/cache_json/items.json`, XML DEV20 и `Portuguese.pak`; не используйте старый `dll/dados/dados.txt`.
 - Активный dispatcher: `XmppServer/Masterserver/modules/admin_cmd.js`. Для `pausar` и `soltar` нужен проверенный мост к выделенному серверу; не называйте их рабочими до его появления.
 
 ## Как проверить изменение
 
 ```
 powershell -File dll\testes\rodar_teste.ps1                   собирает DLL и тестирует вне игры
-.\dll\compilar-dev20.bat                                    собирает и упаковывает цель DEV20 x64
+.\dll\compilar-dev20.bat "<workspace>"                     собирает и упаковывает цель DEV20 x64
+powershell -File ferramentas\empacotar.ps1                    собирает универсальный пакет и SHA-256
 powershell -File instalador\testes\testar_instalador.ps1      устанавливает и удаляет в поддельной папке
-python servidor\testes\teste_instalador.py                    команды, на копии файлов набора
+python servidor\testes\teste_instalador.py --kit "<kit>" команды на копии файлов набора
 python servidor\testes\teste_ponte.py                         мост к выделенному серверу
 python ferramentas\conferir.py                                личные данные, секреты и кодировка
 python ferramentas\idiomas.py                                 переводы не отстают от оригиналов

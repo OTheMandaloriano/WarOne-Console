@@ -1,17 +1,16 @@
 # -*- coding: utf-8 -*-
 """Conta o que ainda existe em russo nos arquivos .js do emulador do kit, separando texto que pode chegar
 ao jogador de comentário de programador. Só leitura.
-Uso: python levantar_russo_no_emulador.py            resumo por arquivo
-     python levantar_russo_no_emulador.py --linhas   cada linha com russo dentro de texto, com o número"""
-import io, os, re, sys
+Uso: python levantar_russo_no_emulador.py --emulador "<kit>\\IgEmulator" resumo por arquivo
+     python levantar_russo_no_emulador.py --emulador "<kit>\\IgEmulator" --linhas"""
+import argparse, io, os, re, sys
 
-EMULADOR = r"D:\Level Up Local 3\IgEmulator"
 FORA = ("node_modules", "NodeJs", "MongoDb", "gamedata", "_diagnostico")
 RUSSO = re.compile("[\u0400-\u04FF]")
 TEXTO = re.compile(r'"((?:[^"\\]|\\.)*)"' + "|" + r"'((?:[^'\\]|\\.)*)'" + "|" + r"/((?:[^/\\\n]|\\.)+)/[gimuy]*")
 
 
-def levantar(emulador=EMULADOR):
+def levantar(emulador):
     """Devolve [(caminho relativo, [(número da linha, linha, [trechos com russo])], linhas só em comentário)]"""
     achados = []
     for raiz, pastas, arquivos in os.walk(emulador):
@@ -42,14 +41,22 @@ def levantar(emulador=EMULADOR):
 
 
 def main():
-    achados = levantar()
+    kit = os.environ.get("WARONE_LEGACY_KIT")
+    padrao = os.environ.get("WARONE_LEGACY_EMULATOR") or (os.path.join(kit, "IgEmulator") if kit else None)
+    parser = argparse.ArgumentParser(description="Conta texto russo nos arquivos JavaScript do emulador legado.")
+    parser.add_argument("--emulador", default=padrao, help="pasta IgEmulator (ou WARONE_LEGACY_EMULATOR)")
+    parser.add_argument("--linhas", action="store_true", help="mostra cada linha encontrada")
+    args = parser.parse_args()
+    if not args.emulador:
+        parser.error("informe --emulador ou defina WARONE_LEGACY_KIT/WARONE_LEGACY_EMULATOR")
+    achados = levantar(args.emulador)
     print("arquivos .js com russo: %d | linhas com russo dentro de texto: %d | linhas só em comentário: %d" % (
         len(achados), sum(len(a[1]) for a in achados), sum(a[2] for a in achados)))
     for caminho, em_texto, em_comentario in achados:
         if not em_texto:
             continue
         print("   %3d linhas com texto  %-52s %s" % (len(em_texto), caminho, [t[2][0][:60] for t in em_texto[:2]]))
-        if "--linhas" in sys.argv:
+        if args.linhas:
             for numero, linha, textos in em_texto:
                 print("         %5d: %s" % (numero, linha.strip()[:300]))
 

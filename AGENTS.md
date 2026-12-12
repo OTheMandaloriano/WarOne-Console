@@ -29,7 +29,8 @@ administrativos em português no emulador.
 | O painel padrão e a leitura do `painel.txt` | `dll/src/painel.cpp` |
 | A configuração padrão e o registro | `dll/src/registro.cpp` |
 | Quem liga o overlay por conta | Legado: `CONTAS_DA_EQUIPE` em `dll/src/comum.h`; DEV20: hash/build no proxy, com autorização de `admin_cmd` no Masterserver |
-| A versão | `dll/src/versao.h` (legado), `dll/src/versao_dev20.h` (DEV20) |
+| As versões dos consoles | `dll/src/versao.h` (V1), `dll/src/versao_dev20.h` (DEV20) |
+| Builds reconhecidas e versão do pacote | `instalador/alvos.json` |
 | A descrição e os exemplos de um comando | Legado: `servidor/emulador/scripts/admin_ajuda.js`; DEV20: `XmppServer/Masterserver/modules/admin_cmd.js` |
 | As respostas dos comandos do emulador | Legado: `TROCAS_CMD`, em `servidor/instalar_ponte.py`; DEV20: `XmppServer/Masterserver/modules/admin_cmd.js` |
 | Um comando de partida novo | `servidor/README.md`, seção "Acrescentar um comando de partida" |
@@ -40,19 +41,21 @@ A explicação de como as peças se encaixam está em [docs/ARQUITETURA.md](docs
 
 ## Alvos de cliente
 
-- `dll/compilar.bat` compila o cliente legado x86. `dll/compilar-dev20.bat` compila o cliente DEV20 x64 e monta `dll/saida/DEV20-x64`.
+- `dll/compilar.bat` compila o cliente legado x86. `dll/compilar-dev20.bat "<workspace>"` compila o cliente DEV20 x64; se GameClient e XmppServer estiverem ao lado do checkout, o workspace é detectado.
+- `ferramentas/empacotar.ps1` monta um pacote universal V1/DEV20; não inclui PAKs nem `imagens.bin`.
 - `proxy.cpp` e `motor.cpp` continuam sendo somente da build antiga. O alvo atual usa `proxy_dev20.cpp`, `proxy64_thunks.asm` e `motor_dev20.cpp`.
 - A identidade, os hashes, os tamanhos de imagem, os RVAs e os slots confirmados do DEV20 ficam em `dll/src/dev20_build.h`. Não copie endereços da build x86.
-- A lista DEV20 do painel é gerada a partir de `<workspace>\XmppServer\Masterserver\cache_json\items.json`, dos XMLs DEV20 e do `Portuguese.pak`; não reutilize `dll/dados/dados.txt` do cliente legado.
+- A lista DEV20 do painel é gerada a partir de `<workspace>/XmppServer/Masterserver/cache_json/items.json`, dos XMLs DEV20 e do `Portuguese.pak`; não reutilize `dll/dados/dados.txt` do cliente legado.
 - O dispatcher ativo é `XmppServer/Masterserver/modules/admin_cmd.js`. `pausar` e `soltar` dependem de uma ponte validada no servidor dedicado; não os descreva como executáveis enquanto essa ponte não existir.
 
 ## Como conferir uma mudança
 
 ```
 powershell -File dll\testes\rodar_teste.ps1                   compila a DLL e testa fora do jogo
-.\dll\compilar-dev20.bat                                    compila e empacota o alvo x64 DEV20
+.\dll\compilar-dev20.bat "<workspace>"                     compila e empacota o alvo x64 DEV20
+powershell -File ferramentas\empacotar.ps1                    monta o pacote universal e o SHA-256
 powershell -File instalador\testes\testar_instalador.ps1      instala e remove numa pasta de mentira
-python servidor\testes\teste_instalador.py                    os comandos, numa cópia dos arquivos do kit
+python servidor\testes\teste_instalador.py --kit "<kit>"       os comandos, numa cópia dos arquivos do kit
 python servidor\testes\teste_ponte.py                         a ponte com o servidor de partida
 python ferramentas\conferir.py                                dado pessoal, segredo e codificação
 python ferramentas\idiomas.py                                 as traduções acompanham os originais

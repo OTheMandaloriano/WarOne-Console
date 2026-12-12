@@ -19,12 +19,13 @@
 | `dados/painel.txt`、`dados/config.txt` | 默认面板和默认配置，与 DLL 创建的完全一致。由测试更新 |
 | `terceiros/imgui/` | Dear ImGui 1.89.9，未作修改 |
 | `testes/` | 模拟游戏的程序、测试脚本和截图检查 |
-| `compilar.bat` | 用已安装的 Visual Studio 编译 |
+| `compilar.bat` | 编译旧版 V1 x86 客户端 |
+| `compilar-dev20.bat` | 编译 DEV20 x64 客户端；接收游戏 workspace 路径 |
 | `saida/` | 编译生成的内容。不进入仓库 |
 
 ## 编译和测试
 
-需要 Visual Studio，带“使用 C++ 的桌面开发”工作负载和 32 位工具。
+需要 Visual Studio 的 C++ x86/x64 工具、MASM，以及用于生成 DEV20 数据的 Python 3。
 
 ```
 compilar.bat                                  生成 saida\d3d9.dll
@@ -35,9 +36,7 @@ powershell -File testes\rodar_teste.ps1       编译，在游戏外运行并检�
 
 ## 如何修改版本号
 
-版本号只写在一处，即 `src/versao.h`，共两行（文本和数字）。它会显示在屏幕上、日志中和 `d3d9.dll` 文件的
-属性里，安装程序和打包脚本就是从属性中读取它的。修改版本号时，请在根目录的 `CHANGELOG.md` 中增加一条
-记录。
+两个目标各有唯一版本源：V1 使用 `src/versao.h`，DEV20 使用 `src/versao_dev20.h`。安装程序根据 PE 架构和 `Game.exe` 哈希选择 DLL；`instalador/alvos.json` 记录支持的 build 和包版本。修改目标时，请同步更新五种语言的 changelog、重新构建两个目标并生成通用安装包。
 
 ## 如何修改默认面板或默认配置
 

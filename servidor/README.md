@@ -14,7 +14,7 @@ Os comandos de administrador: o que é instalado no emulador e no servidor de pa
 
 | Pasta ou arquivo | O que é |
 |---|---|
-| `instalar_ponte.py` | Instala e remove no kit. Sem argumento, só simula |
+| `instalar_ponte.py` | Instala e remove no kit indicado por `--kit` ou `WARONE_LEGACY_KIT` |
 | `emulador/scripts/` | Arquivos novos do emulador: a ajuda (`admin_ajuda.js`), os nomes em português (`admin_nomes.js` e `admin_nomes.json`) e o lado do emulador da ponte (`admin_ponte.js`) |
 | `jogo/Scripts/admin_ponte.lua` | O script que roda dentro do servidor de partida e executa `pausar` e `soltar` |
 | `dados/` | Itens, conquistas e ofertas da loja como o emulador os conhece, exportados do kit |
@@ -24,15 +24,15 @@ Os comandos de administrador: o que é instalado no emulador e no servidor de pa
 ## Uso
 
 ```
-python instalar_ponte.py                      simula a instalação (não grava nada)
-python instalar_ponte.py --aplicar            instala, com cópia de segurança em <kit>\_backups
-python instalar_ponte.py --remover --aplicar  desfaz a instalação
+python instalar_ponte.py --kit "<kit>"                      simula a instalação (não grava nada)
+python instalar_ponte.py --kit "<kit>" --aplicar instala com backup reversível
+python instalar_ponte.py --kit "<kit>" --remover --aplicar  desfaz a instalação
 ```
 
 Depois de instalar ou remover, reinicie os Masterservers e os servidores de partida:
 
 ```
-powershell -File ferramentas\reiniciar_masterservers.ps1 -Aplicar
+powershell -File ferramentas\reiniciar_masterservers.ps1 -Kit "<kit>" -Aplicar
 powershell -File ferramentas\reiniciar_servidores_de_partida.ps1 -Aplicar
 ```
 
@@ -45,7 +45,7 @@ O passo a passo está em [docs/INSTALACAO.md](../docs/INSTALACAO.md), os comando
 Depois de mudar itens ou a loja no kit:
 
 ```
-"D:\Level Up Local 3\IgEmulator\NodeJs\node.exe" ferramentas\exportar_dados_do_kit.js
+node ferramentas\exportar_dados_do_kit.js
 python ferramentas\gerar_lista_de_itens.py
 ```
 

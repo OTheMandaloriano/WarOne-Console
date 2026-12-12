@@ -17,6 +17,15 @@ El proyecto tiene dos partes, que se instalan en lugares distintos:
 | La consola (`d3d9.dll`) | Cada miembro del equipo | En la carpeta de su juego |
 | Los comandos de administrador | Quien administra el servidor, una sola vez | En el kit del servidor |
 
+El paquete universal contiene dos objetivos. El instalador elige uno según la arquitectura y el SHA-256 de `Game.exe`:
+
+| Consola | Build del juego | Arquitectura | Carpeta del ejecutable |
+|---|---|---|---|
+| V1 1.1.0 | `1.11700.452.21500` | x86 | `Bin32Release` |
+| DEV20 2.0.0 | `1.22400.5519.45100` | x64 | `GameClient/Bin64` |
+
+Si usas ambas builds, instala una vez por cada carpeta del juego. Cada carpeta solo puede tener una DLL D3D9.
+
 La consola funciona sin los comandos nuevos, pero entonces solo valen los comandos que el emulador ya
 tenía, con las respuestas en ruso.
 
@@ -29,11 +38,7 @@ tenía, con las respuestas en ruso.
 2. Cierra el juego.
 3. Doble clic en `INSTALAR.bat`.
 
-El instalador busca la carpeta del juego en este orden: las carpetas que están por encima de donde se
-extrajo el paquete (si lo extrajiste dentro de la carpeta del juego, la encuentra), después
-`Level Up Local 3`, `WarOne`, `Jogos\WarOne` y `Games\WarOne` en cada disco. Si encuentra más de una,
-pregunta cuál. Si no encuentra ninguna, abre una ventana para que elijas la carpeta que tiene
-`Bin32Release` dentro.
+El instalador busca en las carpetas superiores al paquete y en ubicaciones conocidas. Si encuentra varias, pregunta cuál usar. Si no encuentra ninguna, abre un selector. Después muestra el objetivo detectado, V1 x86 o DEV20 x64.
 
 Antes de escribir nada muestra lo que va a hacer y pide confirmación. El instalador habla portugués; esto
 es lo que imprime, y se responde con `S` (sim, sí) o `Y`:
@@ -41,6 +46,8 @@ es lo que imprime, y se responde con `S` (sim, sí) o `Y`:
 ```
 Console WarOne
 Pasta do jogo: D:\Jogo\Bin32Release
+Alvo detectado: Legado x86, Warface 1.11700.452.21500
+Console WarOne 1.1.0, SHA-256 de Game.exe confirmado.
 
 A instalação da versão 1.1.0 vai:
   copiar d3d9.dll (arquivo novo)
@@ -54,6 +61,9 @@ Instalar o console nesta pasta? Digite S e Enter para continuar, ou só Enter pa
 | Opción | Qué hace |
 |---|---|
 | `INSTALAR.bat -Simular` | Simula: muestra lo que se haría y no escribe nada |
+| `INSTALAR.bat -Alvo Auto -Jogo "D:\Carpeta"` | Detecta la arquitectura y la build de `Game.exe` |
+| `INSTALAR.bat -Alvo Legado` | Selecciona V1 x86; la arquitectura y el hash deben coincidir |
+| `INSTALAR.bat -Alvo DEV20` | Selecciona DEV20 x64; la arquitectura y los módulos deben coincidir |
 | `INSTALAR.bat -Jogo "D:\Carpeta"` | Instala en la carpeta indicada, sin buscar |
 | `REMOVER.bat` | Quita la consola y deja la carpeta del juego como estaba |
 | `REMOVER.bat -Simular` | Muestra lo que se borraría y no borra nada |
@@ -64,15 +74,16 @@ Instalar o console nesta pasta? Digite S e Enter para continuar, ou só Enter pa
 | Situación | Qué hace |
 |---|---|
 | El juego está abierto | Se detiene y pide cerrarlo. Con el juego abierto, Windows no deja cambiar la DLL |
-| `Game.exe` no es de 32 bits | Se detiene. Una DLL de 32 bits en una carpeta de juego de 64 bits impediría que el juego abriera |
-| `Game.exe` no es el de la versión verificada | Avisa e instala. La consola se abrirá y dirá que no reconoció el juego |
+| La arquitectura no coincide con el objetivo elegido | Se detiene antes de escribir archivos |
+| El hash de `Game.exe` es desconocido | Se detiene sin instalar una DLL incompatible |
+| El hash de un módulo DEV20 no coincide | Se detiene si `CrySystem.dll`, `CryGame.dll` o `CryOnline.dll` no coinciden con la build validada |
 | Ya existe un `d3d9.dll` de otro programa | Lo guarda en `ConsoleWarOne\original` y lo devuelve al quitar la consola |
 | Ya está la consola, en otra versión | Cambia la DLL y los datos |
 | Editaste `painel.txt` o `config.txt` | Conserva el tuyo y deja el nuevo por defecto al lado, como `painel.padrao.txt` o `config.padrao.txt`, para comparar |
 | El panel o la configuración son los que traía la versión anterior, sin editar | Los cambia por los de la versión nueva |
 | No hay permiso para escribir | Se detiene y dice que lo ejecutes como administrador |
 
-### A mano
+### A mano, V1 x86
 
 Instalar es solo copiar. Del paquete, copia a la carpeta del ejecutable del juego (`Bin32Release`):
 
@@ -82,6 +93,8 @@ arquivos\ConsoleWarOne\      ->  Bin32Release\ConsoleWarOne\
 ```
 
 Para quitarla, borra `d3d9.dll` y la carpeta `ConsoleWarOne`. La consola no escribe nada fuera de ella.
+
+Para DEV20 x64, copia los archivos de `arquivos/dev20-x64` a `Bin64`. El paquete mantiene las DLL en carpetas separadas y omite `imagens.bin`, que se genera localmente a partir de los datos del juego.
 
 ### En el kit del servidor
 
@@ -109,14 +122,14 @@ a ser el de antes.
 Requiere Python 3.8 o más reciente en la máquina del servidor. En la carpeta `servidor`:
 
 ```
-python instalar_ponte.py                      simula la instalación (no escribe nada)
-python instalar_ponte.py --aplicar            instala, con copia de seguridad en <kit>\_backups
-python instalar_ponte.py --remover            simula la desinstalación
-python instalar_ponte.py --remover --aplicar  deshace la instalación
+python instalar_ponte.py --kit "<kit legado>"             simula la instalación (no escribe nada)
+python instalar_ponte.py --kit "<kit legado>" --aplicar instala con copia de seguridad reversible
+python instalar_ponte.py --kit "<kit legado>" --remover simula la desinstalación
+python instalar_ponte.py --kit "<kit legado>" --remover --aplicar deshace la instalación
 python instalar_ponte.py --kit "D:\Otra carpeta" ...
 ```
 
-Sin `--kit`, el kit es `D:\Level Up Local 3`. Para cambiar una versión instalada por otra:
+Define `WARONE_LEGACY_KIT` o pasa `--kit` en cada comando. Para cambiar una versión instalada:
 `--remover --aplicar` y después `--aplicar`.
 
 ### Qué hace la instalación, todo dentro del kit
@@ -140,7 +153,7 @@ Hay que reiniciar los Masterservers y, a continuación, los servidores dedicados
 puede no volver a registrarse solo):
 
 ```
-powershell -File ferramentas\reiniciar_masterservers.ps1 -Aplicar
+powershell -File ferramentas\reiniciar_masterservers.ps1 -Kit "<kit>" -Aplicar
 powershell -File ferramentas\reiniciar_servidores_de_partida.ps1 -Aplicar
 ```
 

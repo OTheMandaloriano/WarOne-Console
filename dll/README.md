@@ -19,12 +19,13 @@ O console: a DLL que roda dentro do jogo e desenha o console e o painel na tela.
 | `dados/painel.txt`, `dados/config.txt` | O painel e a configuração padrão, exatamente como a DLL os cria. Atualizados pelo teste |
 | `terceiros/imgui/` | Dear ImGui 1.89.9, sem alteração |
 | `testes/` | O programa que imita o jogo, o roteiro de teste e a conferência das fotos |
-| `compilar.bat` | Compila com o Visual Studio instalado |
+| `compilar.bat` | Compila o cliente legado V1 x86 |
+| `compilar-dev20.bat` | Compila o cliente DEV20 x64; recebe o workspace do jogo |
 | `saida/` | O que a compilação gera. Não entra no repositório |
 
 ## Compilar e testar
 
-Precisa do Visual Studio com a carga de trabalho de C++ para desktop e as ferramentas de 32 bits.
+Precisa do Visual Studio com C++ x86 e x64, MASM e Python 3 para gerar os dados DEV20.
 
 ```
 compilar.bat                                  gera saida\d3d9.dll
@@ -33,11 +34,11 @@ powershell -File testes\rodar_teste.ps1       compila, roda fora do jogo e confe
 
 O que o teste confere está em [docs/TESTES.md](../docs/TESTES.md).
 
+Para DEV20, rode `.\compilar-dev20.bat "<workspace>"`. Depois de compilar os dois alvos, monte o pacote com `powershell -File ..\ferramentas\empacotar.ps1`.
+
 ## Mudar de versão
 
-A versão fica num lugar só, `src/versao.h`, em duas linhas (o texto e os números). Ela aparece na tela, no
-registro e nas propriedades do `d3d9.dll`, de onde o instalador e o empacotador leem. Ao mudar, acrescente
-a entrada no `CHANGELOG.md` da raiz.
+Cada alvo tem versão própria e uma única fonte: `src/versao.h` para V1 e `src/versao_dev20.h` para DEV20. O instalador seleciona a DLL conforme o PE e o hash do `Game.exe`; `instalador/alvos.json` registra essa identidade e a versão do pacote. Ao mudar qualquer alvo, atualize o changelog nos cinco idiomas, compile os dois e gere o pacote universal.
 
 ## Mudar o painel ou a configuração padrão
 

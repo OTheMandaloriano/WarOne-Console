@@ -5,17 +5,25 @@ Copia para uma pasta temporária os arquivos ORIGINAIS que a instalação altera
 que mudou, carrega o admin_cmd.js instalado no Node do kit com o resto do emulador imitado, manda comandos como
 o jogo mandaria e, no fim, remove tudo e confere que os arquivos voltaram a ser idênticos aos originais.
 
-O kit de verdade só é LIDO. Uso: python teste_instalador.py
+O kit de verdade só é LIDO. Uso: python teste_instalador.py --kit "<kit legado>" [--node "<node.exe>"]
 """
-import hashlib, io, json, os, re, shutil, subprocess, sys, tempfile
+import argparse, hashlib, io, json, os, re, shutil, subprocess, sys, tempfile
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 sys.path.insert(0, RAIZ)
 import instalar_ponte as inst
 
-KIT = r"D:\Level Up Local 3"
-NODE = os.path.join(KIT, "IgEmulator", "NodeJs", "node.exe")
+_cli = argparse.ArgumentParser(description="Testa a ponte em uma cópia dos arquivos do kit legado.")
+_cli.add_argument("--kit", default=os.environ.get("WARONE_LEGACY_KIT"), help="kit legado (ou WARONE_LEGACY_KIT)")
+_cli.add_argument("--node", default=os.environ.get("WARONE_NODE"), help="node.exe (ou WARONE_NODE)")
+_args = _cli.parse_args()
+KIT = _args.kit
+if not KIT:
+    _cli.error("informe --kit ou defina WARONE_LEGACY_KIT")
+NODE = _args.node or shutil.which("node") or os.path.join(KIT, "IgEmulator", "NodeJs", "node.exe")
+if not os.path.isfile(NODE) and not shutil.which(NODE):
+    _cli.error("Node.js não encontrado; informe --node, WARONE_NODE ou inclua node.exe no kit")
 REL_MAIN, REL_CMD = inst.REL_MAIN, inst.REL_CMD
 SCRIPTS = inst.SCRIPTS
 RUSSO = re.compile("[\u0400-\u04FF]")

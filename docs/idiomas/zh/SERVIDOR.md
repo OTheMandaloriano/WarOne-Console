@@ -14,7 +14,7 @@
 
 | 文件夹或文件 | 说明 |
 |---|---|
-| `instalar_ponte.py` | 在服务器套件中安装和卸载。不带参数时只做模拟运行 |
+| `instalar_ponte.py` | 在通过 `--kit` 或 `WARONE_LEGACY_KIT` 指定的服务器套件中安装和卸载 |
 | `emulador/scripts/` | 模拟器的新增文件：帮助（`admin_ajuda.js`）、葡萄牙语名称（`admin_nomes.js` 和 `admin_nomes.json`）以及桥接在模拟器一侧的部分（`admin_ponte.js`） |
 | `jogo/Scripts/admin_ponte.lua` | 在专用服务器内部运行、执行 `pausar` 和 `soltar` 的脚本 |
 | `dados/` | 模拟器所知道的物品、成就和商店出售项，从服务器套件导出 |
@@ -24,15 +24,16 @@
 ## 用法
 
 ```
-python instalar_ponte.py                      模拟安装（不写入任何内容）
-python instalar_ponte.py --aplicar            正式安装，并在 <kit>\_backups 中保存备份
-python instalar_ponte.py --remover --aplicar  撤销安装
+python instalar_ponte.py --kit "<服务器套件>"             模拟安装
+python instalar_ponte.py --kit "<服务器套件>" --aplicar 正式安装并保存可恢复备份
+python instalar_ponte.py --kit "<服务器套件>" --remover --aplicar 撤销安装
+设置 `WARONE_LEGACY_KIT` 可免去重复指定 `--kit`。
 ```
 
 安装或卸载之后，请重启 Masterserver 和专用服务器：
 
 ```
-powershell -File ferramentas\reiniciar_masterservers.ps1 -Aplicar
+powershell -File ferramentas\reiniciar_masterservers.ps1 -Kit "<kit>" -Aplicar
 powershell -File ferramentas\reiniciar_servidores_de_partida.ps1 -Aplicar
 ```
 
@@ -44,7 +45,7 @@ powershell -File ferramentas\reiniciar_servidores_de_partida.ps1 -Aplicar
 修改了服务器套件中的物品或商店之后：
 
 ```
-"D:\Level Up Local 3\IgEmulator\NodeJs\node.exe" ferramentas\exportar_dados_do_kit.js
+node ferramentas\exportar_dados_do_kit.js
 python ferramentas\gerar_lista_de_itens.py
 ```
 

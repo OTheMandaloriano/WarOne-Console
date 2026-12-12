@@ -27,7 +27,7 @@ de IA. As três que mais importam:
 1. mude o código
 2. powershell -File dll\testes\rodar_teste.ps1                   se mexeu na DLL
    powershell -File instalador\testes\testar_instalador.ps1      se mexeu no instalador
-   python servidor\testes\teste_instalador.py                    se mexeu nos comandos
+python servidor\testes\teste_instalador.py --kit "<kit>" se mexeu nos comandos
    python servidor\testes\teste_ponte.py                         se mexeu na ponte
 3. python ferramentas\conferir.py                                sempre
 4. atualize a documentação, nos cinco idiomas, e o CHANGELOG.md
@@ -80,5 +80,5 @@ virava zero: a seta era desenhada, mas com tamanho nenhum.
 
 ## Versão
 
-A versão fica em `dll/src/versao.h`. Ao fechar uma versão: acerte as duas linhas de lá, feche a seção
-dela no `CHANGELOG.md`, rode todos os testes e monte o pacote com `ferramentas\empacotar.ps1`.
+Há duas versões de cliente: `dll/src/versao.h` para V1 x86 e `dll/src/versao_dev20.h` para DEV20 x64. Os alvos suportados e a versão do pacote ficam em `instalador/alvos.json`.
+Ao fechar uma versão, atualize os recursos de ambas as DLLs e o changelog nos cinco idiomas, compile os dois alvos, simule a instalação para cada arquitetura e gere o pacote universal com `ferramentas\empacotar.ps1`. Tag e Release do GitHub só são criadas após a validação do candidato.

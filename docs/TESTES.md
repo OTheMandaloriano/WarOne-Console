@@ -17,7 +17,7 @@ dentro do jogo, com um roteiro.
 |---|---|---|
 | A DLL fora do jogo | `powershell -File dll\testes\rodar_teste.ps1` | Um programa que imita o jogo |
 | O instalador do console | `powershell -File instalador\testes\testar_instalador.ps1` | Uma pasta de jogo de mentira |
-| Os comandos de administrador | `python servidor\testes\teste_instalador.py` | Uma cópia dos arquivos do kit e o Node do kit |
+| Os comandos de administrador | `python servidor\testes\teste_instalador.py --kit "<kit>"` | Uma cópia dos arquivos do kit e Node |
 | A ponte com o servidor de partida | `python servidor\testes\teste_ponte.py` | O motor do jogo imitado |
 | O ajuste das chances das caixas | `node servidor\testes\teste_chances.js` | Só o Node |
 | Higiene do repositório | `python ferramentas\conferir.py` | Só os arquivos do repositório |
@@ -64,7 +64,7 @@ verificações:
 - painel e configuração editados não são trocados numa atualização; os padrões antigos, sem edição, são;
 - um `d3d9.dll` de outro programa é guardado e devolvido idêntico;
 - se outro programa trocou o `d3d9.dll` depois, a remoção para e não apaga o que não é dela;
-- `Game.exe` de 64 bits e pasta sem `Game.exe` são recusados;
+- `Game.exe` sem alvo correspondente no manifesto (arquitetura/hash) e pasta sem `Game.exe` são recusados;
 - no kit, os dois roteiros continuam em ASCII e CRLF, rodam, passam a deixar de fora a DLL e a pasta do
   console, e voltam idênticos na remoção, mesmo com o bloco dos comandos no mesmo lugar.
 

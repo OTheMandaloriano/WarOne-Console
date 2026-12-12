@@ -1,46 +1,43 @@
-CONSOLE WARONE
-Console e painel na tela do jogo, para a equipe do servidor.
+CONSOLE WARONE UNIVERSAL 2.0.0-RC.1
 
+O pacote inclui dois alvos:
 
-PARA INSTALAR
+  V1 1.1.0   Warface 1.11700.452.21500, x86, pasta Bin32Release
+  DEV20 2.0.0   Warface 1.22400.5519.45100, x64, pasta Bin64
 
-  1. Extraia esta pasta inteira para qualquer lugar.
+INSTALAR
+
+  1. Extraia a pasta inteira do pacote.
   2. Feche o jogo.
-  3. Dois cliques em INSTALAR.bat.
+  3. Execute INSTALAR.bat.
+  4. Escolha a pasta do jogo e confira o alvo detectado antes de confirmar.
 
-O instalador procura a pasta do jogo. Se não achar, abre uma janela para você
-escolher a pasta que tem a Bin32Release dentro. Antes de gravar ele mostra o
-que vai fazer e pede confirmação.
+O instalador confere arquitetura e SHA-256 do Game.exe. Para DEV20, tambem confere CrySystem.dll,
+CryGame.dll e CryOnline.dll. Uma build desconhecida e recusada sem gravar arquivos.
 
+Para escolher explicitamente:
 
-PARA USAR
+  INSTALAR.bat -Alvo Legado -Jogo "<pasta Bin32Release>"
+  INSTALAR.bat -Alvo DEV20 -Jogo "<pasta Bin64>"
 
-  Abra o jogo com a sua conta da equipe.
-  A tecla das aspas (embaixo do Esc) ou F1 abre e fecha o console.
-  Na aba Ajuda está o resto.
+Para instalar em dois jogos, execute o instalador uma vez para cada pasta. Uma pasta de jogo so recebe
+uma DLL D3D9. Para desfazer, execute REMOVER.bat na pasta correspondente.
 
+CONTEUDO
 
-PARA REMOVER
+  arquivos\legado-x86\d3d9.dll
+  arquivos\legado-x86\ConsoleWarOne\
+  arquivos\dev20-x64\d3d9.dll
+  arquivos\dev20-x64\ConsoleWarOne\
+  instalador\alvos.json
+  versoes.json
+  licencas\
 
-  Dois cliques em REMOVER.bat. A pasta do jogo volta a ser o que era antes.
-
+imagens.bin nao e distribuido. Os icones sao gerados localmente a partir dos dados do jogo.
+Os comandos de administrador no servidor sao instalados separadamente.
 
 IMPORTANTE
 
-  Este arquivo é da equipe. Não passe o d3d9.dll para os jogadores.
-  O console só liga nas contas da equipe: em outra conta ele fica desligado.
-  Serve para o cliente 1.11700.452.21500, de 32 bits.
-
-
-O QUE ENTRA NA PASTA DO JOGO
-
-  Bin32Release\d3d9.dll
-  Bin32Release\ConsoleWarOne\      (configuração, painel, dados e registro)
-
-Nenhum arquivo do jogo é alterado.
-
-
-LICENÇAS
-
-  O console é software livre, sob a licença MIT. Ele usa a Dear ImGui,
-  também MIT. Os textos das duas licenças estão na pasta licencas.
+  Ferramenta da equipe. Nao envie d3d9.dll nem ConsoleWarOne aos jogadores.
+  Cada DLL so ativa na build indicada no manifesto e preserva as protecoes CHEAT do jogo.
+  O instalador guarda o d3d9.dll que ja existia e a remocao o devolve.

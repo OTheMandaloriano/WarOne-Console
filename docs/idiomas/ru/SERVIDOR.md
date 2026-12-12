@@ -14,7 +14,7 @@
 
 | Папка или файл | Что это |
 |---|---|
-| `instalar_ponte.py` | Устанавливает и удаляет в наборе. Без аргументов выполняет только пробный запуск |
+| `instalar_ponte.py` | Устанавливает и удаляет в наборе, указанном через `--kit` или `WARONE_LEGACY_KIT` |
 | `emulador/scripts/` | Новые файлы эмулятора: справка (`admin_ajuda.js`), португальские названия (`admin_nomes.js` и `admin_nomes.json`) и сторона эмулятора в мосте (`admin_ponte.js`) |
 | `jogo/Scripts/admin_ponte.lua` | Скрипт, который работает внутри выделенного сервера и выполняет `pausar` и `soltar` |
 | `dados/` | Предметы, достижения и предложения магазина в том виде, в каком их знает эмулятор, выгруженные из набора |
@@ -24,15 +24,16 @@
 ## Использование
 
 ```
-python instalar_ponte.py                      пробный запуск установки (ничего не записывает)
-python instalar_ponte.py --aplicar            устанавливает, с резервной копией в <kit>\_backups
-python instalar_ponte.py --remover --aplicar  отменяет установку
+python instalar_ponte.py --kit "<набор>"             пробная установка
+python instalar_ponte.py --kit "<набор>" --aplicar установка с обратимой копией
+python instalar_ponte.py --kit "<набор>" --remover --aplicar отменяет установку
+Задайте `WARONE_LEGACY_KIT`, чтобы не повторять `--kit`.
 ```
 
 После установки или удаления перезапустите Masterservers и выделенные серверы:
 
 ```
-powershell -File ferramentas\reiniciar_masterservers.ps1 -Aplicar
+powershell -File ferramentas\reiniciar_masterservers.ps1 -Kit "<kit>" -Aplicar
 powershell -File ferramentas\reiniciar_servidores_de_partida.ps1 -Aplicar
 ```
 
@@ -44,7 +45,7 @@ powershell -File ferramentas\reiniciar_servidores_de_partida.ps1 -Aplicar
 После изменения предметов или магазина в наборе:
 
 ```
-"D:\Level Up Local 3\IgEmulator\NodeJs\node.exe" ferramentas\exportar_dados_do_kit.js
+node ferramentas\exportar_dados_do_kit.js
 python ferramentas\gerar_lista_de_itens.py
 ```
 

@@ -27,7 +27,7 @@ three that matter most:
 1. change the code
 2. powershell -File dll\testes\rodar_teste.ps1                   if you touched the DLL
    powershell -File instalador\testes\testar_instalador.ps1      if you touched the installer
-   python servidor\testes\teste_instalador.py                    if you touched the commands
+python servidor\testes\teste_instalador.py --kit "<kit>" if you touched the commands
    python servidor\testes\teste_ponte.py                         if you touched the bridge
 3. python ferramentas\conferir.py                                always
 4. update the documentation, in the five languages, and CHANGELOG.md

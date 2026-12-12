@@ -14,7 +14,7 @@ The admin commands: what gets installed in the emulator and in the dedicated ser
 
 | Folder or file | What it is |
 |---|---|
-| `instalar_ponte.py` | Installs and uninstalls in the kit. With no argument, it only does a dry run |
+| `instalar_ponte.py` | Installs and uninstalls in the kit selected with `--kit` or `WARONE_LEGACY_KIT` |
 | `emulador/scripts/` | New emulator files: the help (`admin_ajuda.js`), the Portuguese names (`admin_nomes.js` and `admin_nomes.json`) and the emulator side of the bridge (`admin_ponte.js`) |
 | `jogo/Scripts/admin_ponte.lua` | The script that runs inside the dedicated server and executes `pausar` and `soltar` |
 | `dados/` | Items, achievements and shop offers as the emulator knows them, exported from the kit |
@@ -24,15 +24,16 @@ The admin commands: what gets installed in the emulator and in the dedicated ser
 ## Usage
 
 ```
-python instalar_ponte.py                      dry run of the install (writes nothing)
-python instalar_ponte.py --aplicar            installs, with a backup in <kit>\_backups
-python instalar_ponte.py --remover --aplicar  undoes the install
+python instalar_ponte.py --kit "<legacy kit>"             dry run of the install
+python instalar_ponte.py --kit "<legacy kit>" --aplicar installs with a reversible backup
+python instalar_ponte.py --kit "<legacy kit>" --remover --aplicar undoes the install
+Set `WARONE_LEGACY_KIT` to avoid repeating `--kit`.
 ```
 
 After installing or uninstalling, restart the Masterservers and the dedicated servers:
 
 ```
-powershell -File ferramentas\reiniciar_masterservers.ps1 -Aplicar
+powershell -File ferramentas\reiniciar_masterservers.ps1 -Kit "<kit>" -Aplicar
 powershell -File ferramentas\reiniciar_servidores_de_partida.ps1 -Aplicar
 ```
 
@@ -44,7 +45,7 @@ the bridge works in [ARQUITETURA.md](ARQUITETURA.md).
 After changing items or the shop in the kit:
 
 ```
-"D:\Level Up Local 3\IgEmulator\NodeJs\node.exe" ferramentas\exportar_dados_do_kit.js
+node ferramentas\exportar_dados_do_kit.js
 python ferramentas\gerar_lista_de_itens.py
 ```
 

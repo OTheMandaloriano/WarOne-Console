@@ -26,7 +26,7 @@
 1. 修改代码
 2. powershell -File dll\testes\rodar_teste.ps1                   改动了 DLL 时
    powershell -File instalador\testes\testar_instalador.ps1      改动了安装程序时
-   python servidor\testes\teste_instalador.py                    改动了命令时
+python servidor\testes\teste_instalador.py --kit "<kit>" 改动了命令时
    python servidor\testes\teste_ponte.py                         改动了桥接时
 3. python ferramentas\conferir.py                                每次都要
 4. 更新五种语言的文档和 CHANGELOG.md

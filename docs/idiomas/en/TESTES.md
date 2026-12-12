@@ -17,7 +17,7 @@ driven by a script.
 |---|---|---|
 | The DLL outside the game | `powershell -File dll\testes\rodar_teste.ps1` | A program that imitates the game |
 | The console installer | `powershell -File instalador\testes\testar_instalador.ps1` | A fake game folder |
-| The admin commands | `python servidor\testes\teste_instalador.py` | A copy of the kit files and the kit's Node |
+| The admin commands | `python servidor\testes\teste_instalador.py --kit "<kit>"` | A copy of the kit files and Node |
 | The bridge to the dedicated server | `python servidor\testes\teste_ponte.py` | An imitation of the game engine |
 | The adjustment of the box odds | `node servidor\testes\teste_chances.js` | Node only |
 | Repository hygiene | `python ferramentas\conferir.py` | Only the repository files |

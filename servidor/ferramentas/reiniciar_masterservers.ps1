@@ -2,18 +2,19 @@
 # Serve para fazer valer uma mudança nos arquivos do emulador sem derrubar o resto (banco, XMPP, servidores
 # de partida). Os servidores de partida se registram de novo sozinhos, de tempos em tempos.
 #
-#   powershell -File reiniciar_masterservers.ps1              só mostra o que faria
-#   powershell -File reiniciar_masterservers.ps1 -Aplicar     reinicia
+#   powershell -File reiniciar_masterservers.ps1 -Kit "<kit>"              só mostra o que faria
+#   powershell -File reiniciar_masterservers.ps1 -Kit "<kit>" -Aplicar     reinicia
 #
 # Não mostra a linha de comando de nenhum processo. Recusa se houver jogo aberto, a não ser com -ComJogoAberto
 # (quem está conectado cai e o que não foi salvo no último minuto se perde).
 param(
-    [string]$Kit = 'D:\Level Up Local 3',
+    [string]$Kit = $env:WARONE_LEGACY_KIT,
     [switch]$Aplicar,
     [switch]$ComJogoAberto
 )
 
 $ErrorActionPreference = 'Stop'
+if (-not $Kit) { throw 'Informe -Kit ou defina WARONE_LEGACY_KIT.' }
 $pastaMaster = Join-Path $Kit 'IgEmulator\Masterserver'
 $pastaLogs = Join-Path $Kit '_logs'
 $carimbo = Get-Date -Format 'yyyyMMdd-HHmm'

@@ -28,7 +28,8 @@
 | 默认面板和 `painel.txt` 的读取 | `dll/src/painel.cpp` |
 | 默认配置和日志 | `dll/src/registro.cpp` |
 | overlay 的账号门控 | 旧版：`dll/src/comum.h` 中的 `CONTAS_DA_EQUIPE`；DEV20：proxy 校验 build/hash，Masterserver 授权 `admin_cmd` |
-| 版本号 | `dll/src/versao.h`（旧版）、`dll/src/versao_dev20.h`（DEV20） |
+| 控制台版本 | `dll/src/versao.h`（V1）、`dll/src/versao_dev20.h`（DEV20） |
+| 支持的游戏 build 和包版本 | `instalador/alvos.json` |
 | 命令的说明和示例 | 旧版：`servidor/emulador/scripts/admin_ajuda.js`；DEV20：`XmppServer/Masterserver/modules/admin_cmd.js` |
 | 模拟器命令的回复 | 旧版：`servidor/instalar_ponte.py` 中的 `TROCAS_CMD`；DEV20：`XmppServer/Masterserver/modules/admin_cmd.js` |
 | 对局用的新命令 | [SERVIDOR.md](SERVIDOR.md)，“如何添加对局用的命令”一节 |
@@ -39,19 +40,21 @@
 
 ## 客户端目标
 
-- `dll/compilar.bat` 构建旧版 x86 客户端。`dll/compilar-dev20.bat` 构建 DEV20 x64 并打包到 `dll/saida/DEV20-x64`。
+- `dll/compilar.bat` 构建 V1 x86。`dll/compilar-dev20.bat` 构建 DEV20 x64 并接收 workspace 路径；checkout 与 workspace 相邻时会自动检测。
+- `ferramentas/empacotar.ps1` 构建 V1/DEV20 通用安装包；不会包含 PAK 或 `imagens.bin`。
 - `proxy.cpp` 和 `motor.cpp` 仍只用于旧版。当前目标使用 `proxy_dev20.cpp`、`proxy64_thunks.asm` 和 `motor_dev20.cpp`。
 - DEV20 的身份、哈希、映像大小、RVA 和已确认的槽位都在 `dll/src/dev20_build.h`。不要复制 x86 版本的地址。
-- DEV20 面板数据从 `<workspace>\XmppServer\Masterserver\cache_json\items.json`、DEV20 XML 和 `Portuguese.pak` 生成；不要复用旧版的 `dll/dados/dados.txt`。
+- DEV20 面板数据从 `<workspace>/XmppServer/Masterserver/cache_json/items.json`、DEV20 XML 和 `Portuguese.pak` 生成；不要复用旧版的 `dll/dados/dados.txt`。
 - 当前 dispatcher 是 `XmppServer/Masterserver/modules/admin_cmd.js`。`pausar` 和 `soltar` 需要经过验证的专用服务器桥接；桥接出现前不要称其可执行。
 
 ## 如何验证改动
 
 ```
 powershell -File dll\testes\rodar_teste.ps1                   编译 DLL 并在游戏外测试
-.\dll\compilar-dev20.bat                                    编译并打包 DEV20 x64 目标
+.\dll\compilar-dev20.bat "<workspace>"                     编译并打包 DEV20 x64 目标
+powershell -File ferramentas\empacotar.ps1                    生成通用包及 SHA-256
 powershell -File instalador\testes\testar_instalador.ps1      在假的游戏文件夹中安装和卸载
-python servidor\testes\teste_instalador.py                    命令，在服务器套件文件的副本上
+python servidor\testes\teste_instalador.py --kit "<kit>" 在服务器套件文件副本上测试
 python servidor\testes\teste_ponte.py                         与专用服务器之间的桥接
 python ferramentas\conferir.py                                个人数据、密钥和编码
 python ferramentas\idiomas.py                                 译文没有落后于原文

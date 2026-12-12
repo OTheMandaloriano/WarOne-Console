@@ -17,7 +17,7 @@ conjunto se ejecuta dentro del juego, con un guion.
 |---|---|---|
 | La DLL fuera del juego | `powershell -File dll\testes\rodar_teste.ps1` | Un programa que imita al juego |
 | El instalador de la consola | `powershell -File instalador\testes\testar_instalador.ps1` | Una carpeta de juego falsa |
-| Los comandos de administrador | `python servidor\testes\teste_instalador.py` | Una copia de los archivos del kit y el Node del kit |
+| Los comandos de administrador | `python servidor\testes\teste_instalador.py --kit "<kit>"` | Una copia de los archivos del kit y Node |
 | El puente con el servidor dedicado | `python servidor\testes\teste_ponte.py` | El motor del juego imitado |
 | El ajuste de las probabilidades de las cajas | `node servidor\testes\teste_chances.js` | Solo Node |
 | Higiene del repositorio | `python ferramentas\conferir.py` | Solo los archivos del repositorio |
@@ -66,7 +66,7 @@ comprobaciones:
   editar, sí;
 - un `d3d9.dll` de otro programa se guarda y se devuelve idéntico;
 - si otro programa cambió `d3d9.dll` después, la desinstalación se detiene y no borra lo que no es suyo;
-- un `Game.exe` de 64 bits y una carpeta sin `Game.exe` son rechazados;
+- un `Game.exe` sin un objetivo correspondiente en el manifiesto (arquitectura/hash) y una carpeta sin `Game.exe` son rechazados;
 - en el kit, los dos guiones siguen en ASCII y CRLF, se ejecutan, pasan a dejar fuera la DLL y la carpeta
   de la consola, y vuelven idénticos al desinstalar, incluso con el bloque de los comandos en el mismo lugar.
 

@@ -2,7 +2,7 @@
 #
 # Monta, numa pasta temporária, uma pasta de jogo solta e um kit de servidor de mentira (com os dois roteiros
 # que o instalador altera), e passa por: simular, instalar, instalar de novo, atualizar, painel editado, d3d9.dll
-# de outro programa, jogo aberto, jogo de 64 bits e remover. Em cada remoção confere, byte a byte, que a pasta
+# de outro programa, jogo aberto, alvo x64 ausente do manifesto e remover. Em cada remoção confere, byte a byte, que a pasta
 # voltou a ser exatamente o que era antes.
 #
 # Precisa da DLL compilada (dll\saida\d3d9.dll) e do programa de teste (dll\saida\hospedeiro.exe), que faz o
@@ -35,12 +35,29 @@ function Retrato($pasta) {
 }
 
 function Rodar([string[]]$argumentos) {
-    $saida = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $instalador @argumentos -SemPerguntar 2>&1 | Out-String
+    $comManifesto = @($argumentos)
+    if ($script:caminhoManifestoTeste) { $comManifesto += @('-ManifestoAlvos', $script:caminhoManifestoTeste) }
+    $saida = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $instalador @comManifesto -SemPerguntar 2>&1 | Out-String
     return [PSCustomObject]@{ Codigo = $LASTEXITCODE; Texto = $saida }
 }
 
 $base = Join-Path $env:TEMP ("console-warone-teste-" + [System.Guid]::NewGuid().ToString('N').Substring(0, 8))
 New-Item -ItemType Directory -Path $base | Out-Null
+$script:caminhoManifestoTeste = Join-Path $base 'alvos-teste.json'
+$conteudoManifestoTeste = [ordered]@{
+    packageVersion = 'teste'
+    targets = [ordered]@{
+        Legado = [ordered]@{
+            packageFolder = 'legado-x86'
+            architecture = 'x86'
+            gameVersion = 'hospedeiro de teste'
+            gameSha256 = (Get-FileHash -LiteralPath $hospedeiro -Algorithm SHA256).Hash.ToLowerInvariant()
+            consoleVersion = [string][System.Diagnostics.FileVersionInfo]::GetVersionInfo($dllDoConsole).ProductVersion
+            gameBin = 'Bin32Release'
+        }
+    }
+}
+[System.IO.File]::WriteAllText($script:caminhoManifestoTeste, ($conteudoManifestoTeste | ConvertTo-Json -Depth 5), (New-Object System.Text.UTF8Encoding($false)))
 try {
     # ---- uma pasta de jogo solta: <base>\Jogo\Bin32Release ------------------------------------------------
     $solto = "$base\Jogo\Bin32Release"
@@ -58,7 +75,7 @@ try {
     Conferir ($r.Codigo -eq 0 -and $r.Texto -match 'INSTALADO') 'a instalação termina sem erro'
     Conferir ((Get-FileHash "$solto\d3d9.dll").Hash -eq (Get-FileHash $dllDoConsole).Hash) 'o d3d9.dll instalado é o do console'
     Conferir ((Test-Path "$solto\ConsoleWarOne\dados.txt") -and (Test-Path "$solto\ConsoleWarOne\painel.txt") -and (Test-Path "$solto\ConsoleWarOne\config.txt") -and (Test-Path "$solto\ConsoleWarOne\instalacao.json")) 'dados, painel, configuração e ficha da instalação estão na pasta ConsoleWarOne'
-    Conferir ($r.Texto -match 'AVISO: o Game\.exe') 'avisa que o Game.exe não é o do cliente conferido'
+    Conferir ($r.Texto -match 'Alvo detectado: Legado x86') 'detecta V1 pelo PE e confirma o hash de teste'
     $ficha = Get-Content "$solto\ConsoleWarOne\instalacao.json" -Raw -Encoding UTF8 | ConvertFrom-Json
     Conferir ($ficha.produto -eq 'Console WarOne' -and $ficha.versao -match '^\d+\.\d+\.\d+$') "a ficha traz o produto e a versão ($($ficha.versao))"
 
@@ -141,11 +158,11 @@ try {
 
     ''
     '4. Jogo que não serve'
-    $de64 = "$base\De64\Bin32Release"
+    $de64 = "$base\De64\Bin64"
     New-Item -ItemType Directory -Path $de64 | Out-Null
     Copy-Item -LiteralPath "$env:SystemRoot\System32\notepad.exe" -Destination "$de64\Game.exe"
     $r = Rodar @('-Jogo', $de64)
-    Conferir ($r.Codigo -eq 1 -and $r.Texto -match '32 bits' -and -not (Test-Path "$de64\d3d9.dll")) 'num Game.exe de 64 bits a instalação se recusa'
+    Conferir ($r.Codigo -eq 1 -and $r.Texto -match 'manifesto não define o alvo DEV20' -and -not (Test-Path "$de64\d3d9.dll")) 'num Game.exe x64 sem alvo DEV20 no manifesto a instalação se recusa'
     $r = Rodar @('-Jogo', "$base\NaoExiste")
     Conferir ($r.Codigo -eq 1) 'numa pasta sem Game.exe a instalação se recusa'
 

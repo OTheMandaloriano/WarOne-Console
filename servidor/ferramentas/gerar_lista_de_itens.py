@@ -14,7 +14,7 @@ import caixas
 import textos_do_jogo
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TEXTOS_PADRAO = r"D:\WarOne\_traducao\local3\Languages"
+TEXTOS_PADRAO = os.environ.get("WARONE_LEGACY_TEXTS")
 
 # Nome de cada categoria do jogo em português. As palavras que o jogo já usa foram mantidas (Warbox, Booster,
 # Medkit, Traje); as outras são as de uso comum na comunidade.
@@ -370,9 +370,11 @@ def planilha(registros):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
-    ap.add_argument("--textos", default=TEXTOS_PADRAO)
+    ap.add_argument("--textos", default=TEXTOS_PADRAO, help="pasta de textos XML (ou WARONE_LEGACY_TEXTS)")
     ap.add_argument("--conferir", action="store_true")
     args = ap.parse_args()
+    if not args.textos:
+        ap.error("informe --textos ou defina WARONE_LEGACY_TEXTS")
     registros, conquistas, missoes = montar(args.textos)
     with io.open(os.path.join(RAIZ, "dados", "ofertas_da_loja.json"), encoding="utf-8") as f:
         lista_de_caixas = caixas.analisar(registros, json.load(f))

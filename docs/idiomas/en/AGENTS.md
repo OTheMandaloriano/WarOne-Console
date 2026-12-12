@@ -29,7 +29,8 @@ the administrator commands in Portuguese in the emulators.
 | The default panel and the reading of `painel.txt` | `dll/src/painel.cpp` |
 | The default settings and the log | `dll/src/registro.cpp` |
 | Account gate for the overlay | Legacy: `CONTAS_DA_EQUIPE` in `dll/src/comum.h`; DEV20: proxy build/hash check, with `admin_cmd` authorization in the Masterserver |
-| The version | `dll/src/versao.h` (legacy), `dll/src/versao_dev20.h` (DEV20) |
+| Console versions | `dll/src/versao.h` (V1), `dll/src/versao_dev20.h` (DEV20) |
+| Supported builds and package version | `instalador/alvos.json` |
 | The description and examples of a command | Legacy: `servidor/emulador/scripts/admin_ajuda.js`; DEV20: `XmppServer/Masterserver/modules/admin_cmd.js` |
 | The emulator command replies | Legacy: `TROCAS_CMD` in `servidor/instalar_ponte.py`; DEV20: `XmppServer/Masterserver/modules/admin_cmd.js` |
 | A new match command | [SERVIDOR.md](SERVIDOR.md), section "Adding a match command" |
@@ -40,19 +41,21 @@ How the pieces fit together is explained in [ARQUITETURA.md](ARQUITETURA.md).
 
 ## Client targets
 
-- `dll/compilar.bat` builds the legacy x86 client. `dll/compilar-dev20.bat` builds the DEV20 x64 client and packages `dll/saida/DEV20-x64`.
+- `dll/compilar.bat` builds the legacy x86 client. `dll/compilar-dev20.bat` builds DEV20 x64 and accepts a workspace path; it auto-detects a workspace beside the checkout.
+- `ferramentas/empacotar.ps1` builds a universal V1/DEV20 package; it excludes PAKs and `imagens.bin`.
 - `proxy.cpp` and `motor.cpp` remain for the old build. The current target uses `proxy_dev20.cpp`, `proxy64_thunks.asm`, and `motor_dev20.cpp`.
 - DEV20 identity, hashes, image sizes, RVAs, and confirmed slots live in `dll/src/dev20_build.h`. Never copy addresses from the x86 build.
-- The DEV20 panel data is generated from `<workspace>\XmppServer\Masterserver\cache_json\items.json`, DEV20 XML files, and `Portuguese.pak`; do not reuse the legacy `dll/dados/dados.txt`.
+- DEV20 panel data is generated from `<workspace>/XmppServer/Masterserver/cache_json/items.json`, DEV20 XML files, and `Portuguese.pak`; do not reuse the legacy `dll/dados/dados.txt`.
 - The active dispatcher is `XmppServer/Masterserver/modules/admin_cmd.js`. `pausar` and `soltar` require a validated dedicated-server bridge; do not describe them as executable until it exists.
 
 ## How to check a change
 
 ```
 powershell -File dll\testes\rodar_teste.ps1                   builds the DLL and tests outside the game
-.\dll\compilar-dev20.bat                                    builds and packages the DEV20 x64 target
+.\dll\compilar-dev20.bat "<workspace>"                     builds and packages the DEV20 x64 target
+powershell -File ferramentas\empacotar.ps1                    builds the universal package and SHA-256
 powershell -File instalador\testes\testar_instalador.ps1      installs and uninstalls in a fake folder
-python servidor\testes\teste_instalador.py                    the commands, on a copy of the kit files
+python servidor\testes\teste_instalador.py --kit "<kit>" the commands, on a copy of the kit files
 python servidor\testes\teste_ponte.py                         the bridge to the dedicated server
 python ferramentas\conferir.py                                personal data, secrets and encoding
 python ferramentas\idiomas.py                                 the translations keep up with the originals

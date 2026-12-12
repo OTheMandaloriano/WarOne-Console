@@ -27,8 +27,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - The DEV20 inventory refreshes after `admin_cmd` becomes ready, when Panel/Cheats/Variables opens, and once when a local room responds; missing names are described as absent from the current inventory. Remote toggles explain when a room or dedicated server is missing.
 - The no-room state now explains that the Masterserver did not associate this session with a room; the toggle stays disabled instead of targeting an unrelated dedicated server.
 - The panel search now aligns with the controls column, with the icon and input integrated.
+- The universal installer detects V1 x86 or DEV20 x64 by architecture and hash; `-Alvo` selects explicitly. The packager builds one ZIP with separate DLLs and leaves PAKs and `imagens.bin` out.
 - Positive `cl_hack_recoil` values are blocked after `Game.exe` closed; immortality now labels dedicated readback as a CVar state without claiming a player effect. Toasts display their return detail.
 - `cl_ds_command` with a remote CVar is sent only after a recent room/server readback; remote toggles stay disabled while the state is unknown or stale.
+- The universal package and installer detect V1 x86 or DEV20 x64 from the manifest; each game folder receives only its matching DLL, and the package excludes PAKs and `imagens.bin`.
 
 ### Limitations
 

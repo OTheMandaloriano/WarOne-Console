@@ -1,4 +1,5 @@
 # DEV20 x64 客户端
+通用安装程序读取 `instalador/alvos.json`，根据所选 `Game.exe` 检测 V1 x86 或 DEV20 x64，并校验 build 哈希。两个客户端分别安装在不同目录。
 
 此目标与 2015 年的旧客户端分开。它为 `GameClient\Bin64\Game.exe` 构建 x64 DLL，旧实现保留在 `dll\compilar.bat`。
 
@@ -51,27 +52,29 @@
 | `tu` | 在当前房间中将管理员档案设为未准备，并增加房间修订号 |
 | `pausar`、`soltar` | `admin_cmd.js` 会为 `admin_ponte.lua` 写入请求；Lua 只接受 `sys_AI 0/1`，确认数值并在任务切换时释放 AI。DEV20 安装器保留已编译的 bootstrap：将 PAK 中 `scripts/Tweaks.lua` 的常量改为 `scripts/WarOneTweaks.lua`；wrapper 先加载原 Tweaks，再加载桥接脚本。 |
 
-先运行 `python servidor\instalar_ponte_dev20.py --workspace <workspace>` 查看计划。加上 `--aplicar` 会备份 PAK 和 Masterserver 文件，安装 `Scripts\admin_ponte.lua` 与 `Scripts\WarOneTweaks.lua`，创建请求目录并设置 `admin_ponte.pasta`。`--remover --backup <目录>` 会在安装文件未被修改时恢复原件。Game.exe 或 DedicatedServer.exe 打开 PAK 时，安装器会拒绝替换。
+先运行 `python servidor\instalar_ponte_dev20.py --workspace "<workspace>"` 查看计划。加上 `--aplicar` 会备份 PAK 和 Masterserver 文件，安装 `Scripts\admin_ponte.lua` 与 `Scripts\WarOneTweaks.lua`，创建请求目录并设置 `admin_ponte.pasta`。`--remover --backup <目录>` 会在安装文件未被修改时恢复原件。Game.exe 或 DedicatedServer.exe 打开 PAK 时，安装器会拒绝替换。
 
 PAK 的 CVar/testmode 预设中包含 CVar 名称和 `cl_ds_command`，但这不能证明它们已在正式客户端注册。运行截图中，`?hack` 列出 `cl_hack_sway`（不是 `cl_hack_sway_h`），且 `g_hack_magnet_offset` 当前为 10；面板采用截图中的名称、保留旧名称为未确认候选，并提供 4 和 10 两个距离值。对已检查的 PAK/config 文本搜索未发现 F1/F2/F3 绑定；F1 相机动作的来源尚未确认。`r_GetScreenShot` 仍是未确认候选。`test1` 和 `tu` 已加入面板与 `/remote help`。
 
 随包生成的 `XmppServer\Masterserver\scripts\admin_nomes_dev20.json` 避免 Masterserver 循环内扫描 PAK 和解析数千个 XML。
 
 ## 构建和打包
+通用 ZIP 由 `ferramentas/empacotar.ps1` 生成，V1 和 DEV20 DLL 分开放置，不包含游戏 PAK 或 `imagens.bin`。
 
 在 PowerShell 中：
 
 ```powershell
-.\dll\compilar-dev20.bat
+.\dll\compilar.bat
+.\dll\compilar-dev20.bat "<workspace>"
+powershell -File .\ferramentas\empacotar.ps1
 ```
 
 输出位于 `dll\saida\DEV20-x64\`：`d3d9.dll`、含 `dados.txt`、`painel.txt`、`config.txt` 和 `imagens.bin` 的 `ConsoleWarOne`，以及含 `admin_ponte.lua`、`admin_ponte.js` 和 `WarOneTweaks.lua` 的 `Servidor\AdminPonte`。此 build 的 `GameData.pak` 和 `GameScriptsC_x64.pak` 都是 ZIP。仅重新生成数据：
 
 ```powershell
-python .\ferramentas\gerar_dados_dev20.py --workspace <workspace> --verbose
+python .\ferramentas\gerar_dados_dev20.py --workspace "<workspace>" --verbose
 ```
 
 列表生成器读取 `<workspace>\XmppServer\Masterserver\cache_json\items.json`；图片生成器直接把 `<workspace>\GameClient\Game\GameData.pak` 当作 ZIP 读取。预览覆盖此版本资源中存在的图标。
 
-`dll\compilar-dev20.bat` 已编译 x64 PE 并打包数据、图片和桥接脚本。`Bin64` 中的 DLL 与 build 哈希一致，原有 `config.txt` 已保留。`idiomas.py`、`conferir.py` 和 `node --check` 均通过。PVE/PVP Masterserver 已重启并加载 40 个任务。两个 dedicated 日志记录 `[AdminPonte] ponte ativa`；另外两个旧进程重启后未继续运行。运行时验证确认 `/remote help` 返回列表和 toast。还需在对局中测试 `/remote pausar`、`/remote soltar` 并读取 `sys_AI` 的确认值。
-
+截至 2026-12-12，WER 记录了两种不同崩溃：写入 cl_hack_recoil 后，ucrtbase.dll 出现 c0000409；随后进入 bw_hideout 时，cryaction.dll+0x5c4b8 出现 c0000005。最新 Game.log 显示 no_masterserver，并且在加载本地地图前 cl_ds_command g_cheats 1/0 发送失败。静态反汇编确认在 0x10 发生空指针读取；WER 没有保留转储，因此尚未找到调用方。崩溃时 D3D9 代理已加载，但这本身不能证明它导致崩溃。通用包 2.0.0-rc.3 仅在本地生成，尚未发布；远程 CVar 写入保护已安装，游戏稳定性仍需验证。

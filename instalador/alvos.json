@@ -1,0 +1,26 @@
+{
+  "packageVersion": "2.0.0-rc.3",
+  "targets": {
+    "Legado": {
+      "packageFolder": "legado-x86",
+      "architecture": "x86",
+      "gameVersion": "1.11700.452.21500",
+      "gameSha256": "2aad61eed6c52ad4f3badd25e9cb520a3669a83bf04d83caa29f624f03be4ee9",
+      "consoleVersion": "1.1.0",
+      "gameBin": "Bin32Release"
+    },
+    "DEV20": {
+      "packageFolder": "dev20-x64",
+      "architecture": "x64",
+      "gameVersion": "1.22400.5519.45100",
+      "gameSha256": "5359D542CB587F3F177F8C2EB4C5C0F44A36E93C3D8D90E74426988962102507",
+      "consoleVersion": "2.0.0",
+      "gameBin": "Bin64",
+      "modules": {
+        "CrySystem.dll": "97E9A829C17B2B2CA11B92424FF643CE9A050D4E1A7687BE990441E1D6E7CC01",
+        "CryGame.dll": "3692C3D0F928B96F9107041EF160D67D5EC7D10CD7CEB91B3BFDF731FF663852",
+        "CryOnline.dll": "21269613210714CE2AADB75A01CA89AE44A525003C7A11435198152864B98704"
+      }
+    }
+  }
+}

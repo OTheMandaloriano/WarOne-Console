@@ -8,6 +8,7 @@ import argparse
 import hashlib
 import json
 import logging
+import os
 import re
 import sys
 from datetime import date
@@ -16,6 +17,18 @@ from zipfile import BadZipFile, ZipFile
 
 
 VERSAO = "1.22400.5519.45100"
+
+
+def workspace_padrao(repo: Path):
+    configurado = os.environ.get("WARONE_DEV20_WORKSPACE")
+    if configurado:
+        return Path(configurado).expanduser()
+    for candidato in (repo, repo.parent):
+        if (candidato / "GameClient" / "Bin64" / "Game.exe").is_file() and (
+            candidato / "XmppServer" / "Masterserver"
+        ).is_dir():
+            return candidato
+    return None
 PAK_CVARS = (
     "scripts/network/cvars.txt",
     "scripts/network/client_cvars.txt",
@@ -307,7 +320,7 @@ def renderizar(args: argparse.Namespace) -> str:
         "### Como atualizar",
         "",
         "```powershell",
-        "python .\\ferramentas\\gerar_catalogo_comandos_dev20.py --workspace <workspace>",
+        "python .\\ferramentas\\gerar_catalogo_comandos_dev20.py --workspace \"<workspace>\"",
         "```",
         "",
     ])
@@ -317,7 +330,8 @@ def renderizar(args: argparse.Namespace) -> str:
 def main() -> int:
     repo = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--workspace", type=Path, default=Path(r"<workspace>"), help="Raiz do kit DEV20")
+    parser.add_argument("--workspace", type=Path, default=workspace_padrao(repo),
+                        help="Raiz que contém GameClient e XmppServer (ou WARONE_DEV20_WORKSPACE)")
     parser.add_argument("--output", type=Path, default=repo / "catalogos" / "dev20" / VERSAO / "catalogo.md", help="Arquivo Markdown de saída")
     parser.add_argument("--game-scripts-pak", type=Path, default=None, help="GameScriptsC_x64.pak")
     parser.add_argument("--engine-pak", type=Path, default=None, help="Engine.pak")
@@ -326,6 +340,8 @@ def main() -> int:
     parser.add_argument("--dedicated-server", type=Path, default=None, help="DedicatedServer.exe do build")
     parser.add_argument("--verbose", action="store_true", help="Mostra os caminhos usados")
     args = parser.parse_args()
+    if args.workspace is None:
+        parser.error("informe --workspace ou defina WARONE_DEV20_WORKSPACE")
     logging.basicConfig(level=logging.INFO if args.verbose else logging.WARNING, format="%(levelname)s: %(message)s")
 
     args.game_scripts_pak = args.game_scripts_pak or args.workspace / "GameClient" / "Game" / "GameScriptsC_x64.pak"

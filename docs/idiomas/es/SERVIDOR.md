@@ -14,7 +14,7 @@ Los comandos de administrador: lo que se instala en el emulador y en el servidor
 
 | Carpeta o archivo | Qué es |
 |---|---|
-| `instalar_ponte.py` | Instala y quita en el kit. Sin argumentos, solo simula |
+| `instalar_ponte.py` | Instala y quita en el kit indicado por `--kit` o `WARONE_LEGACY_KIT` |
 | `emulador/scripts/` | Archivos nuevos del emulador: la ayuda (`admin_ajuda.js`), los nombres en portugués (`admin_nomes.js` y `admin_nomes.json`) y el lado del emulador del puente (`admin_ponte.js`) |
 | `jogo/Scripts/admin_ponte.lua` | El script que se ejecuta dentro del servidor dedicado y realiza `pausar` y `soltar` |
 | `dados/` | Objetos, logros y ofertas de la tienda tal como los conoce el emulador, exportados del kit |
@@ -24,15 +24,16 @@ Los comandos de administrador: lo que se instala en el emulador y en el servidor
 ## Uso
 
 ```
-python instalar_ponte.py                      simula la instalación (no escribe nada)
-python instalar_ponte.py --aplicar            instala, con copia de seguridad en <kit>\_backups
-python instalar_ponte.py --remover --aplicar  deshace la instalación
+python instalar_ponte.py --kit "<kit>"             simula la instalación
+python instalar_ponte.py --kit "<kit>" --aplicar instala con backup reversible
+python instalar_ponte.py --kit "<kit>" --remover --aplicar deshace la instalación
+Define `WARONE_LEGACY_KIT` para no repetir `--kit`.
 ```
 
 Después de instalar o desinstalar, reinicia los Masterservers y los servidores dedicados:
 
 ```
-powershell -File ferramentas\reiniciar_masterservers.ps1 -Aplicar
+powershell -File ferramentas\reiniciar_masterservers.ps1 -Kit "<kit>" -Aplicar
 powershell -File ferramentas\reiniciar_servidores_de_partida.ps1 -Aplicar
 ```
 
@@ -44,7 +45,7 @@ funcionamiento del puente en [ARQUITETURA.md](ARQUITETURA.md).
 Después de cambiar objetos o la tienda en el kit:
 
 ```
-"D:\Level Up Local 3\IgEmulator\NodeJs\node.exe" ferramentas\exportar_dados_do_kit.js
+node ferramentas\exportar_dados_do_kit.js
 python ferramentas\gerar_lista_de_itens.py
 ```
 

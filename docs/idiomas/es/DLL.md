@@ -19,12 +19,13 @@ La consola: la DLL que se ejecuta dentro del juego y dibuja la consola y el pane
 | `dados/painel.txt`, `dados/config.txt` | El panel y la configuración por defecto, exactamente como los crea la DLL. Los actualiza la prueba |
 | `terceiros/imgui/` | Dear ImGui 1.89.9, sin cambios |
 | `testes/` | El programa que imita al juego, el guion de pruebas y la comprobación de las capturas |
-| `compilar.bat` | Compila con el Visual Studio instalado |
+| `compilar.bat` | Compila el cliente legado V1 x86 |
+| `compilar-dev20.bat` | Compila el cliente DEV20 x64; recibe el workspace del juego |
 | `saida/` | Lo que genera la compilación. No entra en el repositorio |
 
 ## Compilar y probar
 
-Requiere Visual Studio con la carga de trabajo de C++ para escritorio y las herramientas de 32 bits.
+Requiere Visual Studio con C++ x86/x64, MASM y Python 3 para generar los datos DEV20.
 
 ```
 compilar.bat                                  genera saida\d3d9.dll
@@ -35,9 +36,7 @@ Lo que comprueba la prueba está en [TESTES.md](TESTES.md).
 
 ## Cambiar de versión
 
-La versión está en un solo lugar, `src/versao.h`, en dos líneas (el texto y los números). Aparece en
-pantalla, en el registro y en las propiedades de `d3d9.dll`, de donde la leen el instalador y el
-empaquetador. Al cambiarla, añade la entrada en el `CHANGELOG.md` de la raíz.
+Cada objetivo tiene una fuente de versión: `src/versao.h` para V1 y `src/versao_dev20.h` para DEV20. El instalador elige la DLL por arquitectura PE y hash de `Game.exe`; `instalador/alvos.json` enumera las builds y la versión del paquete. Al cambiar un objetivo, actualiza el changelog en cinco idiomas, compila ambos y genera el paquete universal.
 
 ## Cambiar el panel o la configuración por defecto
 

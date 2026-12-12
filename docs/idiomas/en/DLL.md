@@ -19,12 +19,13 @@ The console: the DLL that runs inside the game and draws the console and the pan
 | `dados/painel.txt`, `dados/config.txt` | The default panel and settings, exactly as the DLL creates them. Updated by the test |
 | `terceiros/imgui/` | Dear ImGui 1.89.9, unmodified |
 | `testes/` | The program that imitates the game, the test script and the screenshot check |
-| `compilar.bat` | Builds with the installed Visual Studio |
+| `compilar.bat` | Builds the V1 x86 client |
+| `compilar-dev20.bat` | Builds the DEV20 x64 client; accepts the game workspace |
 | `saida/` | What the build produces. It does not go into the repository |
 
 ## Build and test
 
-Needs Visual Studio with the desktop C++ workload and the 32-bit tools.
+Needs Visual Studio with x86/x64 C++, MASM, and Python 3 for DEV20 data generation.
 
 ```
 compilar.bat                                  builds saida\d3d9.dll
@@ -35,9 +36,7 @@ What the test checks is in [TESTES.md](TESTES.md).
 
 ## Changing the version
 
-The version lives in one place only, `src/versao.h`, in two lines (the text and the numbers). It shows on
-screen, in the log and in the properties of `d3d9.dll`, which is where the installer and the packager read
-it from. When you change it, add the entry to the `CHANGELOG.md` at the root.
+Each target has one version source: `src/versao.h` for V1 and `src/versao_dev20.h` for DEV20. The installer selects the DLL by PE architecture and `Game.exe` hash; `instalador/alvos.json` records supported builds and package version. Update the changelog in five languages, build both targets, then create the universal package.
 
 ## Changing the default panel or settings
 

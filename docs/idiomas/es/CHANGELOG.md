@@ -27,8 +27,10 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 - El inventario DEV20 se relee cuando `admin_cmd` queda listo, al abrir Panel/Cheats/Variables y una vez cuando responde una sala local; los nombres ausentes se indican como ausentes del inventario actual. Los interruptores remotos explican si falta sala o servidor dedicado.
 - El estado sin sala ahora indica que Masterserver no asoció la sesión a una sala; el interruptor permanece bloqueado para no enviar comandos a otro dedicado.
 - La búsqueda del panel queda alineada con la columna de controles, con el icono y el campo integrados.
+- El instalador universal detecta V1 x86 o DEV20 x64 por arquitectura y hash; `-Alvo` permite elegir explícitamente. El empaquetador crea un ZIP con ambas DLL separadas y excluye PAKs e `imagens.bin`.
 - Se bloquean los valores positivos de `cl_hack_recoil` tras el cierre de `Game.exe`; la inmortalidad identifica la lectura del dedicado como estado de la CVar, sin afirmar un efecto en el jugador. Los avisos muestran el detalle de respuesta.
 - `cl_ds_command` con una CVar remota solo se envía tras una lectura reciente de sala/servidor; los interruptores remotos permanecen deshabilitados si el estado es desconocido o antiguo.
+- El paquete y el instalador universales detectan V1 x86 o DEV20 x64 mediante el manifiesto; cada carpeta recibe solo su DLL compatible y el paquete excluye PAK e `imagens.bin`.
 
 ### Limitaciones
 

@@ -4,13 +4,14 @@
 Abre o jogo pelo arquivo de login do kit com um roteiro de teste, responde Sim ao aviso de aplicativo já aberto
 (que o jogo mostra sempre que os servidores de partida estão na mesma máquina), acompanha o registro do console,
 mede de fora como está a seta do Windows com o console aberto e fechado, e no fim fecha o jogo pela janela.
-Durante o roteiro o jogo não recebe teclado nem mouse. Não mostra linha de comando nem o arquivo de login."""
-import ctypes, ctypes.wintypes as w, io, os, re, subprocess, sys, time
+Durante o roteiro o jogo não recebe teclado nem mouse. Não mostra linha de comando nem o arquivo de login.
+Uso: python roteiro_no_jogo.py --kit <kit legado>"""
+import argparse, ctypes, ctypes.wintypes as w, io, os, re, subprocess, sys, time
 
-# A pasta do kit vem da variável de ambiente WARONE_KIT; sem ela, vale a pasta padrão do kit.
-KIT = os.environ.get("WARONE_KIT", r"D:\Level Up Local 3")
-BIN = os.path.join(KIT, "Warface", "Bin32Release")
-REGISTRO = os.path.join(BIN, "ConsoleWarOne", "registro.log")
+# A pasta do kit vem de --kit, WARONE_KIT ou WARONE_LEGACY_KIT.
+KIT = os.environ.get("WARONE_KIT") or os.environ.get("WARONE_LEGACY_KIT")
+BIN = os.path.join(KIT, "Warface", "Bin32Release") if KIT else None
+REGISTRO = os.path.join(BIN, "ConsoleWarOne", "registro.log") if BIN else None
 ROTEIRO = ("esperar=1.5;foto;esperarjogo;esperar=45;"
            "abrir;aba=1;esperar=6;foto;"
            "aba=0;linha=ajuda;esperar=4;foto;"
@@ -129,6 +130,15 @@ def medir(janela, segundos, rotulo, x, y):
 
 
 def main():
+    global KIT, BIN, REGISTRO
+    parser = argparse.ArgumentParser(description="Executa o roteiro visual dentro do cliente legado V1.")
+    parser.add_argument("--kit", default=KIT, help="raiz do kit legado (ou WARONE_LEGACY_KIT)")
+    args = parser.parse_args()
+    if not args.kit:
+        parser.error("informe --kit ou defina WARONE_KIT/WARONE_LEGACY_KIT")
+    KIT = args.kit
+    BIN = os.path.join(KIT, "Warface", "Bin32Release")
+    REGISTRO = os.path.join(BIN, "ConsoleWarOne", "registro.log")
     if clientes():
         diz("já há um jogo aberto: não abri outro")
         return 2

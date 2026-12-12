@@ -3,6 +3,19 @@ rem Compila o alvo x64 para Warface DEV20. O alvo legado x86 permanece em compil
 setlocal
 cd /d "%~dp0"
 
+set "WORKSPACE=%~1"
+if not defined WORKSPACE if exist "%~dp0..\..\GameClient\Bin64\Game.exe" for %%I in ("%~dp0..\..") do set "WORKSPACE=%%~fI"
+if not defined WORKSPACE if exist "%~dp0..\GameClient\Bin64\Game.exe" for %%I in ("%~dp0..") do set "WORKSPACE=%%~fI"
+if not defined WORKSPACE (
+    echo USO: compilar-dev20.bat "pasta do workspace com GameClient e XmppServer"
+    exit /b 2
+)
+for %%I in ("%WORKSPACE%") do set "WORKSPACE=%%~fI"
+if not exist "%WORKSPACE%\GameClient\Bin64\Game.exe" (
+    echo FALTA GameClient\Bin64\Game.exe em "%WORKSPACE%".
+    exit /b 2
+)
+
 set "VCVARS="
 set "VSWHERE=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
 if exist "%VSWHERE%" (
@@ -57,14 +70,14 @@ if errorlevel 1 (
 
 set "PACOTE=%OUT%\ConsoleWarOne"
 if not exist "%PACOTE%" mkdir "%PACOTE%"
-python ..\ferramentas\gerar_dados_dev20.py --workspace "<workspace>" --output "%PACOTE%\dados.txt"
+python ..\ferramentas\gerar_dados_dev20.py --workspace "%WORKSPACE%" --output "%PACOTE%\dados.txt"
 set "CODIGO_DADOS=%ERRORLEVEL%"
 if "%CODIGO_DADOS%"=="1" (
     echo FALHOU ao gerar os dados atuais do DEV20.
     exit /b 1
 )
 if "%CODIGO_DADOS%"=="2" echo AVISO: dados gerados sem localizacao completa; os nomes internos continuam disponiveis.
-python ..\ferramentas\gerar_imagens.py "<workspace>\GameClient\Game\GameData.pak" --saida "%PACOTE%\imagens.bin" --dados "%PACOTE%\dados.txt"
+python ..\ferramentas\gerar_imagens.py "%WORKSPACE%\GameClient\Game\GameData.pak" --saida "%PACOTE%\imagens.bin" --dados "%PACOTE%\dados.txt"
 if errorlevel 1 (
     echo FALHOU ao gerar as pre-visualizacoes. Instale as dependencias de ferramentas\requirements-dev20.txt.
     exit /b 1

@@ -11,6 +11,7 @@ carrega Tweaks.lua e depois admin_ponte.lua, sem substituir o bootstrap do jogo.
 """
 
 import argparse
+import base64
 import hashlib
 import io
 import json
@@ -357,11 +358,15 @@ def patch_admin_ponte_js(data, source_data):
     return instalado.encode("utf-8-sig" if data.startswith(b"\xef\xbb\xbf") else "utf-8")
 
 
-def process_snapshot():
+def process_snapshot(workspace):
     import subprocess
+    game_root = str((workspace / "GameClient").resolve())
+    game_root_b64 = base64.b64encode(game_root.encode("utf-8")).decode("ascii")
     command = (
+        "$r=[System.Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('" + game_root_b64 + "')); "
+        "$prefix=$r.TrimEnd('\\')+'\\'; "
         "$p=Get-CimInstance Win32_Process -Filter \"Name='Game.exe' OR Name='DedicatedServer.exe'\" "
-        "-ErrorAction SilentlyContinue | Where-Object { $_.ExecutablePath -like '<workspace>\\GameClient\\*' } "
+        "-ErrorAction SilentlyContinue | Where-Object { $_.ExecutablePath -and $_.ExecutablePath.StartsWith($prefix,[System.StringComparison]::OrdinalIgnoreCase) } "
         "| Select-Object ProcessId,Name,ExecutablePath | ConvertTo-Json -Compress"
     )
     result = subprocess.run(
@@ -377,7 +382,7 @@ def process_snapshot():
 
 
 def install(workspace, project, verbose=False):
-    running = process_snapshot()
+    running = process_snapshot(workspace)
     source_lua = project / SOURCE_LUA_REL
     source_wrapper = project / SOURCE_WRAPPER_REL
     source_bridge_js = project / "servidor" / "emulador" / "scripts" / "admin_ponte.js"
@@ -517,7 +522,7 @@ def remove(workspace, backup_root):
         raise BridgeInstallError("O manifesto não está em estado aplicado; nenhum arquivo foi removido.")
     if Path(manifest.get("workspace", "")).resolve() != workspace:
         raise BridgeInstallError("O backup pertence a outro workspace.")
-    running = process_snapshot()
+    running = process_snapshot(workspace)
     if running:
         raise BridgeInstallError("Feche o Game.exe e os DedicatedServer.exe deste workspace antes de remover a ponte.")
     for rel, item in manifest["files"].items():
@@ -544,16 +549,25 @@ def remove(workspace, backup_root):
 
 def main():
     parser = argparse.ArgumentParser(description="Instala ou remove a ponte Lua do Warface DEV20.")
-    parser.add_argument("--workspace", type=Path, default=Path(r"<workspace>"),
-                        help=r"raiz local do kit DEV20 (padrão: <workspace>)")
+    repo = Path(__file__).resolve().parents[1]
+    configurado = os.environ.get("WARONE_DEV20_WORKSPACE")
+    padrao = Path(configurado).expanduser() if configurado else None
+    if padrao is None:
+        padrao = next((p for p in (repo, repo.parent)
+                       if (p / "GameClient" / "Bin64" / "Game.exe").is_file()
+                       and (p / "XmppServer" / "Masterserver").is_dir()), None)
+    parser.add_argument("--workspace", type=Path, default=padrao,
+                        help="raiz que contém GameClient e XmppServer (ou WARONE_DEV20_WORKSPACE)")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--aplicar", action="store_true", help="aplica com backup reversível")
     mode.add_argument("--remover", action="store_true", help="restaura um backup anterior")
     parser.add_argument("--backup", type=Path, help="backup específico para --remover")
     parser.add_argument("--verbose", action="store_true", help="mostra o plano de arquivos")
     args = parser.parse_args()
+    if args.workspace is None:
+        parser.error("informe --workspace ou defina WARONE_DEV20_WORKSPACE")
     workspace = args.workspace.resolve()
-    project = Path(__file__).resolve().parents[1]
+    project = repo
     try:
         if not workspace.is_dir():
             raise BridgeInstallError("Workspace não encontrado: " + str(workspace))

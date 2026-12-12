@@ -1,4 +1,5 @@
 # Cliente DEV20 x64
+El instalador universal lee `instalador/alvos.json`, detecta V1 x86 o DEV20 x64 según el `Game.exe` elegido y comprueba los hashes. Instala cada cliente en una carpeta separada.
 
 Este destino está separado del cliente legado de 2015. Compila una DLL x64 para `GameClient\Bin64\Game.exe` y conserva la implementación antigua en `dll\compilar.bat`.
 
@@ -51,27 +52,29 @@ El cliente usa el handler XMPP `admin_cmd` de `CryGame.dll`; el servidor sigue d
 | `tu` | En la sala actual, marca el perfil admin como no listo e incrementa la revisión de la sala |
 | `pausar`, `soltar` | `admin_cmd.js` escribe solicitudes para `admin_ponte.lua`; Lua solo acepta `sys_AI 0/1`, confirma el valor y libera la IA al cambiar la misión. El instalador DEV20 conserva el bootstrap compilado: redirige la carga de `scripts/Tweaks.lua` a `scripts/WarOneTweaks.lua`; el wrapper carga el Tweaks original y después el puente. |
 
-Simula con `python servidor\instalar_ponte_dev20.py --workspace <workspace>`. Añade `--aplicar` para guardar copias del PAK y de los archivos del Masterserver, instalar `Scripts\admin_ponte.lua` y `Scripts\WarOneTweaks.lua`, crear la carpeta de solicitudes y definir `admin_ponte.pasta`. `--remover --backup <carpeta>` restaura los originales si los archivos instalados no cambiaron. El instalador no sustituye el PAK mientras Game.exe o DedicatedServer.exe lo mantienen abierto.
+Simula con `python servidor\instalar_ponte_dev20.py --workspace "<workspace>"`. Añade `--aplicar` para guardar copias del PAK y de los archivos del Masterserver, instalar `Scripts\admin_ponte.lua` y `Scripts\WarOneTweaks.lua`, crear la carpeta de solicitudes y definir `admin_ponte.pasta`. `--remover --backup <carpeta>` restaura los originales si los archivos instalados no cambiaron. El instalador no sustituye el PAK mientras Game.exe o DedicatedServer.exe lo mantienen abierto.
 
 Los PAK contienen nombres de CVar y `cl_ds_command` en presets de testmode, pero eso no prueba su registro en el cliente de producción. En la captura de runtime enviada en una prueba, `?hack` lista `cl_hack_sway` (no `cl_hack_sway_h`) y `g_hack_magnet_offset` está en 10; el panel usa el nombre observado, conserva el antiguo como candidato sin confirmar y ofrece 4 y 10 para la distancia. La búsqueda textual no encontró binds F1/F2/F3 en las entradas PAK/config revisadas; el origen de la cámara asignada a F1 sigue sin identificar. `r_GetScreenShot` sigue como candidato no confirmado. `test1` y `tu` ya aparecen en el panel y en `/remote help`.
 
 `XmppServer\Masterserver\scripts\admin_nomes_dev20.json` se genera con el paquete para evitar recorrer el PAK y miles de XML dentro del bucle del Masterserver.
 
 ## Compilar y empaquetar
+El ZIP universal se crea con `ferramentas/empacotar.ps1`; incluye las DLL de V1 y DEV20 en carpetas separadas y omite los PAK y `imagens.bin`.
 
 En PowerShell:
 
 ```powershell
-.\dll\compilar-dev20.bat
+.\dll\compilar.bat
+.\dll\compilar-dev20.bat "<workspace>"
+powershell -File .\ferramentas\empacotar.ps1
 ```
 
 El resultado está en `dll\saida\DEV20-x64\`: `d3d9.dll`, `ConsoleWarOne` con `dados.txt`, `painel.txt`, `config.txt` e `imagens.bin`, y `Servidor\AdminPonte` con `admin_ponte.lua`, `admin_ponte.js` y `WarOneTweaks.lua`. `GameData.pak` y `GameScriptsC_x64.pak` son ZIP en esta build. Para regenerar solo los datos:
 
 ```powershell
-python .\ferramentas\gerar_dados_dev20.py --workspace <workspace> --verbose
+python .\ferramentas\gerar_dados_dev20.py --workspace "<workspace>" --verbose
 ```
 
 El generador de listas lee `<workspace>\XmppServer\Masterserver\cache_json\items.json`; el de imágenes lee `<workspace>\GameClient\Game\GameData.pak` directamente como ZIP. Las vistas previas cubren los iconos presentes en los assets de esta versión.
 
-`dll\compilar-dev20.bat` compiló el PE x64 y empaquetó datos, imágenes y scripts. La DLL de `Bin64` coincide con el hash de build; se conservó `config.txt`. Pasaron `idiomas.py`, `conferir.py` y `node --check`. PVE/PVP se reiniciaron y cargaron 40 misiones. Dos logs de dedicados registraron `[AdminPonte] ponte ativa`; dos procesos antiguos no permanecieron activos después del reinicio. Ele confirmó `/remote help` con lista y toast. Aún falta probar `/remote pausar` y `/remote soltar` en una partida y leer de vuelta `sys_AI`.
-
+Al 2026-12-12, WER registró dos fallos distintos: c0000409 en ucrtbase.dll después de escribir cl_hack_recoil y luego c0000005 en cryaction.dll+0x5c4b8 al entrar en bw_hideout. El último Game.log muestra no_masterserver y los envíos de cl_ds_command g_cheats 1/0 fallidos antes de cargar el mapa local. El análisis estático confirma una lectura por puntero nulo en 0x10; el llamador sigue sin identificar porque WER no conservó el dump. La proxy D3D9 estaba cargada, pero eso no demuestra que causara el fallo. El paquete universal 2.0.0-rc.3 es local y no está publicado; la protección de CVars remotas está instalada, pero la estabilidad en el juego aún debe validarse.

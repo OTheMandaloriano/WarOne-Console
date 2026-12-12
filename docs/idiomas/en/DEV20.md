@@ -1,4 +1,5 @@
 # DEV20 x64 client
+The universal installer reads `instalador/alvos.json`, detects V1 x86 or DEV20 x64 from the selected `Game.exe`, and verifies the build hashes. Install in a separate folder for each client.
 
 This target is separate from the 2015 legacy client. It builds an x64 DLL for `GameClient\Bin64\Game.exe` and keeps the old implementation in `dll\compilar.bat`.
 
@@ -56,20 +57,22 @@ PAKs contain CVar names and `cl_ds_command` in testmode presets, which does not 
 `XmppServer\Masterserver\scripts\admin_nomes_dev20.json` is generated with the package, avoiding a PAK scan and thousands of XML parses in the Masterserver loop.
 
 ## Build and package
+The universal ZIP is created by `ferramentas/empacotar.ps1`; it carries V1 and DEV20 DLLs in separate folders and omits game PAKs and `imagens.bin`.
 
 In PowerShell:
 
 ```powershell
-.\dll\compilar-dev20.bat
+.\dll\compilar.bat
+.\dll\compilar-dev20.bat "<workspace>"
+powershell -File .\ferramentas\empacotar.ps1
 ```
 
 The output is in `dll\saida\DEV20-x64\`: `d3d9.dll`, `ConsoleWarOne` with `dados.txt`, `painel.txt`, `config.txt`, and `imagens.bin`, plus `Servidor\AdminPonte` with `admin_ponte.lua`, `admin_ponte.js`, and `WarOneTweaks.lua`. Both `GameData.pak` and `GameScriptsC_x64.pak` are ZIP files in this build. To regenerate only the data:
 
 ```powershell
-python .\ferramentas\gerar_dados_dev20.py --workspace <workspace> --verbose
+python .\ferramentas\gerar_dados_dev20.py --workspace "<workspace>" --verbose
 ```
 
 The data generator reads `<workspace>\XmppServer\Masterserver\cache_json\items.json`; the image generator reads `<workspace>\GameClient\Game\GameData.pak` directly as a ZIP. Previews cover icons present in this build's assets.
 
-`dll\compilar-dev20.bat` compiled the x64 PE and packaged the data, images, and bridge scripts. The DLL in `Bin64` matches the build hash; `config.txt` was preserved. `idiomas.py`, `conferir.py`, and `node --check` passed. PVE/PVP Masterservers restarted and loaded 40 missions. Two dedicated logs recorded `[AdminPonte] ponte ativa`; two older processes did not remain running after restart. Ele confirmed `/remote help` with its list and toast. `/remote pausar` and `/remote soltar` still need a match test and a `sys_AI` readback.
-
+As of 2026-12-12, WER recorded two different crashes: c0000409 in ucrtbase.dll after a cl_hack_recoil write, then c0000005 in cryaction.dll+0x5c4b8 while entering bw_hideout. The latest Game.log shows no_masterserver and failed cl_ds_command g_cheats 1/0 sends before the local map load. Static disassembly confirms a null-pointer read at 0x10; the caller remains unknown because WER retained no dump. The D3D9 proxy was loaded, but that alone does not prove it caused the crash. The universal package 2.0.0-rc.3 is local and unpublished; the remote CVar guard is installed, while game stability still needs validation.

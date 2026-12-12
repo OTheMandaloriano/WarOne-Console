@@ -1,85 +1,141 @@
-﻿# Monta o pacote de versão do Console WarOne: a pasta que a equipe extrai para instalar.
-#
-#   powershell -File ferramentas\empacotar.ps1
-#
-# O pacote sai em pacotes\Console-WarOne-<versão>.zip, com o SHA-256 ao lado. Dentro dele:
-#
-#   INSTALAR.bat, REMOVER.bat, LEIA-ME.txt
-#   instalador\Instalar-Console.ps1
-#   arquivos\d3d9.dll
-#   arquivos\ConsoleWarOne\dados.txt, painel.txt, config.txt
-#   licencas\console-warone.txt, dear-imgui.txt
-#
-# A versão vem das propriedades do d3d9.dll compilado (que vêm de dll\src\versao.h). Antes de montar, confere
-# que a DLL é mais nova que o código, que os arquivos de dados são os que a DLL cria e que a DLL não carrega
-# nenhum dado desta máquina. Rode antes dll\testes\rodar_teste.ps1.
+﻿# Monta um pacote universal: o instalador escolhe o alvo pela arquitetura e pelo hash do Game.exe.
+# A DLL do jogo e as imagens extraídas do GameData.pak não entram no histórico do Git.
+[CmdletBinding()]
+param([string]$PastaSaida = '')
+
 $ErrorActionPreference = 'Stop'
 $raiz = Split-Path -Parent $PSScriptRoot
-$dll = "$raiz\dll\saida\d3d9.dll"
+$manifestoPath = Join-Path $raiz 'instalador\alvos.json'
+if (-not (Test-Path -LiteralPath $manifestoPath)) { throw 'Falta instalador\alvos.json.' }
+$manifesto = Get-Content -LiteralPath $manifestoPath -Raw -Encoding UTF8 | ConvertFrom-Json
+$pacotes = if ($PastaSaida) { [System.IO.Path]::GetFullPath($PastaSaida) } else { Join-Path $raiz 'pacotes' }
 
-function Parar($texto) { Write-Host "PARADO: $texto" -ForegroundColor Red; exit 1 }
+function Parar([string]$texto) { throw "PACOTE NÃO GERADO: $texto" }
+function Sha([string]$caminho) { (Get-FileHash -LiteralPath $caminho -Algorithm SHA256).Hash.ToLowerInvariant() }
 
-if (-not (Test-Path -LiteralPath $dll)) { Parar 'falta dll\saida\d3d9.dll. Rode dll\testes\rodar_teste.ps1.' }
-$info = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($dll)
-if ($info.ProductName -ne 'Console WarOne') { Parar 'o d3d9.dll de dll\saida não é o do console.' }
-$versao = $info.ProductVersion
-
-# A DLL tem de ser mais nova que todo o código dela.
-$fonteMaisNova = Get-ChildItem -LiteralPath "$raiz\dll\src" -File | Sort-Object LastWriteTime -Descending | Select-Object -First 1
-if ($fonteMaisNova.LastWriteTime -gt (Get-Item -LiteralPath $dll).LastWriteTime) {
-    Parar "o código mudou depois da compilação ($($fonteMaisNova.Name)). Rode dll\testes\rodar_teste.ps1."
+function ArquiteturaDoPe([string]$caminho) {
+    $arquivo = [System.IO.File]::Open($caminho, 'Open', 'Read', 'ReadWrite')
+    try {
+        $leitor = New-Object System.IO.BinaryReader($arquivo)
+        if ($arquivo.Length -lt 0x40) { return '' }
+        $arquivo.Position = 0x3C
+        $cabecalho = $leitor.ReadInt32()
+        if ($cabecalho -lt 0x40 -or $cabecalho -gt ($arquivo.Length - 6)) { return '' }
+        $arquivo.Position = $cabecalho
+        if ($leitor.ReadUInt32() -ne 0x00004550) { return '' }
+        switch ($leitor.ReadUInt16()) {
+            0x014C { return 'x86' }
+            0x8664 { return 'x64' }
+            default { return '' }
+        }
+    } finally { $arquivo.Close() }
 }
 
-# O painel e a configuração do pacote têm de ser os que esta DLL cria (o teste da DLL deixa os dois iguais).
-foreach ($nome in @('painel.txt', 'config.txt')) {
-    $criado = "$raiz\dll\saida\ConsoleWarOne\$nome"
-    $guardado = "$raiz\dll\dados\$nome"
-    if (-not (Test-Path -LiteralPath $guardado)) { Parar "falta dll\dados\$nome. Rode dll\testes\rodar_teste.ps1." }
-    if ((Test-Path -LiteralPath $criado) -and (Get-FileHash $criado).Hash -ne (Get-FileHash $guardado).Hash) {
-        Parar "dll\dados\$nome não é o que esta DLL cria. Rode dll\testes\rodar_teste.ps1."
+function ConferirDll([string]$alvo, [string]$caminho, [string]$arquitetura, [string]$versao) {
+    if (-not (Test-Path -LiteralPath $caminho)) { Parar "falta a DLL $alvo em $caminho; compile esse alvo primeiro." }
+    $info = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($caminho)
+    if ($info.ProductName -ne 'Console WarOne') { Parar "a DLL $alvo não se identifica como Console WarOne." }
+    if ([string]$info.ProductVersion -ne $versao) { Parar "versão da DLL ${alvo}: $($info.ProductVersion), manifesto: $versao." }
+    if ((ArquiteturaDoPe $caminho) -ne $arquitetura) { Parar "a arquitetura da DLL $alvo não é $arquitetura." }
+    $dllTime = (Get-Item -LiteralPath $caminho).LastWriteTime
+    $fontes = Get-ChildItem -LiteralPath (Join-Path $raiz 'dll\src') -File -Recurse
+    $fonteNova = $fontes | Where-Object LastWriteTime -gt $dllTime | Select-Object -First 1
+    if ($fonteNova) { Parar "$($fonteNova.Name) mudou depois da DLL $alvo; recompile os dois alvos." }
+    return $info
+}
+
+$dllLegado = Join-Path $raiz 'dll\saida\d3d9.dll'
+$dadosLegado = Join-Path $raiz 'dll\dados'
+$pastaDev20 = Join-Path $raiz 'dll\saida\DEV20-x64\ConsoleWarOne'
+$dllDev20 = Join-Path $raiz 'dll\saida\DEV20-x64\d3d9.dll'
+
+$infoLegado = ConferirDll 'Legado x86' $dllLegado 'x86' $manifesto.targets.Legado.consoleVersion
+$infoDev20 = ConferirDll 'DEV20 x64' $dllDev20 'x64' $manifesto.targets.DEV20.consoleVersion
+
+foreach ($nome in @('dados.txt', 'painel.txt', 'config.txt')) {
+    $legado = Join-Path $dadosLegado $nome
+    $dev20 = Join-Path $pastaDev20 $nome
+    if (-not (Test-Path -LiteralPath $legado)) { Parar "falta dll\dados\$nome do alvo Legado." }
+    if (-not (Test-Path -LiteralPath $dev20)) { Parar "falta dll\saida\DEV20-x64\ConsoleWarOne\$nome." }
+}
+
+foreach ($alvo in @(
+    @{ Nome = 'Legado'; Dll = $dllLegado },
+    @{ Nome = 'DEV20'; Dll = $dllDev20 }
+)) {
+    $bytes = [System.IO.File]::ReadAllBytes($alvo.Dll)
+    $comoTexto = [System.Text.Encoding]::GetEncoding(28591).GetString($bytes)
+    $largo = [System.Text.Encoding]::Unicode.GetString($bytes)
+    $proibidos = @($env:USERNAME, $env:COMPUTERNAME, ':\Users\') | Where-Object { $_ -and $_.Length -ge 4 }
+    foreach ($termo in $proibidos) {
+        if ($comoTexto.IndexOf($termo, [System.StringComparison]::OrdinalIgnoreCase) -ge 0 -or
+            $largo.IndexOf($termo, [System.StringComparison]::OrdinalIgnoreCase) -ge 0) {
+            Parar "a DLL $($alvo.Nome) contém um dado desta máquina; não empacotei."
+        }
     }
 }
-if (-not (Test-Path -LiteralPath "$raiz\dll\dados\dados.txt")) { Parar 'falta dll\dados\dados.txt.' }
 
-# A DLL vai para outras máquinas: não pode carregar o usuário, o nome desta máquina nem caminho de pasta de usuário.
-$bytes = [System.IO.File]::ReadAllBytes($dll)
-$comoTexto = [System.Text.Encoding]::GetEncoding(28591).GetString($bytes)
-$largo = [System.Text.Encoding]::Unicode.GetString($bytes)
-$proibidos = @($env:USERNAME, $env:COMPUTERNAME, ':\Users\') | Where-Object { $_ -and $_.Length -ge 4 }
-foreach ($termo in $proibidos) {
-    if ($comoTexto.IndexOf($termo, [System.StringComparison]::OrdinalIgnoreCase) -ge 0 -or
-        $largo.IndexOf($termo, [System.StringComparison]::OrdinalIgnoreCase) -ge 0) {
-        Parar 'o d3d9.dll carrega um dado desta máquina (usuário, nome da máquina ou caminho de pasta de usuário). Não empacotei.'
+New-Item -ItemType Directory -Path $pacotes -Force | Out-Null
+$pacotes = (Resolve-Path -LiteralPath $pacotes).Path.TrimEnd('\')
+$nome = "Console-WarOne-$($manifesto.packageVersion)"
+$zip = Join-Path $pacotes "$nome.zip"
+$shaPath = Join-Path $pacotes "$nome.sha256.txt"
+if (Test-Path -LiteralPath $zip) { Parar "já existe $zip; arquive-o antes de gerar outro pacote com a mesma versão." }
+if (Test-Path -LiteralPath $shaPath) { Parar "já existe $shaPath; arquive-o antes de gerar outro pacote com a mesma versão." }
+
+$stage = Join-Path $pacotes ('.stage-' + [System.Guid]::NewGuid().ToString('N'))
+$stageCompleto = [System.IO.Path]::GetFullPath($stage)
+if (-not $stageCompleto.StartsWith($pacotes + '\', [System.StringComparison]::OrdinalIgnoreCase)) {
+    Parar 'a pasta temporária saiu do diretório de pacotes.'
+}
+try {
+    $legadoPackage = Join-Path $stage 'arquivos\legado-x86'
+    $dev20Package = Join-Path $stage 'arquivos\dev20-x64'
+    $pastasDoPacote = @(
+        (Join-Path $stage 'instalador'),
+        (Join-Path $legadoPackage 'ConsoleWarOne'),
+        (Join-Path $dev20Package 'ConsoleWarOne'),
+        (Join-Path $stage 'licencas')
+    )
+    New-Item -ItemType Directory -Path $pastasDoPacote -Force | Out-Null
+
+    Copy-Item -LiteralPath (Join-Path $raiz 'INSTALAR.bat'), (Join-Path $raiz 'REMOVER.bat') -Destination $stage
+    Copy-Item -LiteralPath (Join-Path $raiz 'instalador\Instalar-Console.ps1') -Destination (Join-Path $stage 'instalador')
+    Copy-Item -LiteralPath $manifestoPath -Destination (Join-Path $stage 'instalador\alvos.json')
+    Copy-Item -LiteralPath $dllLegado -Destination (Join-Path $legadoPackage 'd3d9.dll')
+    Copy-Item -LiteralPath $dllDev20 -Destination (Join-Path $dev20Package 'd3d9.dll')
+    foreach ($nomeArquivo in @('dados.txt', 'painel.txt', 'config.txt')) {
+        Copy-Item -LiteralPath (Join-Path $dadosLegado $nomeArquivo) -Destination (Join-Path $legadoPackage "ConsoleWarOne\$nomeArquivo")
+        Copy-Item -LiteralPath (Join-Path $pastaDev20 $nomeArquivo) -Destination (Join-Path $dev20Package "ConsoleWarOne\$nomeArquivo")
+    }
+    Copy-Item -LiteralPath (Join-Path $raiz 'instalador\LEIA-ME.txt') -Destination $stage
+    Copy-Item -LiteralPath (Join-Path $raiz 'LICENSE') -Destination (Join-Path $stage 'licencas\console-warone.txt')
+    Copy-Item -LiteralPath (Join-Path $raiz 'dll\terceiros\imgui\LICENSE.txt') -Destination (Join-Path $stage 'licencas\dear-imgui.txt')
+    Copy-Item -LiteralPath (Join-Path $raiz 'dll\terceiros\fontawesome\LICENSE.txt') -Destination (Join-Path $stage 'licencas\font-awesome.txt')
+
+    $versoes = [ordered]@{
+        produto = 'Console WarOne'
+        pacote = $manifesto.packageVersion
+        alvos = [ordered]@{
+            Legado = [ordered]@{ console = [string]$infoLegado.ProductVersion; jogo = [string]$manifesto.targets.Legado.gameVersion; arquitetura = 'x86' }
+            DEV20 = [ordered]@{ console = [string]$infoDev20.ProductVersion; jogo = [string]$manifesto.targets.DEV20.gameVersion; arquitetura = 'x64' }
+        }
+    }
+    [System.IO.File]::WriteAllText((Join-Path $stage 'versoes.json'), ($versoes | ConvertTo-Json -Depth 6), (New-Object System.Text.UTF8Encoding($false)))
+    Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip -CompressionLevel Optimal
+    $sha = Sha $zip
+    [System.IO.File]::WriteAllText($shaPath, "$sha  $nome.zip`r`n", (New-Object System.Text.UTF8Encoding($false)))
+
+    Write-Host "PACOTE: pacotes\$nome.zip" -ForegroundColor Green
+    Write-Host ("  tamanho: {0:N0} KB" -f ((Get-Item -LiteralPath $zip).Length / 1KB))
+    Write-Host "  SHA-256: $sha"
+    Write-Host "  V1:     Console WarOne $($infoLegado.ProductVersion), x86"
+    Write-Host "  DEV20:  Console WarOne $($infoDev20.ProductVersion), x64"
+} finally {
+    if (Test-Path -LiteralPath $stage) {
+        $limpar = [System.IO.Path]::GetFullPath($stage)
+        if ($limpar.StartsWith($pacotes + '\.stage-', [System.StringComparison]::OrdinalIgnoreCase)) {
+            Remove-Item -LiteralPath $stage -Recurse -Force -Confirm:$false
+        }
     }
 }
-
-$nome = "Console-WarOne-$versao"
-$pacotes = "$raiz\pacotes"
-$palco = "$pacotes\$nome"
-if (Test-Path -LiteralPath $palco) { Remove-Item -LiteralPath $palco -Recurse -Force -Confirm:$false }
-New-Item -ItemType Directory -Path "$palco\instalador", "$palco\arquivos\ConsoleWarOne", "$palco\licencas" -Force | Out-Null
-
-Copy-Item -LiteralPath "$raiz\INSTALAR.bat", "$raiz\REMOVER.bat" -Destination $palco
-Copy-Item -LiteralPath "$raiz\instalador\LEIA-ME.txt" -Destination $palco
-Copy-Item -LiteralPath "$raiz\instalador\Instalar-Console.ps1" -Destination "$palco\instalador"
-Copy-Item -LiteralPath $dll -Destination "$palco\arquivos"
-foreach ($arquivo in @('dados.txt', 'painel.txt', 'config.txt')) {
-    Copy-Item -LiteralPath "$raiz\dll\dados\$arquivo" -Destination "$palco\arquivos\ConsoleWarOne"
-}
-Copy-Item -LiteralPath "$raiz\LICENSE" -Destination "$palco\licencas\console-warone.txt"
-Copy-Item -LiteralPath "$raiz\dll\terceiros\imgui\LICENSE.txt" -Destination "$palco\licencas\dear-imgui.txt"
-
-$zip = "$pacotes\$nome.zip"
-if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip -Force -Confirm:$false }
-Compress-Archive -Path $palco -DestinationPath $zip -CompressionLevel Optimal
-Remove-Item -LiteralPath $palco -Recurse -Force -Confirm:$false
-
-$sha = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
-[System.IO.File]::WriteAllText("$pacotes\$nome.sha256.txt", "$sha  $nome.zip`r`n", (New-Object System.Text.UTF8Encoding($false)))
-
-Write-Host ''
-Write-Host "PACOTE: pacotes\$nome.zip" -ForegroundColor Green
-Write-Host ("  tamanho: {0:N0} KB" -f ((Get-Item -LiteralPath $zip).Length / 1KB))
-Write-Host "  SHA-256: $sha"
-Write-Host "  DLL:     Console WarOne $versao, $((Get-FileHash -LiteralPath $dll -Algorithm SHA256).Hash.ToLowerInvariant())"
-exit 0

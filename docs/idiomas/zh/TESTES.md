@@ -16,7 +16,7 @@
 |---|---|---|
 | 游戏外的 DLL | `powershell -File dll\testes\rodar_teste.ps1` | 一个模拟游戏的程序 |
 | 控制台的安装程序 | `powershell -File instalador\testes\testar_instalador.ps1` | 一个假的游戏文件夹 |
-| 管理员命令 | `python servidor\testes\teste_instalador.py` | 服务器套件文件的副本和套件自带的 Node |
+| 管理员命令 | `python servidor\testes\teste_instalador.py --kit "<kit>"` | 服务器套件文件副本和 Node |
 | 与专用服务器之间的桥接 | `python servidor\testes\teste_ponte.py` | 模拟的游戏引擎 |
 | 箱子概率的调整 | `node servidor\testes\teste_chances.js` | 只需 Node |
 | 仓库卫生检查 | `python ferramentas\conferir.py` | 只用仓库中的文件 |

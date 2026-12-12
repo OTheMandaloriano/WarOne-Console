@@ -29,7 +29,8 @@ además de los comandos administrativos en portugués de los emuladores.
 | El panel por defecto y la lectura de `painel.txt` | `dll/src/painel.cpp` |
 | La configuración por defecto y el registro | `dll/src/registro.cpp` |
 | Control de cuenta para el overlay | Legado: `CONTAS_DA_EQUIPE` en `dll/src/comum.h`; DEV20: validación de build/hash en el proxy y autorización de `admin_cmd` en el Masterserver |
-| La versión | `dll/src/versao.h` (legado), `dll/src/versao_dev20.h` (DEV20) |
+| Versiones de consola | `dll/src/versao.h` (V1), `dll/src/versao_dev20.h` (DEV20) |
+| Builds soportadas y versión del paquete | `instalador/alvos.json` |
 | La descripción y los ejemplos de un comando | Legado: `servidor/emulador/scripts/admin_ajuda.js`; DEV20: `XmppServer/Masterserver/modules/admin_cmd.js` |
 | Las respuestas de los comandos del emulador | Legado: `TROCAS_CMD`, en `servidor/instalar_ponte.py`; DEV20: `XmppServer/Masterserver/modules/admin_cmd.js` |
 | Un comando de partida nuevo | [SERVIDOR.md](SERVIDOR.md), sección "Añadir un comando de partida" |
@@ -40,19 +41,21 @@ Cómo encajan las piezas está explicado en [ARQUITETURA.md](ARQUITETURA.md).
 
 ## Destinos de cliente
 
-- `dll/compilar.bat` compila el cliente x86 heredado. `dll/compilar-dev20.bat` compila el cliente DEV20 x64 y empaqueta `dll/saida/DEV20-x64`.
+- `dll/compilar.bat` compila el cliente V1 x86. `dll/compilar-dev20.bat` compila DEV20 x64 y acepta la ruta del workspace; detecta uno junto al checkout.
+- `ferramentas/empacotar.ps1` crea un paquete universal V1/DEV20; excluye los PAK y `imagens.bin`.
 - `proxy.cpp` y `motor.cpp` siguen siendo solo para la build antigua. El destino actual usa `proxy_dev20.cpp`, `proxy64_thunks.asm` y `motor_dev20.cpp`.
 - La identidad DEV20, sus hashes, tamaños de imagen, RVA y slots confirmados están en `dll/src/dev20_build.h`. No copies direcciones de la build x86.
-- Los datos DEV20 del panel se generan desde `<workspace>\XmppServer\Masterserver\cache_json\items.json`, los XML DEV20 y `Portuguese.pak`; no reutilices `dll/dados/dados.txt` del cliente heredado.
+- Los datos DEV20 del panel se generan desde `<workspace>/XmppServer/Masterserver/cache_json/items.json`, los XML DEV20 y `Portuguese.pak`; no reutilices `dll/dados/dados.txt` del cliente heredado.
 - El dispatcher activo es `XmppServer/Masterserver/modules/admin_cmd.js`. `pausar` y `soltar` requieren un puente validado en el servidor dedicado; no los describas como ejecutables hasta que exista.
 
 ## Cómo comprobar un cambio
 
 ```
 powershell -File dll\testes\rodar_teste.ps1                   compila la DLL y prueba fuera del juego
-.\dll\compilar-dev20.bat                                    compila y empaqueta el destino DEV20 x64
+.\dll\compilar-dev20.bat "<workspace>"                     compila y empaqueta el destino DEV20 x64
+powershell -File herramientas\empacotar.ps1                    genera el paquete universal y su SHA-256
 powershell -File instalador\testes\testar_instalador.ps1      instala y quita en una carpeta falsa
-python servidor\testes\teste_instalador.py                    los comandos, en una copia de los archivos del kit
+python servidor\testes\teste_instalador.py --kit "<kit>" los comandos, en una copia de los archivos del kit
 python servidor\testes\teste_ponte.py                         el puente con el servidor dedicado
 python ferramentas\conferir.py                                datos personales, secretos y codificación
 python ferramentas\idiomas.py                                 las traducciones siguen a los originales

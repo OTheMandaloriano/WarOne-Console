@@ -15,7 +15,9 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 LUA = os.path.join(RAIZ, "jogo", "Scripts", "admin_ponte.lua")
 JS = os.path.join(RAIZ, "emulador", "scripts", "admin_ponte.js")
-NODE = os.environ.get("WARONE_NODE") or shutil.which("node") or r"<workspace>\XmppServer\NodeJs\node.exe"
+NODE = os.environ.get("WARONE_NODE") or shutil.which("node")
+if not NODE:
+    raise SystemExit("Node.js não encontrado. Instale Node.js ou defina WARONE_NODE.")
 
 falhas = []
 

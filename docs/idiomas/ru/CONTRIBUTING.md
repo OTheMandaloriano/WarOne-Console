@@ -27,7 +27,7 @@
 1. измените код
 2. powershell -File dll\testes\rodar_teste.ps1                   если затронута DLL
    powershell -File instalador\testes\testar_instalador.ps1      если затронут установщик
-   python servidor\testes\teste_instalador.py                    если затронуты команды
+python servidor\testes\teste_instalador.py --kit "<kit>" если затронуты команды
    python servidor\testes\teste_ponte.py                         если затронут мост
 3. python ferramentas\conferir.py                                всегда
 4. обновите документацию на пяти языках и CHANGELOG.md

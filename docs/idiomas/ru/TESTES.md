@@ -17,7 +17,7 @@
 |---|---|---|
 | DLL вне игры | `powershell -File dll\testes\rodar_teste.ps1` | Программу, имитирующую игру |
 | Установщик консоли | `powershell -File instalador\testes\testar_instalador.ps1` | Поддельную папку игры |
-| Команды администратора | `python servidor\testes\teste_instalador.py` | Копию файлов набора и Node из набора |
+| Команды администратора | `python servidor\testes\teste_instalador.py --kit "<kit>"` | Копию файлов набора и Node |
 | Мост к выделенному серверу | `python servidor\testes\teste_ponte.py` | Имитацию движка игры |
 | Изменение шансов коробок | `node servidor\testes\teste_chances.js` | Только Node |
 | Гигиена репозитория | `python ferramentas\conferir.py` | Только файлы репозитория |

@@ -1,4 +1,5 @@
 # Клиент DEV20 x64
+Универсальный установщик читает `instalador/alvos.json`, определяет V1 x86 или DEV20 x64 по выбранному `Game.exe` и проверяет хеши сборки. Для каждого клиента используйте отдельную папку.
 
 Эта цель отделена от устаревшего клиента 2015 года. Она собирает x64 DLL для `GameClient\Bin64\Game.exe`, а старую реализацию оставляет в `dll\compilar.bat`.
 
@@ -51,27 +52,29 @@
 | `tu` | В текущей комнате помечает профиль администратора как не готовый и увеличивает ревизию комнаты |
 | `pausar`, `soltar` | `admin_cmd.js` записывает запросы для `admin_ponte.lua`; Lua принимает только `sys_AI 0/1`, подтверждает значение и освобождает ИИ при смене миссии. Установщик DEV20 сохраняет скомпилированный bootstrap: перенаправляет загрузку `scripts/Tweaks.lua` на `scripts/WarOneTweaks.lua`; wrapper загружает исходный Tweaks, затем мост. |
 
-Проверьте план командой `python servidor\instalar_ponte_dev20.py --workspace <workspace>`. Ключ `--aplicar` сохраняет резервные копии PAK и файлов Masterserver, устанавливает `Scripts\admin_ponte.lua` и `Scripts\WarOneTweaks.lua`, создаёт каталог запросов и задаёт `admin_ponte.pasta`. `--remover --backup <папка>` восстанавливает оригиналы, если установленные файлы не менялись. Установщик не заменяет PAK, пока его держит открытым Game.exe или DedicatedServer.exe.
+Проверьте план командой `python servidor\instalar_ponte_dev20.py --workspace "<workspace>"`. Ключ `--aplicar` сохраняет резервные копии PAK и файлов Masterserver, устанавливает `Scripts\admin_ponte.lua` и `Scripts\WarOneTweaks.lua`, создаёт каталог запросов и задаёт `admin_ponte.pasta`. `--remover --backup <папка>` восстанавливает оригиналы, если установленные файлы не менялись. Установщик не заменяет PAK, пока его держит открытым Game.exe или DedicatedServer.exe.
 
 В PAK есть имена CVar и `cl_ds_command` в тестовых пресетах, но это не доказывает их регистрацию в production-клиенте. На runtime-скриншоте команда `?hack` показывает `cl_hack_sway` (не `cl_hack_sway_h`), а `g_hack_magnet_offset` равен 10; панель использует наблюдаемое имя, оставляет старое как непроверенный вариант и предлагает значения 4 и 10 для дистанции. Поиск в текстовых PAK/config-файлах не нашёл привязок F1/F2/F3; источник действия камеры по F1 не установлен. `r_GetScreenShot` остаётся непроверенным кандидатом. `test1` и `tu` добавлены в панель и `/remote help`.
 
 `XmppServer\Masterserver\scripts\admin_nomes_dev20.json` формируется вместе с пакетом, чтобы не сканировать PAK и тысячи XML в цикле Masterserver.
 
 ## Сборка и пакет
+Универсальный ZIP создаёт `ferramentas/empacotar.ps1`; в нём DLL V1 и DEV20 лежат раздельно, а игровые PAK и `imagens.bin` исключены.
 
 В PowerShell:
 
 ```powershell
-.\dll\compilar-dev20.bat
+.\dll\compilar.bat
+.\dll\compilar-dev20.bat "<workspace>"
+powershell -File .\ferramentas\empacotar.ps1
 ```
 
 Результат находится в `dll\saida\DEV20-x64\`: `d3d9.dll`, `ConsoleWarOne` с `dados.txt`, `painel.txt`, `config.txt` и `imagens.bin`, а также `Servidor\AdminPonte` с `admin_ponte.lua`, `admin_ponte.js` и `WarOneTweaks.lua`. `GameData.pak` и `GameScriptsC_x64.pak` в этой сборке являются ZIP. Чтобы пересобрать только данные:
 
 ```powershell
-python .\ferramentas\gerar_dados_dev20.py --workspace <workspace> --verbose
+python .\ferramentas\gerar_dados_dev20.py --workspace "<workspace>" --verbose
 ```
 
 Генератор списков читает `<workspace>\XmppServer\Masterserver\cache_json\items.json`; генератор изображений читает `<workspace>\GameClient\Game\GameData.pak` напрямую как ZIP. Предпросмотр включает значки, найденные в ресурсах этой сборки.
 
-`dll\compilar-dev20.bat` собрал x64 PE и упаковал данные, изображения и скрипты моста. DLL в `Bin64` совпадает с хешем сборки; `config.txt` сохранён. Проверки `idiomas.py`, `conferir.py` и `node --check` прошли. Masterserver PVE/PVP перезапущены и загрузили 40 миссий. В двух журналах dedicated записано `[AdminPonte] ponte ativa`; два старых процесса не остались работать после перезапуска. Ele подтвердил, что `/remote help` показал список и toast. Для полной проверки ещё нужно выполнить `/remote pausar` и `/remote soltar` в матче и прочитать `sys_AI`.
-
+На 2026-12-12 WER зарегистрировал два разных сбоя: c0000409 в ucrtbase.dll после записи cl_hack_recoil и затем c0000005 в cryaction.dll+0x5c4b8 при входе в bw_hideout. Последний Game.log показывает no_masterserver и неудачные отправки cl_ds_command g_cheats 1/0 до загрузки локальной карты. Статический анализ подтверждает чтение по нулевому указателю 0x10; вызывающий код неизвестен, так как WER не сохранил дамп. Прокси D3D9 была загружена, но это само по себе не доказывает причину сбоя. Универсальный пакет 2.0.0-rc.3 создан локально и не опубликован; защита удалённых CVar установлена, стабильность игры ещё нужно проверить.
