@@ -4002,7 +4002,7 @@ static void AbaAjuda() {
     Topico(T("Aba Variáveis"));
     ImGui::TextWrapped("%s", T("A aba mostra as CVars e as flags do motor; CHEAT é uma restrição de alteração, não uma categoria de função. A Árvore do console mostra comandos registrados nesta sessão."));
     Topico(T("Aba Logs"));
-    ImGui::TextWrapped("%s", T("Logs separados da saída de comandos: a aba acompanha GameClient\\Game.log. A saída do DedicatedServer pertence a outro processo e não aparece aqui."));
+    ImGui::TextWrapped("%s", T("Logs de Game.log e da saída nativa do IConsole ficam separados dos comandos do WarOne. A aba não oculta avisos do jogo; a saída do DedicatedServer pertence a outro processo."));
     Topico(T("Estado"));
     Marcador(Tr(Motor_Estado()).c_str());
     Marcador(Formatar(T("%d variáveis lidas do jogo, %d protegidas, %d comandos do jogo"), (int)g_variaveis.size(), Motor_ContarProtegidas(),
@@ -4026,6 +4026,8 @@ static std::vector<LinhaVisualLog> g_logsVisuais;
 static std::uint64_t g_logsSequenciaVista = 0, g_logsLimparAte = 0, g_logsSequenciaVisual = ~0ull;
 static float g_larguraLogsVisuais = -1.0f;
 static int g_nivelLogs = 0, g_nivelLogsCopiado = -1, g_idiomaLogsVisual = -1;
+static int g_fonteLogs = 0;
+static DWORD g_ultimaCopiaLogsEm = 0;
 static bool g_logsPausados = false;
 static char g_buscaLogs[128] = "";
 static std::string g_buscaLogsAplicada;
@@ -4048,11 +4050,17 @@ static const char* NomeDoNivelLog(LogJogoNivel nivel) {
     }
 }
 
+static const char* NomeDaOrigemLog(LogJogoOrigem origem) {
+    return origem == LogJogoOrigem::ConsoleNativo ? T("Console nativo") : "Game.log";
+}
+
 static void ReconstruirLinhasVisuaisLog(float largura) {
     g_logsVisuais.clear();
     const std::string busca = SemAcento(Minusculas(Aparar(g_buscaLogs)));
     for (const LogJogoLinha& origem : g_logsCapturados) {
         if (origem.sequencia <= g_logsLimparAte) continue;
+        if (g_fonteLogs == 1 && origem.origem != LogJogoOrigem::Arquivo) continue;
+        if (g_fonteLogs == 2 && origem.origem != LogJogoOrigem::ConsoleNativo) continue;
         if (!busca.empty() && SemAcento(Minusculas(origem.texto)).find(busca) == std::string::npos) continue;
         const char* inicio = origem.texto;
         const char* fim = inicio + std::strlen(inicio);
@@ -4060,7 +4068,9 @@ static void ReconstruirLinhasVisuaisLog(float largura) {
         if (inicio == fim) continue;
         while (inicio < fim) {
             const float escalaFonte = EscalaFonteConsole();
-            const std::string prefixo = primeira ? "[" + std::string(NomeDoNivelLog(origem.nivel)) + "] " : "  ";
+            const std::string prefixo = primeira
+                ? "[" + std::string(NomeDoNivelLog(origem.nivel)) + "] [" + NomeDaOrigemLog(origem.origem) + "] "
+                : "  ";
             const float larguraPrefixo = ImGui::CalcTextSize(prefixo.c_str()).x;
             const float larguraTexto = std::max(32.0f, largura - larguraPrefixo);
             const char* corte = g_fonteConsole->CalcWordWrapPositionA(escalaFonte, inicio, fim, larguraTexto);
@@ -4085,6 +4095,7 @@ static void ReconstruirLinhasVisuaisLog(float largura) {
 
 static void AbaLogs() {
     static const char* const niveis[4] = { "Todos os níveis", "Informação e acima", "Avisos e erros", "Somente erros" };
+    static const char* const fontes[3] = { "Todas as fontes", "Arquivo do jogo", "Console nativo" };
     const char* nomeNivel = T(niveis[g_nivelLogs]);
     ImGui::PushFont(g_fonteTitulo);
     ImGui::TextColored(tema::Destaque, "%s", ICON_FA_CLOCK);
@@ -4092,7 +4103,7 @@ static void AbaLogs() {
     ImGui::TextUnformatted(T("Logs do jogo"));
     ImGui::PopFont();
     ImGui::SameLine();
-    ImGui::TextDisabled(T("GameClient\\Game.log · novas linhas"));
+    ImGui::TextDisabled(T("Game.log + Console nativo · novas linhas"));
 
     const float larguraBotao = ImGui::CalcTextSize(g_logsPausados ? T("Retomar") : T("Pausar")).x + ImGui::GetStyle().FramePadding.x * 2.0f;
     ImGui::SetNextItemWidth(std::min(210.0f * g_escala, std::max(130.0f * g_escala, ImGui::GetContentRegionAvail().x - larguraBotao - 100.0f * g_escala)));
@@ -4101,6 +4112,18 @@ static void AbaLogs() {
             if (ImGui::Selectable(T(niveis[i]), i == g_nivelLogs)) {
                 g_nivelLogs = i;
                 g_nivelLogsCopiado = -1;
+            }
+        }
+        ImGui::EndCombo();
+    }
+    ImGui::SameLine();
+    const float larguraFonte = ImGui::GetContentRegionAvail().x - larguraBotao - 80.0f * g_escala;
+    ImGui::SetNextItemWidth(std::max(110.0f * g_escala, std::min(190.0f * g_escala, larguraFonte)));
+    if (ImGui::BeginCombo("##fonteLogs", T(fontes[g_fonteLogs]))) {
+        for (int i = 0; i < 3; ++i) {
+            if (ImGui::Selectable(T(fontes[i]), i == g_fonteLogs)) {
+                g_fonteLogs = i;
+                g_logsSequenciaVisual = ~0ull;
             }
         }
         ImGui::EndCombo();
@@ -4115,14 +4138,17 @@ static void AbaLogs() {
     }
 
     ImGui::SetNextItemWidth(-1.0f);
-    ImGui::InputTextWithHint("##buscarLogs", T("Filtrar mensagens do jogo"), g_buscaLogs, sizeof(g_buscaLogs));
+    ImGui::InputTextWithHint("##buscarLogs", T("Filtrar mensagens do jogo e do console"), g_buscaLogs, sizeof(g_buscaLogs));
 
     if (!g_logsPausados) {
         const std::uint64_t sequencia = LogsJogo_SequenciaAtual();
-        if (sequencia != g_logsSequenciaVista || g_nivelLogsCopiado != g_nivelLogs) {
+        const DWORD agoraLogs = GetTickCount();
+        const bool nivelMudou = g_nivelLogsCopiado != g_nivelLogs;
+        if ((sequencia != g_logsSequenciaVista && (!g_ultimaCopiaLogsEm || agoraLogs - g_ultimaCopiaLogsEm >= 200)) || nivelMudou) {
             const LogJogoNivel minimo = static_cast<LogJogoNivel>(g_nivelLogs == 0 ? 0 : g_nivelLogs == 1 ? 1 : g_nivelLogs == 2 ? 2 : 3);
             g_logsSequenciaVista = LogsJogo_Copiar(minimo, g_logsCapturados);
             g_nivelLogsCopiado = g_nivelLogs;
+            g_ultimaCopiaLogsEm = agoraLogs ? agoraLogs : 1;
             g_logsSequenciaVisual = ~0ull;
         }
     }
@@ -4139,7 +4165,7 @@ static void AbaLogs() {
     }
     bool rolar = ImGui::GetScrollY() >= ImGui::GetScrollMaxY() - 2.0f;
     if (g_logsVisuais.empty()) {
-        ImGui::TextDisabled(T("Aguardando novas mensagens de Game.log."));
+        ImGui::TextDisabled(T("Aguardando novas mensagens do jogo ou do Console nativo."));
     } else {
         ImGuiListClipper cortador;
         cortador.Begin(static_cast<int>(g_logsVisuais.size()));

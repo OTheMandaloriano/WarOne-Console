@@ -22,8 +22,12 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 - La lectura remota quita la etiqueta `estado :` antes de interpretar valores; las respuestas de probabilidades ahora llevan un solo token de correlación.
 - El prefijo interno de probabilidades usa literales separados para evitar el escape C++ `\x01c`; los interruptores pendientes muestran un riel oscuro y un indicador contrastado.
 - La enumeración de `IConsole` ya no se repite cada 15 segundos; WER registró un fast-fail dos segundos después del último escaneo, pero no hay un volcado que pruebe causalidad.
-- La enumeración completa de `IConsole` ya no se ejecuta con un temporizador fijo; se mantienen la lectura inicial y el botón **Recargar del juego**.
+- La pestaña Logs combina líneas nuevas de `Game.log` con la salida nativa de `IConsole`, filtra por origen/nivel y usa un búfer limitado.
 - La búsqueda del panel queda alineada con la columna de controles, con el icono y el campo integrados.
+
+### Limitaciones
+
+- El juego identifica la proxy D3D9 como `CHEAT: library_location`; WarOne no suprime el aviso ni modifica la verificación del juego.
 
 ## [2.0.0] - 2026-12-10
 

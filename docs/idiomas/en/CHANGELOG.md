@@ -22,8 +22,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Dedicated readback removes the `estado :` label before parsing values; odds replies now carry one correlation token.
 - The internal odds prefix now uses separate literals, avoiding the C++ `\x01c` escape; pending toggles use a dark track and a high-contrast knob.
 - `IConsole` enumeration no longer repeats every 15 seconds; WER recorded a fast-fail two seconds after the last scan, but no dump proves causality.
-- Full `IConsole` enumeration no longer runs on a fixed timer; the initial read and **Reload from game** button remain available.
+- The Logs tab combines new `Game.log` lines with native `IConsole` output, filters by source/level, and uses a bounded buffer.
 - The panel search now aligns with the controls column, with the icon and input integrated.
+
+### Limitations
+
+- The game identifies the D3D9 proxy as `CHEAT: library_location`; WarOne does not suppress this warning or alter the game's check.
 
 ## [2.0.0] - 2026-12-10
 

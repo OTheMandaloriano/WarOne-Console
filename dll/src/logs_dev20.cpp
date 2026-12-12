@@ -9,7 +9,7 @@
 
 namespace {
 
-constexpr std::size_t kCapacidade = 512;
+constexpr std::size_t kCapacidade = 2048;
 constexpr std::size_t kMaxLinha = TAMANHO_LINHA_LOG_JOGO;
 constexpr DWORD kMaxBytesPorAtualizacao = 64 * 1024;
 constexpr std::uint64_t kHistoricoInicialBytes = 256ull * 1024ull;
@@ -87,6 +87,7 @@ LogJogoNivel NivelDaLinha(const char* texto) {
         return LogJogoNivel::Erro;
     }
     if (Contem(minuscula, "[warning]") || Contem(minuscula, "warning:") ||
+        Contem(minuscula, "cheat:") ||
         Contem(minuscula, "[warn]") || Contem(minuscula, "warn:")) {
         return LogJogoNivel::Aviso;
     }
@@ -132,7 +133,7 @@ void OcultarConteudoSensivel(char* texto) {
     }
 }
 
-void InserirLinha(char* texto, bool longa) {
+void InserirLinha(char* texto, bool longa, LogJogoOrigem origem) {
     if (!texto[0]) {
         return;
     }
@@ -151,6 +152,7 @@ void InserirLinha(char* texto, bool longa) {
     LogJogoLinha& destino = g_linhas[posicao];
     destino.sequencia = ++g_sequencia;
     destino.nivel = nivel;
+    destino.origem = origem;
     const std::size_t tamanho = std::strlen(texto);
     std::memcpy(destino.texto, texto, tamanho + 1);
     if (tamanho + 1 < kMaxLinha) {
@@ -177,7 +179,7 @@ void FinalizarLinha() {
         return;
     }
     g_linha[g_tamanhoLinha] = '\0';
-    InserirLinha(g_linha, g_linhaLonga);
+    InserirLinha(g_linha, g_linhaLonga, LogJogoOrigem::Arquivo);
     LimparLinhaParcial(false);
 }
 
@@ -362,4 +364,31 @@ std::uint64_t LogsJogo_SequenciaAtual() {
     const std::uint64_t sequencia = g_sequencia;
     ReleaseSRWLockShared(&g_travaLinhas);
     return sequencia;
+}
+
+void LogsJogo_AdicionarConsole(const char* texto) {
+    if (!texto) return;
+    char linha[kMaxLinha]{};
+    std::size_t tamanho = 0;
+    bool longa = false;
+    for (std::size_t i = 0; i < 4096 && texto[i]; ++i) {
+        const char c = texto[i];
+        if (c == '\n') {
+            linha[tamanho] = '\0';
+            InserirLinha(linha, longa, LogJogoOrigem::ConsoleNativo);
+            tamanho = 0;
+            longa = false;
+            linha[0] = '\0';
+        } else if (c != '\r' && c != '\0') {
+            if (tamanho + 1 < sizeof(linha)) {
+                linha[tamanho++] = c;
+            } else {
+                longa = true;
+            }
+        }
+    }
+    if (tamanho || longa) {
+        linha[tamanho] = '\0';
+        InserirLinha(linha, longa, LogJogoOrigem::ConsoleNativo);
+    }
 }

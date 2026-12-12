@@ -1,6 +1,7 @@
 // Integração DEV20: IConsole atual por vtable validada e comandos admin_cmd pelo dispatcher nativo do cliente.
 #include "comum.h"
 #include "dev20_build.h"
+#include "logs_dev20.h"
 
 #include <bcrypt.h>
 #include <algorithm>
@@ -499,9 +500,12 @@ bool ListarComandos(void* console, std::vector<std::string>& comandos) {
     return true;
 }
 
+void ConectarCapturaConsoleLog(void* console);
+
 bool ListarVariaveis() {
     void* console = nullptr;
     if (!ResolverConsole(console)) return false;
+    ConectarCapturaConsoleLog(console);
     std::vector<Variavel> novas;
     novas.reserve(2048);
     VisitContext contexto{ &novas, false, false };
@@ -604,6 +608,33 @@ bool AdicionarCapturaSaidaSeguro(void* console, IOutputPrintSinkWarOne* sink) {
     } __except (EXCEPTION_EXECUTE_HANDLER) {
         return false;
     }
+}
+
+class CapturaLogsNativos final : public IOutputPrintSinkWarOne {
+public:
+    void Print(const char* texto) override {
+        LogsJogo_AdicionarConsole(texto);
+    }
+};
+
+CapturaLogsNativos g_capturaLogsNativos;
+SRWLOCK g_lockCapturaLogsNativos = SRWLOCK_INIT;
+void* g_consoleComCapturaLogs = nullptr;
+
+void ConectarCapturaConsoleLog(void* console) {
+    if (!console) return;
+    AcquireSRWLockExclusive(&g_lockCapturaLogsNativos);
+    if (g_consoleComCapturaLogs == console) {
+        ReleaseSRWLockExclusive(&g_lockCapturaLogsNativos);
+        return;
+    }
+    if (AdicionarCapturaSaidaSeguro(console, &g_capturaLogsNativos)) {
+        g_consoleComCapturaLogs = console;
+        Registrar("motor-dev20: captura da saída nativa do console pronta");
+    } else {
+        Registrar("motor-dev20: não consegui conectar a captura da saída nativa do console");
+    }
+    ReleaseSRWLockExclusive(&g_lockCapturaLogsNativos);
 }
 
 bool RemoverCapturaSaidaSeguro(void* console, IOutputPrintSinkWarOne* sink) {
@@ -1623,7 +1654,8 @@ void Motor_ProcessarFila() {
 }
 
 void Motor_Quadro() {
-    // The engine inventory is loaded on recognition and only refreshed on explicit reload.
+    // Detecta a IConsole sem enumerar; Motor_Reconhecido agenda a leitura inicial na janela do jogo.
+    if (!g_temConsole.load()) Motor_Reconhecido();
     for (const PedidoAdminExpirado& pedido : ExpirarPedidosAdmin(GetTickCount())) {
         if (pedido.silencioso) continue;
         Console_Linha(COR_AVISO, T("Sem resposta do servidor em 15 segundos. Confira a conexão e o registro do Masterserver."));
