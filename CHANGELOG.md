@@ -19,6 +19,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 - Toggles remotos distinguem estado ligado, desligado, pendente e sem leitura; pedidos sem confirmação saem do estado pendente e a consulta automática não polui o console com timeouts internos.
 - Marcador de estado pendente dos toggles agora contrasta com o trilho âmbar; consultas de chances usam o prefixo reservado corretamente e não passam pela busca de comandos nativos.
+- Toggles sem readback mantêm uma bolinha apagada à esquerda e o rótulo **Sem leitura**; pedidos pendentes usam trilho escuro, borda âmbar e bolinha clara.
 - Readback do dedicado remove o rótulo `estado :` antes de interpretar os valores; respostas de chances agora carregam um único token de correlação.
 - Prefixo interno de chances foi separado para impedir que `\x01c` seja compilado como um único byte; o marcador pendente do toggle agora usa trilho escuro e pino claro.
 - Enumeração de `IConsole` não se repete a cada 15 segundos; WER registrou fast-fail dois segundos após a última enumeração, sem dump que prove causalidade.

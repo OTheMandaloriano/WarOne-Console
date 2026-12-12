@@ -2755,7 +2755,6 @@ static bool ToggleDoPainel(const char* id, bool ligado, bool semLeitura = false,
     const ImVec2 canto = ImGui::GetItemRectMin(), fim = ImGui::GetItemRectMax();
     const float raio = tamanho.y * 0.5f;
     ImDrawList* desenho = ImGui::GetWindowDrawList();
-    const bool estadoDesconhecido = semLeitura && !pedidoPendente;
     const bool pendente = semLeitura && pedidoPendente;
     const ImVec4 trilho = pendente
         ? (sobre ? tema::FundoBotaoVivo : tema::FundoCampo)
@@ -2766,18 +2765,10 @@ static bool ToggleDoPainel(const char* id, bool ligado, bool semLeitura = false,
     desenho->AddRectFilled(canto, fim, ImGui::GetColorU32(trilho), raio);
     desenho->AddRect(canto, fim, ImGui::GetColorU32(corBorda), raio, 0, focado ? 1.5f * e : 1.0f * e);
     const float margem = 2.0f * e;
-    if (estadoDesconhecido) {
-        // Sem readback, não desenha um cursor central que pareça uma posição válida.
-        const ImVec2 traco(tamanho.x * 0.5f - 3.0f * e, canto.y + raio);
-        desenho->AddLine(ImVec2(traco.x, traco.y), ImVec2(traco.x + 6.0f * e, traco.y),
-                         ImGui::GetColorU32(tema::TextoDeApoio), 2.0f * e);
-    } else {
-        const float centroX = ligado ? fim.x - raio : canto.x + raio;
-        const ImVec4 corPino = pedidoPendente ? tema::TextoNoDestaque
-            : (ligado ? tema::TextoNoDestaque : tema::TextoDeApoio);
-        desenho->AddCircleFilled(ImVec2(centroX, canto.y + raio), raio - margem,
-                                 ImGui::GetColorU32(corPino));
-    }
+    const float centroX = ligado ? fim.x - raio : canto.x + raio;
+    const ImVec4 corPino = pedidoPendente || ligado ? tema::TextoNoDestaque : tema::TextoDeApoio;
+    desenho->AddCircleFilled(ImVec2(centroX, canto.y + raio), raio - margem,
+                             ImGui::GetColorU32(corPino));
     return clicou;
 }
 

@@ -19,6 +19,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - Remote toggles distinguish on, off, pending, and unavailable readback states; unconfirmed requests leave the pending state and automatic polling no longer emits internal timeout noise.
 - The pending toggle marker now contrasts with its amber track; box-odds queries use the reserved prefix correctly instead of falling through to native command lookup.
+- Toggles without readback keep a dim knob on the left with a **No readback** label; pending requests use a dark track, amber border, and light knob.
 - Dedicated readback removes the `estado :` label before parsing values; odds replies now carry one correlation token.
 - The internal odds prefix now uses separate literals, avoiding the C++ `\x01c` escape; pending toggles use a dark track and a high-contrast knob.
 - `IConsole` enumeration no longer repeats every 15 seconds; WER recorded a fast-fail two seconds after the last scan, but no dump proves causality.

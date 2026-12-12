@@ -19,6 +19,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 
 - Los interruptores remotos distinguen los estados activado, desactivado, pendiente y sin lectura; las solicitudes sin confirmación salen del estado pendiente y la consulta automática deja de emitir avisos internos de timeout.
 - El marcador pendiente ahora contrasta con el riel ámbar; las consultas de probabilidades usan correctamente el prefijo reservado y no pasan por la búsqueda de comandos nativos.
+- Los interruptores sin lectura mantienen un indicador tenue a la izquierda y la etiqueta **Sin lectura**; los pendientes usan riel oscuro, borde ámbar e indicador claro.
 - La lectura remota quita la etiqueta `estado :` antes de interpretar valores; las respuestas de probabilidades ahora llevan un solo token de correlación.
 - El prefijo interno de probabilidades usa literales separados para evitar el escape C++ `\x01c`; los interruptores pendientes muestran un riel oscuro y un indicador contrastado.
 - La enumeración de `IConsole` ya no se repite cada 15 segundos; WER registró un fast-fail dos segundos después del último escaneo, pero no hay un volcado que pruebe causalidad.
