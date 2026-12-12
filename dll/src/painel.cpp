@@ -12,6 +12,7 @@ static const char* const PAINEL_PADRAO = R"PAINEL(# Console WarOne DEV20
 # A subaba Árvore do console mostra os nomes registrados no IConsole em runtime.
 # Este painel reúne comandos candidatos. As dicas distinguem o que foi observado do que ainda precisa ser validado no DEV20.
 # alternar | Rótulo | comando ligado | comando desligado | CVar ou - | valor ligado ou - | valor desligado ou - | dica
+# Use remote:<CVar> no campo de CVar para consultar o dedicado pela ponte Lua (somente nomes whitelisted).
 # Em alternar, a CVar de leitura é opcional; sem readback, o WarOne mostra apenas o último pedido, nunca confirma o estado.
 
 [Partida]
@@ -48,8 +49,8 @@ botao | Banir jogador | /remote ban {apelido} | Duração definida pelo backend
 
 [Combate]
 nota | Comandos candidatos. cl_ds_command aparece em presets de testmode do PAK; disponibilidade no cliente de produção ainda não foi confirmada.
-alternar | Cheats da sessão local | cl_ds_command g_cheats 1 | cl_ds_command g_cheats 0 | - | - | - | Em validação: remoto; não desliga anti-cheat. Estado não confirmado pelo cliente.
-alternar | Imortalidade | cl_ds_command g_godMode 1 | cl_ds_command g_godMode 0 | - | - | - | Em validação: remoto; estado não confirmado pelo cliente.
+alternar | Cheats da sessão local | cl_ds_command g_cheats 1 | cl_ds_command g_cheats 0 | remote:g_cheats | 1 | 0 | Em validação: remoto; não desliga anti-cheat. Estado consultado no dedicado.
+alternar | Imortalidade | cl_ds_command g_godMode 1 | cl_ds_command g_godMode 0 | remote:g_godMode | 1 | 0 | Em validação: remoto; estado consultado no dedicado.
 caixa | Stamina ilimitada | g_unlimitedstamina | 0 | 1 | Em validação: nesta sessão a ativação não foi confirmada; o toggle exige readback.
 caixa | Dispersão | cl_hack_spread | 0 | 1 | Em validação: Relato de teste; efeito não confirmado independentemente; o estado aparece após leitura da CVar.
 caixa | Recuo | cl_hack_recoil | 0 | 2 | Em validação: Relato de teste; efeito não confirmado independentemente; o valor ativo informado foi 2.
@@ -73,12 +74,12 @@ barra | Magnet · distância dos bots | g_hack_magnet_offset | 0 | 10 | 0.1 | Em
 caixa | Wallshot | cl_hack_wallshot | 0 | 2 | Em validação: Relato de teste; efeito não confirmado independentemente; depende de CVar registrada e sessão compatível.
 caixa | Raycast de projéteis | g_ray_bullet_hack | 0 | 1 | Em validação: comando relatado; efeito não identificado.
 botao | Teste de position hack | g_position_hack_test | Em validação: comando observado; efeito sem documentação.
-alternar | Posição de tiro dos bots | cl_ds_command ai_draw_fire_pos 1 | cl_ds_command ai_draw_fire_pos 0 | - | - | - | Em validação: diagnóstico remoto; estado não confirmado pelo cliente.
-alternar | Goal pipe dos bots | cl_ds_command ai_draw_goalpipe 1 | cl_ds_command ai_draw_goalpipe 0 | - | - | - | Em validação: diagnóstico remoto; estado não confirmado pelo cliente.
-alternar | Alvo de atenção dos bots | cl_ds_command ai_draw_attention_target 1 | cl_ds_command ai_draw_attention_target 0 | - | - | - | Em validação: diagnóstico remoto; estado não confirmado pelo cliente.
-alternar | Bots ignoram o jogador | cl_ds_command ai_ignoreplayer 1 | cl_ds_command ai_ignoreplayer 0 | - | - | - | Em validação: remoto; estado não confirmado pelo cliente.
-alternar | Bots ignoram estímulo visual | cl_ds_command ai_ignoreVisualStimulus 1 | cl_ds_command ai_ignoreVisualStimulus 0 | - | - | - | Em validação: remoto; estado não confirmado pelo cliente.
-alternar | Atualização da IA | cl_ds_command ai_systemupdate 1 | cl_ds_command ai_systemupdate 0 | - | - | - | Em validação: remoto; estado não confirmado pelo cliente.
+alternar | Posição de tiro dos bots | cl_ds_command ai_draw_fire_pos 1 | cl_ds_command ai_draw_fire_pos 0 | remote:ai_draw_fire_pos | 1 | 0 | Em validação: diagnóstico remoto; estado consultado no dedicado.
+alternar | Goal pipe dos bots | cl_ds_command ai_draw_goalpipe 1 | cl_ds_command ai_draw_goalpipe 0 | remote:ai_draw_goalpipe | 1 | 0 | Em validação: diagnóstico remoto; estado consultado no dedicado.
+alternar | Alvo de atenção dos bots | cl_ds_command ai_draw_attention_target 1 | cl_ds_command ai_draw_attention_target 0 | remote:ai_draw_attention_target | 1 | 0 | Em validação: diagnóstico remoto; estado consultado no dedicado.
+alternar | Bots ignoram o jogador | cl_ds_command ai_ignoreplayer 1 | cl_ds_command ai_ignoreplayer 0 | remote:ai_ignoreplayer | 1 | 0 | Em validação: remoto; estado consultado no dedicado.
+alternar | Bots ignoram estímulo visual | cl_ds_command ai_ignoreVisualStimulus 1 | cl_ds_command ai_ignoreVisualStimulus 0 | remote:ai_ignoreVisualStimulus | 1 | 0 | Em validação: remoto; estado consultado no dedicado.
+alternar | Atualização da IA | cl_ds_command ai_systemupdate 1 | cl_ds_command ai_systemupdate 0 | remote:ai_systemupdate | 1 | 0 | Em validação: remoto; estado consultado no dedicado.
 
 [Tela]
 caixa | Informações de desempenho | r_DisplayInfo | 0 | 1 | Exibe o HUD de desempenho do jogo.

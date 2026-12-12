@@ -13,6 +13,13 @@
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las versiones siguen el
 [versionado semántico](https://semver.org/lang/es/).
 
+## [Unreleased]
+
+### Corregido
+
+- Los interruptores remotos distinguen los estados activado, desactivado, pendiente y sin lectura; las solicitudes sin confirmación salen del estado pendiente y la consulta automática deja de emitir avisos internos de timeout.
+- La búsqueda del panel queda alineada con la columna de controles, con el icono y el campo integrados.
+
 ## [2.0.0] - 2026-12-10
 
 ### Añadido
@@ -71,6 +78,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 - La entrega muestra un resumen legible del jugador y el objeto, sin exponer la sintaxis del comando. Los filtros usan opciones XML dependientes y selectores más grandes; SED aparece sin datos de compatibilidad hasta confirmar un mapeo.
 - Las etiquetas del panel son más cortas y están traducidas a los cinco idiomas. Los toggles sin lectura de estado autorizada permanecen pendientes y no muestran éxito confirmado.
 - Los tooltips ahora se ajustan al ancho de la ventana y la ayuda de memoria es más breve. Los toggles remotos sin lectura muestran `?` cuando el estado es desconocido; activar y desactivar usan el mismo resaltado pendiente.
+- Los toggles remotos ahora leen CVars permitidas del dedicado mediante el puente Lua; el panel muestra Activado/Desactivado tras la lectura. La búsqueda integra el icono y el campo alineado.
 - Las respuestas administrativas sin prefijo de estado ahora cierran solo la solicitud pendiente del mismo comando y muestran un aviso genérico; WarOne no las trata como éxito.
 - El panel DEV20 genera filtros desde clase XML, `item_category`, `root_type`, slots y relaciones de compatibilidad; los toggles locales esperan la lectura de vuelta y Magnet usa un deslizador. Las acciones sin validar muestran una alerta y las etiquetas largas saltan de línea.
 - La salida larga del Console se ajusta en varias líneas; la pestaña Logs separa hasta 512 líneas recientes de `GameClient\\Game.log`. El stdout de `DedicatedServer.exe` pertenece a otro proceso y no está incluido.

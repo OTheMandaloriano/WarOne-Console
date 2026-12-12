@@ -41,6 +41,18 @@ var COMANDOS = [
         ]
     },
     {
+        nome: "estado", uso: "[cvar,cvar,...]",
+        resumo: "Consulta o estado de toggles remotos no servidor dedicado",
+        detalhes: [
+            "A consulta é somente leitura e aceita apenas CVars da lista permitida",
+            "Precisa estar em uma sala com servidor dedicado; CVar ausente aparece como desconhecida"
+        ],
+        exemplos: [
+            "/remote estado",
+            "/remote estado g_cheats,ai_systemupdate"
+        ]
+    },
+    {
         nome: "item", uso: "texto",
         resumo: "Procura um item pelo nome e mostra como entregar",
         detalhes: [

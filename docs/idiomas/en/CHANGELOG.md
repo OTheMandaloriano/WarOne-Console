@@ -13,6 +13,13 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the versions follow
 [semantic versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- Remote toggles distinguish on, off, pending, and unavailable readback states; unconfirmed requests leave the pending state and automatic polling no longer emits internal timeout noise.
+- The panel search now aligns with the controls column, with the icon and input integrated.
+
 ## [2.0.0] - 2026-12-10
 
 ### Added
@@ -71,6 +78,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - Item delivery shows a readable player/item summary instead of raw command syntax. Item filters use dependent XML options with larger selectors; SED is shown as compatibility data unavailable until a mapping is confirmed.
 - Panel labels are shorter and translated in all five languages. Toggles without authoritative readback remain pending and never show a confirmed success.
 - Tooltips now wrap inside the window and the memory hint is shorter. Remote toggles without readback use `?` for unknown state; enable and disable requests get the same pending highlight.
+- Remote toggles now read a whitelisted set of dedicated-server CVars through the Lua bridge; the panel shows On/Off after readback. The panel search now has an inset icon and aligned field.
 - Admin replies without a status prefix now close only the pending request for the same command and show a generic reply toast; WarOne does not treat them as success.
 - The DEV20 panel now builds filters from XML class, `item_category`, `root_type`, slots and compatibility relations; local switches wait for readback and Magnet uses a slider. Unverified actions show a warning, and long labels wrap.
 - Long console output wraps; the Logs tab separates up to 512 recent lines from `GameClient\\Game.log`. `DedicatedServer.exe` stdout is a separate process and is not included.

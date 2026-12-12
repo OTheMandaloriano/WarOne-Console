@@ -115,7 +115,6 @@ struct EstadoToggleComando {
     bool temPedido = false;
     bool pedidoLigado = false;
     bool esperandoReadback = false;
-    bool avisouSemConfirmacao = false;
     DWORD enviadoEm = 0;
 };
 static std::map<std::string, EstadoToggleComando> g_togglesComando;
@@ -146,7 +145,7 @@ bool Interface_RenderDisponivel() {
 
 static const char* const COMANDOS_DE_ADMINISTRADOR[] = {
     "ajuda", "help", "comandos", "pausar", "soltar", "item", "giveitem", "caixas", "premios", "findachievements", "giveachievement", "online",
-    "kick", "ban", "king", "observer", "funmap", "screen", "chances", "test1", "tu", nullptr };
+    "kick", "ban", "king", "observer", "funmap", "screen", "chances", "test1", "tu", "estado", nullptr };
 static const char* const COMANDOS_DO_CONSOLE[] = { "limpar", "procurar", "fechar", "?", "?help", "?hack", "warone", "ajuda-warone", nullptr };
 
 // As cores e as medidas moram em tema.h. Aqui ficam só os dois nomes que o resto do arquivo já usava.
@@ -2764,10 +2763,10 @@ static bool ToggleDoPainel(const char* id, bool ligado, bool semLeitura = false,
     desenho->AddRect(canto, fim, ImGui::GetColorU32(focado ? tema::Foco : tema::BordaDoCampo), raio, 0, focado ? 1.5f * e : 1.0f * e);
     const float margem = 2.0f * e;
     if (estadoDesconhecido) {
-        const ImVec2 tamanhoInterrogacao = ImGui::CalcTextSize("?");
-        desenho->AddText(ImVec2(canto.x + (tamanho.x - tamanhoInterrogacao.x) * 0.5f,
-                                canto.y + (tamanho.y - tamanhoInterrogacao.y) * 0.5f),
-                         ImGui::GetColorU32(tema::TextoDeApoio), "?");
+        // Sem readback, não desenha um cursor central que pareça uma posição válida.
+        const ImVec2 traco(tamanho.x * 0.5f - 3.0f * e, canto.y + raio);
+        desenho->AddLine(ImVec2(traco.x, traco.y), ImVec2(traco.x + 6.0f * e, traco.y),
+                         ImGui::GetColorU32(tema::TextoDeApoio), 2.0f * e);
     } else {
         const float centroX = ligado ? fim.x - raio : canto.x + raio;
         desenho->AddCircleFilled(ImVec2(centroX, canto.y + raio), raio - margem,
@@ -2926,6 +2925,13 @@ static bool BarraDoPainel(const char* id, float* valor, float minimo, float maxi
     return mudou;
 }
 
+static bool NomeDaCVarRemotaDoPainel(const std::string& estado, std::string& nome) {
+    constexpr char prefixo[] = "remote:";
+    if (estado.compare(0, sizeof(prefixo) - 1, prefixo) != 0) return false;
+    nome = Minusculas(Aparar(estado.substr(sizeof(prefixo) - 1)));
+    return !nome.empty();
+}
+
 static void DesenharControle(Controle& controle, int numero) {
     ImGui::PushID(numero);
     float e = g_escala, margem = ImGui::GetCursorPosX();
@@ -2998,7 +3004,33 @@ static void DesenharControle(Controle& controle, int numero) {
     if (controle.tipo == CTL_ALTERNAR_COMANDO) {
         const std::string chave = controle.rotulo + "|" + controle.alvo + "|" + controle.comandoDesligado;
         EstadoToggleComando& estado = g_togglesComando[chave];
+        std::string nomeCVarRemota;
+        bool leituraRemota = false;
+#if defined(WARONE_DEV20)
+        leituraRemota = NomeDaCVarRemotaDoPainel(controle.cvarEstado, nomeCVarRemota);
+#endif
         bool leituraDisponivel = false, estadoAtual = false;
+        DWORD iniciouConsultaRemotaEm = 0, atualizadoRemotoEm = 0;
+#if defined(WARONE_DEV20)
+        if (leituraRemota) {
+            std::string valor;
+            if (Motor_EstadoCVarRemota(nomeCVarRemota, valor, iniciouConsultaRemotaEm, atualizadoRemotoEm)) {
+                const DWORD agora = GetTickCount();
+                const bool recente = agora - atualizadoRemotoEm <= 8000;
+                const bool depoisDoPedido = !estado.temPedido ||
+                    (iniciouConsultaRemotaEm && static_cast<LONG>(iniciouConsultaRemotaEm - estado.enviadoEm) >= 0);
+                if (recente && depoisDoPedido) {
+                    if (MesmoValor(valor, controle.valorLigado)) {
+                        leituraDisponivel = true;
+                        estadoAtual = true;
+                    } else if (MesmoValor(valor, controle.valorDesligado)) {
+                        leituraDisponivel = true;
+                        estadoAtual = false;
+                    }
+                }
+            }
+        } else
+#endif
         if (!controle.cvarEstado.empty()) {
             Variavel cvar{};
             std::string valor;
@@ -3012,33 +3044,37 @@ static void DesenharControle(Controle& controle, int numero) {
                 }
             }
         }
-        if (estado.esperandoReadback) {
-            if (leituraDisponivel && estadoAtual == estado.pedidoLigado) {
+        const DWORD agora = GetTickCount();
+        const DWORD prazoReadback = leituraRemota ? 10000u : 3000u;
+        if (estado.temPedido && leituraDisponivel && estadoAtual == estado.pedidoLigado) {
                 Interface_NotificarToast(TOAST_SUCESSO, true, false,
                     Formatar(T(estadoAtual ? "Ativado: %s" : "Desativado: %s"), Tr(controle.rotulo).c_str()));
                 estado.temPedido = false;
                 estado.esperandoReadback = false;
-                estado.avisouSemConfirmacao = false;
-            } else if (GetTickCount() - estado.enviadoEm >= 3000 && !estado.avisouSemConfirmacao) {
-                Interface_NotificarToast(TOAST_SEM_RESPOSTA, true, false,
-                    Formatar(T("Sem confirmação: %s"), Tr(controle.rotulo).c_str()));
-                estado.esperandoReadback = false;
-                // Sem readback, conserva a direção pedida para que o próximo clique possa invertê-la.
-                // A interface continua mostrando um pedido pendente, nunca uma ativação confirmada.
-                estado.avisouSemConfirmacao = true;
-            }
+        } else if (estado.temPedido && leituraRemota && leituraDisponivel &&
+                   estadoAtual != estado.pedidoLigado && agora - estado.enviadoEm >= 8000) {
+            Interface_NotificarToast(TOAST_RECUSADO, true, false,
+                Formatar(T("Estado não mudou: %s"), Tr(controle.rotulo).c_str()));
+            estado.temPedido = false;
+            estado.esperandoReadback = false;
+        } else if (estado.esperandoReadback && agora - estado.enviadoEm >= prazoReadback) {
+            Interface_NotificarToast(TOAST_SEM_RESPOSTA, true, false,
+                Formatar(T("Sem confirmação: %s"), Tr(controle.rotulo).c_str()));
+            // Um pedido sem readback não pode continuar parecendo ligado ou desligado.
+            // Limpa a direção pendente; a consulta automática volta a mostrar o estado real.
+            estado.temPedido = false;
+            estado.esperandoReadback = false;
         }
 
-        const bool visualLigado = leituraDisponivel ? estadoAtual : (estado.temPedido && estado.pedidoLigado);
+        const bool visualLigado = estado.temPedido ? estado.pedidoLigado : estadoAtual;
         if (ToggleDoPainel("##toggleComando", visualLigado, !leituraDisponivel, estado.temPedido)) {
-            const bool destinoLigado = leituraDisponivel ? !estadoAtual : (!estado.temPedido || !estado.pedidoLigado);
+            const bool destinoLigado = estado.temPedido ? !estado.pedidoLigado : (leituraDisponivel ? !estadoAtual : true);
             const std::string& comando = destinoLigado ? controle.alvo : controle.comandoDesligado;
             Console_Linha(COR_COMANDO, "> %s", comando.c_str());
             if (Motor_Enfileirar(comando)) {
                 estado.temPedido = true;
                 estado.pedidoLigado = destinoLigado;
                 estado.esperandoReadback = !controle.cvarEstado.empty();
-                estado.avisouSemConfirmacao = false;
                 estado.enviadoEm = GetTickCount();
                 const std::string detalhe = controle.cvarEstado.empty()
                     ? Formatar(T("Enviado; sem leitura de estado: %s"), Tr(controle.rotulo).c_str())
@@ -3050,12 +3086,12 @@ static void DesenharControle(Controle& controle, int numero) {
         }
         Dica(Tr(controle.dica));
         ImGui::SameLine();
-        if (leituraDisponivel) {
+        if (estado.temPedido) {
+            ImGui::TextColored(tema::Aviso, "%s", T(estado.pedidoLigado ? "Ativando…" : "Desativando…"));
+        } else if (leituraDisponivel) {
             ImGui::TextUnformatted(estadoAtual ? T("Ligado") : T("Desligado"));
-        } else if (estado.temPedido) {
-            ImGui::TextColored(tema::Aviso, "%s", T(estado.pedidoLigado ? "Pedido: ativar" : "Pedido: desativar"));
         } else {
-            ImGui::TextDisabled(T("Estado não lido"));
+            ImGui::TextDisabled(T("Sem leitura"));
         }
         ImGui::PopID();
         return;
@@ -3256,7 +3292,33 @@ static void Recarregar() {
     g_confirmando = 0;
 }
 
+static DWORD g_ultimaConsultaRemotaDoPainel = 0;
+static DWORD g_ultimaTentativaConsultaRemotaDoPainel = 0;
+
+static void AtualizarEstadoRemotoDoPainel() {
+#if defined(WARONE_DEV20)
+    const DWORD agora = GetTickCount();
+    if (g_ultimaConsultaRemotaDoPainel && agora - g_ultimaConsultaRemotaDoPainel < 4500) return;
+    if (g_ultimaTentativaConsultaRemotaDoPainel && agora - g_ultimaTentativaConsultaRemotaDoPainel < 750) return;
+    std::vector<std::string> nomes;
+    for (const Secao& secao : g_painel.secoes) {
+        for (const Controle& controle : secao.controles) {
+            if (controle.tipo != CTL_ALTERNAR_COMANDO) continue;
+            std::string nome;
+            if (!NomeDaCVarRemotaDoPainel(controle.cvarEstado, nome)) continue;
+            if (std::find(nomes.begin(), nomes.end(), nome) == nomes.end()) nomes.push_back(std::move(nome));
+        }
+    }
+    if (nomes.empty()) return;
+    g_ultimaTentativaConsultaRemotaDoPainel = agora ? agora : 1;
+    if (Motor_PedirEstadosCVarRemotas(nomes)) {
+        g_ultimaConsultaRemotaDoPainel = agora ? agora : 1;
+    }
+#endif
+}
+
 static void AbaPainel() {
+    AtualizarEstadoRemotoDoPainel();
     float e = g_escala;
     std::vector<bool> daEquipe(g_painel.secoes.size());
     for (size_t s = 0; s < g_painel.secoes.size(); s++) {
@@ -3310,19 +3372,35 @@ static void AbaPainel() {
     ImGui::BeginGroup();
     {
         ImGui::PushStyleColor(ImGuiCol_ChildBg, ComOpacidade(tema::FundoSuperficie, g_config.opacidade));
-        ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(13.0f * e, 5.0f * e));
-        ImGui::BeginChild("buscaPainel", ImVec2(0.0f, 38.0f * e), false,
+        const float recuoConteudo = (compacto ? 12.0f : 16.0f) * e;
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(recuoConteudo, 6.0f * e));
+        ImGui::BeginChild("buscaPainel", ImVec2(0.0f, 44.0f * e), false,
                           ImGuiWindowFlags_AlwaysUseWindowPadding | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
-        ImGui::AlignTextToFramePadding();
-        ImGui::TextColored(tema::TextoDeApoio, "%s", ICON_FA_MAGNIFYING_GLASS);
-        ImGui::SameLine(0.0f, 12.0f * e);
-        ComBorda borda;
-        const float limpar = g_filtroPainel[0] ? ImGui::GetFrameHeight() + ImGui::GetStyle().ItemSpacing.x : 0.0f;
-        ImGui::SetNextItemWidth(std::max(80.0f * e, ImGui::GetContentRegionAvail().x - limpar));
-        ImGui::InputTextWithHint("##buscarPainel", T("Procurar pelo nome"), g_filtroPainel, sizeof(g_filtroPainel));
+        const float alturaCampo = ImGui::GetFrameHeight();
+        const float espacoLimpar = 6.0f * e;
+        const float limpar = g_filtroPainel[0] ? alturaCampo + espacoLimpar : 0.0f;
+        const float larguraDisponivel = ImGui::GetContentRegionAvail().x;
+        const float larguraCampo = std::max(80.0f * e, larguraDisponivel - limpar);
+        ImGui::SetNextItemWidth(larguraCampo);
+        ImVec2 campoMin, campoMax;
+        {
+            ComBorda borda;
+            ImGui::PushStyleVar(ImGuiStyleVar_FramePadding,
+                                ImVec2(32.0f * e, ImGui::GetStyle().FramePadding.y));
+            ImGui::InputTextWithHint("##buscarPainel", T("Buscar no painel"), g_filtroPainel, sizeof(g_filtroPainel));
+            campoMin = ImGui::GetItemRectMin();
+            campoMax = ImGui::GetItemRectMax();
+            ImGui::PopStyleVar();
+        }
+        const float larguraIcone = ImGui::CalcTextSize(ICON_FA_MAGNIFYING_GLASS).x;
+        const float alturaIcone = ImGui::CalcTextSize(ICON_FA_MAGNIFYING_GLASS).y;
+        ImGui::GetWindowDrawList()->AddText(
+            ImVec2(campoMin.x + 11.0f * e, campoMin.y + (campoMax.y - campoMin.y - alturaIcone) * 0.5f),
+            ImGui::GetColorU32(tema::TextoDeApoio), ICON_FA_MAGNIFYING_GLASS);
         if (g_filtroPainel[0]) {
-            ImGui::SameLine();
-            if (ImGui::SmallButton(ICON_FA_XMARK)) g_filtroPainel[0] = 0;
+            ImGui::SameLine(0.0f, espacoLimpar);
+            if (ImGui::Button(ICON_FA_XMARK, ImVec2(alturaCampo, alturaCampo))) g_filtroPainel[0] = 0;
+            Dica(T("Limpar busca"));
         }
         ImGui::EndChild();
         ImGui::PopStyleVar();
@@ -3737,6 +3815,7 @@ static void AbaVariaveis() {
 
 // ---- aba Cheats --------------------------------------------------------------------------------------------------
 static void AbaCheats() {
+    AtualizarEstadoRemotoDoPainel();
     float margem = ImGui::GetCursorPosX();
     {
         ComBorda borda;
@@ -3908,7 +3987,7 @@ static void AbaAjuda() {
     Marcador(T("pausar e soltar: param e soltam os inimigos da partida da sua sala."));
     Marcador(T("item texto: busca no catálogo remoto. giveitem jogador item tipo valor: envia a entrega."));
     Marcador(T("premios caixa: os prêmios de uma caixa e a chance de cada um. caixas apelido: a contagem da garantia."));
-    Marcador("online, kick, ban, king, observer, funmap, findachievements, giveachievement, screen.");
+    Marcador(T("online, kick, ban, king, observer, funmap, findachievements, giveachievement, screen, estado."));
     Topico(T("Aba Painel"));
     ImGui::TextWrapped("%s", T("O painel usa switches com readback para CVars, sliders e listas pesquisáveis. Classe, categoria, tipo XML, slot e compatibilidade filtram relações presentes no catálogo. SED não tem código explícito confirmado nesta build. A captura pede apenas o jogador e usa 800x600 por padrão. Depois de editar o arquivo abaixo, aperte Recarregar."));
     ImGui::PushStyleColor(ImGuiCol_Text, tema::TextoDeApoio);

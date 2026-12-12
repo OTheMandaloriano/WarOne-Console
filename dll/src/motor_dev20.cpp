@@ -5,6 +5,7 @@
 #include <bcrypt.h>
 #include <algorithm>
 #include <atomic>
+#include <cctype>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -12,6 +13,7 @@
 #include <deque>
 #include <filesystem>
 #include <limits>
+#include <map>
 #include <memory>
 #include <mutex>
 #include <new>
@@ -68,10 +70,25 @@ struct PedidoAdminPendente {
     std::uint64_t id;
     std::string comando;
     DWORD enviadoEm;
+    bool silencioso;
+};
+struct PedidoAdminExpirado {
+    std::string comando;
+    bool silencioso;
 };
 SRWLOCK g_lockPedidosAdmin = SRWLOCK_INIT;
 std::deque<PedidoAdminPendente> g_pedidosAdmin;
 std::atomic<std::uint64_t> g_proximoPedidoAdmin{ 1 };
+struct EstadoCVarRemotaCache {
+    std::string valor;
+    DWORD iniciouEm = 0;
+    DWORD consultadoEm = 0;
+    bool conhecido = false;
+};
+SRWLOCK g_lockCVarRemota = SRWLOCK_INIT;
+std::map<std::string, EstadoCVarRemotaCache> g_cvarsRemotas;
+std::atomic<DWORD> g_inicioConsultaCVarRemota{ 0 };
+std::atomic<DWORD> g_ultimaConsultaCVarRemota{ 0 };
 SRWLOCK g_lockRespostaAdmin = SRWLOCK_INIT;
 unsigned long long g_versaoRespostaAdmin = 0;
 std::string g_ultimoComandoRespostaAdmin;
@@ -110,14 +127,14 @@ public:
     PedidoAdminLock& operator=(const PedidoAdminLock&) = delete;
 };
 
-std::uint64_t RegistrarPedidoAdmin(const std::string& comando) {
+std::uint64_t RegistrarPedidoAdmin(const std::string& comando, bool silencioso = false) {
     if (comando.empty()) return 0;
     PedidoAdminLock lock;
     for (const auto& pendente : g_pedidosAdmin) {
         if (pendente.comando == comando) return 0;
     }
     const std::uint64_t id = g_proximoPedidoAdmin.fetch_add(1);
-    g_pedidosAdmin.push_back({ id, comando, GetTickCount() });
+    g_pedidosAdmin.push_back({ id, comando, GetTickCount(), silencioso });
     return id;
 }
 
@@ -151,12 +168,12 @@ bool ExistePedidoAdmin(const std::string& comando) {
     });
 }
 
-std::vector<std::string> ExpirarPedidosAdmin(DWORD agora) {
-    std::vector<std::string> expirados;
+std::vector<PedidoAdminExpirado> ExpirarPedidosAdmin(DWORD agora) {
+    std::vector<PedidoAdminExpirado> expirados;
     PedidoAdminLock lock;
     for (auto it = g_pedidosAdmin.begin(); it != g_pedidosAdmin.end();) {
         if (agora - it->enviadoEm >= PRAZO_RESPOSTA_ADMIN) {
-            expirados.push_back(it->comando);
+            expirados.push_back({ it->comando, it->silencioso });
             it = g_pedidosAdmin.erase(it);
         } else {
             ++it;
@@ -749,7 +766,7 @@ bool EhAdmin(const std::string& nome) {
     static const char* const comandos[] = {
         "ajuda", "help", "comandos", "pausar", "soltar", "item", "itens", "giveitem", "caixas", "caixa",
         "premios", "premio", "chances", "findachievements", "giveachievement", "online", "kick", "ban",
-        "king", "observer", "funmap", "screen", "test1", "tu", nullptr
+        "king", "observer", "funmap", "screen", "test1", "tu", "estado", nullptr
     };
     for (std::size_t i = 0; comandos[i]; ++i) if (nome == comandos[i]) return true;
     return false;
@@ -872,7 +889,7 @@ bool EhRespostaPrincipalAdmin(const char* comando, const char* resultado, bool p
     if (!comando || !resultado) return false;
     const std::string nome = Minusculas(comando);
     const std::string texto = Aparar(resultado);
-    const char* const prefixos[] = { "[Executado]", "[Parcial]", "[Não executado]", "[Sem resposta]", "[Não confirmado]", "[Bloqueado]" };
+    const char* const prefixos[] = { "[Executado]", "[Parcial]", "[Estado]", "[Não executado]", "[Sem resposta]", "[Não confirmado]", "[Bloqueado]" };
     for (const char* prefixo : prefixos) {
         if (texto.compare(0, std::strlen(prefixo), prefixo) == 0) return true;
     }
@@ -881,6 +898,55 @@ bool EhRespostaPrincipalAdmin(const char* comando, const char* resultado, bool p
     if (pedidoPendente && !texto.empty()) return true;
     // /remote help com argumento devolve uma frase sem status; as linhas extras usam "comando: descrição".
     return nome == "help" && texto.find(':') == std::string::npos;
+}
+
+bool CVarRemotaPermitida(const std::string& nome) {
+    static const char* const nomes[] = {
+        "g_cheats", "g_godmode", "ai_draw_fire_pos", "ai_draw_goalpipe", "ai_draw_attention_target",
+        "ai_ignoreplayer", "ai_ignorevisualstimulus", "ai_systemupdate", nullptr
+    };
+    for (std::size_t i = 0; nomes[i]; ++i) if (nome == nomes[i]) return true;
+    return false;
+}
+
+void GuardarCVarRemota(const std::string& nome, const std::string& valor, DWORD iniciouEm, DWORD consultadoEm) {
+    const std::string chave = Minusculas(Aparar(nome));
+    if (!CVarRemotaPermitida(chave)) return;
+    EstadoCVarRemotaCache estado;
+    estado.valor = Aparar(valor);
+    estado.iniciouEm = iniciouEm;
+    estado.consultadoEm = consultadoEm ? consultadoEm : GetTickCount();
+    estado.conhecido = !estado.valor.empty() && estado.valor != "?";
+    AcquireSRWLockExclusive(&g_lockCVarRemota);
+    g_cvarsRemotas[chave] = std::move(estado);
+    ReleaseSRWLockExclusive(&g_lockCVarRemota);
+}
+
+bool ProcessarRespostaEstadoCVarRemota(const char* resultado) {
+    if (!resultado) return false;
+    std::string texto = Aparar(resultado);
+    constexpr char prefixo[] = "[Estado]";
+    if (texto.compare(0, sizeof(prefixo) - 1, prefixo) != 0) return false;
+    texto = Aparar(texto.substr(sizeof(prefixo) - 1));
+    const DWORD iniciouEm = g_inicioConsultaCVarRemota.exchange(0);
+    const DWORD consultadoEm = GetTickCount();
+    std::size_t inicio = 0, processados = 0;
+    while (inicio < texto.size()) {
+        const std::size_t fim = texto.find(';', inicio);
+        const std::string par = Aparar(texto.substr(inicio, fim == std::string::npos ? std::string::npos : fim - inicio));
+        const std::size_t igual = par.find('=');
+        if (igual != std::string::npos) {
+            const std::string nome = Minusculas(Aparar(par.substr(0, igual)));
+            const std::string valor = Aparar(par.substr(igual + 1));
+            if (CVarRemotaPermitida(nome) && !valor.empty()) {
+                GuardarCVarRemota(nome, valor, iniciouEm, consultadoEm);
+                ++processados;
+            }
+        }
+        if (fim == std::string::npos) break;
+        inicio = fim + 1;
+    }
+    return processados > 0;
 }
 
 std::string ComandoDaLinhaAdmin(const std::string& texto) {
@@ -1067,11 +1133,14 @@ bool RegistrarResposta(const char* comando, const char* resultado) {
         }
     }
     const bool pedidoPendente = ExistePedidoAdmin(Minusculas(c));
-    const bool respostaPrincipal = !respostaTokenizada && EhRespostaPrincipalAdmin(c, r, pedidoPendente);
+    const bool respostaEstadoRemota = std::strcmp(c, "estado") == 0 && ProcessarRespostaEstadoCVarRemota(r);
+    const bool respostaPrincipal = !respostaTokenizada &&
+        (respostaEstadoRemota || EhRespostaPrincipalAdmin(c, r, pedidoPendente));
     if (respostaPrincipal) {
         ConsumirPedidoAdmin(Minusculas(c));
         PublicarRespostaAdmin(c, r);
 
+        if (std::strcmp(c, "estado") != 0) {
         EstadoToastWarOne estadoToast = TOAST_RESPOSTA;
         const std::string respostaTexto(r);
         const auto comecaCom = [&respostaTexto](const char* prefixo) {
@@ -1109,8 +1178,9 @@ bool RegistrarResposta(const char* comando, const char* resultado) {
             if (estadoToast == TOAST_PARCIAL && detalhe.empty()) detalhe = T("Conclusão parcial; confira o Console");
         }
         Interface_NotificarToast(estadoToast, true, false, detalhe);
+        }
     }
-    bool silenciar = respostaTokenizada;
+    bool silenciar = respostaTokenizada || std::strcmp(c, "estado") == 0;
     if (std::strcmp(c, "funmap") == 0) {
         bool respostaDaLista = false;
         for (const auto& linha : linhas) {
@@ -1152,7 +1222,9 @@ std::int64_t __fastcall RespostaAdmin(void* handler, const char* comando, const 
     return 0;
 }
 
-bool EnviarChat(const std::string& texto) {
+bool EnviarChat(const std::string& texto, bool silencioso = false) {
+    const bool consultaEstadoRemota = texto.compare(0, 14, "/remote estado") == 0 &&
+        (texto.size() == 14 || std::isspace(static_cast<unsigned char>(texto[14])));
     void* handler = nullptr;
     HMODULE crygame = nullptr;
     int falha = ADMIN_OK;
@@ -1165,8 +1237,10 @@ bool EnviarChat(const std::string& texto) {
         if (g_falhaAdminLogada.exchange(estado) != estado) {
             Registrar("motor-dev20: admin_cmd indisponivel, %s", NomeFalhaAdmin(falha));
         }
-        Console_Linha(COR_ERRO, T("O dispatcher de comandos ainda não está pronto. Veja Registro.txt para o motivo."));
-        Interface_NotificarToast(TOAST_FALHA_LOCAL, true);
+        if (!silencioso) {
+            Console_Linha(COR_ERRO, T("O dispatcher de comandos ainda não está pronto. Veja Registro.txt para o motivo."));
+            Interface_NotificarToast(TOAST_FALHA_LOCAL, true);
+        }
         return false;
     }
     g_temChat.store(true);
@@ -1176,8 +1250,10 @@ bool EnviarChat(const std::string& texto) {
     char copia[MAX_LINHA + 16]{};
     if (texto.size() >= sizeof(copia)) {
         PublicarRespostaAdmin(ComandoDaLinhaAdmin(texto), "[Falha local] Linha excede o limite do cliente");
-        Console_Linha(COR_ERRO, T("A linha passou do limite de 4096 caracteres."));
-        Interface_NotificarToast(TOAST_FALHA_LOCAL, true);
+        if (!silencioso) {
+            Console_Linha(COR_ERRO, T("A linha passou do limite de 4096 caracteres."));
+            Interface_NotificarToast(TOAST_FALHA_LOCAL, true);
+        }
         return false;
     }
     std::memcpy(copia, texto.data(), texto.size());
@@ -1192,11 +1268,13 @@ bool EnviarChat(const std::string& texto) {
         const std::size_t separador = restante.find(' ');
         const std::string comando = Minusculas(separador == std::string::npos ? restante : restante.substr(0, separador));
         if (EhAdmin(comando) && !consultaChancesTokenizada) {
-            pedidoId = RegistrarPedidoAdmin(comando);
+            pedidoId = RegistrarPedidoAdmin(comando, silencioso);
             if (!pedidoId) {
                 PublicarRespostaAdmin(comando, "[Falha local] Já existe uma resposta pendente para este comando");
-                Console_Linha(COR_AVISO, T("Já existe uma resposta pendente para este comando."));
-                Interface_NotificarToast(TOAST_FALHA_LOCAL, true);
+                if (!silencioso) {
+                    Console_Linha(COR_AVISO, T("Já existe uma resposta pendente para este comando."));
+                    Interface_NotificarToast(TOAST_FALHA_LOCAL, true);
+                }
                 return false;
             }
         }
@@ -1205,11 +1283,13 @@ bool EnviarChat(const std::string& texto) {
     if (!resultado) {
         RemoverPedidoAdmin(pedidoId);
         PublicarRespostaAdmin(ComandoDaLinhaAdmin(texto), "[Falha local] O jogo recusou o envio");
-        Console_Linha(COR_ERRO, T("O jogo deu erro ao enviar o comando. Nada foi enviado."));
-        Interface_NotificarToast(TOAST_FALHA_LOCAL, true);
+        if (!silencioso) {
+            Console_Linha(COR_ERRO, T("O jogo deu erro ao enviar o comando. Nada foi enviado."));
+            Interface_NotificarToast(TOAST_FALHA_LOCAL, true);
+        }
         return false;
     }
-    if (!consultaChancesTokenizada) Interface_NotificarToast(TOAST_ENVIADO, true);
+    if (!silencioso && !consultaChancesTokenizada && !consultaEstadoRemota) Interface_NotificarToast(TOAST_ENVIADO, true);
     return true;
 }
 
@@ -1547,9 +1627,10 @@ void Motor_Quadro() {
             Motor_PedirLista();
         }
     }
-    for (const std::string& comando : ExpirarPedidosAdmin(GetTickCount())) {
+    for (const PedidoAdminExpirado& pedido : ExpirarPedidosAdmin(GetTickCount())) {
+        if (pedido.silencioso) continue;
         Console_Linha(COR_AVISO, T("Sem resposta do servidor em 15 segundos. Confira a conexão e o registro do Masterserver."));
-        Registrar("motor-dev20: timeout admin_cmd %s", comando.c_str());
+        Registrar("motor-dev20: timeout admin_cmd %s", pedido.comando.c_str());
         Interface_NotificarToast(TOAST_SEM_RESPOSTA, true);
     }
     std::string caixaExpirada;
@@ -1588,6 +1669,58 @@ bool Motor_ChatPronto() {
         Registrar("motor-dev20: admin_cmd %s%s", pronto ? "pronto" : "indisponivel, ", pronto ? "" : NomeFalhaAdmin(falha));
     }
     return pronto;
+}
+
+bool Motor_PedirEstadosCVarRemotas(const std::vector<std::string>& nomes) {
+    if (nomes.empty() || !Motor_ChatPronto() || ExistePedidoAdmin("estado")) return false;
+    const DWORD agora = GetTickCount();
+    const DWORD ultima = g_ultimaConsultaCVarRemota.load();
+    if (ultima && agora - ultima < 4000) return false;
+
+    std::vector<std::string> unicos;
+    unicos.reserve(nomes.size());
+    for (const std::string& entrada : nomes) {
+        const std::string nome = Minusculas(Aparar(entrada));
+        if (CVarRemotaPermitida(nome) && std::find(unicos.begin(), unicos.end(), nome) == unicos.end()) {
+            unicos.push_back(nome);
+            if (unicos.size() >= 16) break;
+        }
+    }
+    if (unicos.empty()) return false;
+
+    std::string comando = "/remote estado ";
+    for (std::size_t i = 0; i < unicos.size(); ++i) {
+        if (i) comando += ",";
+        comando += unicos[i];
+    }
+    const DWORD inicio = agora ? agora : 1;
+    g_inicioConsultaCVarRemota.store(inicio);
+    if (!EnviarChat(comando, true)) {
+        g_inicioConsultaCVarRemota.store(0);
+        return false;
+    }
+    g_ultimaConsultaCVarRemota.store(inicio);
+    return true;
+}
+
+bool Motor_EstadoCVarRemota(const std::string& nome, std::string& valor, DWORD& iniciouEm, DWORD& atualizadoEm) {
+    valor.clear();
+    iniciouEm = 0;
+    atualizadoEm = 0;
+    const std::string chave = Minusculas(Aparar(nome));
+    if (!CVarRemotaPermitida(chave)) return false;
+    AcquireSRWLockShared(&g_lockCVarRemota);
+    const auto achado = g_cvarsRemotas.find(chave);
+    if (achado != g_cvarsRemotas.end()) {
+        valor = achado->second.valor;
+        iniciouEm = achado->second.iniciouEm;
+        atualizadoEm = achado->second.consultadoEm;
+        const bool conhecido = achado->second.conhecido;
+        ReleaseSRWLockShared(&g_lockCVarRemota);
+        return conhecido;
+    }
+    ReleaseSRWLockShared(&g_lockCVarRemota);
+    return false;
 }
 
 unsigned Motor_Listas(std::vector<Variavel>& variaveis, std::vector<std::string>& comandos) {

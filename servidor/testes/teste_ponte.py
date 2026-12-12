@@ -15,7 +15,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 LUA = os.path.join(RAIZ, "jogo", "Scripts", "admin_ponte.lua")
 JS = os.path.join(RAIZ, "emulador", "scripts", "admin_ponte.js")
-NODE = r"D:\Level Up Local 3\IgEmulator\NodeJs\node.exe"
+NODE = os.environ.get("WARONE_NODE") or shutil.which("node") or r"<workspace>\XmppServer\NodeJs\node.exe"
 
 falhas = []
 
@@ -47,6 +47,25 @@ def pedir_e_esperar(pasta, porta, nome, motor=None):
              "if (!pedido.ok) { process.stdout.write(JSON.stringify({ pedido: pedido })); } else {"
              "var t = Date.now(); m.esperar(pedido, function (confirmado, resposta) { process.stdout.write(JSON.stringify({ pedido: pedido, confirmado: confirmado, resposta: resposta, ms: Date.now() - t })); }); }"
              % (json.dumps(pasta), json.dumps(JS), json.dumps(porta), json.dumps(nome)))
+    t0 = time.time()
+    while p.poll() is None and time.time() - t0 < 8:
+        if motor:
+            motor.tique()
+        time.sleep(0.1)
+    saida, erro = p.communicate()
+    if p.returncode != 0:
+        raise RuntimeError(erro)
+    r = json.loads(saida)
+    r["demora"] = time.time() - t0
+    return r
+
+
+def consultar_estado_e_esperar(pasta, porta, nomes, motor=None):
+    """Consulta CVars whitelisted sem executar linhas no console do dedicado."""
+    p = node("global.config = { admin_ponte: { pasta: %s } }; var m = require(%s); var pedido = m.consultar(%s, %s);"
+             "if (!pedido.ok) { process.stdout.write(JSON.stringify({ pedido: pedido })); } else {"
+             "var t = Date.now(); m.esperarConsulta(pedido, function (estados) { process.stdout.write(JSON.stringify({ pedido: pedido, estados: estados, ms: Date.now() - t })); }); }"
+             % (json.dumps(pasta), json.dumps(JS), json.dumps(porta), json.dumps(nomes)))
     t0 = time.time()
     while p.poll() is None and time.time() - t0 < 8:
         if motor:
@@ -272,6 +291,23 @@ def main():
         conferir(pedir(pasta, "", "pausar")["ok"] is False, "porta vazia é recusada")
         conferir(pedir(pasta, "64001; quit", "pausar")["ok"] is False, "porta com texto estranho é recusada")
         conferir(not any(n.endswith(".tmp") for n in os.listdir(pasta)), "não sobrou arquivo temporário")
+
+        print("11. Readback remoto: consulta whitelisted sem escrever CVar")
+        m = Motor(pasta, {"con_restricted": 0, "sv_port": 64002, "sys_AI": 1,
+                          "g_cheats": 1, "g_godMode": 0, "ai_draw_goalpipe": 1})
+        consulta = consultar_estado_e_esperar(pasta, "64002", ["g_cheats", "g_godMode", "ai_draw_goalpipe"], m)
+        conferir(consulta["pedido"]["ok"] and consulta["estados"] == {"g_cheats": 1, "g_godmode": 0, "ai_draw_goalpipe": 1},
+                 "CVar remotas retornam os valores atuais após o primeiro pulso")
+        conferir(m.vars["sys_ai"] == 1 and not any("executou '" in linha for linha in m.log),
+                 "consulta remota não executa nem altera nenhuma linha")
+        fora = consultar_estado_e_esperar(pasta, "64002", ["g_anti_cheat_debug"], m)
+        conferir(fora["pedido"]["ok"] is False, "CVar fora da whitelist de leitura é recusada")
+
+        print("12. CVar não registrada fica desconhecida, não vira zero")
+        m = Motor(pasta, {"con_restricted": 0, "sv_port": 64003, "sys_AI": 1})
+        consulta = consultar_estado_e_esperar(pasta, "64003", ["g_cheats"], m)
+        conferir(consulta["pedido"]["ok"] and consulta["estados"] == {"g_cheats": None},
+                 "CVar ausente retorna estado desconhecido")
     finally:
         shutil.rmtree(os.path.dirname(pasta), ignore_errors=True)
     print("")

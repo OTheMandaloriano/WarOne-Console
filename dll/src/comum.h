@@ -111,6 +111,8 @@ int Motor_ContarProtegidas();
 bool Motor_ChatPronto();                        // o jogo já montou o executor dos comandos do chat
 #if defined(WARONE_DEV20)
 unsigned long long Motor_RespostaAdmin(std::string& comando, std::string& resultado);
+bool Motor_PedirEstadosCVarRemotas(const std::vector<std::string>& nomes);
+bool Motor_EstadoCVarRemota(const std::string& nome, std::string& valor, DWORD& iniciouEm, DWORD& atualizadoEm);
 #endif
 // Cópia da lista lida do jogo. Devolve a versão da lista, que muda quando ela é relida.
 unsigned Motor_Listas(std::vector<Variavel>& variaveis, std::vector<std::string>& comandos);
@@ -276,7 +278,7 @@ struct Controle {
     std::string rotulo;
     std::string alvo;                   // variável do jogo, ou a linha de comando do botão
     std::string valorDesligado, valorLigado;     // caixa
-    std::string comandoDesligado, cvarEstado;    // alternar: comando de saída e CVar opcional para readback
+    std::string comandoDesligado, cvarEstado;    // alternar: comando de saída, CVar local ou remote:<nome> para readback
     double minimo, maximo, passo;       // barra
     std::vector<Opcao> opcoes;          // lista
     std::vector<Campo> campos;          // botão e entrega

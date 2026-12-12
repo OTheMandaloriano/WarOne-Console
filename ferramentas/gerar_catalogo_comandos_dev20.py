@@ -49,6 +49,7 @@ LIMITES_ADMIN = {
     "tu": "Exige sala; define o status do admin como não pronto e incrementa revisão. Argumentos são ignorados; não valida liderança ou estado da partida.",
     "pausar": "Envia `sys_AI 0` pela ponte Lua carregada no dedicado; exige sala e dedicado registrado. Aguarda confirmação de arquivo por até 3 s.",
     "soltar": "Envia `sys_AI 1` pela ponte Lua carregada no dedicado; exige sala e dedicado registrado. Aguarda confirmação de arquivo por até 3 s. A Lua também libera IA quando muda a missão.",
+    "estado": "Consulta apenas as oito CVars whitelisted no dedicado da sala pela ponte Lua; não altera valores. Sem sala, dedicado ou CVar registrada, o estado continua desconhecido.",
 }
 OBSERVADOS_RUNTIME = [
     ("cl_hack_sway", "CVar", "0", "Captura de runtime"),

@@ -1,12 +1,10 @@
 --------------------------------------------------------------------------
 -- Ponte de administração do servidor de partida (Level Up Local 3)
 --
--- Quando uma conta autorizada digita um comando de administrador no chat
--- (/remote pausar, /remote soltar), o emulador grava um pedido no arquivo
--- scripts/admin_ponte/pedidos_<porta>.lua. Este script confere esse
--- arquivo uma vez por segundo, executa o pedido no console do servidor
--- de partida, que é onde os inimigos rodam, e grava a resposta em
--- resposta_<porta>.txt para o emulador confirmar no chat.
+-- Quando uma conta autorizada pede uma ação ou estado remoto, o emulador grava
+-- scripts/admin_ponte/pedidos_<porta>.lua. Este script confere o arquivo uma
+-- vez por segundo, executa apenas as linhas mutáveis da whitelist, consulta
+-- somente leitura as CVars permitidas e grava a resposta em resposta_<porta>.txt.
 --
 -- No jogo do jogador ele não faz nada: confere uma vez que não está num
 -- servidor de partida e para.
@@ -24,11 +22,24 @@ AdminPonte = AdminPonte or {}
 AdminPonte.INTERVALO_MS = 1000
 AdminPonte.PASTA = "scripts/admin_ponte/"
 AdminPonte.MAXIMO_DE_LINHAS = 8
+AdminPonte.MAXIMO_DE_CONSULTAS = 16
 
 -- Variáveis que a ponte aceita mudar, com o nome em minúsculas.
 -- Qualquer outra linha do pedido é recusada e registrada.
 AdminPonte.PERMITIDAS = {
 	["sys_ai"] = true,		-- 0 pausa os inimigos, 1 solta
+}
+
+-- Leitura somente dos estados que os toggles remotos exibem. Esta lista não autoriza escrita.
+AdminPonte.CVARS_PARA_LEITURA = {
+	["g_cheats"] = "g_cheats",
+	["g_godmode"] = "g_godMode",
+	["ai_draw_fire_pos"] = "ai_draw_fire_pos",
+	["ai_draw_goalpipe"] = "ai_draw_goalpipe",
+	["ai_draw_attention_target"] = "ai_draw_attention_target",
+	["ai_ignoreplayer"] = "ai_ignoreplayer",
+	["ai_ignorevisualstimulus"] = "ai_ignoreVisualStimulus",
+	["ai_systemupdate"] = "ai_systemupdate",
 }
 
 --------------------------------------------------------------------------
@@ -105,6 +116,16 @@ local function pastaDaResposta(pedido, porta)
 end
 
 --------------------------------------------------------------------------
+local function valorCVarParaResposta(nome)
+	local canonico = AdminPonte.CVARS_PARA_LEITURA[string.lower(tostring(nome or ""))]
+	if not canonico then return "?" end
+	local ok, valor = pcall(System.GetCVar, canonico)
+	if not ok then return "?" end
+	local numero = tonumber(valor)
+	if not numero or numero ~= numero or numero == math.huge or numero == -math.huge then return "?" end
+	return string.format("%.9g", numero)
+end
+
 local function responder(pedido, executadas, recusadas)
 	local pasta = AdminPonte.pastaNoDisco
 	if not pasta or type(io) ~= "table" then
@@ -116,6 +137,15 @@ local function responder(pedido, executadas, recusadas)
 			arquivo:write("seq=" .. string.format("%d", pedido.seq) .. "\n")
 			arquivo:write("executadas=" .. executadas .. "\n")
 			arquivo:write("recusadas=" .. recusadas .. "\n")
+			local consultas = type(pedido.consultas) == "table" and pedido.consultas or {}
+			local limiteConsultas = math.min(#consultas, AdminPonte.MAXIMO_DE_CONSULTAS)
+			for i = 1, limiteConsultas do
+				local nome = tostring(consultas[i] or "")
+				local canonico = AdminPonte.CVARS_PARA_LEITURA[string.lower(nome)]
+				if canonico then
+					arquivo:write("cvar_" .. string.lower(nome) .. "=" .. valorCVarParaResposta(nome) .. "\n")
+				end
+			end
 			arquivo:write("sys_AI=" .. tostring(System.GetCVar("sys_AI")) .. "\n")
 			arquivo:close()
 		end
@@ -189,8 +219,14 @@ function AdminPonte.Passo()
 	local pedido, porta = lerPedido()
 	if AdminPonte.ultimoSeq == nil then
 		-- Primeira leitura depois de o servidor subir: o que já estava no
-		-- arquivo é pedido antigo e não é executado.
+		-- arquivo é pedido antigo e não é executado. Uma consulta somente de
+		-- leitura pode responder já neste primeiro pulso; nenhuma linha é executada.
 		AdminPonte.ultimoSeq = pedido and pedido.seq or 0
+		if pedido and type(pedido.consultas) == "table" and #pedido.consultas > 0 and #pedido.linhas == 0 then
+			AdminPonte.portaDoPedido = porta
+			AdminPonte.pastaNoDisco = pastaDaResposta(pedido, porta) or AdminPonte.pastaNoDisco
+			responder(pedido, 0, 0)
+		end
 		return
 	end
 	if pedido and pedido.seq ~= AdminPonte.ultimoSeq then

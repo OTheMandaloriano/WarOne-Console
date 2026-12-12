@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Instala a ponte de pausar/soltar no kit local Warface DEV20.
+"""Instala a ponte de comandos e leitura de estado no kit local Warface DEV20.
 
 Sem argumentos, apenas mostra o plano. Para aplicar/remover:
     python servidor\\instalar_ponte_dev20.py --workspace <workspace> --aplicar
@@ -32,6 +32,7 @@ PAK_REL = Path("GameClient/Game/GameScriptsC_x64.pak")
 CONFIG_REL = Path("XmppServer/Masterserver/config.json")
 ADMIN_CMD_REL = Path("XmppServer/Masterserver/modules/admin_cmd.js")
 ADMIN_PONTE_JS_REL = Path("XmppServer/Masterserver/scripts/admin_ponte.js")
+ADMIN_PONTE_JS_BASELINE_SHA256 = "2139222DC6E32BF3E435D0A0BDB35EFCB5114A1C7EBC3A7A460861DCF68F3A40"
 GAME_SCRIPTS_REL = Path("GameClient/Game/Scripts")
 GAME_PONTE_REL = GAME_SCRIPTS_REL / "admin_ponte.lua"
 GAME_WRAPPER_REL = GAME_SCRIPTS_REL / "WarOneTweaks.lua"
@@ -177,6 +178,35 @@ CHANCES_HANDLER_V2 = r'''function handlerCommandChances(stanza, profileObject) {
     }
 }'''
 
+ESTADO_REMOTO_MARKER = "// WarOne dedicated CVar readback v1."
+ESTADO_REMOTO_HANDLER = r'''// WarOne dedicated CVar readback v1.
+function handlerCommandEstadoRemoto(stanza, profileObject) {
+    var args = String(stanza.children[0].children[0].attrs.args || "").trim();
+    var nomes = args ? args.split(/[\s,]+/).filter(Boolean) : scriptAdminPonte.cvarsDisponiveis();
+    var sala = profileObject && profileObject.room_object;
+    if (!sala) return CommandResult(stanza, "[Não executado] Você não está em uma sala");
+    if (!sala.dedicatedServerJid) return CommandResult(stanza, "[Não executado] A partida não tem um servidor dedicado atribuído");
+
+    var servidor = global.dedicatedServersObject && global.dedicatedServersObject[sala.dedicatedServerJid];
+    if (!servidor) return CommandResult(stanza, "[Não executado] O servidor dedicado da sala não está registrado");
+
+    var pedido = scriptAdminPonte.consultar(servidor.port, nomes);
+    if (!pedido.ok) return CommandResult(stanza, "[Não executado] " + pedido.erro);
+
+    scriptAdminPonte.esperarConsulta(pedido, function (estados) {
+        if (!estados) return CommandResult(stanza, "[Sem resposta] O dedicado não devolveu o estado das opções");
+        var valores = pedido.consultas.map(function (nome) {
+            var chave = String(nome).toLowerCase();
+            var valor = Object.prototype.hasOwnProperty.call(estados, chave) ? estados[chave] : null;
+            return chave + "=" + (valor == null ? "?" : String(valor));
+        });
+        CommandResult(stanza, "[Estado] " + valores.join(";"));
+    });
+}'''
+ESTADO_REMOTO_CASE = r'''        case "estado":
+            return comandoProtegido(stanza, command, function () { handlerCommandEstadoRemoto(stanza, profileObject); });'''
+ESTADO_REMOTO_HELP = '        estado: "Consulta o estado real dos toggles remotos: /remote estado g_cheats,ai_systemupdate",'
+
 PATH_FALLBACK_OLD = (
     '    // .../IgEmulator/Masterserver/scripts -> .../Warface/Game/Scripts/admin_ponte\n'
     '    return path.resolve(__dirname, "..", "..", "..", "Warface", "Game", "Scripts", "admin_ponte");'
@@ -290,21 +320,42 @@ def patch_admin_cmd(data):
         if "var quantidade = caixa.randomInfo.reduce" not in handler or 'linhaAvulsa(stanza, "chances"' not in handler:
             raise BridgeInstallError("O handler chances de admin_cmd.js diverge da versão DEV20 esperada.")
         normalized = normalized[:start] + CHANCES_HANDLER_V2 + normalized[end:]
-        text = normalized.replace("\n", "\r\n") if newline == "\r\n" else normalized
         changed = True
+
+    if ESTADO_REMOTO_MARKER not in normalized:
+        ancora_funcao = "function handlerCommandPausarSoltar(stanza, profileObject, nome) {"
+        ancora_case = '        case "pausar":'
+        ancora_help = '        help: "Lista os comandos administrativos disponíveis",'
+        for ancora, rotulo in ((ancora_funcao, "função de estado"), (ancora_case, "rota de estado"), (ancora_help, "ajuda de estado")):
+            if normalized.count(ancora) != 1:
+                raise BridgeInstallError("A âncora da %s em admin_cmd.js não é única." % rotulo)
+        normalized = normalized.replace(ancora_funcao, ESTADO_REMOTO_HANDLER + "\n\n" + ancora_funcao, 1)
+        normalized = normalized.replace(ancora_case, ESTADO_REMOTO_CASE + "\n" + ancora_case, 1)
+        normalized = normalized.replace(ancora_help, ancora_help + "\n" + ESTADO_REMOTO_HELP, 1)
+        changed = True
+    elif ('case "estado":' not in normalized or
+          "handlerCommandEstadoRemoto" not in normalized or
+          'estado: "Consulta o estado real dos toggles remotos:' not in normalized):
+        raise BridgeInstallError("A rota de estado remoto em admin_cmd.js está incompleta.")
+
+    text = normalized.replace("\n", "\r\n") if newline == "\r\n" else normalized
     return text.encode("utf-8-sig" if data.startswith(b"\xef\xbb\xbf") else "utf-8"), changed
 
 
-def patch_admin_ponte_js(data):
-    text = data.decode("utf-8-sig")
-    newline = "\r\n" if "\r\n" in text else "\n"
-    old = PATH_FALLBACK_OLD.replace("\n", newline)
-    new = PATH_FALLBACK_NEW.replace("\n", newline)
-    if old in text:
-        text = text.replace(old, new, 1)
-    elif new not in text:
-        raise BridgeInstallError("O fallback de pasta em admin_ponte.js diverge do esperado.")
-    return text.encode("utf-8-sig" if data.startswith(b"\xef\xbb\xbf") else "utf-8")
+def patch_admin_ponte_js(data, source_data):
+    atual = data.decode("utf-8-sig")
+    fonte = source_data.decode("utf-8-sig")
+    fonte_lf = fonte.replace("\r\n", "\n")
+    if "exports.consultar = function (porta, nomes)" in atual:
+        atual_lf = atual.replace("\r\n", "\n")
+        if atual_lf != fonte_lf:
+            raise BridgeInstallError("admin_ponte.js ativo já tem readback, mas diverge do fonte; preservei a edição local.")
+        return data
+    if sha256_bytes(data) != ADMIN_PONTE_JS_BASELINE_SHA256:
+        raise BridgeInstallError("admin_ponte.js ativo diverge do baseline conhecido; preservei a edição local.")
+    newline = "\r\n" if "\r\n" in atual else "\n"
+    instalado = fonte_lf.replace("\n", newline)
+    return instalado.encode("utf-8-sig" if data.startswith(b"\xef\xbb\xbf") else "utf-8")
 
 
 def process_snapshot():
@@ -330,6 +381,7 @@ def install(workspace, project, verbose=False):
     running = process_snapshot()
     source_lua = project / SOURCE_LUA_REL
     source_wrapper = project / SOURCE_WRAPPER_REL
+    source_bridge_js = project / "servidor" / "emulador" / "scripts" / "admin_ponte.js"
     targets = [
         workspace / PAK_REL,
         workspace / CONFIG_REL,
@@ -341,8 +393,8 @@ def install(workspace, project, verbose=False):
     for target in targets:
         if not target.is_file() and target not in targets[-2:]:
             raise BridgeInstallError("Arquivo obrigatório ausente: " + str(target))
-    if not source_lua.is_file() or not source_wrapper.is_file():
-        raise BridgeInstallError("Faltam os fontes admin_ponte.lua ou WarOneTweaks.lua no projeto.")
+    if not source_lua.is_file() or not source_wrapper.is_file() or not source_bridge_js.is_file():
+        raise BridgeInstallError("Faltam os fontes admin_ponte.lua, admin_ponte.js ou WarOneTweaks.lua no projeto.")
 
     pak_path = workspace / PAK_REL
     config_path = workspace / CONFIG_REL
@@ -353,7 +405,7 @@ def install(workspace, project, verbose=False):
     files = {
         pak_path: patch_pak(pak_path.read_bytes()),
         cmd_path: patch_admin_cmd(cmd_path.read_bytes())[0],
-        bridge_js_path: patch_admin_ponte_js(bridge_js_path.read_bytes()),
+        bridge_js_path: patch_admin_ponte_js(bridge_js_path.read_bytes(), source_bridge_js.read_bytes()),
         workspace / GAME_PONTE_REL: source_lua.read_bytes(),
         workspace / GAME_WRAPPER_REL: source_wrapper.read_bytes(),
     }

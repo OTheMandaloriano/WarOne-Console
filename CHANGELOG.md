@@ -13,6 +13,13 @@
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o
 [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## [Unreleased]
+
+### Corrigido
+
+- Toggles remotos distinguem estado ligado, desligado, pendente e sem leitura; pedidos sem confirmação saem do estado pendente e a consulta automática não polui o console com timeouts internos.
+- Busca do painel alinhada à coluna dos controles, com ícone e campo integrados.
+
 ## [2.0.0] - 2026-12-10
 
 ### Adicionado
@@ -71,6 +78,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - A entrega mostra um resumo legível do jogador e do item, sem expor a sintaxe do comando na prévia. Filtros de item usam listas XML dependentes e opções maiores; SED aparece como compatibilidade sem dados até existir mapeamento confirmado.
 - Labels do painel foram encurtados e traduzidos nos cinco idiomas. Toggles sem readback autoritativo permanecem como pedido pendente e não exibem sucesso confirmado.
 - Tooltips agora quebram linha dentro da janela e a ajuda de memória ficou curta. Toggles remotos sem leitura usam `?` no estado desconhecido; pedidos de ligar ou desligar recebem o mesmo destaque.
+- Os toggles remotos agora consultam, em leitura somente, uma whitelist de CVars no dedicado pela ponte Lua; o painel passa a mostrar Ligado/Desligado após o readback. A busca do painel ganhou ícone dentro do campo e alinhamento único.
 - Respostas administrativas sem prefixo de status agora encerram apenas o pedido pendente do mesmo comando e geram toast genérico de resposta; o WarOne não os trata como sucesso.
 - No alvo DEV20, o painel ganhou filtros dinâmicos por classe, `item_category`, `root_type`, slots e relações XML; toggles locais aguardam readback e Magnet usa slider. Ações em validação recebem alerta, e rótulos longos quebram linha.
 - A saída do console quebra linhas longas; a aba Logs separa até 512 linhas recentes de `GameClient\\Game.log`. A saída do `DedicatedServer.exe` é outro processo e não está incluída.
