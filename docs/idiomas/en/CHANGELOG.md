@@ -24,7 +24,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - The internal odds prefix now uses separate literals, avoiding the C++ `\x01c` escape; pending toggles use a dark track and a high-contrast knob.
 - `IConsole` enumeration no longer repeats every 15 seconds; WER recorded a fast-fail two seconds after the last scan, but no dump proves causality.
 - The Logs tab combines new `Game.log` lines with native `IConsole` output, filters by source/level, and uses a bounded buffer.
-- The DEV20 inventory is read once after `admin_cmd` becomes ready or when Panel, Cheats, or Variables opens; missing names are described as absent from the current inventory. Remote toggles explain when a room or dedicated server is missing.
+- The DEV20 inventory refreshes after `admin_cmd` becomes ready, when Panel/Cheats/Variables opens, and once when a local room responds; missing names are described as absent from the current inventory. Remote toggles explain when a room or dedicated server is missing.
 - The panel search now aligns with the controls column, with the icon and input integrated.
 
 ### Limitations

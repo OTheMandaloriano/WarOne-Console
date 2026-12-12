@@ -94,6 +94,7 @@ std::map<std::string, EstadoCVarRemotaCache> g_cvarsRemotas;
 std::atomic<DWORD> g_inicioConsultaCVarRemota{ 0 };
 std::atomic<DWORD> g_ultimaConsultaCVarRemota{ 0 };
 std::atomic<int> g_motivoEstadoRemoto{ 0 };
+std::atomic_bool g_listaAposSalaPedida{ false };
 SRWLOCK g_lockRespostaAdmin = SRWLOCK_INIT;
 unsigned long long g_versaoRespostaAdmin = 0;
 std::string g_ultimoComandoRespostaAdmin;
@@ -1175,9 +1176,16 @@ bool RegistrarResposta(const char* comando, const char* resultado) {
     const bool respostaEstadoRemota = std::strcmp(c, "estado") == 0 &&
         ProcessarRespostaEstadoCVarRemota(resultadoEstadoRemoto.c_str());
     if (std::strcmp(c, "estado") == 0) {
-        if (respostaEstadoRemota) g_motivoEstadoRemoto.store(0);
-        else if (resultadoEstadoRemoto.find("Você não está em uma sala") != std::string::npos) g_motivoEstadoRemoto.store(1);
-        else if (resultadoEstadoRemoto.find("servidor dedicado") != std::string::npos) g_motivoEstadoRemoto.store(2);
+        if (respostaEstadoRemota) {
+            g_motivoEstadoRemoto.store(0);
+            if (!g_listaAposSalaPedida.exchange(true)) Motor_PedirLista();
+        } else if (resultadoEstadoRemoto.find("Você não está em uma sala") != std::string::npos) {
+            g_motivoEstadoRemoto.store(1);
+            g_listaAposSalaPedida.store(false);
+        } else if (resultadoEstadoRemoto.find("servidor dedicado") != std::string::npos) {
+            g_motivoEstadoRemoto.store(2);
+            g_listaAposSalaPedida.store(false);
+        }
         else if (resultadoEstadoRemoto.find("[Sem resposta]") != std::string::npos) g_motivoEstadoRemoto.store(3);
     }
     const bool respostaPrincipal = !respostaTokenizada &&

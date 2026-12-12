@@ -24,7 +24,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Prefixo interno de chances foi separado para impedir que `\x01c` seja compilado como um único byte; o marcador pendente do toggle agora usa trilho escuro e pino claro.
 - Enumeração de `IConsole` não se repete a cada 15 segundos; WER registrou fast-fail dois segundos após a última enumeração, sem dump que prove causalidade.
 - A aba Logs combina linhas novas de `Game.log` com a saída nativa do `IConsole`, permite filtrar por origem/nível e conserva um buffer limitado.
-- O inventário DEV20 é relido uma vez após `admin_cmd` ficar pronto ou ao abrir Painel, Cheats ou Variáveis; ausências são descritas como falta no inventário atual. Toggles remotos explicam quando ainda não há sala ou dedicado.
+- O inventário DEV20 é relido após `admin_cmd` ficar pronto, ao abrir Painel/Cheats/Variáveis e uma vez quando a sala local responde; ausências são descritas como falta no inventário atual. Toggles remotos explicam quando ainda não há sala ou dedicado.
 - Busca do painel alinhada à coluna dos controles, com ícone e campo integrados.
 
 ### Limitações
