@@ -25,6 +25,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Enumeração de `IConsole` não se repete a cada 15 segundos; WER registrou fast-fail dois segundos após a última enumeração, sem dump que prove causalidade.
 - A aba Logs combina linhas novas de `Game.log` com a saída nativa do `IConsole`, permite filtrar por origem/nível e conserva um buffer limitado.
 - O inventário DEV20 é relido após `admin_cmd` ficar pronto, ao abrir Painel/Cheats/Variáveis e uma vez quando a sala local responde; ausências são descritas como falta no inventário atual. Toggles remotos explicam quando ainda não há sala ou dedicado.
+- O estado sem sala agora informa que o Masterserver não associou a sessão a uma sala; o toggle permanece bloqueado para evitar enviar comandos a um dedicado não vinculado.
 - Busca do painel alinhada à coluna dos controles, com ícone e campo integrados.
 
 ### Limitações

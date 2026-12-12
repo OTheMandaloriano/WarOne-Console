@@ -3047,7 +3047,8 @@ static void DesenharControle(Controle& controle, int numero) {
         if (estado.temPedido && (motivoRemoto == 1 || motivoRemoto == 2)) {
             estado.temPedido = false;
             estado.esperandoReadback = false;
-            Interface_NotificarToast(TOAST_RECUSADO, true, false, T("Entre numa sala local"));
+            Interface_NotificarToast(TOAST_RECUSADO, true, false,
+                T(motivoRemoto == 1 ? "Sem sala no Masterserver" : "Dedicado da sala indisponível"));
         } else if (estado.temPedido && leituraDisponivel && estadoAtual == estado.pedidoLigado) {
                 Interface_NotificarToast(TOAST_SUCESSO, true, false,
                     Formatar(T(estadoAtual ? "Ativado: %s" : "Desativado: %s"), Tr(controle.rotulo).c_str()));
@@ -3095,7 +3096,8 @@ static void DesenharControle(Controle& controle, int numero) {
         } else if (leituraDisponivel) {
             ImGui::TextUnformatted(estadoAtual ? T("Ligado") : T("Desligado"));
         } else if (leituraRemota && motivoRemoto == 1) {
-            ImGui::TextDisabled(T("Entre numa sala local"));
+            ImGui::TextDisabled(T("Sem sala no Masterserver"));
+            Dica(T("Treino local não cria uma sala no Masterserver. Inicie uma partida COOP local."));
         } else if (leituraRemota && motivoRemoto == 2) {
             ImGui::TextDisabled(T("Dedicado da sala indisponível"));
         } else if (leituraRemota && motivoRemoto == 3) {
