@@ -48,8 +48,8 @@ botao | Banir jogador | /remote ban {apelido} | Duração definida pelo backend
 
 [Combate]
 nota | Comandos candidatos. cl_ds_command aparece em presets de testmode do PAK; disponibilidade no cliente de produção ainda não foi confirmada.
-alternar | Cheats da sessão local | cl_ds_command g_cheats 1 | cl_ds_command g_cheats 0 | - | - | - | Em validação: comando remoto do servidor local; não desliga anti-cheat. O estado só é mostrado como pedido, pois não há readback autoritativo no cliente.
-alternar | Imortalidade | cl_ds_command g_godMode 1 | cl_ds_command g_godMode 0 | - | - | - | Em validação: comando remoto do servidor local; o cliente não fornece readback autoritativo.
+alternar | Cheats da sessão local | cl_ds_command g_cheats 1 | cl_ds_command g_cheats 0 | - | - | - | Em validação: remoto; não desliga anti-cheat. Estado não confirmado pelo cliente.
+alternar | Imortalidade | cl_ds_command g_godMode 1 | cl_ds_command g_godMode 0 | - | - | - | Em validação: remoto; estado não confirmado pelo cliente.
 caixa | Stamina ilimitada | g_unlimitedstamina | 0 | 1 | Em validação: nesta sessão a ativação não foi confirmada; o toggle exige readback.
 caixa | Dispersão | cl_hack_spread | 0 | 1 | Em validação: Relato de teste; efeito não confirmado independentemente; o estado aparece após leitura da CVar.
 caixa | Recuo | cl_hack_recoil | 0 | 2 | Em validação: Relato de teste; efeito não confirmado independentemente; o valor ativo informado foi 2.
@@ -69,16 +69,16 @@ nota | Munição infinita: o apóstrofo simples foi relatado como atalho; os pre
 [Bots]
 nota | Comandos candidatos. cl_ds_command aparece em presets de testmode; os demais são tentativas locais e dependem do registro da CVar no build.
 caixa | Magnet | g_hack_magnet | 0 | 1 | O estado acompanha a leitura da CVar nesta sessão.
-barra | Magnet · distância dos bots | g_hack_magnet_offset | 0 | 10 | 0.1 | Em validação: Faixa visual 0–10 baseada em valores observados; não é o limite máximo declarado pelo motor.
+barra | Magnet · distância dos bots | g_hack_magnet_offset | 0 | 10 | 0.1 | Em validação: escala visual 0–10; limite do motor desconhecido.
 caixa | Wallshot | cl_hack_wallshot | 0 | 2 | Em validação: Relato de teste; efeito não confirmado independentemente; depende de CVar registrada e sessão compatível.
 caixa | Raycast de projéteis | g_ray_bullet_hack | 0 | 1 | Em validação: comando relatado; efeito não identificado.
 botao | Teste de position hack | g_position_hack_test | Em validação: comando observado; efeito sem documentação.
-alternar | Posição de tiro dos bots | cl_ds_command ai_draw_fire_pos 1 | cl_ds_command ai_draw_fire_pos 0 | - | - | - | Em validação: diagnóstico remoto da IA; o cliente não fornece readback autoritativo.
-alternar | Goal pipe dos bots | cl_ds_command ai_draw_goalpipe 1 | cl_ds_command ai_draw_goalpipe 0 | - | - | - | Em validação: diagnóstico remoto; o cliente não fornece readback autoritativo.
-alternar | Alvo de atenção dos bots | cl_ds_command ai_draw_attention_target 1 | cl_ds_command ai_draw_attention_target 0 | - | - | - | Em validação: diagnóstico remoto; o cliente não fornece readback autoritativo.
-alternar | Bots ignoram o jogador | cl_ds_command ai_ignoreplayer 1 | cl_ds_command ai_ignoreplayer 0 | - | - | - | Em validação: comando remoto; o cliente não fornece readback autoritativo.
-alternar | Bots ignoram estímulo visual | cl_ds_command ai_ignoreVisualStimulus 1 | cl_ds_command ai_ignoreVisualStimulus 0 | - | - | - | Em validação: comando remoto; o cliente não fornece readback autoritativo.
-alternar | Atualização da IA | cl_ds_command ai_systemupdate 1 | cl_ds_command ai_systemupdate 0 | - | - | - | Em validação: comando remoto; o cliente não fornece readback autoritativo.
+alternar | Posição de tiro dos bots | cl_ds_command ai_draw_fire_pos 1 | cl_ds_command ai_draw_fire_pos 0 | - | - | - | Em validação: diagnóstico remoto; estado não confirmado pelo cliente.
+alternar | Goal pipe dos bots | cl_ds_command ai_draw_goalpipe 1 | cl_ds_command ai_draw_goalpipe 0 | - | - | - | Em validação: diagnóstico remoto; estado não confirmado pelo cliente.
+alternar | Alvo de atenção dos bots | cl_ds_command ai_draw_attention_target 1 | cl_ds_command ai_draw_attention_target 0 | - | - | - | Em validação: diagnóstico remoto; estado não confirmado pelo cliente.
+alternar | Bots ignoram o jogador | cl_ds_command ai_ignoreplayer 1 | cl_ds_command ai_ignoreplayer 0 | - | - | - | Em validação: remoto; estado não confirmado pelo cliente.
+alternar | Bots ignoram estímulo visual | cl_ds_command ai_ignoreVisualStimulus 1 | cl_ds_command ai_ignoreVisualStimulus 0 | - | - | - | Em validação: remoto; estado não confirmado pelo cliente.
+alternar | Atualização da IA | cl_ds_command ai_systemupdate 1 | cl_ds_command ai_systemupdate 0 | - | - | - | Em validação: remoto; estado não confirmado pelo cliente.
 
 [Tela]
 caixa | Informações de desempenho | r_DisplayInfo | 0 | 1 | Exibe o HUD de desempenho do jogo.
@@ -88,8 +88,8 @@ caixa | Últimas mensagens do console | con_display_last_messages | 0 | 1 | Alte
 caixa | Congelar o tempo | t_scale | 1 | 0 | Relato de teste; efeito não confirmado independentemente; ligado = 0, desligado = 1.
 botao | Munição · background 2 | cl_background_server_command i_unlimitedAmmo 2 | Em validação: `i_unlimitedAmmo 2` aparece em preset testmodehud20; não foi validado em runtime.
 botao | Munição · dedicado 2 | cl_ds_command i_unlimitedAmmo 2 | Em validação: `i_unlimitedAmmo 2` aparece em preset testmodehud20; não foi validado em runtime.
-botao | Munição · background 1 | cl_background_server_command i_unlimitedAmmo 1 | Em validação: `i_unlimitedAmmo 1` aparece em preset testmodever1; não há semântica de desligamento confirmada.
-botao | Munição · dedicado 1 | cl_ds_command i_unlimitedAmmo 1 | Em validação: `i_unlimitedAmmo 1` aparece em preset testmodever1; não há semântica de desligamento confirmada.
+botao | Munição · background 1 | cl_background_server_command i_unlimitedAmmo 1 | Em validação: preset mostra 1; desligamento não confirmado.
+botao | Munição · dedicado 1 | cl_ds_command i_unlimitedAmmo 1 | Em validação: preset mostra 1; desligamento não confirmado.
 botao | Megadano, modo 2 | cl_hack_megadamage 2 | Relato de teste: killbar apresenta corpo a corpo.
 botao | Megadano, modo 1 | cl_hack_megadamage 1 | Relato de teste: uma bala elimina, bots também.
 botao | Desativar megadano | cl_hack_megadamage 0
@@ -105,12 +105,12 @@ botao | Marcar admin como não pronto | /remote tu | Exige estar em uma sala; de
 botao | Limite de moedas em 0 | g_coins_usage_limit_enabled 0 | Em validação: Um teste indicou que não produziu moedas infinitas.
 texto | Limite de uso de moedas | g_coins_usage_limit_enabled | Em validação: Um teste indicou que 0 não produziu moedas infinitas.
 botao | Tentar coleta automática | cl_hack_pickup_items | Em validação: Um teste indicou que não funciona.
-barra | Velocidade do jogador | g_speed_hack | 0 | 10 | 0.1 | Em validação: faixa visual baseada no valor 10 relatado; máximo real não confirmado e houve retorno para trás.
+barra | Velocidade do jogador | g_speed_hack | 0 | 10 | 0.1 | Em validação: valor 10 causou retorno do jogador; limite desconhecido.
 barra | Salto no ar | g_air_jump_hack | 0 | 2 | 0.1 | Em validação: faixa visual baseada no valor 2 relatado; o efeito de voo não foi confirmado.
 botao | Testar headshot automático em 2 | cl_hack_headshot 2 | Em validação: Valor relatado sem efeito.
 texto | Headshot automático | cl_hack_headshot | Em validação: Valor 2 foi relatado sem efeito.
-barra | Distância do salto | g_jump_distance_hack | 0 | 10 | 0.1 | Em validação: faixa visual baseada no valor 10 relatado; máximo real não confirmado e houve retorno para trás.
-barra | Altura do salto | g_jump_hack | 0 | 10 | 0.1 | Em validação: faixa visual baseada no valor 10 relatado; máximo real não confirmado e houve queda para baixo.
+barra | Distância do salto | g_jump_distance_hack | 0 | 10 | 0.1 | Em validação: valor 10 causou retorno do jogador; limite desconhecido.
+barra | Altura do salto | g_jump_hack | 0 | 10 | 0.1 | Em validação: valor 10 causou queda; limite desconhecido.
 botao | Teste de hit actor | hack_hit_actor | Em validação: Sem sintaxe de argumentos conhecida.
 botao | Verificação de hack físico em 1 | p_checkPhysicalHack 1 | Em validação: Uso relatado sem efeito identificado.
 texto | Verificação de hack físico | p_checkPhysicalHack | Em validação: Um teste indicou que o uso não está claro.

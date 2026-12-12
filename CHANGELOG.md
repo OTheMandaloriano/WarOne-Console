@@ -70,6 +70,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Console e Logs agora calculam a quebra de linha pela escala da fonte e largura real do painel; Logs descontam o prefixo do nível e atualizam os rótulos ao trocar idioma.
 - A entrega mostra um resumo legível do jogador e do item, sem expor a sintaxe do comando na prévia. Filtros de item usam listas XML dependentes e opções maiores; SED aparece como compatibilidade sem dados até existir mapeamento confirmado.
 - Labels do painel foram encurtados e traduzidos nos cinco idiomas. Toggles sem readback autoritativo permanecem como pedido pendente e não exibem sucesso confirmado.
+- Tooltips agora quebram linha dentro da janela e a ajuda de memória ficou curta. Toggles remotos sem leitura usam `?` no estado desconhecido; pedidos de ligar ou desligar recebem o mesmo destaque.
 - Respostas administrativas sem prefixo de status agora encerram apenas o pedido pendente do mesmo comando e geram toast genérico de resposta; o WarOne não os trata como sucesso.
 - No alvo DEV20, o painel ganhou filtros dinâmicos por classe, `item_category`, `root_type`, slots e relações XML; toggles locais aguardam readback e Magnet usa slider. Ações em validação recebem alerta, e rótulos longos quebram linha.
 - A saída do console quebra linhas longas; a aba Logs separa até 512 linhas recentes de `GameClient\\Game.log`. A saída do `DedicatedServer.exe` é outro processo e não está incluída.

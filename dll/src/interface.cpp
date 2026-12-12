@@ -1223,9 +1223,15 @@ static bool MesmoValor(const std::string& a, const std::string& b) {
 }
 
 static void Dica(const std::string& texto) {
-    if (!texto.empty() && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) {
-        ImGui::SetTooltip("%s", texto.c_str());
-    }
+    if (texto.empty() || !ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) return;
+    const float e = std::max(0.75f, g_escala);
+    const float larguraDisponivel = std::max(80.0f * e, ImGui::GetIO().DisplaySize.x - 32.0f * e);
+    const float larguraMaxima = std::min(480.0f * e, larguraDisponivel);
+    ImGui::BeginTooltip();
+    ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + larguraMaxima);
+    ImGui::TextUnformatted(texto.c_str());
+    ImGui::PopTextWrapPos();
+    ImGui::EndTooltip();
 }
 
 static std::string FormatarNumero(double valor, double passo) {
@@ -1735,7 +1741,7 @@ static void CampoDeEscolha(Controle& controle, Campo& campo, float largura) {
                     if (!FiltroXmlDisponivel(campo.slotsDependentes, campo.filtroSlotXml)) campo.filtroSlotXml.clear();
                     campo.filtrosDependentesXmlCarregados = true;
                     ComboFiltroXml("##classeXml", T("Classe"), campo.classesDisponiveis, campo.filtroClasseXml, larguraFiltro);
-                    Dica(T("Os códigos R/M/E/S têm rótulos confirmados por famílias de itens. H/A seguem sem mapeamento e não encontrei um código explícito SED nos XML desta build."));
+                    Dica(T("XML confirma R/M/E/S. H/A não mapeados; SED sem código XML confirmado nesta versão."));
                     ImGui::SameLine();
                     ComboFiltroXml("##categoriaXml", T("Categoria"), campo.categoriasDependentes, campo.filtroCategoriaXml, larguraFiltro);
                     ImGui::NewLine();
@@ -2750,16 +2756,24 @@ static bool ToggleDoPainel(const char* id, bool ligado, bool semLeitura = false,
     const ImVec2 canto = ImGui::GetItemRectMin(), fim = ImGui::GetItemRectMax();
     const float raio = tamanho.y * 0.5f;
     ImDrawList* desenho = ImGui::GetWindowDrawList();
+    const bool estadoDesconhecido = semLeitura && !pedidoPendente;
     const ImVec4 trilho = semLeitura
-        ? (pedidoPendente && ligado ? (sobre ? tema::Aviso : tema::Destaque) : (sobre ? tema::FundoBotaoVivo : tema::FundoCampo))
+        ? (pedidoPendente ? (sobre ? tema::DestaqueVivo : tema::Aviso) : (sobre ? tema::FundoBotaoVivo : tema::FundoCampo))
         : (ligado ? (sobre ? tema::DestaqueVivo : tema::Destaque) : (sobre ? tema::FundoBotaoVivo : tema::FundoCampo));
     desenho->AddRectFilled(canto, fim, ImGui::GetColorU32(trilho), raio);
     desenho->AddRect(canto, fim, ImGui::GetColorU32(focado ? tema::Foco : tema::BordaDoCampo), raio, 0, focado ? 1.5f * e : 1.0f * e);
     const float margem = 2.0f * e;
-    const float centroX = semLeitura && !pedidoPendente ? (canto.x + fim.x) * 0.5f : (ligado ? fim.x - raio : canto.x + raio);
-    desenho->AddCircleFilled(ImVec2(centroX, canto.y + raio), raio - margem,
-                             ImGui::GetColorU32(semLeitura ? (pedidoPendente ? tema::Aviso : tema::TextoDeApoio)
-                                                           : (ligado ? tema::TextoNoDestaque : tema::TextoDeApoio)));
+    if (estadoDesconhecido) {
+        const ImVec2 tamanhoInterrogacao = ImGui::CalcTextSize("?");
+        desenho->AddText(ImVec2(canto.x + (tamanho.x - tamanhoInterrogacao.x) * 0.5f,
+                                canto.y + (tamanho.y - tamanhoInterrogacao.y) * 0.5f),
+                         ImGui::GetColorU32(tema::TextoDeApoio), "?");
+    } else {
+        const float centroX = ligado ? fim.x - raio : canto.x + raio;
+        desenho->AddCircleFilled(ImVec2(centroX, canto.y + raio), raio - margem,
+                                 ImGui::GetColorU32(semLeitura ? tema::Aviso
+                                                               : (ligado ? tema::TextoNoDestaque : tema::TextoDeApoio)));
+    }
     return clicou;
 }
 
@@ -2803,7 +2817,8 @@ static void DesenharBotao(Controle& controle, float coluna) {
     if (clicou) {
         PedirEnvio(id, linha, Tr(controle.rotulo));
     }
-    Dica(completo ? Formatar(T("Vai enviar: %s"), linha.c_str()) : std::string(T("Preencha os campos")));
+    const std::string dicaAcao = controle.dica.empty() ? std::string(T("Executa esta ação.")) : Tr(controle.dica);
+    Dica(completo ? dicaAcao : std::string(T("Preencha os campos")));
     if (!apoio.empty()) {
         // o que importa da caixa escolhida: a chance da arma definitiva e da Gold
         LinhaDeApoio(coluna, tema::Aviso, apoio);
@@ -3033,6 +3048,7 @@ static void DesenharControle(Controle& controle, int numero) {
                 Interface_NotificarToast(TOAST_FALHA_LOCAL, true, true, Formatar(T("Não enviado: %s"), Tr(controle.rotulo).c_str()));
             }
         }
+        Dica(Tr(controle.dica));
         ImGui::SameLine();
         if (leituraDisponivel) {
             ImGui::TextUnformatted(estadoAtual ? T("Ligado") : T("Desligado"));
@@ -3147,7 +3163,7 @@ static void DesenharControle(Controle& controle, int numero) {
         ImGui::AlignTextToFramePadding();
         ImGui::TextColored(variavel->protegida ? tema::TextoDesligado : tema::TextoDeApoio, "%s", aoLado.c_str());
     }
-    Dica(variavel->protegida ? Formatar(T("Variável protegida (CHEAT): o jogo só deixa mudar em modo de desenvolvimento. Variável: %s"), variavel->nome.c_str())
+    Dica(variavel->protegida ? Formatar(T("CVar protegida pelo jogo: %s"), variavel->nome.c_str())
                              : (controle.dica.empty() ? Formatar(T("Variável do jogo: %s"), variavel->nome.c_str()) : Tr(controle.dica)));
     ImGui::PopID();
 }
@@ -3284,7 +3300,7 @@ static void AbaPainel() {
         }
     }
     ImGui::PopStyleColor();
-    Dica(Formatar(T("Recarregar: lê de novo o painel.txt, os dados das listas e as variáveis do jogo. O arquivo fica em %s"), g_painel.caminho.c_str()));
+    Dica(Formatar(T("Recarrega painel e listas. Arquivo: %s"), g_painel.caminho.c_str()));
     ImGui::EndChild();
     ImGui::PopStyleVar(3);
     ImGui::PopStyleColor();
@@ -3667,10 +3683,10 @@ static void AbaVariaveis() {
                 ImGui::TableSetColumnIndex(3);
                 if (variavel.protegida) {
                     ImGui::TextColored(tema::Aviso, "%s", T("CHEAT · Protegida"));
-                    Dica(T("O Game marcou esta variável com a flag CHEAT; o WarOne não afirma que ela pode ser alterada."));
+                    Dica(T("A flag CHEAT indica restrição do jogo."));
                 } else {
                     ImGui::TextDisabled("%s", T("Sem flag CHEAT"));
-                    Dica(T("Isto descreve apenas a flag CHEAT. O jogo ainda pode recusar a alteração por outra regra."));
+                    Dica(T("Sem flag CHEAT não garante que o jogo aceite a mudança."));
                 }
             }
         }
@@ -3687,7 +3703,7 @@ static void AbaVariaveis() {
         ImGui::TextColored(COR_DESTAQUE, "%s", variavel.nome.c_str());
         ImGui::SameLine();
         ImGui::TextDisabled(T("Formato observado: %s; valor atual: %s"), NomeDoTipo(variavel.tipo), valor.c_str());
-        Dica(T("O formato é inferido do valor atual recebido; não é uma declaração de tipo do motor."));
+        Dica(T("Tipo inferido do valor lido; não é o tipo oficial do motor."));
         ImGui::BeginDisabled(variavel.protegida);
         ImGui::SetNextItemWidth(260.0f * g_escala);
         bool enter;
@@ -4244,7 +4260,7 @@ static void Rodape() {
 
     _snprintf_s(texto, sizeof(texto), _TRUNCATE, T("RAM livre: %d,%d GB"), ramFisicaLivre / 1000, (ramFisicaLivre % 1000) / 100);
     SegmentoDoRodape memoria = { ICON_FA_MEMORY, tema::TextoDeApoio, texto,
-                                 Formatar(T("RAM física disponível agora: %d MB. O alerta usa a margem para novas reservas do Windows: %d MB. São métricas diferentes; o nome técnico da segunda é commit."),
+                                 Formatar(T("RAM física: %d MB livre. Reserva do Windows: %d MB livre."),
                                           ramFisicaLivre, compromissoLivre) };
     direita.push_back(memoria);
     _snprintf_s(texto, sizeof(texto), _TRUNCATE, T("Painel: %d grupos, %d controles"), (int)g_painel.secoes.size(), controles);
