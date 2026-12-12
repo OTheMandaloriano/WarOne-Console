@@ -711,8 +711,7 @@ static void DesenharToast() {
             case TOAST_RESPOSTA: texto = T("Dados recebidos, confira o Console"); break;
             default: break;
         }
-        if (!evento.detalhe.empty()) g_toastTexto = evento.detalhe;
-        g_toastTexto = texto;
+        g_toastTexto = evento.detalhe.empty() ? texto : evento.detalhe;
         switch (evento.estado) {
             case TOAST_SUCESSO: g_toastCor = tema::Feito; break;
             case TOAST_PARCIAL: g_toastCor = tema::Aviso; break;
@@ -3050,8 +3049,13 @@ static void DesenharControle(Controle& controle, int numero) {
             Interface_NotificarToast(TOAST_RECUSADO, true, false,
                 T(motivoRemoto == 1 ? "Sem sala no Masterserver" : "Dedicado da sala indisponível"));
         } else if (estado.temPedido && leituraDisponivel && estadoAtual == estado.pedidoLigado) {
-                Interface_NotificarToast(TOAST_SUCESSO, true, false,
-                    Formatar(T(estadoAtual ? "Ativado: %s" : "Desativado: %s"), Tr(controle.rotulo).c_str()));
+                if (leituraRemota && nomeCVarRemota == "g_godmode") {
+                    Interface_NotificarToast(TOAST_SUCESSO, true, false,
+                        T(estadoAtual ? "CVar do servidor: 1" : "CVar do servidor: 0"));
+                } else {
+                    Interface_NotificarToast(TOAST_SUCESSO, true, false,
+                        Formatar(T(estadoAtual ? "Ativado: %s" : "Desativado: %s"), Tr(controle.rotulo).c_str()));
+                }
                 estado.temPedido = false;
                 estado.esperandoReadback = false;
         } else if (estado.temPedido && leituraRemota && leituraDisponivel &&
@@ -3093,6 +3097,8 @@ static void DesenharControle(Controle& controle, int numero) {
         ImGui::SameLine();
         if (estado.temPedido) {
             ImGui::TextColored(tema::Aviso, "%s", T(estado.pedidoLigado ? "Ativando…" : "Desativando…"));
+        } else if (leituraDisponivel && leituraRemota && nomeCVarRemota == "g_godmode") {
+            ImGui::TextDisabled(T(estadoAtual ? "CVar do servidor: 1" : "CVar do servidor: 0"));
         } else if (leituraDisponivel) {
             ImGui::TextUnformatted(estadoAtual ? T("Ligado") : T("Desligado"));
         } else if (leituraRemota && motivoRemoto == 1) {

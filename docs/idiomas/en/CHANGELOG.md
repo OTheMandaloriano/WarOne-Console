@@ -27,6 +27,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - The DEV20 inventory refreshes after `admin_cmd` becomes ready, when Panel/Cheats/Variables opens, and once when a local room responds; missing names are described as absent from the current inventory. Remote toggles explain when a room or dedicated server is missing.
 - The no-room state now explains that the Masterserver did not associate this session with a room; the toggle stays disabled instead of targeting an unrelated dedicated server.
 - The panel search now aligns with the controls column, with the icon and input integrated.
+- Positive `cl_hack_recoil` values are blocked after `Game.exe` closed; immortality now labels dedicated readback as a CVar state without claiming a player effect. Toasts display their return detail.
 
 ### Limitations
 

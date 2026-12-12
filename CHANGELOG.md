@@ -27,6 +27,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - O inventário DEV20 é relido após `admin_cmd` ficar pronto, ao abrir Painel/Cheats/Variáveis e uma vez quando a sala local responde; ausências são descritas como falta no inventário atual. Toggles remotos explicam quando ainda não há sala ou dedicado.
 - O estado sem sala agora informa que o Masterserver não associou a sessão a uma sala; o toggle permanece bloqueado para evitar enviar comandos a um dedicado não vinculado.
 - Busca do painel alinhada à coluna dos controles, com ícone e campo integrados.
+- Valor positivo de `cl_hack_recoil` bloqueado após o fechamento do `Game.exe`; a imortalidade agora identifica o readback como estado da CVar no dedicado, sem afirmar efeito no jogador. Toasts passam a exibir o detalhe de retorno.
 
 ### Limitações
 

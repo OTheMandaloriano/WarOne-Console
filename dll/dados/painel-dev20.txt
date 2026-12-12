@@ -42,9 +42,10 @@ botao | Banir jogador | /remote ban {apelido} | Duração definida pelo backend
 nota | Comandos candidatos. cl_ds_command aparece em presets de testmode do PAK; disponibilidade no cliente de produção ainda não foi confirmada.
 alternar | Cheats da sessão local | cl_ds_command g_cheats 1 | cl_ds_command g_cheats 0 | remote:g_cheats | 1 | 0 | Em validação: remoto; não desliga anti-cheat. Estado consultado no dedicado.
 alternar | Imortalidade | cl_ds_command g_godMode 1 | cl_ds_command g_godMode 0 | remote:g_godMode | 1 | 0 | Em validação: remoto; estado consultado no dedicado.
+nota | O dedicado confirma g_godMode = 1; a invulnerabilidade do jogador ainda não foi confirmada.
 caixa | Stamina ilimitada | g_unlimitedstamina | 0 | 1 | Em validação: nesta sessão a ativação não foi confirmada; o toggle exige readback.
 caixa | Dispersão | cl_hack_spread | 0 | 1 | Em validação: Relato de teste; efeito não confirmado independentemente; o estado aparece após leitura da CVar.
-caixa | Recuo | cl_hack_recoil | 0 | 2 | Em validação: Relato de teste; efeito não confirmado independentemente; o valor ativo informado foi 2.
+nota | Recuo suspenso após o fechamento do Game.exe; somente o valor 0 é permitido.
 caixa | Recarga instantânea | cl_hack_drop_shoots | 0 | 2 | Em validação: Relato de teste; efeito não confirmado independentemente; o valor ativo informado foi 2.
 botao | Spread manual em zero | cl_hack_spread_value 0 | Em validação: valor observado em teste; efeito ainda sem descrição independente.
 botao | Oscilação horizontal em zero | cl_hack_sway 0 | Em validação: a captura lista cl_hack_sway em 0, mas o efeito não foi confirmado.

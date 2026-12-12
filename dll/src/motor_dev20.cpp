@@ -1523,6 +1523,17 @@ void ProcessarLinha(const std::string& entrada) {
     const std::size_t espaco = linha.find(' ');
     const std::string primeira = espaco == std::string::npos ? linha : linha.substr(0, espaco);
     const std::string resto = espaco == std::string::npos ? std::string() : Aparar(linha.substr(espaco + 1));
+    if (Minusculas(primeira) == "cl_hack_recoil" && !resto.empty() && resto != "?") {
+        char* fim = nullptr;
+        const double valor = std::strtod(resto.c_str(), &fim);
+        const bool somenteZero = fim != resto.c_str() && *fim == '\0' && std::isfinite(valor) && valor == 0.0;
+        if (!somenteZero) {
+            const char* mensagem = T("Recuo suspenso após o fechamento do jogo; somente o valor 0 é permitido.");
+            Console_Linha(COR_ERRO, "%s", mensagem);
+            Interface_NotificarToast(TOAST_RECUSADO, false, true, mensagem);
+            return;
+        }
+    }
     std::string antes;
     unsigned flags = 0;
     TipoDeVariavel tipo = VAR_DESCONHECIDA;
