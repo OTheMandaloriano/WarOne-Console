@@ -110,9 +110,11 @@ void Motor_Quadro();                            // uma vez por quadro: avisa qua
 int Motor_ContarProtegidas();
 bool Motor_ChatPronto();                        // o jogo já montou o executor dos comandos do chat
 #if defined(WARONE_DEV20)
+bool Motor_PedirInventarioDaSessao();          // uma releitura ao entrar na sessão, sem varredura periódica
 unsigned long long Motor_RespostaAdmin(std::string& comando, std::string& resultado);
 bool Motor_PedirEstadosCVarRemotas(const std::vector<std::string>& nomes);
 bool Motor_EstadoCVarRemota(const std::string& nome, std::string& valor, DWORD& iniciouEm, DWORD& atualizadoEm);
+int Motor_MotivoEstadoRemoto();                 // 0 desconhecido; 1 sem sala; 2 sem dedicado; 3 sem resposta
 #endif
 // Cópia da lista lida do jogo. Devolve a versão da lista, que muda quando ela é relida.
 unsigned Motor_Listas(std::vector<Variavel>& variaveis, std::vector<std::string>& comandos);

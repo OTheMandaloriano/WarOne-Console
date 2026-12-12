@@ -24,6 +24,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 - El prefijo interno de probabilidades usa literales separados para evitar el escape C++ `\x01c`; los interruptores pendientes muestran un riel oscuro y un indicador contrastado.
 - La enumeración de `IConsole` ya no se repite cada 15 segundos; WER registró un fast-fail dos segundos después del último escaneo, pero no hay un volcado que pruebe causalidad.
 - La pestaña Logs combina líneas nuevas de `Game.log` con la salida nativa de `IConsole`, filtra por origen/nivel y usa un búfer limitado.
+- El inventario DEV20 se relee una vez cuando `admin_cmd` queda listo o al abrir Panel, Cheats o Variables; los nombres ausentes se indican como ausentes del inventario actual. Los interruptores remotos explican si falta sala o servidor dedicado.
 - La búsqueda del panel queda alineada con la columna de controles, con el icono y el campo integrados.
 
 ### Limitaciones

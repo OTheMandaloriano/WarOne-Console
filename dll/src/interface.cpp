@@ -3002,8 +3002,10 @@ static void DesenharControle(Controle& controle, int numero) {
         EstadoToggleComando& estado = g_togglesComando[chave];
         std::string nomeCVarRemota;
         bool leituraRemota = false;
+        int motivoRemoto = 0;
 #if defined(WARONE_DEV20)
         leituraRemota = NomeDaCVarRemotaDoPainel(controle.cvarEstado, nomeCVarRemota);
+        if (leituraRemota) motivoRemoto = Motor_MotivoEstadoRemoto();
 #endif
         bool leituraDisponivel = false, estadoAtual = false;
         DWORD iniciouConsultaRemotaEm = 0, atualizadoRemotoEm = 0;
@@ -3042,7 +3044,11 @@ static void DesenharControle(Controle& controle, int numero) {
         }
         const DWORD agora = GetTickCount();
         const DWORD prazoReadback = leituraRemota ? 10000u : 3000u;
-        if (estado.temPedido && leituraDisponivel && estadoAtual == estado.pedidoLigado) {
+        if (estado.temPedido && (motivoRemoto == 1 || motivoRemoto == 2)) {
+            estado.temPedido = false;
+            estado.esperandoReadback = false;
+            Interface_NotificarToast(TOAST_RECUSADO, true, false, T("Entre numa sala local"));
+        } else if (estado.temPedido && leituraDisponivel && estadoAtual == estado.pedidoLigado) {
                 Interface_NotificarToast(TOAST_SUCESSO, true, false,
                     Formatar(T(estadoAtual ? "Ativado: %s" : "Desativado: %s"), Tr(controle.rotulo).c_str()));
                 estado.temPedido = false;
@@ -3063,6 +3069,7 @@ static void DesenharControle(Controle& controle, int numero) {
         }
 
         const bool visualLigado = estado.temPedido ? estado.pedidoLigado : estadoAtual;
+        ImGui::BeginDisabled(leituraRemota && (motivoRemoto == 1 || motivoRemoto == 2));
         if (ToggleDoPainel("##toggleComando", visualLigado, !leituraDisponivel, estado.temPedido)) {
             const bool destinoLigado = estado.temPedido ? !estado.pedidoLigado : (leituraDisponivel ? !estadoAtual : true);
             const std::string& comando = destinoLigado ? controle.alvo : controle.comandoDesligado;
@@ -3080,12 +3087,19 @@ static void DesenharControle(Controle& controle, int numero) {
                 Interface_NotificarToast(TOAST_FALHA_LOCAL, true, true, Formatar(T("Não enviado: %s"), Tr(controle.rotulo).c_str()));
             }
         }
+        ImGui::EndDisabled();
         Dica(Tr(controle.dica));
         ImGui::SameLine();
         if (estado.temPedido) {
             ImGui::TextColored(tema::Aviso, "%s", T(estado.pedidoLigado ? "Ativando…" : "Desativando…"));
         } else if (leituraDisponivel) {
             ImGui::TextUnformatted(estadoAtual ? T("Ligado") : T("Desligado"));
+        } else if (leituraRemota && motivoRemoto == 1) {
+            ImGui::TextDisabled(T("Entre numa sala local"));
+        } else if (leituraRemota && motivoRemoto == 2) {
+            ImGui::TextDisabled(T("Dedicado da sala indisponível"));
+        } else if (leituraRemota && motivoRemoto == 3) {
+            ImGui::TextDisabled(T("Dedicado não respondeu"));
         } else {
             ImGui::TextDisabled(T("Sem leitura"));
         }
@@ -3095,7 +3109,7 @@ static void DesenharControle(Controle& controle, int numero) {
 
     if (!variavel) {
         ImGui::AlignTextToFramePadding();
-        ImGui::TextDisabled(Motor_Reconhecido() ? T("O jogo não tem a variável %s") : T("%s  (jogo não reconhecido)"), controle.alvo.c_str());
+        ImGui::TextDisabled(Motor_Reconhecido() ? T("Variável %s não está no inventário atual") : T("%s  (jogo não reconhecido)"), controle.alvo.c_str());
         ImGui::PopID();
         return;
     }
@@ -3314,6 +3328,9 @@ static void AtualizarEstadoRemotoDoPainel() {
 }
 
 static void AbaPainel() {
+#if defined(WARONE_DEV20)
+    Motor_PedirInventarioDaSessao();
+#endif
     AtualizarEstadoRemotoDoPainel();
     float e = g_escala;
     std::vector<bool> daEquipe(g_painel.secoes.size());
@@ -3678,6 +3695,9 @@ static void AbaComandosDoJogo() {
 }
 
 static void AbaVariaveis() {
+#if defined(WARONE_DEV20)
+    Motor_PedirInventarioDaSessao();
+#endif
     {
         ComBorda borda;
         if (ImGui::Button(T("Variáveis"))) g_mostrarComandosDoJogo = false;
@@ -3811,6 +3831,9 @@ static void AbaVariaveis() {
 
 // ---- aba Cheats --------------------------------------------------------------------------------------------------
 static void AbaCheats() {
+#if defined(WARONE_DEV20)
+    Motor_PedirInventarioDaSessao();
+#endif
     AtualizarEstadoRemotoDoPainel();
     float margem = ImGui::GetCursorPosX();
     {

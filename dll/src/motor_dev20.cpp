@@ -56,6 +56,9 @@ ModuleCache g_gameCache, g_systemCache, g_crygameCache, g_onlineCache;
 HWND g_janela = nullptr;
 std::atomic<DWORD> g_ultimaConferencia{ 0 };
 std::atomic<DWORD> g_ultimaResolucaoAdmin{ 0 };
+std::atomic<DWORD> g_adminProntoEm{ 0 };
+std::atomic<DWORD> g_ultimaSondagemAdmin{ 0 };
+std::atomic_bool g_listaAposAdminPedida{ false };
 std::atomic<int> g_falhaAdminLogada{ -1 };
 std::string g_estado = "o jogo ainda não foi conferido";
 std::deque<std::string> g_fila;
@@ -90,6 +93,7 @@ SRWLOCK g_lockCVarRemota = SRWLOCK_INIT;
 std::map<std::string, EstadoCVarRemotaCache> g_cvarsRemotas;
 std::atomic<DWORD> g_inicioConsultaCVarRemota{ 0 };
 std::atomic<DWORD> g_ultimaConsultaCVarRemota{ 0 };
+std::atomic<int> g_motivoEstadoRemoto{ 0 };
 SRWLOCK g_lockRespostaAdmin = SRWLOCK_INIT;
 unsigned long long g_versaoRespostaAdmin = 0;
 std::string g_ultimoComandoRespostaAdmin;
@@ -1170,6 +1174,12 @@ bool RegistrarResposta(const char* comando, const char* resultado) {
     }
     const bool respostaEstadoRemota = std::strcmp(c, "estado") == 0 &&
         ProcessarRespostaEstadoCVarRemota(resultadoEstadoRemoto.c_str());
+    if (std::strcmp(c, "estado") == 0) {
+        if (respostaEstadoRemota) g_motivoEstadoRemoto.store(0);
+        else if (resultadoEstadoRemoto.find("Você não está em uma sala") != std::string::npos) g_motivoEstadoRemoto.store(1);
+        else if (resultadoEstadoRemoto.find("servidor dedicado") != std::string::npos) g_motivoEstadoRemoto.store(2);
+        else if (resultadoEstadoRemoto.find("[Sem resposta]") != std::string::npos) g_motivoEstadoRemoto.store(3);
+    }
     const bool respostaPrincipal = !respostaTokenizada &&
         (respostaEstadoRemota || EhRespostaPrincipalAdmin(c, r, pedidoPendente));
     if (respostaPrincipal) {
@@ -1656,6 +1666,16 @@ void Motor_ProcessarFila() {
 void Motor_Quadro() {
     // Detecta a IConsole sem enumerar; Motor_Reconhecido agenda a leitura inicial na janela do jogo.
     if (!g_temConsole.load()) Motor_Reconhecido();
+    const DWORD agora = GetTickCount();
+    const DWORD ultimaSondagem = g_ultimaSondagemAdmin.load();
+    if (g_temConsole.load() && (!ultimaSondagem || agora - ultimaSondagem >= 2000)) {
+        g_ultimaSondagemAdmin.store(agora ? agora : 1);
+        Motor_ChatPronto();
+    }
+    const DWORD prontoEm = g_adminProntoEm.load();
+    if (prontoEm && agora - prontoEm >= 3000 && !g_listaAposAdminPedida.exchange(true)) {
+        Motor_PedirLista();
+    }
     for (const PedidoAdminExpirado& pedido : ExpirarPedidosAdmin(GetTickCount())) {
         if (pedido.silencioso) continue;
         Console_Linha(COR_AVISO, T("Sem resposta do servidor em 15 segundos. Confira a conexão e o registro do Masterserver."));
@@ -1692,12 +1712,25 @@ bool Motor_ChatPronto() {
     HMODULE crygame = nullptr;
     int falha = ADMIN_OK;
     const bool pronto = ResolverAdmin(handler, crygame, &falha) && handler != nullptr;
-    g_temChat.store(pronto);
+    const bool antes = g_temChat.exchange(pronto);
+    if (pronto && (!antes || !g_adminProntoEm.load())) {
+        g_adminProntoEm.store(agora ? agora : 1);
+        g_listaAposAdminPedida.store(false);
+    } else if (!pronto) {
+        g_adminProntoEm.store(0);
+        g_listaAposAdminPedida.store(false);
+    }
     const int estado = pronto ? ADMIN_OK : falha;
     if (g_falhaAdminLogada.exchange(estado) != estado) {
         Registrar("motor-dev20: admin_cmd %s%s", pronto ? "pronto" : "indisponivel, ", pronto ? "" : NomeFalhaAdmin(falha));
     }
     return pronto;
+}
+
+bool Motor_PedirInventarioDaSessao() {
+    if (!Motor_ChatPronto() || g_listaAposAdminPedida.exchange(true)) return false;
+    Motor_PedirLista();
+    return true;
 }
 
 bool Motor_PedirEstadosCVarRemotas(const std::vector<std::string>& nomes) {
@@ -1751,6 +1784,8 @@ bool Motor_EstadoCVarRemota(const std::string& nome, std::string& valor, DWORD& 
     ReleaseSRWLockShared(&g_lockCVarRemota);
     return false;
 }
+
+int Motor_MotivoEstadoRemoto() { return g_motivoEstadoRemoto.load(); }
 
 unsigned Motor_Listas(std::vector<Variavel>& variaveis, std::vector<std::string>& comandos) {
     EscritaLock lock;
