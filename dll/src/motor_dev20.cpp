@@ -60,6 +60,7 @@ bool g_listaPedida = false;
 std::vector<Variavel> g_variaveis;
 std::vector<std::string> g_comandos;
 bool g_arvoreDeComandosValida = false;
+bool g_listaCVarsCompleta = false;
 unsigned g_versaoDaLista = 0;
 std::atomic_bool g_temConsole{ false };
 std::atomic_bool g_temChat{ false };
@@ -390,7 +391,7 @@ TipoDeVariavel TipoPeloValor(const char* valor) {
     return VAR_TEXTO;
 }
 
-struct VisitContext { std::vector<Variavel>* variaveis; bool falhou; };
+struct VisitContext { std::vector<Variavel>* variaveis; bool falhou; bool incompleta; };
 struct VisitorObject { void** vtable; VisitContext* contexto; };
 using FnVisitVariables = void (__fastcall*)(void*, void*, int);
 
@@ -406,10 +407,17 @@ bool ChamarVisitVariablesSeguro(FnVisitVariables fn, void* console, void* visito
 void __fastcall VisitarCVar(void* self, void* cvar) {
     auto* visitante = static_cast<VisitorObject*>(self);
     auto* contexto = visitante ? visitante->contexto : nullptr;
-    if (!contexto || !contexto->variaveis || contexto->variaveis->size() >= MAX_CVARS) return;
+    if (!contexto || !contexto->variaveis) return;
+    if (contexto->variaveis->size() >= MAX_CVARS) {
+        contexto->incompleta = true;
+        return;
+    }
     char nome[160]{}, valor[512]{};
     unsigned flags = 0;
-    if (!LerCVarSeguro(cvar, nome, sizeof(nome), valor, sizeof(valor), &flags)) return;
+    if (!LerCVarSeguro(cvar, nome, sizeof(nome), valor, sizeof(valor), &flags)) {
+        contexto->incompleta = true;
+        return;
+    }
     try {
         Variavel v{};
         v.nome = nome;
@@ -458,8 +466,8 @@ bool ListarComandos(void* console, std::vector<std::string>& comandos) {
         const auto nomePtr = LerPonteiro(node + dev20::rbnode_name);
         char nome[160]{};
         if (!nomePtr || !CopiarTextoSeguro(reinterpret_cast<const char*>(nomePtr), nome, sizeof(nome)) || !nome[0]) return false;
-        comandos.emplace_back(nome);
         if (comandos.size() >= MAX_CVARS) return false;
+        comandos.emplace_back(nome);
         atual = LerPonteiro(node + dev20::rbnode_right);
         if (++passos > 200000) return false;
     }
@@ -471,7 +479,7 @@ bool ListarVariaveis() {
     if (!ResolverConsole(console)) return false;
     std::vector<Variavel> novas;
     novas.reserve(2048);
-    VisitContext contexto{ &novas, false };
+    VisitContext contexto{ &novas, false, false };
     void* vtable[2] = { nullptr, reinterpret_cast<void*>(&VisitarCVar) };
     VisitorObject visitor{ vtable, &contexto };
     // A build atual chama visitor->vtable[1](visitor, ICVar*) e usa máscara zero para enumerar tudo.
@@ -482,15 +490,28 @@ bool ListarVariaveis() {
     std::vector<std::string> comandos;
     comandos.reserve(128);
     const bool arvoreValida = ListarComandos(console, comandos);
-    if (!arvoreValida) Registrar("motor-dev20: árvore de comandos não validada; CVars continuam disponíveis");
+    if (!arvoreValida) {
+        comandos.clear();
+        Registrar("motor-dev20: árvore de comandos incompleta/inválida; nenhuma lista parcial será apresentada");
+    }
+    if (contexto.incompleta) Registrar("motor-dev20: lista de CVars parcial; limite de %u entradas ou leitura inválida", (unsigned)MAX_CVARS);
 
     std::sort(novas.begin(), novas.end(), [](const Variavel& a, const Variavel& b) { return a.busca < b.busca; });
-    EscritaLock lock;
-    g_variaveis.swap(novas);
-    g_comandos.swap(comandos);
-    g_arvoreDeComandosValida = arvoreValida;
-    g_versaoDaLista++;
-    g_ultimaLista.store(GetTickCount());
+    int quantidadeCVars = 0, quantidadeNomes = 0;
+    bool cvarsCompletas = !contexto.incompleta;
+    {
+        EscritaLock lock;
+        g_variaveis.swap(novas);
+        g_comandos.swap(comandos);
+        g_arvoreDeComandosValida = arvoreValida;
+        g_listaCVarsCompleta = cvarsCompletas;
+        g_versaoDaLista++;
+        g_ultimaLista.store(GetTickCount());
+        quantidadeCVars = (int)g_variaveis.size();
+        quantidadeNomes = (int)g_comandos.size();
+    }
+    Registrar("motor-dev20: inventário runtime CVars=%d completa=%d; nomes da árvore=%d completa=%d",
+              quantidadeCVars, cvarsCompletas ? 1 : 0, quantidadeNomes, arvoreValida ? 1 : 0);
     return true;
 }
 
@@ -1049,7 +1070,31 @@ bool RegistrarResposta(const char* comando, const char* resultado) {
         else if (comecaCom("[Parcial]")) estadoToast = TOAST_PARCIAL;
         else if (comecaCom("[Não executado]") || comecaCom("[Bloqueado]")) estadoToast = TOAST_RECUSADO;
         else if (comecaCom("[Sem resposta]") || comecaCom("[Não confirmado]")) estadoToast = TOAST_SEM_RESPOSTA;
-        Interface_NotificarToast(estadoToast, true);
+        std::string detalhe;
+        if (estadoToast == TOAST_SUCESSO || estadoToast == TOAST_RESPOSTA || estadoToast == TOAST_PARCIAL) {
+            if (std::strcmp(c, "help") == 0) detalhe = T("Comandos recebidos");
+            else if (std::strcmp(c, "item") == 0) detalhe = T("Busca de itens concluída");
+            else if (std::strcmp(c, "giveitem") == 0) detalhe = estadoToast == TOAST_PARCIAL ? T("Entrega parcial; confira o Console") : T("Entrega de item concluída");
+            else if (std::strcmp(c, "caixas") == 0) detalhe = T("Contagem recebida");
+            else if (std::strcmp(c, "premios") == 0) detalhe = T("Prêmios recebidos");
+            else if (std::strcmp(c, "findachievements") == 0) detalhe = T("Busca de conquistas concluída");
+            else if (std::strcmp(c, "giveachievement") == 0) detalhe = estadoToast == TOAST_PARCIAL ? T("Entrega parcial; confira o Console") : T("Conquista enviada");
+            else if (std::strcmp(c, "online") == 0) detalhe = T("Lista de jogadores recebida");
+            else if (std::strcmp(c, "kick") == 0) detalhe = T("Desconexão confirmada");
+            else if (std::strcmp(c, "ban") == 0) detalhe = T("Bloqueio confirmado");
+            else if (std::strcmp(c, "king") == 0) detalhe = T("Liderança alterada");
+            else if (std::strcmp(c, "observer") == 0) detalhe = T("Estado de observador atualizado");
+            else if (std::strcmp(c, "funmap") == 0) detalhe = T("Missão atualizada");
+            else if (std::strcmp(c, "screen") == 0) detalhe = T("Captura solicitada; a imagem não é devolvida ao WarOne");
+            else if (std::strcmp(c, "test1") == 0) {
+                detalhe = T("Teste enviado; a gravação do perfil não foi confirmada");
+                if (estadoToast == TOAST_SUCESSO) estadoToast = TOAST_PARCIAL;
+            } else if (std::strcmp(c, "tu") == 0) detalhe = T("Estado do perfil atualizado");
+            else if (std::strcmp(c, "pausar") == 0) detalhe = T("Inimigos pausados");
+            else if (std::strcmp(c, "soltar") == 0) detalhe = T("Inimigos liberados");
+            if (estadoToast == TOAST_PARCIAL && detalhe.empty()) detalhe = T("Conclusão parcial; confira o Console");
+        }
+        Interface_NotificarToast(estadoToast, true, false, detalhe);
     }
     bool silenciar = respostaTokenizada;
     if (std::strcmp(c, "funmap") == 0) {
@@ -1370,16 +1415,16 @@ void ProcessarLinha(const std::string& entrada) {
     }
     if (depois != antes) {
         Console_Linha(COR_OK, T("%s = %s   (era %s)"), primeira.c_str(), depois.c_str(), antes.c_str());
-        Interface_NotificarToast(TOAST_SUCESSO, false);
+        Interface_NotificarToast(TOAST_SUCESSO, false, true, SubstituirTexto(T("CVar atualizada: %s"), primeira));
     } else if (resto == antes || (tipo != VAR_TEXTO && std::strtod(resto.c_str(), nullptr) == std::strtod(antes.c_str(), nullptr))) {
         Console_Linha(COR_NORMAL, T("%s já estava em %s."), primeira.c_str(), depois.c_str());
-        Interface_NotificarToast(TOAST_SUCESSO, false);
+        Interface_NotificarToast(TOAST_SUCESSO, false, true, SubstituirTexto(T("CVar já estava no valor pedido: %s"), primeira));
     } else if (novasFlags & dev20::cvar_flag_cheat) {
         Console_Linha(COR_AVISO, T("%s continua em %s. É variável protegida: o jogo só deixa mudar em modo de desenvolvimento."), primeira.c_str(), depois.c_str());
-        Interface_NotificarToast(TOAST_RECUSADO, false);
+        Interface_NotificarToast(TOAST_RECUSADO, false, true, SubstituirTexto(T("Protegida pelo jogo: %s"), primeira));
     } else {
         Console_Linha(COR_AVISO, T("%s continua em %s. O jogo não aceitou o valor pedido."), primeira.c_str(), depois.c_str());
-        Interface_NotificarToast(TOAST_RECUSADO, false);
+        Interface_NotificarToast(TOAST_RECUSADO, false, true, SubstituirTexto(T("O jogo não aceitou: %s"), primeira));
     }
 }
 
@@ -1541,6 +1586,16 @@ unsigned Motor_Listas(std::vector<Variavel>& variaveis, std::vector<std::string>
 unsigned Motor_VersaoDasListas() {
     EscritaLock lock;
     return g_versaoDaLista;
+}
+
+bool Motor_CVarsEnumCompleta() {
+    EscritaLock lock;
+    return g_listaCVarsCompleta;
+}
+
+bool Motor_ArvoreComandosCompleta() {
+    EscritaLock lock;
+    return g_arvoreDeComandosValida;
 }
 
 bool Motor_Valor(const Variavel& variavel, std::string& texto, double* numero) {

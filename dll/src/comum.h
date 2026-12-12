@@ -115,6 +115,10 @@ unsigned long long Motor_RespostaAdmin(std::string& comando, std::string& result
 // Cópia da lista lida do jogo. Devolve a versão da lista, que muda quando ela é relida.
 unsigned Motor_Listas(std::vector<Variavel>& variaveis, std::vector<std::string>& comandos);
 unsigned Motor_VersaoDasListas();               // para saber se mudou sem copiar nada
+#if defined(WARONE_DEV20)
+bool Motor_CVarsEnumCompleta();                   // false se houve CVar ilegível ou o teto de enumeração foi atingido
+bool Motor_ArvoreComandosCompleta();              // false se a árvore não passou na validação ou atingiu o teto
+#endif
 // Valor atual de uma variável, lido da memória do objeto. false se não foi possível.
 bool Motor_Valor(const Variavel& variavel, std::string& texto, double* numero);
 // Procura uma variável pelo nome exato (sem diferenciar maiúsculas) na última lista lida.
@@ -242,7 +246,7 @@ void Interface_Tamanho(float largura, float altura);   // roteiro de teste: muda
 void Interface_Idioma(const char* codigo);              // roteiro de teste: troca o idioma (pt, en, es, ru, zh) sem gravar
 
 // ---- painel.cpp: controles definidos em arquivo de texto ---------------------------------------------------
-enum TipoDeControle { CTL_BOTAO, CTL_CAIXA, CTL_BARRA, CTL_LISTA, CTL_TEXTO, CTL_NOTA, CTL_ENTREGA };
+enum TipoDeControle { CTL_BOTAO, CTL_CAIXA, CTL_BARRA, CTL_LISTA, CTL_TEXTO, CTL_NOTA, CTL_ENTREGA, CTL_ALTERNAR_COMANDO };
 enum TipoDeCampo { CAMPO_TEXTO, CAMPO_DADOS, CAMPO_OPCOES };
 
 // Um campo de um botão: o que estava entre chaves na linha de comando.
@@ -252,6 +256,10 @@ struct Campo {
     char filtroOfertaVisual[96]{};
     std::vector<Opcao> classesDisponiveis, categoriasDisponiveis, tiposDisponiveis, slotsDisponiveis;
     bool filtrosXmlCarregados;
+    bool filtrosDependentesXmlCarregados;
+    std::string classeDependenteCache, classeDependenteTipoCache, classeDependenteSlotCache;
+    std::string categoriaDependenteCache, categoriaDependenteSlotCache, tipoDependenteCache;
+    std::vector<Opcao> categoriasDependentes, tiposDependentes, slotsDependentes;
     std::string marca;          // o trecho inteiro entre chaves, como está na linha de comando
     std::string rotulo;         // o que aparece como dica dentro do campo
     TipoDeCampo tipo;
@@ -268,6 +276,7 @@ struct Controle {
     std::string rotulo;
     std::string alvo;                   // variável do jogo, ou a linha de comando do botão
     std::string valorDesligado, valorLigado;     // caixa
+    std::string comandoDesligado, cvarEstado;    // alternar: comando de saída e CVar opcional para readback
     double minimo, maximo, passo;       // barra
     std::vector<Opcao> opcoes;          // lista
     std::vector<Campo> campos;          // botão e entrega

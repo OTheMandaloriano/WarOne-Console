@@ -67,6 +67,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - New look for the window: the Painel tab gets a rail of groups, split into Equipe (team) and Meu jogo (my game); buttons with no fields carry the name of the action; the line about to be sent shows under the delivery row; `ban` and `@all` ask for confirmation; a footer shows the game state and commit headroom.
 - Contrast: the main action is now amber with dark text, the active tab is marked by an underline and fields have a border. Colors and measures live in `dll/src/tema.h`.
 - The mouse pointer was checked in a real match and left the list of limitations.
+- Console and Logs now wrap with the active font scale and actual panel width. Logs account for the severity prefix and rebuild labels when the language changes.
+- Item delivery shows a readable player/item summary instead of raw command syntax. Item filters use dependent XML options with larger selectors; SED is shown as compatibility data unavailable until a mapping is confirmed.
+- Panel labels are shorter and translated in all five languages. Toggles without authoritative readback remain pending and never show a confirmed success.
 - The DEV20 panel now builds filters from XML class, `item_category`, `root_type`, slots and compatibility relations; local switches wait for readback and Magnet uses a slider. Unverified actions show a warning, and long labels wrap.
 - Long console output wraps; the Logs tab separates up to 512 recent lines from `GameClient\\Game.log`. `DedicatedServer.exe` stdout is a separate process and is not included.
 - Box-odds queries now carry a per-request ID and confirm only after all expected chunks arrive. The Masterserver handler was updated on disk; active processes were not restarted in this change.

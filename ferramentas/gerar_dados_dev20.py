@@ -318,7 +318,7 @@ def render(items: list[dict[str, object]], xml_index: dict[str, dict[str, str]],
         output.append("|".join(row[:8]))
     output.extend(("", "[caixas]"))
     for name, label, *_ in boxes:
-        output.append("|".join((name, label, "Warbox DEV20")))
+        output.append("|".join((name, label, "")))
     output.extend(("", "[conquistas]"))
     for ident, label, _ in achievements_data:
         output.append("|".join((str(ident), label)))

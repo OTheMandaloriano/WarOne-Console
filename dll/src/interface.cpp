@@ -76,20 +76,23 @@ static char g_filtroPainel[128] = "";
 static char g_filtroComandos[96] = "";
 static char g_filtroCheats[96] = "";
 static char g_argumentosComando[256] = "";
-static bool g_soAsLivres = false;
 static bool g_mostrarComandosDoJogo = false;
+struct NomeRuntimeRelacionado {
+    std::string nome;
+    int indice;
+    bool cvar;
+};
+static std::vector<NomeRuntimeRelacionado> g_nomesRuntimeCheat;
+static std::string g_buscaRuntimeCheatAplicada = "\x01";
+static unsigned g_versaoNomesRuntimeCheat = 0xFFFFFFFF;
 static int g_selecionada = -1;
 static std::string g_comandoSelecionado;
 static char g_valorNovo[256] = "";
 static std::vector<int> g_filtradas;
 static std::vector<int> g_comandosFiltrados;
-static std::vector<int> g_variaveisCheatFiltradas;
 static std::string g_filtroAplicado = "\x01";
 static std::string g_filtroComandosAplicado = "\x01";
-static std::string g_filtroCheatsAplicado = "\x01";
 static unsigned g_versaoDosComandosFiltrados = 0xFFFFFFFF;
-static unsigned g_versaoCheatsFiltrados = 0xFFFFFFFF;
-static bool g_soAsLivresAplicado = false;
 static std::string g_toastTexto;
 static DWORD g_toastAte = 0;
 static ImVec4 g_toastCor = tema::Destaque;
@@ -108,6 +111,14 @@ struct AlteracaoCVarPendente {
     std::string detalheSucesso;
 };
 static std::map<std::string, AlteracaoCVarPendente> g_alteracoesCVarPendentes;
+struct EstadoToggleComando {
+    bool temPedido = false;
+    bool pedidoLigado = false;
+    bool esperandoReadback = false;
+    bool avisouSemConfirmacao = false;
+    DWORD enviadoEm = 0;
+};
+static std::map<std::string, EstadoToggleComando> g_togglesComando;
 static bool MesmoValor(const std::string& a, const std::string& b);
 
 static BOOL CALLBACK InicializarTravaRender(PINIT_ONCE, PVOID, PVOID*) {
@@ -1003,6 +1014,12 @@ static void AdicionarLinhaQuebrada(std::vector<LinhaVisualConsole>& saida, CorDa
     saida.push_back(std::move(linha));
 }
 
+static float EscalaFonteConsole() {
+    if (!g_fonteConsole || g_fonteConsole->FontSize <= 0.0f) return 1.0f;
+    const float escala = ImGui::GetFontSize() / g_fonteConsole->FontSize;
+    return std::isfinite(escala) && escala > 0.0f ? escala : 1.0f;
+}
+
 static void QuebrarLinhaConsole(const LinhaDoConsole& origem, int idioma, float largura,
                                 std::vector<LinhaVisualConsole>& saida) {
     const std::string& textoCompleto = origem.texto[idioma];
@@ -1025,7 +1042,8 @@ static void QuebrarLinhaConsole(const LinhaDoConsole& origem, int idioma, float 
             continuacao = true;
         }
         while (cursor < fimLinha) {
-            const char* fimFragmento = g_fonteConsole->CalcWordWrapPositionA(g_fonteConsole->FontSize, cursor, fimLinha, largura);
+            const float escalaFonte = EscalaFonteConsole();
+            const char* fimFragmento = g_fonteConsole->CalcWordWrapPositionA(escalaFonte, cursor, fimLinha, largura);
             if (fimFragmento <= cursor) {
                 const unsigned char primeiro = static_cast<unsigned char>(*cursor);
                 const size_t bytes = primeiro < 0x80 ? 1 : ((primeiro & 0xE0) == 0xC0 ? 2 : ((primeiro & 0xF0) == 0xE0 ? 3 : 4));
@@ -1417,10 +1435,10 @@ static void AdicionarOpcaoUnica(std::vector<Opcao>& opcoes, const std::string& v
 
 static std::string NomeDaClasseXml(char codigo) {
     switch (codigo) {
-        case 'R': return std::string(T("Fuzileiro")) + " · R";
-        case 'M': return std::string(T("Médico")) + " · M";
-        case 'E': return std::string(T("Engenheiro")) + " · E";
-        case 'S': return std::string(T("Sniper")) + " · S";
+        case 'R': return T("Fuzileiro");
+        case 'M': return T("Médico");
+        case 'E': return T("Engenheiro");
+        case 'S': return T("Sniper");
         default: return Formatar(T("Código %c, nome não validado"), codigo);
     }
 }
@@ -1475,6 +1493,7 @@ static void PrepararFiltrosXml(Campo& campo, const std::vector<Dado>& dados) {
     for (char codigo : codigos) {
         AdicionarOpcaoUnica(campo.classesDisponiveis, std::string(1, codigo), NomeDaClasseXml(codigo));
     }
+    AdicionarOpcaoUnica(campo.classesDisponiveis, "@classe-sed-sem-mapa", T("SED · compatibilidade sem dados"));
     if (temCodigoNaoMapeado) {
         AdicionarOpcaoUnica(campo.classesDisponiveis, "@nao-mapeada", T("Códigos sem classe validada"));
     }
@@ -1507,10 +1526,13 @@ static void PrepararFiltrosXml(Campo& campo, const std::vector<Dado>& dados) {
 static bool ComboFiltroXml(const char* id, const char* rotulo, const std::vector<Opcao>& opcoes, std::string& valor, float largura) {
     if (opcoes.size() < 2) return false;
     auto selecionada = std::find_if(opcoes.begin(), opcoes.end(), [&](const Opcao& opcao) { return opcao.valor == valor; });
-    const std::string nome = selecionada == opcoes.end() ? opcoes[0].rotulo : selecionada->rotulo;
-    const std::string previa = std::string(rotulo) + ": " + nome;
+    const std::string nome = valor.empty() ? std::string(T("Todas")) : (selecionada == opcoes.end() ? opcoes[0].rotulo : selecionada->rotulo);
+    const std::string previa = valor.empty() ? std::string(rotulo) + ": " + nome : nome;
     ImGui::SetNextItemWidth(largura);
-    if (!AbrirLista(id, previa.c_str(), ImGuiComboFlags_HeightLargest)) return false;
+    if (!AbrirLista(id, previa.c_str(), ImGuiComboFlags_HeightLargest)) {
+        Dica(nome);
+        return false;
+    }
     bool mudou = false;
     for (const Opcao& opcao : opcoes) {
         const bool ativa = opcao.valor == valor;
@@ -1521,6 +1543,83 @@ static bool ComboFiltroXml(const char* id, const char* rotulo, const std::vector
     }
     ImGui::EndCombo();
     return mudou;
+}
+
+static bool DadoPassaClasseXml(const Dado& dado, const std::string& filtro) {
+    if (filtro.empty()) return true;
+    if (filtro == "@sem-classe") return dado.classesXml.empty();
+    // SED existe como classe do jogo, mas esta build não expõe um código XML validado para associar itens.
+    // A opção fica visível e retorna zero itens até haver metadado confiável.
+    if (filtro == "@classe-sed-sem-mapa") return false;
+    if (filtro == "@nao-mapeada") {
+        return std::any_of(dado.classesXml.begin(), dado.classesXml.end(), [](char codigo) {
+            return codigo < 'A' || codigo > 'Z' || std::string("RMES").find(codigo) == std::string::npos;
+        });
+    }
+    return dado.classesXml.find(filtro) != std::string::npos;
+}
+
+static bool DadoPassaCategoriaXml(const Dado& dado, const std::string& filtro) {
+    if (filtro.empty()) return true;
+    if (filtro == "@sem-categoria") return dado.categoriaXml.empty();
+    return Minusculas(dado.categoriaXml) == filtro;
+}
+
+static bool DadoPassaTipoXml(const Dado& dado, const std::string& filtro) {
+    if (filtro.empty()) return true;
+    if (filtro == "@sem-tipo") return dado.tipoRaizXml.empty();
+    return Minusculas(dado.tipoRaizXml) == filtro;
+}
+
+static std::vector<Opcao> OpcoesXmlDependentes(const std::vector<Dado>& dados, const Campo& campo, int campoMeta) {
+    std::vector<Opcao> opcoes;
+    const std::vector<Opcao>* completas = nullptr;
+    if (campoMeta == 0) completas = &campo.categoriasDisponiveis;
+    else if (campoMeta == 1) completas = &campo.tiposDisponiveis;
+    else completas = &campo.slotsDisponiveis;
+    if (!completas || completas->empty()) return opcoes;
+    opcoes.push_back(completas->front());
+
+    bool semValor = false;
+    for (const Dado& dado : dados) {
+        if (!DadoPassaClasseXml(dado, campo.filtroClasseXml)) continue;
+        if (campoMeta >= 1 && !DadoPassaCategoriaXml(dado, campo.filtroCategoriaXml)) continue;
+        if (campoMeta >= 2 && !DadoPassaTipoXml(dado, campo.filtroTipoXml)) continue;
+
+        if (campoMeta == 0) {
+            if (dado.categoriaXml.empty()) semValor = true;
+            else {
+                const std::string valor = Minusculas(dado.categoriaXml);
+                const std::string grupo = dado.grupo.empty() ? "" : Tr(dado.grupo);
+                const std::string rotulo = grupo.empty() || grupo == "Outros" ? dado.categoriaXml : grupo + " · " + dado.categoriaXml;
+                AdicionarOpcaoUnica(opcoes, valor, rotulo);
+            }
+        } else if (campoMeta == 1) {
+            if (dado.tipoRaizXml.empty()) semValor = true;
+            else AdicionarOpcaoUnica(opcoes, Minusculas(dado.tipoRaizXml), dado.tipoRaizXml);
+        } else {
+            if (dado.slotsXml.empty()) semValor = true;
+            else for (const std::string& slot : dado.slotsXml) {
+                AdicionarOpcaoUnica(opcoes, Minusculas(slot), NomeDoSlotXml(slot));
+            }
+        }
+    }
+
+    if (semValor) {
+        const char* valorSem = campoMeta == 0 ? "@sem-categoria" : (campoMeta == 1 ? "@sem-tipo" : "@sem-slot");
+        auto encontrado = std::find_if(completas->begin(), completas->end(), [&](const Opcao& opcao) { return opcao.valor == valorSem; });
+        if (encontrado != completas->end()) opcoes.push_back(*encontrado);
+    }
+    if (opcoes.size() > 1) {
+        std::sort(opcoes.begin() + 1, opcoes.end(), [](const Opcao& a, const Opcao& b) {
+            return Minusculas(a.rotulo) < Minusculas(b.rotulo);
+        });
+    }
+    return opcoes;
+}
+
+static bool FiltroXmlDisponivel(const std::vector<Opcao>& opcoes, const std::string& valor) {
+    return valor.empty() || std::any_of(opcoes.begin(), opcoes.end(), [&](const Opcao& opcao) { return opcao.valor == valor; });
 }
 
 // Lista de escolha de um botão. As opções vêm do arquivo de dados (itens, caixas, conquistas), do servidor
@@ -1536,7 +1635,11 @@ static void CampoDeEscolha(Controle& controle, Campo& campo, float largura) {
         previa = RotuloDaMissao(campo.mostrado);
     }
     ImGui::SetNextItemWidth(largura);
-    ImGui::SetNextWindowSizeConstraints(ImVec2(440.0f * g_escala, 0.0f), ImVec2(900.0f * g_escala, 420.0f * g_escala));
+    const ImVec2 tamanhoDaTela = ImGui::GetIO().DisplaySize;
+    const float larguraMinimaLista = std::min(440.0f * g_escala, std::max(280.0f * g_escala, tamanhoDaTela.x - 24.0f * g_escala));
+    const float larguraMaximaLista = std::max(larguraMinimaLista, std::min(900.0f * g_escala, tamanhoDaTela.x - 24.0f * g_escala));
+    const float alturaMaximaLista = std::max(240.0f * g_escala, std::min(520.0f * g_escala, tamanhoDaTela.y - 24.0f * g_escala));
+    ImGui::SetNextWindowSizeConstraints(ImVec2(larguraMinimaLista, 0.0f), ImVec2(larguraMaximaLista, alturaMaximaLista));
     if (semEscolha) {
         ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyle().Colors[ImGuiCol_TextDisabled]);
     }
@@ -1608,14 +1711,37 @@ static void CampoDeEscolha(Controle& controle, Campo& campo, float largura) {
                     ImGui::PushID(&campo);
                     ImGui::TextDisabled("%s", T("Metadados do item"));
                     const float espaco = ImGui::GetStyle().ItemSpacing.x;
-                    const float larguraFiltro = (ImGui::GetContentRegionAvail().x - espaco * 3.0f) / 4.0f;
+                    const float larguraFiltro = std::min(ImGui::GetContentRegionAvail().x,
+                        std::max(180.0f * g_escala, (ImGui::GetContentRegionAvail().x - espaco) * 0.5f));
+                    if (!campo.filtrosDependentesXmlCarregados || campo.classeDependenteCache != campo.filtroClasseXml) {
+                        campo.categoriasDependentes = OpcoesXmlDependentes(dados, campo, 0);
+                        campo.classeDependenteCache = campo.filtroClasseXml;
+                    }
+                    if (!FiltroXmlDisponivel(campo.categoriasDependentes, campo.filtroCategoriaXml)) campo.filtroCategoriaXml.clear();
+                    if (!campo.filtrosDependentesXmlCarregados || campo.classeDependenteCache != campo.classeDependenteTipoCache ||
+                        campo.categoriaDependenteCache != campo.filtroCategoriaXml) {
+                        campo.tiposDependentes = OpcoesXmlDependentes(dados, campo, 1);
+                        campo.classeDependenteTipoCache = campo.classeDependenteCache;
+                        campo.categoriaDependenteCache = campo.filtroCategoriaXml;
+                    }
+                    if (!FiltroXmlDisponivel(campo.tiposDependentes, campo.filtroTipoXml)) campo.filtroTipoXml.clear();
+                    if (!campo.filtrosDependentesXmlCarregados || campo.classeDependenteCache != campo.classeDependenteSlotCache ||
+                        campo.categoriaDependenteCache != campo.categoriaDependenteSlotCache || campo.tipoDependenteCache != campo.filtroTipoXml) {
+                        campo.slotsDependentes = OpcoesXmlDependentes(dados, campo, 2);
+                        campo.classeDependenteSlotCache = campo.classeDependenteCache;
+                        campo.categoriaDependenteSlotCache = campo.categoriaDependenteCache;
+                        campo.tipoDependenteCache = campo.filtroTipoXml;
+                    }
+                    if (!FiltroXmlDisponivel(campo.slotsDependentes, campo.filtroSlotXml)) campo.filtroSlotXml.clear();
+                    campo.filtrosDependentesXmlCarregados = true;
                     ComboFiltroXml("##classeXml", T("Classe"), campo.classesDisponiveis, campo.filtroClasseXml, larguraFiltro);
+                    Dica(T("Os códigos R/M/E/S têm rótulos confirmados por famílias de itens. H/A seguem sem mapeamento e não encontrei um código explícito SED nos XML desta build."));
                     ImGui::SameLine();
-                    ComboFiltroXml("##categoriaXml", T("Categoria"), campo.categoriasDisponiveis, campo.filtroCategoriaXml, larguraFiltro);
+                    ComboFiltroXml("##categoriaXml", T("Categoria"), campo.categoriasDependentes, campo.filtroCategoriaXml, larguraFiltro);
+                    ImGui::NewLine();
+                    ComboFiltroXml("##tipoXml", T("Tipo XML"), campo.tiposDependentes, campo.filtroTipoXml, larguraFiltro);
                     ImGui::SameLine();
-                    ComboFiltroXml("##tipoXml", T("Tipo XML"), campo.tiposDisponiveis, campo.filtroTipoXml, larguraFiltro);
-                    ImGui::SameLine();
-                    ComboFiltroXml("##slotXml", T("Slot"), campo.slotsDisponiveis, campo.filtroSlotXml, larguraFiltro);
+                    ComboFiltroXml("##slotXml", T("Slot"), campo.slotsDependentes, campo.filtroSlotXml, larguraFiltro);
 
                     if (campo.lista == LISTA_ITENS) {
                         const bool temCompatibilidade = std::any_of(dados.begin(), dados.end(), [](const Dado& item) {
@@ -1662,15 +1788,7 @@ static void CampoDeEscolha(Controle& controle, Campo& campo, float largura) {
             for (size_t i = 0; i < dados.size(); i++) {
                 bool serve = true;
                 if (!campo.filtroClasseXml.empty()) {
-                    if (campo.filtroClasseXml == "@sem-classe") {
-                        serve = dados[i].classesXml.empty();
-                    } else if (campo.filtroClasseXml == "@nao-mapeada") {
-                        serve = std::any_of(dados[i].classesXml.begin(), dados[i].classesXml.end(), [](char codigo) {
-                            return codigo < 'A' || codigo > 'Z' || std::string("RMES").find(codigo) == std::string::npos;
-                        });
-                    } else {
-                        serve = dados[i].classesXml.find(campo.filtroClasseXml) != std::string::npos;
-                    }
+                    serve = DadoPassaClasseXml(dados[i], campo.filtroClasseXml);
                 }
                 if (serve && !campo.filtroCategoriaXml.empty()) {
                     serve = campo.filtroCategoriaXml == "@sem-categoria" ? dados[i].categoriaXml.empty()
@@ -1761,7 +1879,8 @@ static bool GrupoDaEquipe(const Secao& secao) {
         const std::string alvo = Minusculas(Aparar(controle.alvo));
         const bool comandoDoServidorDaPartida = alvo.compare(0, 14, "cl_ds_command ") == 0;
         if (controle.tipo == CTL_ENTREGA ||
-            (controle.tipo == CTL_BOTAO && (!ComandoDeAdministrador(controle.alvo).empty() || comandoDoServidorDaPartida))) {
+            ((controle.tipo == CTL_BOTAO || controle.tipo == CTL_ALTERNAR_COMANDO) &&
+             (!ComandoDeAdministrador(controle.alvo).empty() || comandoDoServidorDaPartida))) {
             return true;
         }
     }
@@ -1804,12 +1923,12 @@ static const char* VerboDaLinha(const std::string& alvo) {
     if (comando == "ban") return T("Banir");
     if (comando == "observer") return T("Trocar");
     if (comando == "funmap") return T("Trocar missão");
-    if (comando == "screen") return T("Capturar a tela");
+    if (comando == "screen") return T("Capturar");
     if (comando == "premios" || comando == "premio") return T("Ver prêmios");
     if (comando == "caixas" || comando == "caixa") return T("Ver contagem");
-    if (comando == "giveachievement") return T("Entregar");
-    if (comando == "giveitem") return alvo.find(":caixas}") != std::string::npos ? T("Abrir caixa") : T("Dar");
-    if (comando == "item" || comando == "findachievements") return T("Procurar");
+    if (comando == "giveachievement") return T("Enviar");
+    if (comando == "giveitem") return alvo.find(":caixas}") != std::string::npos ? T("Abrir") : T("Enviar");
+    if (comando == "item" || comando == "findachievements") return T("Buscar");
     return T("Enviar");
 }
 
@@ -1855,7 +1974,13 @@ static void EnviarDoPainel(ImGuiID controle, const std::string& linha, const std
     const std::string minuscula = Minusculas(Aparar(linha));
     if ((minuscula.empty() || minuscula[0] != '?') && minuscula != "warone" && minuscula != "warone help" &&
         minuscula != "ajuda-warone" && minuscula != "ajuda-console") {
-        NotificarEnvio(descricao.empty() ? linha : descricao, LinhaVaiParaServidor(linha));
+        const bool vaiParaServidor = LinhaVaiParaServidor(linha);
+        if (!descricao.empty() && descricao != linha) {
+            Interface_NotificarToast(TOAST_NA_FILA, vaiParaServidor, !vaiParaServidor,
+                                     Formatar(T("Solicitado: %s"), descricao.c_str()));
+        } else {
+            NotificarEnvio(linha, vaiParaServidor);
+        }
     }
     if (adminBackend) {
         g_enviouControle = controle;
@@ -2586,7 +2711,7 @@ static void DesenharEntrega(Controle& controle, float coluna) {
     std::string linha = controle.alvo + " " + quem + " " + item.valor + " " + forma.valor + " " + quanto;
     ImGuiID id = ImGui::GetID("entrega");
     // o botão vem logo depois do último campo, sem espaço vazio no meio
-    std::string entregarComIcone = ComIcone(ICON_FA_PAPER_PLANE, T("Entregar"));
+    std::string entregarComIcone = ComIcone(ICON_FA_PAPER_PLANE, T("Enviar"));
     const char* rotuloDoBotao = entregarComIcone.c_str();
     MesmaLinhaSeCouber(LarguraDoBotao(rotuloDoBotao), coluna);
     ImGui::BeginDisabled(!completo);
@@ -2595,21 +2720,15 @@ static void DesenharEntrega(Controle& controle, float coluna) {
     if (clicou) {
         PedirEnvio(id, linha, Tr(controle.rotulo));
     }
-    // a linha de apoio só aparece quando a pessoa já começou a preencher: três avisos iguais numa tela vazia só atrapalham
+    // a linha de apoio resume o destino e o item; a sintaxe técnica fica no Console, não no painel.
     if (completo) {
-        // a linha que vai ser enviada, na letra do console: é o comando como ele é
-        ImGui::SetCursorPosX(coluna);
-        ImGui::PushFont(g_fonteConsole);
-        ImGui::TextColored(tema::TextoDeApoio, "%s", T("Vai enviar:"));
-        ImGui::SameLine();
-        ImGui::PushTextWrapPos(0.0f);
-        ImGui::TextColored(tema::Servidor, "%s", linha.c_str());
-        ImGui::PopTextWrapPos();
-        ImGui::PopFont();
+        const std::string itemExibido = Tr(item.mostrado.empty() ? item.valor : item.mostrado);
+        LinhaDeApoio(coluna, tema::TextoDeApoio,
+                     Formatar(T("Pronto para enviar: %s · %s"), quem.c_str(), itemExibido.c_str()));
     } else if (!quem.empty() || !item.valor.empty()) {
         std::string falta;
 #if defined(WARONE_DEV20)
-        if (quem.empty()) falta += T("o apelido");
+        if (quem.empty()) falta += T("o jogador");
 #else
         if (quem.empty()) falta += T("o apelido (ou @online, ou @all)");
 #endif
@@ -2622,7 +2741,7 @@ static void DesenharEntrega(Controle& controle, float coluna) {
     FaixaDeConfirmacao(id, linha);
 }
 
-static bool ToggleDoPainel(const char* id, bool ligado) {
+static bool ToggleDoPainel(const char* id, bool ligado, bool semLeitura = false, bool pedidoPendente = false) {
     const float e = g_escala;
     const ImVec2 tamanho(36.0f * e, 20.0f * e);
     const bool clicou = ImGui::InvisibleButton(id, tamanho);
@@ -2631,14 +2750,16 @@ static bool ToggleDoPainel(const char* id, bool ligado) {
     const ImVec2 canto = ImGui::GetItemRectMin(), fim = ImGui::GetItemRectMax();
     const float raio = tamanho.y * 0.5f;
     ImDrawList* desenho = ImGui::GetWindowDrawList();
-    const ImVec4 trilho = ligado ? (sobre ? tema::DestaqueVivo : tema::Destaque)
-                                  : (sobre ? tema::FundoBotaoVivo : tema::FundoCampo);
+    const ImVec4 trilho = semLeitura
+        ? (pedidoPendente && ligado ? (sobre ? tema::Aviso : tema::Destaque) : (sobre ? tema::FundoBotaoVivo : tema::FundoCampo))
+        : (ligado ? (sobre ? tema::DestaqueVivo : tema::Destaque) : (sobre ? tema::FundoBotaoVivo : tema::FundoCampo));
     desenho->AddRectFilled(canto, fim, ImGui::GetColorU32(trilho), raio);
     desenho->AddRect(canto, fim, ImGui::GetColorU32(focado ? tema::Foco : tema::BordaDoCampo), raio, 0, focado ? 1.5f * e : 1.0f * e);
     const float margem = 2.0f * e;
-    const float centroX = ligado ? fim.x - raio : canto.x + raio;
+    const float centroX = semLeitura && !pedidoPendente ? (canto.x + fim.x) * 0.5f : (ligado ? fim.x - raio : canto.x + raio);
     desenho->AddCircleFilled(ImVec2(centroX, canto.y + raio), raio - margem,
-                             ImGui::GetColorU32(ligado ? tema::TextoNoDestaque : tema::TextoDeApoio));
+                             ImGui::GetColorU32(semLeitura ? (pedidoPendente ? tema::Aviso : tema::TextoDeApoio)
+                                                           : (ligado ? tema::TextoNoDestaque : tema::TextoDeApoio)));
     return clicou;
 }
 
@@ -2806,11 +2927,17 @@ static void DesenharControle(Controle& controle, int numero) {
     }
 
     // controle de variável: o nome dela vai embaixo do rótulo, na letra do console
-    const Variavel* variavel = (controle.tipo == CTL_BOTAO || controle.tipo == CTL_ENTREGA) ? nullptr : AcharVariavel(controle.alvo);
+    const Variavel* variavel = (controle.tipo == CTL_BOTAO || controle.tipo == CTL_ENTREGA || controle.tipo == CTL_ALTERNAR_COMANDO)
+        ? nullptr : AcharVariavel(controle.alvo);
+    const bool emValidacao = controle.dica.compare(0, 14, "Em validação:") == 0;
     if (empilhado) {
         ImGui::PushTextWrapPos(0.0f);
         ImGui::TextUnformatted(Tr(controle.rotulo).c_str());
         ImGui::PopTextWrapPos();
+        if (emValidacao) {
+            ImGui::SameLine();
+            ImGui::TextColored(tema::Aviso, "%s", ICON_FA_TRIANGLE_EXCLAMATION);
+        }
         Dica(Tr(controle.dica));
         if (variavel) {
             ImGui::SameLine();
@@ -2828,6 +2955,10 @@ static void DesenharControle(Controle& controle, int numero) {
         ImGui::PushTextWrapPos(coluna - 10.0f * e);
         ImGui::TextUnformatted(Tr(controle.rotulo).c_str());
         ImGui::PopTextWrapPos();
+        if (emValidacao) {
+            ImGui::SameLine();
+            ImGui::TextColored(tema::Aviso, "%s", ICON_FA_TRIANGLE_EXCLAMATION);
+        }
         if (variavel) {
             ImGui::PushFont(g_fonteConsole);
             ImGui::TextColored(tema::TextoDeApoio, "%s", variavel->nome.c_str());
@@ -2846,6 +2977,70 @@ static void DesenharControle(Controle& controle, int numero) {
     }
     if (controle.tipo == CTL_ENTREGA) {
         DesenharEntrega(controle, coluna);
+        ImGui::PopID();
+        return;
+    }
+    if (controle.tipo == CTL_ALTERNAR_COMANDO) {
+        const std::string chave = controle.rotulo + "|" + controle.alvo + "|" + controle.comandoDesligado;
+        EstadoToggleComando& estado = g_togglesComando[chave];
+        bool leituraDisponivel = false, estadoAtual = false;
+        if (!controle.cvarEstado.empty()) {
+            Variavel cvar{};
+            std::string valor;
+            if (Motor_Achar(controle.cvarEstado, cvar) && Motor_Valor(cvar, valor, nullptr)) {
+                if (MesmoValor(valor, controle.valorLigado)) {
+                    leituraDisponivel = true;
+                    estadoAtual = true;
+                } else if (MesmoValor(valor, controle.valorDesligado)) {
+                    leituraDisponivel = true;
+                    estadoAtual = false;
+                }
+            }
+        }
+        if (estado.esperandoReadback) {
+            if (leituraDisponivel && estadoAtual == estado.pedidoLigado) {
+                Interface_NotificarToast(TOAST_SUCESSO, true, false,
+                    Formatar(T(estadoAtual ? "Ativado: %s" : "Desativado: %s"), Tr(controle.rotulo).c_str()));
+                estado.temPedido = false;
+                estado.esperandoReadback = false;
+                estado.avisouSemConfirmacao = false;
+            } else if (GetTickCount() - estado.enviadoEm >= 3000 && !estado.avisouSemConfirmacao) {
+                Interface_NotificarToast(TOAST_SEM_RESPOSTA, true, false,
+                    Formatar(T("Sem confirmação: %s"), Tr(controle.rotulo).c_str()));
+                estado.esperandoReadback = false;
+                // Sem readback, conserva a direção pedida para que o próximo clique possa invertê-la.
+                // A interface continua mostrando um pedido pendente, nunca uma ativação confirmada.
+                estado.avisouSemConfirmacao = true;
+            }
+        }
+
+        const bool visualLigado = leituraDisponivel ? estadoAtual : (estado.temPedido && estado.pedidoLigado);
+        if (ToggleDoPainel("##toggleComando", visualLigado, !leituraDisponivel, estado.temPedido)) {
+            const bool destinoLigado = leituraDisponivel ? !estadoAtual : (!estado.temPedido || !estado.pedidoLigado);
+            const std::string& comando = destinoLigado ? controle.alvo : controle.comandoDesligado;
+            Console_Linha(COR_COMANDO, "> %s", comando.c_str());
+            if (Motor_Enfileirar(comando)) {
+                estado.temPedido = true;
+                estado.pedidoLigado = destinoLigado;
+                estado.esperandoReadback = !controle.cvarEstado.empty();
+                estado.avisouSemConfirmacao = false;
+                estado.enviadoEm = GetTickCount();
+                const std::string detalhe = controle.cvarEstado.empty()
+                    ? Formatar(T("Enviado; sem leitura de estado: %s"), Tr(controle.rotulo).c_str())
+                    : Formatar(T(destinoLigado ? "Pedido para ativar: %s" : "Pedido para desativar: %s"), Tr(controle.rotulo).c_str());
+                Interface_NotificarToast(TOAST_NA_FILA, true, true, detalhe);
+            } else {
+                Interface_NotificarToast(TOAST_FALHA_LOCAL, true, true, Formatar(T("Não enviado: %s"), Tr(controle.rotulo).c_str()));
+            }
+        }
+        ImGui::SameLine();
+        if (leituraDisponivel) {
+            ImGui::TextUnformatted(estadoAtual ? T("Ligado") : T("Desligado"));
+        } else if (estado.temPedido) {
+            ImGui::TextColored(tema::Aviso, "%s", T(estado.pedidoLigado ? "Pedido: ativar" : "Pedido: desativar"));
+        } else {
+            ImGui::TextDisabled(T("Estado não lido"));
+        }
         ImGui::PopID();
         return;
     }
@@ -3099,12 +3294,12 @@ static void AbaPainel() {
     ImGui::BeginGroup();
     {
         ImGui::PushStyleColor(ImGuiCol_ChildBg, ComOpacidade(tema::FundoSuperficie, g_config.opacidade));
-        ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(10.0f * e, 5.0f * e));
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(13.0f * e, 5.0f * e));
         ImGui::BeginChild("buscaPainel", ImVec2(0.0f, 38.0f * e), false,
                           ImGuiWindowFlags_AlwaysUseWindowPadding | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
         ImGui::AlignTextToFramePadding();
         ImGui::TextColored(tema::TextoDeApoio, "%s", ICON_FA_MAGNIFYING_GLASS);
-        ImGui::SameLine(0.0f, 8.0f * e);
+        ImGui::SameLine(0.0f, 12.0f * e);
         ComBorda borda;
         const float limpar = g_filtroPainel[0] ? ImGui::GetFrameHeight() + ImGui::GetStyle().ItemSpacing.x : 0.0f;
         ImGui::SetNextItemWidth(std::max(80.0f * e, ImGui::GetContentRegionAvail().x - limpar));
@@ -3291,6 +3486,15 @@ static void AbaComandosDoJogo() {
     MesmaLinhaSeCouber(LarguraDoBotao(T("Reler do jogo")), margem);
     if (ImGui::Button(T("Reler do jogo"))) Motor_PedirLista();
 
+#if defined(WARONE_DEV20)
+    const bool arvoreCompleta = Motor_ArvoreComandosCompleta();
+    if (!arvoreCompleta && Motor_VersaoDasListas() != 0) {
+        ImGui::PushStyleColor(ImGuiCol_Text, tema::Aviso);
+        ImGui::TextWrapped("%s", T("Árvore incompleta ou não validada; não mostro nomes parciais como catálogo completo."));
+        ImGui::PopStyleColor();
+    }
+#endif
+
     const std::string busca = Minusculas(Aparar(g_filtroComandos));
     if (g_filtroComandosAplicado != g_filtroComandos || g_versaoDosComandosFiltrados != g_versaoDaLista) {
         g_filtroComandosAplicado = g_filtroComandos;
@@ -3345,6 +3549,11 @@ static void AbaComandosDoJogo() {
         ImGui::EndTable();
     }
     if (g_comandosFiltrados.empty()) {
+#if defined(WARONE_DEV20)
+        if (!arvoreCompleta && Motor_VersaoDasListas() != 0) {
+            ImGui::TextDisabled(T("A lista de comandos não está completa nesta sessão."));
+        } else
+#endif
         ImGui::TextDisabled(T(g_comandosDoJogo.empty() && Motor_VersaoDasListas() == 0
                                   ? "Aguardando a lista da árvore IConsole."
                                   : "Nenhum nome corresponde à busca."));
@@ -3396,22 +3605,16 @@ static void AbaVariaveis() {
         ComBorda borda;
         ImGui::SetNextItemWidth(LarguraQueCabe(280.0f * g_escala, margem));
         ImGui::InputTextWithHint("##filtro", T("Procurar pelo nome"), g_filtro, sizeof(g_filtro));
-        MesmaLinhaSeCouber(ImGui::CalcTextSize(T("Só as que dá para mudar")).x + ImGui::GetFrameHeight() + 8.0f * g_escala, margem);
-        ImGui::Checkbox(T("Ocultar as marcadas CHEAT"), &g_soAsLivres);
     }
     MesmaLinhaSeCouber(LarguraDoBotao(T("Reler do jogo")), margem);
     if (ImGui::Button(T("Reler do jogo"))) {
         Motor_PedirLista();
     }
-    if (g_filtroAplicado != g_filtro || g_soAsLivresAplicado != g_soAsLivres) {
+    if (g_filtroAplicado != g_filtro) {
         g_filtroAplicado = g_filtro;
-        g_soAsLivresAplicado = g_soAsLivres;
         std::string busca = Minusculas(Aparar(g_filtro));
         g_filtradas.clear();
         for (size_t i = 0; i < g_variaveis.size(); i++) {
-            if (g_soAsLivres && g_variaveis[i].protegida) {
-                continue;
-            }
             if (busca.empty() || g_variaveis[i].busca.find(busca) != std::string::npos) {
                 g_filtradas.push_back((int)i);
             }
@@ -3420,6 +3623,16 @@ static void AbaVariaveis() {
     MesmaLinhaSeCouber(150.0f * g_escala, margem);
     ImGui::AlignTextToFramePadding();
     ImGui::TextDisabled(T("%d de %d variáveis"), (int)g_filtradas.size(), (int)g_variaveis.size());
+#if defined(WARONE_DEV20)
+    if (Motor_VersaoDasListas() != 0) {
+        const bool completa = Motor_CVarsEnumCompleta();
+        const char* estado = T(completa ? "Enumeração completa nesta sessão" : "Lista parcial: houve leitura inválida ou o limite foi atingido.");
+        MesmaLinhaSeCouber(ImGui::CalcTextSize(estado).x, margem);
+        ImGui::PushStyleColor(ImGuiCol_Text, completa ? tema::Feito : tema::Aviso);
+        ImGui::TextWrapped("%s", estado);
+        ImGui::PopStyleColor();
+    }
+#endif
 
     float alturaDoEditor = g_selecionada >= 0 ? ImGui::GetFrameHeightWithSpacing() * 2.0f + 6.0f * g_escala : 0.0f;
     ImGui::PushFont(g_fonteConsole);
@@ -3516,58 +3729,105 @@ static void AbaCheats() {
     }
     MesmaLinhaSeCouber(LarguraDoBotao(T("Reler do jogo")), margem);
     if (ImGui::Button(T("Reler do jogo"))) Motor_PedirLista();
-    ImGui::TextWrapped("%s", T("Atalhos relatados e CVars com flag CHEAT nesta sessão. O jogo ainda decide se aceita cada alteração."));
-
     const std::string busca = Minusculas(Aparar(g_filtroCheats));
-    if (g_filtroCheatsAplicado != g_filtroCheats || g_versaoCheatsFiltrados != g_versaoDaLista) {
-        g_filtroCheatsAplicado = g_filtroCheats;
-        g_versaoCheatsFiltrados = g_versaoDaLista;
-        g_variaveisCheatFiltradas.clear();
-        for (size_t i = 0; i < g_variaveis.size(); i++) {
-            if (g_variaveis[i].protegida && (busca.empty() || g_variaveis[i].busca.find(busca) != std::string::npos)) {
-                g_variaveisCheatFiltradas.push_back((int)i);
+    ImGui::TextColored(COR_DESTAQUE, "%s", T("Funções de combate e bots"));
+    ImGui::TextWrapped(T("Esta aba reúne ações de hack e diagnóstico. A flag CHEAT é uma restrição do motor, não uma categoria de função; CVars de áudio e gráficos também podem ter essa flag."));
+    ImGui::TextDisabled(T("%d variáveis têm a flag CHEAT nesta sessão."), Motor_ContarProtegidas());
+    if (ImGui::SmallButton(T("Ver flags na aba Variáveis"))) {
+        g_filtro[0] = '\0';
+        g_mostrarComandosDoJogo = false;
+        g_selecionada = -1;
+        g_abaPedida = 3;
+        g_quadrosDaAbaPedida = 3;
+    }
+
+    struct NomeHackRuntime {
+        std::string nome;
+        int indiceVariavel;
+    };
+    static std::vector<NomeHackRuntime> nomesRuntime;
+    static std::vector<int> nomesRuntimeVisiveis;
+    static unsigned versaoNomesRuntime = 0xFFFFFFFF;
+    static std::string buscaNomesRuntimeAplicada = "\x01";
+    const auto relacionado = [](const std::string& nome) {
+        const std::string n = Minusculas(nome);
+        static const char* const termos[] = {
+            "hack", "cheat", "godmode", "unlimitedammo", "unlimitedstamina", "wallshot", "spread", "recoil",
+            "sway", "drop_shoots", "magnet", "hit_radius", "pos_dir", "physicalhack", "anti_cheat",
+            "anticheat", "memscan", "process_protection", "vtable", "headshot", "cl_ds_command", nullptr
+        };
+        for (size_t i = 0; termos[i]; ++i) if (n.find(termos[i]) != std::string::npos) return true;
+        return false;
+    };
+    if (versaoNomesRuntime != g_versaoDaLista) {
+        std::map<std::string, int> porNome;
+        for (size_t i = 0; i < g_variaveis.size(); ++i) {
+            if (relacionado(g_variaveis[i].nome)) porNome[g_variaveis[i].busca] = static_cast<int>(i);
+        }
+        for (const std::string& comando : g_comandosDoJogo) {
+            if (relacionado(comando)) porNome.emplace(Minusculas(comando), -1);
+        }
+        nomesRuntime.clear();
+        nomesRuntime.reserve(porNome.size());
+        for (const auto& item : porNome) {
+            const std::string nome = item.second >= 0 ? g_variaveis[item.second].nome : item.first;
+            nomesRuntime.push_back({ nome, item.second });
+        }
+        versaoNomesRuntime = g_versaoDaLista;
+        buscaNomesRuntimeAplicada = "\x01";
+    }
+    if (buscaNomesRuntimeAplicada != busca) {
+        buscaNomesRuntimeAplicada = busca;
+        nomesRuntimeVisiveis.clear();
+        for (size_t i = 0; i < nomesRuntime.size(); ++i) {
+            if (busca.empty() || Minusculas(nomesRuntime[i].nome).find(busca) != std::string::npos) {
+                nomesRuntimeVisiveis.push_back(static_cast<int>(i));
             }
         }
     }
-
-    ImGui::TextColored(COR_DESTAQUE, "%s", T("CVars protegidas pelo jogo"));
-    ImGui::TextDisabled(T("%d de %d CVars com flag CHEAT"), (int)g_variaveisCheatFiltradas.size(), Motor_ContarProtegidas());
-    if (g_variaveisCheatFiltradas.empty()) {
-        const char* texto = g_variaveis.empty() && Motor_VersaoDasListas() == 0
-                                ? "Aguardando a lista de variáveis do jogo."
-                                : "Nenhuma CVar protegida corresponde à busca.";
-        ImGui::TextDisabled(T(texto));
-    } else if (ImGui::BeginTable("cvarsProtegidas", 2, ImGuiTableFlags_ScrollY | ImGuiTableFlags_RowBg |
-                                                          ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_Resizable |
-                                                          ImGuiTableFlags_NoSavedSettings, ImVec2(0, 150.0f * g_escala))) {
-        ImGui::TableSetupColumn(T("Nome"), ImGuiTableColumnFlags_WidthStretch, 0.82f);
-        ImGui::TableSetupColumn(T("Proteção"), ImGuiTableColumnFlags_WidthFixed, 120.0f * g_escala);
+    ImGui::Separator();
+    ImGui::TextColored(COR_DESTAQUE, "%s", T("Nomes runtime relacionados a hack/cheat"));
+    ImGui::TextWrapped("%s", T("Lista somente leitura, filtrada pelo nome registrado. A coluna CHEAT mostra uma flag do motor, não classifica a função."));
+    ImGui::TextDisabled(T("%d de %d nomes nesta sessão"), static_cast<int>(nomesRuntimeVisiveis.size()), static_cast<int>(nomesRuntime.size()));
+    ImGui::PushFont(g_fonteConsole);
+    if (ImGui::BeginTable("nomesHackRuntime", 3, ImGuiTableFlags_ScrollY | ImGuiTableFlags_RowBg |
+                                                    ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_Resizable |
+                                                    ImGuiTableFlags_NoSavedSettings, ImVec2(0.0f, 170.0f * g_escala))) {
+        ImGui::TableSetupScrollFreeze(0, 1);
+        ImGui::TableSetupColumn(T("Nome"), ImGuiTableColumnFlags_WidthStretch, 0.48f);
+        ImGui::TableSetupColumn(T("Valor atual"), ImGuiTableColumnFlags_WidthStretch, 0.30f);
+        ImGui::TableSetupColumn(T("Flag CHEAT"), ImGuiTableColumnFlags_WidthStretch, 0.22f);
         ImGui::TableHeadersRow();
-        ImGuiListClipper cortador;
-        cortador.Begin((int)g_variaveisCheatFiltradas.size());
-        while (cortador.Step()) {
-            for (int linha = cortador.DisplayStart; linha < cortador.DisplayEnd; linha++) {
-                const int indice = g_variaveisCheatFiltradas[linha];
-                const Variavel& variavel = g_variaveis[indice];
+        ImGuiListClipper clipper;
+        clipper.Begin(static_cast<int>(nomesRuntimeVisiveis.size()));
+        while (clipper.Step()) {
+            for (int linha = clipper.DisplayStart; linha < clipper.DisplayEnd; ++linha) {
+                const NomeHackRuntime& entrada = nomesRuntime[static_cast<size_t>(nomesRuntimeVisiveis[linha])];
                 ImGui::TableNextRow();
                 ImGui::TableSetColumnIndex(0);
-                if (ImGui::Selectable(variavel.nome.c_str(), false, ImGuiSelectableFlags_SpanAllColumns)) {
-                    g_filtro[0] = '\0';
-                    g_soAsLivres = false;
-                    g_selecionada = indice;
-                    g_abaPedida = 3;
-                    g_quadrosDaAbaPedida = 3;
-                }
+                ImGui::TextUnformatted(entrada.nome.c_str());
                 ImGui::TableSetColumnIndex(1);
-                ImGui::TextDisabled("CHEAT");
-                Dica(T("Clique no nome para abrir a CVar na aba Variáveis. O jogo pode recusar a alteração."));
+                if (entrada.indiceVariavel >= 0) {
+                    const Variavel& variavel = g_variaveis[static_cast<size_t>(entrada.indiceVariavel)];
+                    std::string valor;
+                    if (Motor_Valor(variavel, valor, nullptr) && !valor.empty()) ImGui::TextUnformatted(valor.c_str());
+                    else ImGui::TextDisabled("—");
+                    ImGui::TableSetColumnIndex(2);
+                    if (variavel.protegida) ImGui::TextColored(tema::Aviso, "%s", T("Sim · protegida"));
+                    else ImGui::TextDisabled("%s", T("Não"));
+                } else {
+                    ImGui::TextDisabled("%s", T("Comando nativo"));
+                    ImGui::TableSetColumnIndex(2);
+                    ImGui::TextDisabled("%s", T("Não se aplica"));
+                }
             }
         }
         ImGui::EndTable();
     }
+    ImGui::PopFont();
 
     ImGui::Separator();
-    ImGui::TextColored(COR_DESTAQUE, "%s", T("Atalhos do painel"));
+    ImGui::TextColored(COR_DESTAQUE, "%s", T("Ações do painel"));
     ImGui::BeginChild("acoesCheats", ImVec2(0.0f, 0.0f), false, ImGuiWindowFlags_AlwaysUseWindowPadding);
     int numero = 0;
     bool encontrou = false;
@@ -3622,25 +3882,27 @@ static void AbaAjuda() {
     Marcador(T("Nome de uma variável mostra o valor. Exemplo: cl_fov"));
     Marcador(T("Nome e valor muda a variável. Exemplo: cl_fov 80"));
     Marcador(T("Tab completa o nome. Seta para cima e para baixo repetem o que já foi digitado."));
-    Marcador(T("Digite ?texto para pesquisar qualquer CVar ou comando nativo pelo nome. Exemplo: ?hack. A lista fica dentro do WarOne."));
+    Marcador(T("Digite ?texto para pesquisar qualquer CVar ou comando nativo pelo nome. Exemplos: ?hack e ?help. A busca acontece dentro do WarOne."));
     Marcador(T("Digite warone help para esta ajuda. As linhas começadas por /remote continuam indo para o servidor."));
     Marcador(T("procurar texto lista as variáveis que têm o texto no nome. limpar apaga a tela. fechar fecha o console."));
     Marcador(T("Variável protegida o jogo não deixa mudar: o console avisa e o valor fica como estava."));
     Topico(T("Comandos de administrador"));
-    ImGui::TextWrapped("%s", T("Vão para o servidor pelo mesmo caminho do chat, e a resposta aparece aqui e no chat. Pode escrever só o nome (pausar) ou do jeito do chat (/remote pausar). Só as contas de administrador podem usar: em outra conta o servidor desconecta quem tentar."));
+    ImGui::TextWrapped("%s", T("Os comandos vão ao Masterserver; a resposta aparece no WarOne e a linha não é repetida no chat nativo. Pode escrever só o nome (pausar) ou usar /remote pausar. O Masterserver valida a conta."));
     Marcador(T("ajuda lista todos; ajuda nome explica um e mostra exemplos."));
     Marcador(T("pausar e soltar: param e soltam os inimigos da partida da sua sala."));
-    Marcador(T("item texto: procura um item pelo nome. giveitem apelido item tipo valor: entrega."));
+    Marcador(T("item texto: busca no catálogo remoto. giveitem jogador item tipo valor: envia a entrega."));
     Marcador(T("premios caixa: os prêmios de uma caixa e a chance de cada um. caixas apelido: a contagem da garantia."));
     Marcador("online, kick, ban, king, observer, funmap, findachievements, giveachievement, screen.");
     Topico(T("Aba Painel"));
-    ImGui::TextWrapped("%s", T("Botões, caixas de marcar, barras e listas prontos para usar. Missão, arma, equipamento, caixa e conquista se escolhem numa lista com busca, pelo nome: só o apelido do jogador e os valores (quantidade, prazo) são digitados. Os controles vêm do arquivo abaixo, que você pode editar no Bloco de Notas: as instruções estão no começo dele. Depois de salvar, aperte Recarregar na aba Painel."));
+    ImGui::TextWrapped("%s", T("O painel usa switches com readback para CVars, sliders e listas pesquisáveis. Classe, categoria, tipo XML, slot e compatibilidade filtram relações presentes no catálogo. SED não tem código explícito confirmado nesta build. A captura pede apenas o jogador e usa 800x600 por padrão. Depois de editar o arquivo abaixo, aperte Recarregar."));
     ImGui::PushStyleColor(ImGuiCol_Text, tema::TextoDeApoio);
     ImGui::TextWrapped("%s", g_painel.caminho.c_str());
     ImGui::PopStyleColor();
     ImGui::TextWrapped("%s", T("Com o arquivo imagens.bin na pasta ConsoleWarOne, a lista mostra a imagem do item, da caixa ou da conquista quando o mouse passa pela linha."));
     Topico(T("Aba Variáveis"));
-    ImGui::TextWrapped("%s", T("Todas as variáveis do console do jogo, com o valor de agora. Clique em uma para mudar. As protegidas aparecem apagadas."));
+    ImGui::TextWrapped("%s", T("A aba mostra as CVars e as flags do motor; CHEAT é uma restrição de alteração, não uma categoria de função. A Árvore do console mostra comandos registrados nesta sessão."));
+    Topico(T("Aba Logs"));
+    ImGui::TextWrapped("%s", T("Logs separados da saída de comandos: a aba acompanha GameClient\\Game.log. A saída do DedicatedServer pertence a outro processo e não aparece aqui."));
     Topico(T("Estado"));
     Marcador(Tr(Motor_Estado()).c_str());
     Marcador(Formatar(T("%d variáveis lidas do jogo, %d protegidas, %d comandos do jogo"), (int)g_variaveis.size(), Motor_ContarProtegidas(),
@@ -3663,7 +3925,7 @@ static std::vector<LogJogoLinha> g_logsCapturados;
 static std::vector<LinhaVisualLog> g_logsVisuais;
 static std::uint64_t g_logsSequenciaVista = 0, g_logsLimparAte = 0, g_logsSequenciaVisual = ~0ull;
 static float g_larguraLogsVisuais = -1.0f;
-static int g_nivelLogs = 0, g_nivelLogsCopiado = -1;
+static int g_nivelLogs = 0, g_nivelLogsCopiado = -1, g_idiomaLogsVisual = -1;
 static bool g_logsPausados = false;
 static char g_buscaLogs[128] = "";
 static std::string g_buscaLogsAplicada;
@@ -3689,7 +3951,6 @@ static const char* NomeDoNivelLog(LogJogoNivel nivel) {
 static void ReconstruirLinhasVisuaisLog(float largura) {
     g_logsVisuais.clear();
     const std::string busca = SemAcento(Minusculas(Aparar(g_buscaLogs)));
-    const float larguraTexto = std::max(32.0f, largura - 58.0f * g_escala);
     for (const LogJogoLinha& origem : g_logsCapturados) {
         if (origem.sequencia <= g_logsLimparAte) continue;
         if (!busca.empty() && SemAcento(Minusculas(origem.texto)).find(busca) == std::string::npos) continue;
@@ -3698,13 +3959,17 @@ static void ReconstruirLinhasVisuaisLog(float largura) {
         bool primeira = true;
         if (inicio == fim) continue;
         while (inicio < fim) {
-            const char* corte = g_fonteConsole->CalcWordWrapPositionA(g_fonteConsole->FontSize, inicio, fim, larguraTexto);
+            const float escalaFonte = EscalaFonteConsole();
+            const std::string prefixo = primeira ? "[" + std::string(NomeDoNivelLog(origem.nivel)) + "] " : "  ";
+            const float larguraPrefixo = ImGui::CalcTextSize(prefixo.c_str()).x;
+            const float larguraTexto = std::max(32.0f, largura - larguraPrefixo);
+            const char* corte = g_fonteConsole->CalcWordWrapPositionA(escalaFonte, inicio, fim, larguraTexto);
             if (corte <= inicio) {
                 const unsigned char byte = static_cast<unsigned char>(*inicio);
                 const std::size_t bytes = byte < 0x80 ? 1 : ((byte & 0xE0) == 0xC0 ? 2 : ((byte & 0xF0) == 0xE0 ? 3 : 4));
                 corte = inicio + std::min<std::size_t>(bytes, static_cast<std::size_t>(fim - inicio));
             }
-            LinhaVisualLog linha{ origem.nivel, primeira ? "[" + std::string(NomeDoNivelLog(origem.nivel)) + "] " : "  " };
+            LinhaVisualLog linha{ origem.nivel, prefixo };
             linha.texto.append(inicio, static_cast<std::size_t>(corte - inicio));
             g_logsVisuais.push_back(std::move(linha));
             primeira = false;
@@ -3715,6 +3980,7 @@ static void ReconstruirLinhasVisuaisLog(float largura) {
     g_logsSequenciaVisual = g_logsSequenciaVista;
     g_larguraLogsVisuais = largura;
     g_buscaLogsAplicada = busca;
+    g_idiomaLogsVisual = g_idioma;
 }
 
 static void AbaLogs() {
@@ -3767,7 +4033,8 @@ static void AbaLogs() {
     ImGui::BeginChild("linhasDeLog", ImVec2(0.0f, 0.0f), true);
     const float largura = ImGui::GetContentRegionAvail().x;
     const std::string busca = SemAcento(Minusculas(Aparar(g_buscaLogs)));
-    if (g_logsSequenciaVisual != g_logsSequenciaVista || g_buscaLogsAplicada != busca || std::fabs(g_larguraLogsVisuais - largura) > 1.0f) {
+    if (g_logsSequenciaVisual != g_logsSequenciaVista || g_buscaLogsAplicada != busca ||
+        g_idiomaLogsVisual != g_idioma || std::fabs(g_larguraLogsVisuais - largura) > 1.0f) {
         ReconstruirLinhasVisuaisLog(largura);
     }
     bool rolar = ImGui::GetScrollY() >= ImGui::GetScrollMaxY() - 2.0f;

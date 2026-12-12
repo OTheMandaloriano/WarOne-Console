@@ -67,6 +67,9 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Visual novo da janela: a aba Painel ganha um trilho de grupos, separados em Equipe e Meu jogo; botões sem campo levam o nome da ação; a linha que vai ser enviada aparece embaixo da entrega; `ban` e `@all` pedem confirmação; o rodapé mostra o estado do jogo e a margem de commit.
 - Contraste: a ação principal passa a ser âmbar com texto escuro, a aba ativa é marcada por um sublinhado e os campos têm borda. As cores e as medidas ficam em `dll/src/tema.h`.
 - A seta do mouse foi conferida numa partida de verdade e saiu da lista de limitações.
+- Console e Logs agora calculam a quebra de linha pela escala da fonte e largura real do painel; Logs descontam o prefixo do nível e atualizam os rótulos ao trocar idioma.
+- A entrega mostra um resumo legível do jogador e do item, sem expor a sintaxe do comando na prévia. Filtros de item usam listas XML dependentes e opções maiores; SED aparece como compatibilidade sem dados até existir mapeamento confirmado.
+- Labels do painel foram encurtados e traduzidos nos cinco idiomas. Toggles sem readback autoritativo permanecem como pedido pendente e não exibem sucesso confirmado.
 - No alvo DEV20, o painel ganhou filtros dinâmicos por classe, `item_category`, `root_type`, slots e relações XML; toggles locais aguardam readback e Magnet usa slider. Ações em validação recebem alerta, e rótulos longos quebram linha.
 - A saída do console quebra linhas longas; a aba Logs separa até 512 linhas recentes de `GameClient\\Game.log`. A saída do `DedicatedServer.exe` é outro processo e não está incluída.
 - Chances das caixas agora usam ID por consulta e só confirmam depois de receber todos os blocos esperados. O handler do Masterserver foi atualizado no disco; os processos ativos não foram reiniciados nesta alteração.

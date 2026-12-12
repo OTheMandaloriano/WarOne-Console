@@ -65,7 +65,7 @@ Estes nomes aparecem nas capturas `?hack`/`?help` fornecidas en una prueba. Valo
 
 ## Ações e controles do painel WarOne
 
-O painel tem 13 grupos e 118 controles. As descrições abaixo preservam o texto e o estado de evidência do arquivo-fonte `dll/dados/painel-dev20.txt`.
+O painel tem 13 grupos e 109 controles. As descrições abaixo preservam o texto e o estado de evidência do arquivo-fonte `dll/dados/painel-dev20.txt`.
 
 ### Partida
 
@@ -84,6 +84,7 @@ O painel tem 13 grupos e 118 controles. As descrições abaixo preservam o texto
 
 | Tipo | Ação | Comando/CVar | Descrição e estado |
 |---|---|---|---|
+| `botao` | Buscar item no servidor | `/remote item {texto}` | Pesquisa no catálogo remoto pelo nome interno, nome localizado ou tipo. |
 | `entrega` | Entregar arma | `armas` | Sem descrição adicional na fonte do painel. |
 | `entrega` | Entregar equipamento | `equipamentos` | Sem descrição adicional na fonte do painel. |
 | `entrega` | Entregar qualquer item | `itens` | Sem descrição adicional na fonte do painel. |
@@ -122,44 +123,35 @@ O painel tem 13 grupos e 118 controles. As descrições abaixo preservam o texto
 | `botao` | Desativar cheats da sessão local | `cl_ds_command g_cheats 0` | Envia 0 ao servidor local; não interfere no anti-cheat. |
 | `botao` | Ativar imortalidade | `cl_ds_command g_godMode 1` | Relato de teste em sessão local; efeito não confirmado independentemente. |
 | `botao` | Desativar imortalidade | `cl_ds_command g_godMode 0` | Sem descrição adicional na fonte do painel. |
-| `botao` | Stamina ilimitada | `g_unlimitedstamina 1` | Relato de teste; efeito não confirmado independentemente; redefina para 0 ao terminar. |
-| `botao` | Stamina normal | `g_unlimitedstamina 0` | Sem descrição adicional na fonte do painel. |
-| `botao` | Remover dispersão | `cl_hack_spread 1` | Relato de teste; efeito não confirmado independentemente. |
-| `botao` | Restaurar dispersão | `cl_hack_spread 0` | Sem descrição adicional na fonte do painel. |
-| `botao` | Remover recuo | `cl_hack_recoil 2` | Relato de teste; efeito não confirmado independentemente. |
-| `botao` | Restaurar recuo | `cl_hack_recoil 0` | Sem descrição adicional na fonte do painel. |
-| `botao` | Recarga instantânea | `cl_hack_drop_shoots 2` | Relato de teste; efeito não confirmado independentemente. |
-| `botao` | Restaurar recarga | `cl_hack_drop_shoots 0` | Sem descrição adicional na fonte do painel. |
-| `botao` | Spread manual em zero | `cl_hack_spread_value 0` | Valor relato de teste; efeito ainda sem descrição independente. |
-| `botao` | Oscilação horizontal em zero | `cl_hack_sway 0` | Captura DEV20 lista cl_hack_sway em 0. |
-| `botao` | Câmera, eixo X em zero | `hack_camera_shift_x 0` | Valor relato de teste; experimental. |
-| `botao` | Câmera, eixo Y em zero | `hack_camera_shift_y 0` | Valor relato de teste; experimental. |
-| `botao` | Câmera, eixo Z em zero | `hack_camera_shift_z 0` | Valor relato de teste; experimental. |
-| `botao` | Multiplicador de hit radius em 1 | `hack_hit_radius_mult 1` | Valor relato de teste; efeito sem documentação independente. |
+| `caixa` | Stamina ilimitada | `g_unlimitedstamina` | 0 \| 1 \| Relato de teste; o estado do toggle é lido da CVar nesta sessão. |
+| `caixa` | Dispersão | `cl_hack_spread` | 0 \| 1 \| Relato de teste; efeito não confirmado independentemente; o estado aparece após leitura da CVar. |
+| `caixa` | Recuo | `cl_hack_recoil` | 0 \| 2 \| Relato de teste; efeito não confirmado independentemente; o valor ativo informado foi 2. |
+| `caixa` | Recarga instantânea | `cl_hack_drop_shoots` | 0 \| 2 \| Relato de teste; efeito não confirmado independentemente; o valor ativo informado foi 2. |
+| `botao` | Spread manual em zero | `cl_hack_spread_value 0` | Em validação: valor observado em teste; efeito ainda sem descrição independente. |
+| `botao` | Oscilação horizontal em zero | `cl_hack_sway 0` | Em validação: a captura lista cl_hack_sway em 0, mas o efeito não foi confirmado. |
+| `botao` | Câmera, eixo X em zero | `hack_camera_shift_x 0` | Em validação: valor observado em teste; experimental. |
+| `botao` | Câmera, eixo Y em zero | `hack_camera_shift_y 0` | Em validação: valor observado em teste; experimental. |
+| `botao` | Câmera, eixo Z em zero | `hack_camera_shift_z 0` | Em validação: valor observado em teste; experimental. |
+| `botao` | Multiplicador de hit radius em 1 | `hack_hit_radius_mult 1` | Em validação: efeito sem documentação independente. |
 | `botao` | Salvar posição e direção | `hack_pos_dir_save` | Teste observado. |
 | `botao` | Limpar posição e direção | `hack_pos_dir_clear` | Teste observado. |
-| `nota` | Nota | `` | Munição infinita: Um teste indicou que o atalho/comando é um apóstrofo simples ('), sem nome de CVar nem forma de desativar. Não envio uma sintaxe presumida. |
+| `nota` | Nota | `` | Munição infinita: o apóstrofo simples foi relatado como atalho; os presets testmode contêm i_unlimitedAmmo 1/2. O valor de desligamento não foi confirmado. |
 
 ### Bots
 
 | Tipo | Ação | Comando/CVar | Descrição e estado |
 |---|---|---|---|
 | `nota` | Nota | `` | Comandos candidatos. cl_ds_command aparece em presets de testmode; os demais são tentativas locais e dependem do registro da CVar no build. |
-| `botao` | Atrair bots, ligar | `g_hack_magnet 1` | Relato de teste; efeito não confirmado independentemente contra bots. |
-| `botao` | Atrair bots, desligar | `g_hack_magnet 0` | Sem descrição adicional na fonte do painel. |
-| `botao` | Distância dos bots atraídos, valor 4 | `g_hack_magnet_offset 4` | Valor relato de teste. |
-| `botao` | Distância dos bots atraídos, valor atual 10 | `g_hack_magnet_offset 10` | Captura DEV20 mostra o valor atual 10. |
-| `botao` | Ajustar distância dos bots atraídos | `g_hack_magnet_offset {valor}` | Campo livre para ajuste. |
-| `botao` | Wallshot, ligar | `cl_hack_wallshot 2` | Relato de teste; efeito não confirmado independentemente contra inimigos. |
-| `botao` | Wallshot, desligar | `cl_hack_wallshot 0` | Sem descrição adicional na fonte do painel. |
-| `botao` | Raycast de projéteis, ligar | `g_ray_bullet_hack 1` | Comando relatado; efeito não identificado. |
-| `botao` | Raycast de projéteis, desligar | `g_ray_bullet_hack 0` | Sem descrição adicional na fonte do painel. |
-| `botao` | Teste de position hack | `g_position_hack_test` | Comando relato de teste; sem efeito documentado. |
+| `caixa` | Magnet | `g_hack_magnet` | 0 \| 1 \| O estado acompanha a leitura da CVar nesta sessão. |
+| `barra` | Magnet · distância dos bots | `g_hack_magnet_offset` | 0 \| 10 \| 0.1 \| Faixa visual 0–10 baseada em valores observados; não é o limite máximo declarado pelo motor. |
+| `caixa` | Wallshot | `cl_hack_wallshot` | 0 \| 2 \| Relato de teste; efeito não confirmado independentemente; depende de CVar registrada e sessão compatível. |
+| `caixa` | Raycast de projéteis | `g_ray_bullet_hack` | 0 \| 1 \| Em validação: comando relatado; efeito não identificado. |
+| `botao` | Teste de position hack | `g_position_hack_test` | Em validação: comando observado; efeito sem documentação. |
 | `botao` | Desenhar posição de tiro dos bots | `cl_ds_command ai_draw_fire_pos 1` | Diagnóstico visual relato de teste. |
 | `botao` | Ocultar posição de tiro dos bots | `cl_ds_command ai_draw_fire_pos 0` | Sem descrição adicional na fonte do painel. |
-| `botao` | Desenhar goal pipe dos bots | `cl_ds_command ai_draw_goalpipe 1` | Diagnóstico visual relato de teste. |
+| `botao` | Desenhar goal pipe dos bots | `cl_ds_command ai_draw_goalpipe 1` | Em validação: diagnóstico visual relatado; efeito no cliente atual não confirmado. |
 | `botao` | Ocultar goal pipe dos bots | `cl_ds_command ai_draw_goalpipe 0` | Sem descrição adicional na fonte do painel. |
-| `botao` | Desenhar alvo de atenção dos bots | `cl_ds_command ai_draw_attention_target 1` | Diagnóstico visual relato de teste. |
+| `botao` | Desenhar alvo de atenção dos bots | `cl_ds_command ai_draw_attention_target 1` | Em validação: diagnóstico visual relatado; efeito no cliente atual não confirmado. |
 | `botao` | Ocultar alvo de atenção dos bots | `cl_ds_command ai_draw_attention_target 0` | Sem descrição adicional na fonte do painel. |
 | `botao` | Bots ignoram o jogador | `cl_ds_command ai_ignoreplayer 1` | Relato de teste; efeito não confirmado independentemente. |
 | `botao` | Bots voltam a ver o jogador | `cl_ds_command ai_ignoreplayer 0` | Sem descrição adicional na fonte do painel. |
@@ -172,25 +164,25 @@ O painel tem 13 grupos e 118 controles. As descrições abaixo preservam o texto
 
 | Tipo | Ação | Comando/CVar | Descrição e estado |
 |---|---|---|---|
-| `botao` | Mostrar informações de desempenho | `r_DisplayInfo 1` | FPS e outros dados, conforme o HUD do build. |
-| `botao` | Ocultar informações de desempenho | `r_DisplayInfo 0` | Sem descrição adicional na fonte do painel. |
-| `botao` | Mostrar últimas mensagens | `con_display_last_messages 1` | Relato de teste; efeito não confirmado independentemente. |
-| `botao` | Ocultar últimas mensagens | `con_display_last_messages 0` | Sem descrição adicional na fonte do painel. |
-| `botao` | Ajuda de comandos no console | `?hack` | Captura DEV20 mostra a lista retornada pelo console nativo. |
+| `caixa` | Informações de desempenho | `r_DisplayInfo` | 0 \| 1 \| Exibe o HUD de desempenho do jogo. |
+| `caixa` | Últimas mensagens do console | `con_display_last_messages` | 0 \| 1 \| Alterna a exibição das mensagens nativas recentes. |
+| `botao` | Buscar nomes de hack | `?hack` | Pesquisa local do WarOne em nomes registrados; não executa o help nativo. |
+| `botao` | Ajuda por nome | `?help` | Pesquisa local do WarOne por nomes relacionados a help; não executa um help nativo. |
 
 ### Testes
 
 | Tipo | Ação | Comando/CVar | Descrição e estado |
 |---|---|---|---|
-| `botao` | Congelar o tempo | `t_scale 0` | Relato de teste; efeito não confirmado independentemente. O valor 1 restaura a velocidade normal. |
-| `botao` | Restaurar o tempo normal | `t_scale 1` | Sem descrição adicional na fonte do painel. |
+| `caixa` | Congelar o tempo | `t_scale` | 1 \| 0 \| Relato de teste; efeito não confirmado independentemente; ligado = 0, desligado = 1. |
+| `botao` | Munição testmode · background 2 | `cl_background_server_command i_unlimitedAmmo 2` | Em validação: aparece em preset testmodehud20; valor ativo sem confirmação runtime. |
+| `botao` | Munição testmode · dedicated 2 | `cl_ds_command i_unlimitedAmmo 2` | Em validação: aparece em preset testmodehud20; valor ativo sem confirmação runtime. |
+| `botao` | Munição testmode · background 1 | `cl_background_server_command i_unlimitedAmmo 1` | Em validação: aparece em preset testmodever1; não há semântica de desligamento confirmada. |
+| `botao` | Munição testmode · dedicated 1 | `cl_ds_command i_unlimitedAmmo 1` | Em validação: aparece em preset testmodever1; não há semântica de desligamento confirmada. |
 | `botao` | Megadano, modo 2 | `cl_hack_megadamage 2` | Relato de teste: killbar apresenta corpo a corpo. |
 | `botao` | Megadano, modo 1 | `cl_hack_megadamage 1` | Relato de teste: uma bala elimina, bots também. |
 | `botao` | Desativar megadano | `cl_hack_megadamage 0` | Sem descrição adicional na fonte do painel. |
-| `botao` | Simular atraso de rede | `net_packetextralag 1` | Teste observado; 0 restaura o padrão. |
-| `botao` | Remover atraso simulado | `net_packetextralag 0` | Sem descrição adicional na fonte do painel. |
-| `botao` | Simular perda de pacotes | `net_packetlossrate 1` | Teste observado; 0 restaura o padrão. |
-| `botao` | Remover perda simulada | `net_packetlossrate 0` | Sem descrição adicional na fonte do painel. |
+| `caixa` | Simular atraso de rede | `net_packetextralag` | 0 \| 1 \| Teste relatado; o valor 0 restaura o padrão. |
+| `caixa` | Simular perda de pacotes | `net_packetlossrate` | 0 \| 1 \| Teste relatado; o valor 0 restaura o padrão. |
 
 ### Testes do servidor
 
@@ -204,24 +196,23 @@ O painel tem 13 grupos e 118 controles. As descrições abaixo preservam o texto
 
 | Tipo | Ação | Comando/CVar | Descrição e estado |
 |---|---|---|---|
-| `botao` | Limite de moedas em 0 | `g_coins_usage_limit_enabled 0` | Um teste indicou que não produziu moedas infinitas. |
+| `botao` | Limite de moedas em 0 | `g_coins_usage_limit_enabled 0` | Em validação: Um teste indicou que não produziu moedas infinitas. |
 | `texto` | Limite de uso de moedas | `g_coins_usage_limit_enabled` | Um teste indicou que 0 não produziu moedas infinitas. |
-| `botao` | Tentar coleta automática | `cl_hack_pickup_items` | Um teste indicou que não funciona. |
-| `botao` | Testar velocidade em 10 | `g_speed_hack 10` | Valor relatado com retorno do jogador para trás. |
+| `botao` | Tentar coleta automática | `cl_hack_pickup_items` | Em validação: Um teste indicou que não funciona. |
+| `botao` | Testar velocidade em 10 | `g_speed_hack 10` | Em validação: Valor relatado com retorno do jogador para trás. |
 | `texto` | Ajuste de velocidade | `g_speed_hack` | Valor 10 foi relatado com retorno do jogador para trás. |
-| `botao` | Testar salto no ar em 2 | `g_air_jump_hack 2` | Valor relatado sem voo. |
+| `botao` | Testar salto no ar em 2 | `g_air_jump_hack 2` | Em validação: Valor relatado sem voo. |
 | `texto` | Salto no ar | `g_air_jump_hack` | Valor 2 foi relatado sem voo. |
-| `botao` | Testar headshot automático em 2 | `cl_hack_headshot 2` | Valor relatado sem efeito. |
+| `botao` | Testar headshot automático em 2 | `cl_hack_headshot 2` | Em validação: Valor relatado sem efeito. |
 | `texto` | Headshot automático | `cl_hack_headshot` | Valor 2 foi relatado sem efeito. |
-| `botao` | Testar distância do salto em 10 | `g_jump_distance_hack 10` | Valor relatado com retorno do jogador para trás. |
+| `botao` | Testar distância do salto em 10 | `g_jump_distance_hack 10` | Em validação: Valor relatado com retorno do jogador para trás. |
 | `texto` | Distância do salto | `g_jump_distance_hack` | Valor 10 foi relatado com retorno do jogador para trás. |
-| `botao` | Testar altura do salto em 10 | `g_jump_hack 10` | Valor relatado com queda para baixo. |
+| `botao` | Testar altura do salto em 10 | `g_jump_hack 10` | Em validação: Valor relatado com queda para baixo. |
 | `texto` | Altura do salto | `g_jump_hack` | Valor 10 foi relatado com queda para baixo. |
-| `botao` | Teste de hit actor | `hack_hit_actor` | Sem sintaxe de argumentos conhecida. |
-| `botao` | Verificação de hack físico em 1 | `p_checkPhysicalHack 1` | Uso relatado sem efeito identificado. |
+| `botao` | Teste de hit actor | `hack_hit_actor` | Em validação: Sem sintaxe de argumentos conhecida. |
+| `botao` | Verificação de hack físico em 1 | `p_checkPhysicalHack 1` | Em validação: Uso relatado sem efeito identificado. |
 | `texto` | Verificação de hack físico | `p_checkPhysicalHack` | Um teste indicou que o uso não está claro. |
-| `botao` | God mode, ignorar convoy | `g_godMode_IgnoreConvoy` | Um teste indicou que não funciona. |
-| `texto` | Ignorar god mode no convoy | `g_godMode_IgnoreConvoy` | Um teste indicou que não funciona. |
+| `texto` | God mode, ignorar convoy | `g_godMode_IgnoreConvoy` | Em validação: Um teste indicou que não funciona; a edição só vale se o motor aceitar o valor. |
 | `texto` | Oscilação horizontal, nome antigo | `cl_hack_sway_h` | Nome informado antes; não aparece no ?hack da captura. |
 | `texto` | Tempo de coma | `g_comaTime` | Uso relatado sem parâmetros confirmados. |
 | `texto` | Tempo limite de AFK | `g_ingame_afk_timeout` | Uso relatado sem unidade confirmada. |
