@@ -13,17 +13,17 @@
 Onde o Console WarOne está, o que falta e o que cada coisa que falta tem de fazer. É a memória do projeto: mora
 no repositório para viajar com ele. Quando algo daqui for entregue ou decidido, este arquivo muda no mesmo commit.
 
-Última atualização: 8 de outubro de 2026.
+Última atualização: 12 de dezembro de 2026.
 
 ## Onde está
 
 | Parte | Situação |
 |---|---|
-| Versão | 1.1.0 no arquivo. O que veio depois está em "Não lançado" no [histórico](../CHANGELOG.md) |
-| Console e painel | Interface em cinco idiomas, painel que se ajusta à largura, imagem do item sob o mouse e tela de chances das caixas |
-| Comandos do servidor | 17 comandos. Instalador na versão 4 |
-| Conferido no jogo | No saguão, em 1600 por 900. Falta conferir dentro de uma partida e nas escalas 0,8 e 2,0 |
-| Pacote publicado | O pacote 1.1.0 é anterior a tudo o que está em "Não lançado" |
+| Versões | V1 1.1.0 estável; DEV20 2.0.0-rc.3 em pré-lançamento. O manifesto limita a instalação às builds com hash conhecido |
+| Console e painel | Interface em cinco idiomas; alvos x86 e x64 compilados; seleção automática pelo `Game.exe` |
+| Comandos do servidor | V1: 17 comandos. DEV20: 20 nomes canônicos na ajuda e 5 aliases de despacho |
+| Verificação | Harness da DLL e suíte do instalador passaram. A estabilidade DEV20 no jogo segue pendente pelo crash em `cryaction.dll` |
+| Pacotes | V1 1.1.0 continua estável; pacote universal DEV20/V1 2.0.0-rc.3 publicado como pré-lançamento no GitHub |
 
 ## O que falta
 
@@ -63,11 +63,11 @@ Na ordem em que foi pedido por quem cuida do servidor.
 
 ## Decisões em aberto
 
-| Decisão | De quem |
+| Assunto | Estado |
 |---|---|
-| Publicar a versão nova: o número e o pacote | Dono do servidor |
-| Tornar o repositório público, e antes disso o que fazer com os arquivos derivados dos textos do jogo | Dono do servidor |
-| Como a equipe recebe o pacote enquanto o repositório é privado | Dono do servidor |
+| Validar a estabilidade DEV20 em jogo | Pendente: WER não reteve dump nem pilha do crash em `cryaction.dll` |
+| Suportar outra build do jogo | Pendente: requer `Game.exe`, módulos e validação binária daquela build |
+| Tornar o repositório público | Continua privado; a mudança de visibilidade é decisão do dono |
 
 ## Como refazer as imagens da documentação
 

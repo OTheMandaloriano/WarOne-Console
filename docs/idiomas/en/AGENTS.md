@@ -106,8 +106,7 @@ docs/idiomas/en/, es/, ru/, zh/                                         the othe
   row of each document and the document table of the READMEs: those two are not written by hand.
 - Write as a native speaker would, not word for word. The dash rule applies in all five languages.
 - Command, file and folder names are not translated. Explain what they mean.
-- `docs/ITENS.md` and `docs/WARBOX.md` are lists generated with the names the game shows, in Portuguese:
-  they have no translation.
+- `docs/ITENS.md` and `docs/WARBOX.md` are generated catalogs that keep game names/data in Portuguese. The localized guides in `docs/idiomas/<language>/` translate the instructions and link to the full list; do not translate internal names or IDs.
 - The issue and pull request templates in `.github/` exist only in Portuguese: GitHub uses a single one.
 - **The on-screen text also exists in the five languages.** Everything the DLL writes in the window goes
   through `T("texto em português")` and has its row in the table of `dll/src/idiomas.cpp`, with the five

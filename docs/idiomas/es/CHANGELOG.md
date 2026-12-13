@@ -15,6 +15,12 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 
 ## [Unreleased]
 
+### Documentación
+
+- El README y las guías describen V1 y DEV20, ofrecen páginas de consulta de objetos y Warbox en los cinco idiomas y explican que los nombres del juego se mantienen en portugués.
+- La documentación de seguridad distingue el control de cuentas de V1, la validación de build de DEV20 y la autorización del Masterserver; la licencia MIT tiene resúmenes informativos localizados.
+- Las páginas de compatibilidad y estado distinguen la V1 estable de DEV20 RC3 y explican por qué se rechazan las builds desconocidas.
+
 ## [2.0.0-rc.3] - 2026-12-12
 
 ### Corregido

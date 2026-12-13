@@ -24,6 +24,8 @@ The universal package contains two targets. The installer selects one using the 
 | V1 1.1.0 | `1.11700.452.21500` | x86 | `Bin32Release` |
 | DEV20 2.0.0 | `1.22400.5519.45100` | x64 | `GameClient/Bin64` |
 
+Builds outside this matrix are refused. Supporting another version requires validating that build's executables and modules and compiling a compatible DLL. The launcher version or architecture alone does not prove compatibility; the installer requires known hashes.
+
 Install once for each game folder if both builds are used. Each folder can contain only one D3D9 proxy.
 
 The console works without the new commands, but then only the commands the emulator already had are

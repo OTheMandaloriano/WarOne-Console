@@ -16,7 +16,7 @@
 
 > **两个目标：**通用安装程序会检测 `Game.exe` build 并安装匹配的 DLL。V1 使用 x86，DEV20 使用 x64。若要两者都用，请分别安装到各自的游戏目录。详见 [DEV20](zh/DEV20.md) 和[安装](zh/INSTALACAO.md)。
 
-[![C++](https://img.shields.io/badge/C%2B%2B-MSVC_x86-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](../../dll/)
+[![C++](https://img.shields.io/badge/C%2B%2B-MSVC_x86_%2B_x64-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](../../dll/)
 [![Dear ImGui](https://img.shields.io/badge/Dear_ImGui-1.89.9-1F6FEB?style=for-the-badge)](zh/NOTICE.md)
 [![Direct3D 9](https://img.shields.io/badge/Direct3D-9-0078D6?style=for-the-badge&logo=windows11&logoColor=white)](zh/ARQUITETURA.md)
 [![Node.js](https://img.shields.io/badge/Node.js-%E6%A8%A1%E6%8B%9F%E5%99%A8-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](../../servidor/)
@@ -38,9 +38,8 @@
 
 ---
 
-Console WarOne 通过 Esc 下方的按键或 F1 在游戏画面上方打开，为服务器管理团队提供 2015 年版 Warface
-客户端所没有的两样东西：一个**控制台**，用来查看和修改游戏变量并发送管理员命令；以及一个由按钮、列表和
-滑块组成的**面板**，不用打字也能完成同样的操作。
+Console WarOne 可通过设定按键或 F1 在受支持的 Warface build 上打开。它将用于查看变量和发送管理员命令的
+**控制台**，与包含按钮、列表和滑块的**面板**结合起来，便于执行相同操作。
 
 它由两个协同工作的部分组成：
 
@@ -48,7 +47,7 @@ Console WarOne 通过 Esc 下方的按键或 F1 在游戏画面上方打开，�
 |---|---|---|
 | **V1 控制台**（[dll/](../../dll/)） | 旧版 Warface x86 | `d3d9.dll` 1.1.0，对应 `1.11700.452.21500` |
 | **DEV20 控制台**（[zh/DEV20.md](zh/DEV20.md)） | Warface DEV20 x64 | `d3d9.dll` 2.0.0，对应 `1.22400.5519.45100` |
-| **命令**（[servidor/](../../servidor/)） | 模拟器和专用服务器中 | 17 条管理员命令，自带帮助和示例 |
+| **命令**（[servidor/](../../servidor/)） | 模拟器和专用服务器中 | 管理员命令按服务器 build 区分，并提供帮助和示例 |
 
 > [!NOTE]
 > 控制台界面提供五种语言：用窗口顶部带国旗的按钮选择。命令的回复也会用所选语言显示。命令的帮助文字和
@@ -143,7 +142,7 @@ Console WarOne 通过 Esc 下方的按键或 F1 在游戏画面上方打开，�
 
 **管理员命令**
 
-- 17 条命令，每条都有说明和示例：`/remote ajuda`
+- V1：17 条命令。DEV20：帮助中有 20 个规范名称和 5 个分派别名。
 - `pausar` 和 `soltar` 可以让对局中的敌人停下和恢复行动
 - `item` 按名称查找物品；`giveitem` 发放物品
 - `premios` 显示任意箱子的奖品以及每件奖品的概率
@@ -309,7 +308,7 @@ premios m249                    显示该箱子的奖品以及每件奖品的概
 | 仅支持 `instalador/alvos.json` 中的 build | 安装程序会校验架构和 SHA-256，并拒绝未知 build |
 | 1749 个变量中有 231 个无法修改 | 它们是游戏的受保护变量：游戏只允许在开发模式下修改。控制台会给出提示，变量值保持不变 |
 | `pausar` 和 `soltar` 要求模拟器和专用服务器在同一台机器上 | 两者之间通过文件通信 |
-| 命令的帮助（`ajuda`）和物品名称只有葡萄牙语 | 它们来自服务器和游戏文本。界面和命令的回复，控制台会用所选语言显示 |
+| 服务器帮助文本和原始物品名称保留葡萄牙语 | 物品与 Warbox 指南提供五种语言；界面和已翻译的回复使用所选语言 |
 | `screen` 只发出请求 | 模拟器不会接收也不会保存图像 |
 | `d3d9.dll` 没有数字签名 | 杀毒软件可能会对这个名称的 DLL 产生怀疑。它在文件属性中标明自己是 Console WarOne |
 | 不能与文件夹中的另一个 `d3d9.dll` 共存 | 同一位置只能放一个。安装程序会保存原有的文件，并在卸载时还原 |
@@ -395,13 +394,14 @@ powershell -File ferramentas\empacotar.ps1               生成通用安装包�
 | 安全 | [pt](../../.github/SECURITY.md) | [en](en/SECURITY.md) | [es](es/SECURITY.md) | [ru](ru/SECURITY.md) | [zh](zh/SECURITY.md) |
 | 如何贡献 | [pt](../../.github/CONTRIBUTING.md) | [en](en/CONTRIBUTING.md) | [es](es/CONTRIBUTING.md) | [ru](ru/CONTRIBUTING.md) | [zh](zh/CONTRIBUTING.md) |
 | 行为准则 | [pt](../../.github/CODE_OF_CONDUCT.md) | [en](en/CODE_OF_CONDUCT.md) | [es](es/CODE_OF_CONDUCT.md) | [ru](ru/CODE_OF_CONDUCT.md) | [zh](zh/CODE_OF_CONDUCT.md) |
+| MIT 许可证 | [pt](../LICENCA.md) | [en](en/LICENCA.md) | [es](es/LICENCA.md) | [ru](ru/LICENCA.md) | [zh](zh/LICENCA.md) |
 | 更新日志 | [pt](../../CHANGELOG.md) | [en](en/CHANGELOG.md) | [es](es/CHANGELOG.md) | [ru](ru/CHANGELOG.md) | [zh](zh/CHANGELOG.md) |
 | 第三方声明 | [pt](../../NOTICE.md) | [en](en/NOTICE.md) | [es](es/NOTICE.md) | [ru](ru/NOTICE.md) | [zh](zh/NOTICE.md) |
 | AI 代理指南 | [pt](../../AGENTS.md) | [en](en/AGENTS.md) | [es](es/AGENTS.md) | [ru](ru/AGENTS.md) | [zh](zh/AGENTS.md) |
 | dll 文件夹 | [pt](../../dll/README.md) | [en](en/DLL.md) | [es](es/DLL.md) | [ru](ru/DLL.md) | [zh](zh/DLL.md) |
 | servidor 文件夹 | [pt](../../servidor/README.md) | [en](en/SERVIDOR.md) | [es](es/SERVIDOR.md) | [ru](ru/SERVIDOR.md) | [zh](zh/SERVIDOR.md) |
-| 物品列表（游戏内名称，葡萄牙语） | [pt](../ITENS.md) |  |  |  |  |
-| 箱子与概率（游戏内名称，葡萄牙语） | [pt](../WARBOX.md) |  |  |  |  |
+| 物品目录（指南已翻译，目录中的游戏名称保留葡萄牙语） | [pt](../ITENS.md) | [en](en/ITENS.md) | [es](es/ITENS.md) | [ru](ru/ITENS.md) | [zh](zh/ITENS.md) |
+| 箱子与概率（指南已翻译，目录中的游戏名称保留葡萄牙语） | [pt](../WARBOX.md) | [en](en/WARBOX.md) | [es](es/WARBOX.md) | [ru](ru/WARBOX.md) | [zh](zh/WARBOX.md) |
 <!-- /documentos -->
 
 ---
@@ -424,6 +424,6 @@ powershell -File ferramentas\empacotar.ps1               生成通用安装包�
 
 <h2><img src="https://api.iconify.design/solar/document-text-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;许可证与致谢</h2>
 
-代码属于 WarOne 项目，采用 [MIT 许可证](../../LICENSE)。界面使用了
-[Dear ImGui](https://github.com/ocornut/imgui)，同样采用 MIT 许可证。游戏、模拟器以及取自游戏文本的名称
-归各自的所有者所有：[NOTICE.md](zh/NOTICE.md) 说明了各部分的归属。
+WarOne 代码采用 MIT 许可证。请阅读[中文摘要](zh/LICENCA.md)和 [LICENSE](../../LICENSE) 中的正式法律文本。
+界面使用 [Dear ImGui](https://github.com/ocornut/imgui)，同样采用 MIT 许可证。游戏、模拟器以及取自游戏文本的名称
+归各自所有者所有，归属信息见 [NOTICE.md](zh/NOTICE.md)。

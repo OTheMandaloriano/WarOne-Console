@@ -24,6 +24,8 @@ El paquete universal contiene dos objetivos. El instalador elige uno según la a
 | V1 1.1.0 | `1.11700.452.21500` | x86 | `Bin32Release` |
 | DEV20 2.0.0 | `1.22400.5519.45100` | x64 | `GameClient/Bin64` |
 
+Se rechazan las builds que no aparecen en esta matriz. Para añadir otra versión hay que validar sus ejecutables y módulos exactos y compilar una DLL compatible. La arquitectura o la versión que muestra el launcher no bastan para confirmar compatibilidad; el instalador exige hashes conocidos.
+
 Si usas ambas builds, instala una vez por cada carpeta del juego. Cada carpeta solo puede tener una DLL D3D9.
 
 La consola funciona sin los comandos nuevos, pero entonces solo valen los comandos que el emulador ya

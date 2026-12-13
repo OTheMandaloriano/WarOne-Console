@@ -20,8 +20,9 @@ to do if something goes wrong.
 
 | Layer | What it checks | Where |
 |---|---|---|
-| **Server** | The account that sent the command. Only the administrator logins get through; any other is disconnected | `modules/admin_cmd.js`, in the emulator |
-| **DLL** | The account the game was started with. Outside the staff accounts it stays off | `CONTAS_DA_EQUIPE`, in `dll/src/comum.h` |
+| **Server** | `admin_cmd` decides which profiles may run commands; the DLL does not replace that check | `modules/admin_cmd.js`, in the Masterserver |
+| **V1 DLL** | The overlay only turns on for accounts listed as staff | `CONTAS_DA_EQUIPE`, in `dll/src/comum.h` |
+| **DEV20 DLL** | Validates the DEV20 build and hashes; commands still require Masterserver authorization | `dll/src/dev20_build.h` and `modules/admin_cmd.js` |
 | **Distribution** | The DLL and the console folder do not go into the manifest or into the players' package | Marked blocks in the kit scripts |
 
 The real protection is the first one. The other two avoid noise and mistakes, and must not be treated as

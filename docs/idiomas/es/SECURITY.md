@@ -20,8 +20,9 @@ servidor, qué no lo protege y qué hacer si algo sale mal.
 
 | Capa | Qué comprueba | Dónde |
 |---|---|---|
-| **Servidor** | La cuenta que envió el comando. Solo pasan los logins de administrador; cualquier otro es desconectado | `modules/admin_cmd.js`, en el emulador |
-| **DLL** | La cuenta con la que se abrió el juego. Fuera de las cuentas del equipo queda apagada | `CONTAS_DA_EQUIPE`, en `dll/src/comum.h` |
+| **Servidor** | `admin_cmd` decide qué perfiles pueden ejecutar comandos; la DLL no sustituye esa comprobación | `modules/admin_cmd.js`, en el Masterserver |
+| **DLL V1** | El overlay solo se activa en las cuentas incluidas como equipo | `CONTAS_DA_EQUIPE`, en `dll/src/comum.h` |
+| **DLL DEV20** | Valida la build y los hashes DEV20; los comandos siguen requiriendo autorización del Masterserver | `dll/src/dev20_build.h` y `modules/admin_cmd.js` |
 | **Distribución** | La DLL y la carpeta de la consola no entran en el manifiesto ni en el paquete de los jugadores | Bloques marcados en los guiones del kit |
 
 La protección de verdad es la primera. Las otras dos evitan ruido y errores, y no deben tratarse como una

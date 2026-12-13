@@ -107,8 +107,7 @@ docs/idiomas/en/, es/, ru/, zh/                                         los dem�
 - Escribe como lo haría un hablante nativo, no palabra por palabra. La regla de la raya vale en los cinco
   idiomas.
 - Los nombres de comandos, archivos y carpetas no se traducen. Explica qué significan.
-- `docs/ITENS.md` y `docs/WARBOX.md` son listas generadas con los nombres que muestra el juego, en
-  portugués: no tienen traducción.
+- `docs/ITENS.md` y `docs/WARBOX.md` son catálogos generados que conservan en portugués los nombres y datos del juego. Las guías localizadas en `docs/idiomas/<idioma>/` traducen las instrucciones y enlazan la lista completa; no traduzcas nombres internos ni ID.
 - Las plantillas de issue y de pull request de `.github/` existen solo en portugués: GitHub usa una sola.
 - **El texto de la pantalla también existe en los cinco idiomas.** Todo lo que la DLL escribe en la
   ventana pasa por `T("texto em português")` y tiene su línea en la tabla de `dll/src/idiomas.cpp`, con las

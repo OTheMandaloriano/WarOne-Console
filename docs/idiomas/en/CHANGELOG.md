@@ -15,6 +15,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Documentation
+
+- The README and guides now describe V1 and DEV20, provide item and Warbox reference pages in all five languages, and explain that in-game names remain in Portuguese.
+- Security docs distinguish the V1 account gate, DEV20 build validation, and Masterserver command authorization; the MIT license has localized informational summaries.
+- Compatibility and status pages now distinguish stable V1 from DEV20 RC3 and explain why unknown builds are refused.
+
 ## [2.0.0-rc.3] - 2026-12-12
 
 ### Fixed

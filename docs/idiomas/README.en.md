@@ -16,7 +16,7 @@
 
 > **Two targets:** the universal installer detects the `Game.exe` build and installs the matching DLL. V1 is x86; DEV20 is x64. Install once per game folder to use both. See [DEV20](en/DEV20.md) and [Installation](en/INSTALACAO.md).
 
-[![C++](https://img.shields.io/badge/C%2B%2B-MSVC_x86-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](../../dll/)
+[![C++](https://img.shields.io/badge/C%2B%2B-MSVC_x86_%2B_x64-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](../../dll/)
 [![Dear ImGui](https://img.shields.io/badge/Dear_ImGui-1.89.9-1F6FEB?style=for-the-badge)](en/NOTICE.md)
 [![Direct3D 9](https://img.shields.io/badge/Direct3D-9-0078D6?style=for-the-badge&logo=windows11&logoColor=white)](en/ARQUITETURA.md)
 [![Node.js](https://img.shields.io/badge/Node.js-emulator-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](../../servidor/)
@@ -38,9 +38,9 @@
 
 ---
 
-Console WarOne opens on top of the game, with the key below Esc or with F1, and gives the server staff
-two things the 2015 Warface client does not have: a **console**, to read and change the game's variables
-and send admin commands, and a **panel** of buttons, lists and sliders, to do the same without typing.
+Console WarOne opens over supported Warface builds with the configured key or F1. It combines a **console**
+for reading variables and sending admin commands with a **panel** of buttons, lists, and sliders for the
+same tasks.
 
 It has two parts that work together:
 
@@ -48,7 +48,7 @@ It has two parts that work together:
 |---|---|---|
 | **Console V1** ([dll/](../../dll/)) | Legacy Warface x86 | `d3d9.dll` 1.1.0 for `1.11700.452.21500` |
 | **Console DEV20** ([en/DEV20.md](en/DEV20.md)) | Warface DEV20 x64 | `d3d9.dll` 2.0.0 for `1.22400.5519.45100` |
-| **The commands** ([servidor/](../../servidor/)) | In the emulator and in the dedicated server | 17 admin commands with built-in help and examples |
+| **The commands** ([servidor/](../../servidor/)) | In the emulator and in the dedicated server | Admin commands vary by server build, with help and examples |
 
 > [!NOTE]
 > The console interface comes in the five languages: pick one with the flag button at the top of the window.
@@ -146,7 +146,7 @@ The key hint shows at the top of the screen when the game starts and goes away b
 
 **Admin commands**
 
-- 17 commands, each with a description and an example: `/remote ajuda`
+- V1: 17 commands. DEV20: 20 canonical help entries and 5 dispatch aliases.
 - `pausar` and `soltar` freeze and release the enemies of the match
 - `item` finds an item by name; `giveitem` delivers it
 - `premios` shows the prizes of any box and the chance of each one
@@ -316,7 +316,7 @@ The details, and what to do if the file leaks, are in [SECURITY.md](en/SECURITY.
 | Only builds in `instalador/alvos.json` | The installer verifies architecture and SHA-256 and refuses unsupported builds |
 | 231 of the 1,749 variables cannot be changed | They are the game's protected ones: the game only lets them change in development mode. The console says so and the value stays as it was |
 | `pausar` and `soltar` need the emulator and the dedicated server on the same machine | The two talk to each other through a file |
-| The help of the commands (`ajuda`) and the item names are only in Portuguese | They come from the server and from the game's texts. The console shows the interface and the command replies in the chosen language |
+| Server help and original item names remain in Portuguese | Item and Warbox guides are available in five languages; the interface and translated replies use the selected language |
 | `screen` only makes the request | The emulator does not receive or store the image |
 | `d3d9.dll` is not signed | An antivirus may be suspicious of a DLL with that name. It identifies itself in the file properties as Console WarOne |
 | It cannot share the folder with another `d3d9.dll` | There is room for only one. The installer keeps the one that was there and puts it back on uninstall |
@@ -400,13 +400,14 @@ Every document exists in the five languages. The original is the Portuguese one.
 | Security | [pt](../../.github/SECURITY.md) | [en](en/SECURITY.md) | [es](es/SECURITY.md) | [ru](ru/SECURITY.md) | [zh](zh/SECURITY.md) |
 | Contributing | [pt](../../.github/CONTRIBUTING.md) | [en](en/CONTRIBUTING.md) | [es](es/CONTRIBUTING.md) | [ru](ru/CONTRIBUTING.md) | [zh](zh/CONTRIBUTING.md) |
 | Code of conduct | [pt](../../.github/CODE_OF_CONDUCT.md) | [en](en/CODE_OF_CONDUCT.md) | [es](es/CODE_OF_CONDUCT.md) | [ru](ru/CODE_OF_CONDUCT.md) | [zh](zh/CODE_OF_CONDUCT.md) |
+| MIT license | [pt](../LICENCA.md) | [en](en/LICENCA.md) | [es](es/LICENCA.md) | [ru](ru/LICENCA.md) | [zh](zh/LICENCA.md) |
 | Changelog | [pt](../../CHANGELOG.md) | [en](en/CHANGELOG.md) | [es](es/CHANGELOG.md) | [ru](ru/CHANGELOG.md) | [zh](zh/CHANGELOG.md) |
 | Third-party notices | [pt](../../NOTICE.md) | [en](en/NOTICE.md) | [es](es/NOTICE.md) | [ru](ru/NOTICE.md) | [zh](zh/NOTICE.md) |
 | Guide for AI agents | [pt](../../AGENTS.md) | [en](en/AGENTS.md) | [es](es/AGENTS.md) | [ru](ru/AGENTS.md) | [zh](zh/AGENTS.md) |
 | The dll folder | [pt](../../dll/README.md) | [en](en/DLL.md) | [es](es/DLL.md) | [ru](ru/DLL.md) | [zh](zh/DLL.md) |
 | The servidor folder | [pt](../../servidor/README.md) | [en](en/SERVIDOR.md) | [es](es/SERVIDOR.md) | [ru](ru/SERVIDOR.md) | [zh](zh/SERVIDOR.md) |
-| Item list (game names, in Portuguese) | [pt](../ITENS.md) |  |  |  |  |
-| Boxes and chances (game names, in Portuguese) | [pt](../WARBOX.md) |  |  |  |  |
+| Item catalog (translated guide; game catalog names remain in Portuguese) | [pt](../ITENS.md) | [en](en/ITENS.md) | [es](es/ITENS.md) | [ru](ru/ITENS.md) | [zh](zh/ITENS.md) |
+| Boxes and odds (translated guide; game catalog names remain in Portuguese) | [pt](../WARBOX.md) | [en](en/WARBOX.md) | [es](es/WARBOX.md) | [ru](ru/WARBOX.md) | [zh](zh/WARBOX.md) |
 <!-- /documentos -->
 
 ---
@@ -429,6 +430,7 @@ The detail of each item, and what else is missing, is in [Status and next steps]
 
 <h2><img src="https://api.iconify.design/solar/document-text-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;License and credits</h2>
 
-The code belongs to the WarOne project, under the [MIT license](../../LICENSE). The interface uses
-[Dear ImGui](https://github.com/ocornut/imgui), also MIT. The game, the emulator and the names taken from
-the game's texts belong to their owners: [NOTICE.md](en/NOTICE.md) says what belongs to whom.
+WarOne code is MIT-licensed. Read the [English summary](en/LICENCA.md) and canonical legal text in
+[LICENSE](../../LICENSE). The interface uses [Dear ImGui](https://github.com/ocornut/imgui), also MIT. The
+game, emulator, and names taken from game text belong to their owners; [NOTICE.md](en/NOTICE.md) lists the
+attributions.

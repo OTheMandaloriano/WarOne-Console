@@ -19,8 +19,9 @@ Console WarOne 是给私人服务器管理团队使用的工具。它运行在�
 
 | 层 | 检查什么 | 位置 |
 |---|---|---|
-| **服务器** | 发出命令的账号。只有管理员登录号可以通过；其他任何账号都会被断开连接 | 模拟器中的 `modules/admin_cmd.js` |
-| **DLL** | 启动游戏时所用的账号。在团队账号之外，它保持关闭 | `dll/src/comum.h` 中的 `CONTAS_DA_EQUIPE` |
+| **服务器** | `admin_cmd` 决定哪些 profile 可执行命令；DLL 不会替代这项检查 | Masterserver 中的 `modules/admin_cmd.js` |
+| **V1 DLL** | 仅团队名单中的账号会启用 overlay | `dll/src/comum.h` 中的 `CONTAS_DA_EQUIPE` |
+| **DEV20 DLL** | 验证 DEV20 build 和哈希；命令仍须经过 Masterserver 授权 | `dll/src/dev20_build.h` 和 `modules/admin_cmd.js` |
 | **分发** | DLL 和控制台文件夹不进入文件清单，也不进入玩家的安装包 | 服务器套件脚本中带标记的代码块 |
 
 真正的保护是第一层。另外两层用来避免干扰和误用，不应被当作屏障：懂技术的人可以修改 DLL。

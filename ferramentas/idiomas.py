@@ -9,6 +9,8 @@ O original de cada documento é em português e fica onde sempre ficou (raiz, .g
 As traduções ficam em docs/idiomas/<idioma>/, com o mesmo nome de arquivo nos quatro idiomas. Os README
 traduzidos ficam em docs/idiomas/README.<idioma>.md.
 
+Os catálogos completos ITENS/WARBOX preservam os nomes de jogo em português; as guias por idioma traduzem as instruções e são verificadas quanto a existência e links.
+
 O que a conferência olha, para cada tradução:
   1. o arquivo existe;
   2. a estrutura é a do original: mesma quantidade de títulos em cada nível, de blocos de código, de linhas
@@ -50,6 +52,8 @@ DOCUMENTOS = [
      {"pt": "Como contribuir", "en": "Contributing", "es": "Cómo contribuir", "ru": "Как внести вклад", "zh": "如何贡献"}),
     ("CODE_OF_CONDUCT.md", ".github/CODE_OF_CONDUCT.md",
      {"pt": "Código de conduta", "en": "Code of conduct", "es": "Código de conducta", "ru": "Правила поведения", "zh": "行为准则"}),
+    ("LICENCA.md", "docs/LICENCA.md",
+     {"pt": "Licença MIT", "en": "MIT license", "es": "Licencia MIT", "ru": "Лицензия MIT", "zh": "MIT 许可证"}),
     ("CHANGELOG.md", "CHANGELOG.md",
      {"pt": "Histórico de mudanças", "en": "Changelog", "es": "Historial de cambios", "ru": "История изменений", "zh": "更新日志"}),
     ("NOTICE.md", "NOTICE.md",
@@ -64,16 +68,20 @@ DOCUMENTOS = [
      {"pt": "A pasta servidor", "en": "The servidor folder", "es": "La carpeta servidor", "ru": "Папка servidor", "zh": "servidor 文件夹"}),
 ]
 
-# Listas geradas a partir dos textos do jogo: os nomes são os que o cliente brasileiro mostra, e não se traduzem.
-SO_EM_PORTUGUES = [
-    ("docs/ITENS.md", {"pt": "Lista de itens", "en": "Item list", "es": "Lista de objetos", "ru": "Список предметов", "zh": "物品列表"}),
-    ("docs/WARBOX.md", {"pt": "Caixas e chances", "en": "Boxes and chances", "es": "Cajas y probabilidades",
-                        "ru": "Коробки и шансы", "zh": "箱子与概率"}),
+# Os nomes e dados do jogo ficam no catálogo original em português; as guias de uso têm tradução própria.
+CATALOGOS_DO_JOGO = [
+    ("ITENS.md", "docs/ITENS.md",
+     {"pt": "Lista de itens", "en": "Item catalog", "es": "Catálogo de objetos", "ru": "Каталог предметов", "zh": "物品目录"}),
+    ("WARBOX.md", "docs/WARBOX.md",
+     {"pt": "Caixas e chances", "en": "Boxes and odds", "es": "Cajas y probabilidades",
+      "ru": "Коробки и шансы", "zh": "箱子与概率"}),
 ]
 TEXTOS = {
     "documento": {"pt": "Documento", "en": "Document", "es": "Documento", "ru": "Документ", "zh": "文档"},
-    "nota": {"pt": "nomes do jogo, em português", "en": "game names, in Portuguese", "es": "nombres del juego, en portugués",
-             "ru": "названия из игры, на португальском", "zh": "游戏内名称，葡萄牙语"},
+    "nota": {"pt": "guia traduzido; catálogo com nomes do jogo em português", "en": "translated guide; game catalog names remain in Portuguese",
+             "es": "guía traducida; el catálogo conserva los nombres del juego en portugués",
+             "ru": "переведённое руководство; названия игры в каталоге остаются на португальском",
+             "zh": "指南已翻译，目录中的游戏名称保留葡萄牙语"},
 }
 
 MARCA_IDIOMAS = ("<!-- idiomas -->", "<!-- /idiomas -->")
@@ -125,8 +133,11 @@ def tabela(idioma):
     for nome, original, titulos in DOCUMENTOS:
         celulas = ["[%s](%s)" % (c, relativo(aqui, caminho(nome, original, c))) for c, pais, n in IDIOMAS]
         linhas.append("| %s | %s |" % (titulos[idioma], " | ".join(celulas)))
-    for original, titulos in SO_EM_PORTUGUES:
-        celulas = ["[pt](%s)" % relativo(aqui, original)] + [""] * (len(IDIOMAS) - 1)
+    for nome, original, titulos in CATALOGOS_DO_JOGO:
+        celulas = []
+        for codigo, _, _ in IDIOMAS:
+            destino = original if codigo == "pt" else "docs/idiomas/%s/%s" % (codigo, nome)
+            celulas.append("[%s](%s)" % (codigo, relativo(aqui, destino)))
         nota = ("%s（%s）" if idioma == "zh" else "%s (%s)") % (titulos[idioma], TEXTOS["nota"][idioma])
         linhas.append("| %s | %s |" % (nota, " | ".join(celulas)))
     linhas.append(MARCA_DOCUMENTOS[1])
@@ -212,6 +223,17 @@ def main(atualizar):
             for alvo in links_quebrados(rel, texto):
                 achados.append("%s: link para arquivo que não existe: %s" % (rel, alvo))
 
+    for nome, original, titulos in CATALOGOS_DO_JOGO:
+        for idioma, pais, nome_do_idioma in IDIOMAS:
+            rel = caminho(nome, original, idioma)
+            if not os.path.isfile(os.path.join(RAIZ, rel)):
+                achados.append("%s: falta o guia localizado (%s)" % (rel, nome_do_idioma))
+                continue
+            if idioma != "pt":
+                acertar(rel, MARCA_IDIOMAS, fileira(nome, original, idioma), True, "fileira de bandeiras")
+            for alvo in links_quebrados(rel, ler(rel)):
+                achados.append("%s: link para arquivo que não existe: %s" % (rel, alvo))
+
     modelo = None
     for idioma, pais, nome_do_idioma in IDIOMAS:
         rel = README[idioma]
@@ -235,7 +257,8 @@ def main(atualizar):
     for achado in achados:
         print(achado)
     print("")
-    print("%d documentos em %d idiomas, mais os %d README." % (len(DOCUMENTOS), len(IDIOMAS), len(README)))
+    print("%d documentos em %d idiomas, %d guias de catálogo e %d README." %
+          (len(DOCUMENTOS), len(IDIOMAS), len(CATALOGOS_DO_JOGO), len(README)))
     if achados:
         print("RESULTADO: %d ponto(s) para ver." % len(achados))
         return 1

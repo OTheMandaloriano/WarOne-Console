@@ -16,7 +16,7 @@
 
 > **Dois alvos:** o pacote universal detecta a build do `Game.exe` e instala a DLL compatível. O V1 usa x86; o DEV20 usa x64. Para ter os dois, instale em cada pasta de jogo separadamente. Veja [DEV20](docs/DEV20.md) e [Instalação](docs/INSTALACAO.md).
 
-[![C++](https://img.shields.io/badge/C%2B%2B-MSVC_x86-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](dll/)
+[![C++](https://img.shields.io/badge/C%2B%2B-MSVC_x86_%2B_x64-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](dll/)
 [![Dear ImGui](https://img.shields.io/badge/Dear_ImGui-1.89.9-1F6FEB?style=for-the-badge)](NOTICE.md)
 [![Direct3D 9](https://img.shields.io/badge/Direct3D-9-0078D6?style=for-the-badge&logo=windows11&logoColor=white)](docs/ARQUITETURA.md)
 [![Node.js](https://img.shields.io/badge/Node.js-emulador-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](servidor/)
@@ -38,10 +38,9 @@
 
 ---
 
-O Console WarOne abre por cima do jogo, com a tecla das aspas ou com F1, e dá à equipe do servidor
-duas coisas que o cliente de 2015 do Warface não tem: um **console**, para ver e mudar as variáveis do
-jogo e mandar comandos de administrador, e um **painel** de botões, listas e barras, para fazer o mesmo
-sem digitar.
+O Console WarOne abre sobre as builds compatíveis do Warface, pela tecla configurada ou F1. Ele combina um
+**console**, para consultar variáveis e enviar comandos de administrador, com um **painel** de botões, listas
+e barras para as mesmas tarefas.
 
 Ele tem duas partes, que funcionam juntas:
 
@@ -49,7 +48,7 @@ Ele tem duas partes, que funcionam juntas:
 |---|---|---|
 | **Console V1** ([dll/](dll/)) | Warface legado x86 | `d3d9.dll` 1.1.0 para `1.11700.452.21500` |
 | **Console DEV20** ([docs/DEV20.md](docs/DEV20.md)) | Warface DEV20 x64 | `d3d9.dll` 2.0.0 para `1.22400.5519.45100` |
-| **Os comandos** ([servidor/](servidor/)) | No emulador e no servidor de partida | 17 comandos de administrador em português, com ajuda e exemplos |
+| **Os comandos** ([servidor/](servidor/)) | No emulador e no servidor de partida | Comandos de administrador por build, com ajuda e exemplos |
 
 **[Imagens](#imagens) · [O que faz](#o-que-faz) · [A qual jogo serve](#a-qual-jogo-serve) · [Instalar e remover](#instalar-e-remover) · [Como usar](#como-usar) · [Quem tem acesso](#quem-tem-acesso) · [Limitações](#limitacoes) · [Organização](#organizacao) · [Para quem desenvolve](#para-quem-desenvolve) · [Documentação](#documentacao) · [Próximos passos](#proximos-passos)**
 
@@ -139,7 +138,7 @@ O aviso das teclas aparece no alto da tela quando o jogo abre e some sozinho em 
 
 **Comandos de administrador**
 
-- 17 comandos, todos com descrição e exemplo em português: `/remote ajuda`
+- V1: 17 comandos. DEV20: 20 nomes canônicos na ajuda e 5 aliases de despacho.
 - `pausar` e `soltar` param e soltam os inimigos da partida
 - `item` procura um item pelo nome; `giveitem` entrega
 - `premios` mostra os prêmios de qualquer caixa e a chance de cada um
@@ -302,7 +301,7 @@ Os detalhes e o que fazer se o arquivo vazar estão em [SECURITY.md](.github/SEC
 | Só as builds listadas em `instalador/alvos.json` | O instalador confere arquitetura e SHA-256. Builds fora do manifesto são recusadas antes de gravar |
 | 231 das 1.749 variáveis não mudam | São as protegidas do jogo: ele só deixa mudar em modo de desenvolvimento. O console avisa e o valor fica como estava |
 | `pausar` e `soltar` precisam do emulador e do servidor de partida na mesma máquina | A conversa entre os dois é por arquivo |
-| A ajuda dos comandos (`ajuda`) e os nomes dos itens estão só em português | Vêm do servidor e dos textos do jogo. A interface e as respostas dos comandos o console mostra no idioma escolhido |
+| A ajuda do servidor e os nomes originais dos itens permanecem em português | Os guias de consulta estão nos cinco idiomas; a interface e as respostas traduzidas usam o idioma escolhido |
 | `screen` só faz o pedido | O emulador não recebe nem guarda a imagem |
 | O `d3d9.dll` não é assinado | Um antivírus pode desconfiar de uma DLL com esse nome. Ela se identifica nas propriedades do arquivo como Console WarOne |
 | Não convive com outro `d3d9.dll` na pasta | Só cabe um. O instalador guarda o que existia e devolve na remoção |
@@ -383,13 +382,14 @@ Cada documento existe nos cinco idiomas. O original é o em português.
 | Segurança | [pt](.github/SECURITY.md) | [en](docs/idiomas/en/SECURITY.md) | [es](docs/idiomas/es/SECURITY.md) | [ru](docs/idiomas/ru/SECURITY.md) | [zh](docs/idiomas/zh/SECURITY.md) |
 | Como contribuir | [pt](.github/CONTRIBUTING.md) | [en](docs/idiomas/en/CONTRIBUTING.md) | [es](docs/idiomas/es/CONTRIBUTING.md) | [ru](docs/idiomas/ru/CONTRIBUTING.md) | [zh](docs/idiomas/zh/CONTRIBUTING.md) |
 | Código de conduta | [pt](.github/CODE_OF_CONDUCT.md) | [en](docs/idiomas/en/CODE_OF_CONDUCT.md) | [es](docs/idiomas/es/CODE_OF_CONDUCT.md) | [ru](docs/idiomas/ru/CODE_OF_CONDUCT.md) | [zh](docs/idiomas/zh/CODE_OF_CONDUCT.md) |
+| Licença MIT | [pt](docs/LICENCA.md) | [en](docs/idiomas/en/LICENCA.md) | [es](docs/idiomas/es/LICENCA.md) | [ru](docs/idiomas/ru/LICENCA.md) | [zh](docs/idiomas/zh/LICENCA.md) |
 | Histórico de mudanças | [pt](CHANGELOG.md) | [en](docs/idiomas/en/CHANGELOG.md) | [es](docs/idiomas/es/CHANGELOG.md) | [ru](docs/idiomas/ru/CHANGELOG.md) | [zh](docs/idiomas/zh/CHANGELOG.md) |
 | Avisos de terceiros | [pt](NOTICE.md) | [en](docs/idiomas/en/NOTICE.md) | [es](docs/idiomas/es/NOTICE.md) | [ru](docs/idiomas/ru/NOTICE.md) | [zh](docs/idiomas/zh/NOTICE.md) |
 | Guia para agentes de IA | [pt](AGENTS.md) | [en](docs/idiomas/en/AGENTS.md) | [es](docs/idiomas/es/AGENTS.md) | [ru](docs/idiomas/ru/AGENTS.md) | [zh](docs/idiomas/zh/AGENTS.md) |
 | A pasta dll | [pt](dll/README.md) | [en](docs/idiomas/en/DLL.md) | [es](docs/idiomas/es/DLL.md) | [ru](docs/idiomas/ru/DLL.md) | [zh](docs/idiomas/zh/DLL.md) |
 | A pasta servidor | [pt](servidor/README.md) | [en](docs/idiomas/en/SERVIDOR.md) | [es](docs/idiomas/es/SERVIDOR.md) | [ru](docs/idiomas/ru/SERVIDOR.md) | [zh](docs/idiomas/zh/SERVIDOR.md) |
-| Lista de itens (nomes do jogo, em português) | [pt](docs/ITENS.md) |  |  |  |  |
-| Caixas e chances (nomes do jogo, em português) | [pt](docs/WARBOX.md) |  |  |  |  |
+| Lista de itens (guia traduzido; catálogo com nomes do jogo em português) | [pt](docs/ITENS.md) | [en](docs/idiomas/en/ITENS.md) | [es](docs/idiomas/es/ITENS.md) | [ru](docs/idiomas/ru/ITENS.md) | [zh](docs/idiomas/zh/ITENS.md) |
+| Caixas e chances (guia traduzido; catálogo com nomes do jogo em português) | [pt](docs/WARBOX.md) | [en](docs/idiomas/en/WARBOX.md) | [es](docs/idiomas/es/WARBOX.md) | [ru](docs/idiomas/ru/WARBOX.md) | [zh](docs/idiomas/zh/WARBOX.md) |
 <!-- /documentos -->
 
 ---
@@ -412,6 +412,6 @@ O detalhe de cada item, e o que falta além destes, está em [Estado e próximos
 
 <h2><img src="https://api.iconify.design/solar/document-text-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;Licença e créditos</h2>
 
-O código é do projeto WarOne, sob a [licença MIT](LICENSE). A interface usa a
-[Dear ImGui](https://github.com/ocornut/imgui), também MIT. O jogo, o emulador e os nomes tirados dos
-textos do jogo pertencem aos donos deles: o [NOTICE.md](NOTICE.md) diz o que é de quem.
+O código do projeto usa MIT. Consulte o [resumo em português](docs/LICENCA.md) e o [texto legal oficial](LICENSE).
+A interface usa [Dear ImGui](https://github.com/ocornut/imgui), também MIT. O jogo, o emulador e os nomes
+tirados dos textos do jogo pertencem aos donos deles; [NOTICE.md](NOTICE.md) explica as atribuições.

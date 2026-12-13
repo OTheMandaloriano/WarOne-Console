@@ -20,8 +20,9 @@ não protege e o que fazer se alguma coisa der errado.
 
 | Camada | O que confere | Onde |
 |---|---|---|
-| **Servidor** | A conta que mandou o comando. Só os logins de administrador passam; qualquer outro é desconectado | `modules/admin_cmd.js`, no emulador |
-| **DLL** | A conta com que o jogo foi aberto. Fora das contas da equipe ela fica desligada | `CONTAS_DA_EQUIPE`, em `dll/src/comum.h` |
+| **Servidor** | `admin_cmd` decide quais perfis podem executar comandos; a DLL não substitui essa validação | `modules/admin_cmd.js`, no Masterserver |
+| **DLL V1** | O overlay só liga nas contas listadas para a equipe | `CONTAS_DA_EQUIPE`, em `dll/src/comum.h` |
+| **DLL DEV20** | Valida a build e os hashes DEV20; os comandos ainda passam pela autorização do Masterserver | `dll/src/dev20_build.h` e `modules/admin_cmd.js` |
 | **Distribuição** | A DLL e a pasta do console não entram no manifesto nem no pacote dos jogadores | Blocos marcados nos roteiros do kit |
 
 A proteção de verdade é a primeira. As outras duas evitam ruído e engano, e não devem ser tratadas como

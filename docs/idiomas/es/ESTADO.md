@@ -13,17 +13,17 @@
 Dónde está Console WarOne, qué falta y qué tiene que hacer cada cosa que falta. Es la memoria del proyecto: vive en el
 repositorio para viajar con él. Cuando algo de aquí se entrega o se decide, este archivo cambia en el mismo commit.
 
-Última actualización: 8 de octubre de 2026.
+Última actualización: 12 de diciembre de 2026.
 
 ## Dónde está
 
 | Parte | Situación |
 |---|---|
-| Versión | 1.1.0 en el archivo. Lo que vino después está en "Sin publicar" en el [historial](CHANGELOG.md) |
-| Consola y panel | Interfaz en cinco idiomas, panel que se ajusta al ancho, imagen del objeto bajo el ratón y pantalla de probabilidades de las cajas |
-| Comandos del servidor | 17 comandos. Instalador en la versión 4 |
-| Comprobado en el juego | En el vestíbulo, a 1600 por 900. Falta comprobar dentro de una partida y en las escalas 0,8 y 2,0 |
-| Paquete publicado | El paquete 1.1.0 es anterior a todo lo que está en "Sin publicar" |
+| Versiones | V1 1.1.0 estable; DEV20 2.0.0-rc.3 en pre-lanzamiento. El manifiesto limita la instalación a builds con hashes conocidos |
+| Consola y panel | Interfaz en cinco idiomas; objetivos x86 y x64 compilados; selección automática desde `Game.exe` |
+| Comandos del servidor | V1: 17 comandos. DEV20: 20 nombres canónicos en la ayuda y 5 alias de despacho |
+| Verificación | Pasaron el harness de la DLL y la suite del instalador. La estabilidad DEV20 en el juego sigue pendiente por el crash en `cryaction.dll` |
+| Paquetes | V1 1.1.0 sigue estable; el paquete universal V1/DEV20 2.0.0-rc.3 está publicado como pre-lanzamiento en GitHub |
 
 ## Qué falta
 
@@ -63,11 +63,11 @@ En el orden en que lo pidió quien cuida el servidor.
 
 ## Decisiones abiertas
 
-| Decisión | De quién |
+| Tema | Estado |
 |---|---|
-| Publicar la versión nueva: el número y el paquete | Dueño del servidor |
-| Hacer público el repositorio, y antes qué hacer con los archivos derivados de los textos del juego | Dueño del servidor |
-| Cómo recibe el equipo el paquete mientras el repositorio es privado | Dueño del servidor |
+| Validar la estabilidad DEV20 dentro del juego | Pendiente: WER no guardó el dump ni la pila del crash en `cryaction.dll` |
+| Añadir otra build del juego | Pendiente: requiere su `Game.exe`, módulos y validación binaria |
+| Hacer público el repositorio | Sigue privado; cambiar la visibilidad es decisión del dueño |
 
 ## Cómo rehacer las imágenes de la documentación
 

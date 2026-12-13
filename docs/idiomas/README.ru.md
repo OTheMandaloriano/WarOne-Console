@@ -16,7 +16,7 @@
 
 > **Две цели:** универсальный установщик определяет сборку по `Game.exe` и ставит совместимую DLL. V1: x86, DEV20: x64. Для обеих версий запускайте установщик отдельно для каждой папки игры. См. [DEV20](ru/DEV20.md) и [Установка](ru/INSTALACAO.md).
 
-[![C++](https://img.shields.io/badge/C%2B%2B-MSVC_x86-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](../../dll/)
+[![C++](https://img.shields.io/badge/C%2B%2B-MSVC_x86_%2B_x64-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](../../dll/)
 [![Dear ImGui](https://img.shields.io/badge/Dear_ImGui-1.89.9-1F6FEB?style=for-the-badge)](ru/NOTICE.md)
 [![Direct3D 9](https://img.shields.io/badge/Direct3D-9-0078D6?style=for-the-badge&logo=windows11&logoColor=white)](ru/ARQUITETURA.md)
 [![Node.js](https://img.shields.io/badge/Node.js-%D1%8D%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](../../servidor/)
@@ -38,10 +38,9 @@
 
 ---
 
-Console WarOne открывается поверх игры клавишей под Esc или клавишей F1 и даёт команде сервера две вещи,
-которых нет в клиенте Warface 2015 года: **консоль**, чтобы смотреть и менять переменные игры и
-отправлять команды администратора, и **панель** с кнопками, списками и ползунками, чтобы делать то же
-самое, ничего не набирая.
+Console WarOne открывается поверх поддерживаемых сборок Warface назначенной клавишей или F1. В нём есть
+**консоль** для чтения переменных и отправки команд администратора и **панель** с кнопками, списками и
+ползунками для тех же действий.
 
 Проект состоит из двух частей, которые работают вместе:
 
@@ -49,7 +48,7 @@ Console WarOne открывается поверх игры клавишей п�
 |---|---|---|
 | **Консоль V1** ([dll/](../../dll/)) | Устаревший клиент Warface x86 | `d3d9.dll` 1.1.0 для `1.11700.452.21500` |
 | **Консоль DEV20** ([ru/DEV20.md](ru/DEV20.md)) | Warface DEV20 x64 | `d3d9.dll` 2.0.0 для `1.22400.5519.45100` |
-| **Команды** ([servidor/](../../servidor/)) | В эмуляторе и на выделенном сервере | 17 команд администратора со справкой и примерами |
+| **Команды** ([servidor/](../../servidor/)) | В эмуляторе и на выделенном сервере | Набор команд администратора зависит от сборки сервера; есть справка и примеры |
 
 > [!NOTE]
 > Интерфейс консоли есть на пяти языках: язык выбирается кнопкой с флагом вверху окна. Ответы команд консоль
@@ -146,7 +145,7 @@ Console WarOne открывается поверх игры клавишей п�
 
 **Команды администратора**
 
-- 17 команд, у каждой есть описание и пример: `/remote ajuda`
+- V1: 17 команд. DEV20: 20 канонических пунктов справки и 5 псевдонимов диспетчера.
 - `pausar` и `soltar` останавливают и отпускают противников в матче
 - `item` ищет предмет по названию; `giveitem` выдаёт его
 - `premios` показывает призы любой коробки и шанс каждого из них
@@ -317,7 +316,7 @@ premios m249                    показывает призы коробки �
 | Только сборки из `instalador/alvos.json` | Установщик проверяет архитектуру и SHA-256, неизвестные сборки отклоняются |
 | 231 из 1749 переменных изменить нельзя | Это защищённые переменные игры: она разрешает менять их только в режиме разработки. Консоль сообщает об этом, и значение остаётся прежним |
 | Для `pausar` и `soltar` эмулятор и выделенный сервер должны быть на одной машине | Они обмениваются данными через файл |
-| Справка по командам (`ajuda`) и названия предметов есть только на португальском | Они приходят с сервера и из текстов игры. Интерфейс и ответы команд консоль показывает на выбранном языке |
+| Справка сервера и исходные названия предметов остаются на португальском | Руководства по предметам и Warbox доступны на пяти языках; интерфейс и переведённые ответы показываются на выбранном языке |
 | `screen` только отправляет запрос | Эмулятор не получает и не сохраняет изображение |
 | Файл `d3d9.dll` не подписан | Антивирус может насторожиться из-за DLL с таким именем. В свойствах файла она называет себя Console WarOne |
 | Не уживается с другим `d3d9.dll` в папке | Места хватает только для одного. Установщик сохраняет прежний файл и возвращает его при удалении |
@@ -403,13 +402,14 @@ powershell -File ferramentas\empacotar.ps1               собирает уни
 | Безопасность | [pt](../../.github/SECURITY.md) | [en](en/SECURITY.md) | [es](es/SECURITY.md) | [ru](ru/SECURITY.md) | [zh](zh/SECURITY.md) |
 | Как внести вклад | [pt](../../.github/CONTRIBUTING.md) | [en](en/CONTRIBUTING.md) | [es](es/CONTRIBUTING.md) | [ru](ru/CONTRIBUTING.md) | [zh](zh/CONTRIBUTING.md) |
 | Правила поведения | [pt](../../.github/CODE_OF_CONDUCT.md) | [en](en/CODE_OF_CONDUCT.md) | [es](es/CODE_OF_CONDUCT.md) | [ru](ru/CODE_OF_CONDUCT.md) | [zh](zh/CODE_OF_CONDUCT.md) |
+| Лицензия MIT | [pt](../LICENCA.md) | [en](en/LICENCA.md) | [es](es/LICENCA.md) | [ru](ru/LICENCA.md) | [zh](zh/LICENCA.md) |
 | История изменений | [pt](../../CHANGELOG.md) | [en](en/CHANGELOG.md) | [es](es/CHANGELOG.md) | [ru](ru/CHANGELOG.md) | [zh](zh/CHANGELOG.md) |
 | Сведения о сторонних компонентах | [pt](../../NOTICE.md) | [en](en/NOTICE.md) | [es](es/NOTICE.md) | [ru](ru/NOTICE.md) | [zh](zh/NOTICE.md) |
 | Руководство для ИИ-агентов | [pt](../../AGENTS.md) | [en](en/AGENTS.md) | [es](es/AGENTS.md) | [ru](ru/AGENTS.md) | [zh](zh/AGENTS.md) |
 | Папка dll | [pt](../../dll/README.md) | [en](en/DLL.md) | [es](es/DLL.md) | [ru](ru/DLL.md) | [zh](zh/DLL.md) |
 | Папка servidor | [pt](../../servidor/README.md) | [en](en/SERVIDOR.md) | [es](es/SERVIDOR.md) | [ru](ru/SERVIDOR.md) | [zh](zh/SERVIDOR.md) |
-| Список предметов (названия из игры, на португальском) | [pt](../ITENS.md) |  |  |  |  |
-| Коробки и шансы (названия из игры, на португальском) | [pt](../WARBOX.md) |  |  |  |  |
+| Каталог предметов (переведённое руководство; названия игры в каталоге остаются на португальском) | [pt](../ITENS.md) | [en](en/ITENS.md) | [es](es/ITENS.md) | [ru](ru/ITENS.md) | [zh](zh/ITENS.md) |
+| Коробки и шансы (переведённое руководство; названия игры в каталоге остаются на португальском) | [pt](../WARBOX.md) | [en](en/WARBOX.md) | [es](es/WARBOX.md) | [ru](ru/WARBOX.md) | [zh](zh/WARBOX.md) |
 <!-- /documentos -->
 
 ---
@@ -432,6 +432,7 @@ powershell -File ferramentas\empacotar.ps1               собирает уни
 
 <h2><img src="https://api.iconify.design/solar/document-text-bold.svg?color=%233B82F6&width=26" align="top" /> &nbsp;Лицензия и благодарности</h2>
 
-Код принадлежит проекту WarOne и распространяется по [лицензии MIT](../../LICENSE). Интерфейс использует
-[Dear ImGui](https://github.com/ocornut/imgui), тоже под MIT. Игра, эмулятор и названия, взятые из
-текстов игры, принадлежат их владельцам: в [NOTICE.md](ru/NOTICE.md) сказано, что кому принадлежит.
+Код WarOne распространяется по лицензии MIT. См. [краткое описание на русском](ru/LICENCA.md) и официальный
+юридический текст в [LICENSE](../../LICENSE). Интерфейс использует [Dear ImGui](https://github.com/ocornut/imgui),
+тоже под MIT. Игра, эмулятор и названия из игровых текстов принадлежат их владельцам; атрибуции указаны в
+[NOTICE.md](ru/NOTICE.md).

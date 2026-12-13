@@ -107,8 +107,7 @@ docs/idiomas/en/, es/, ru/, zh/                                         os outro
   cada documento e a tabela de documentos dos README: essas duas não se escrevem à mão.
 - Escreva como um nativo escreveria, não palavra por palavra. A regra do travessão vale nos cinco idiomas.
 - Nomes de comando, de arquivo e de pasta não se traduzem. Explique o que significam.
-- `docs/ITENS.md` e `docs/WARBOX.md` são listas geradas com os nomes que o jogo mostra, em português: não
-  têm tradução.
+- `docs/ITENS.md` e `docs/WARBOX.md` são catálogos gerados e mantêm os nomes/dados do jogo em português. As guias localizadas em `docs/idiomas/<idioma>/` traduzem as instruções e apontam para a lista completa; não traduza nomes internos nem IDs.
 - Os modelos de issue e de pull request de `.github/` existem só em português: o GitHub usa um só.
 - **O texto da tela também existe nos cinco idiomas.** Tudo o que a DLL escreve na janela passa por
   `T("texto em português")` e tem a sua linha na tabela de `dll/src/idiomas.cpp`, com as cinco versões.

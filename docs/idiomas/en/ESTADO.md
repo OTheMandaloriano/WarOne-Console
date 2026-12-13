@@ -13,17 +13,17 @@
 Where Console WarOne stands, what is missing and what each missing piece has to do. This is the project's memory: it
 lives in the repository so it travels with it. When something here is delivered or decided, this file changes in the same commit.
 
-Last update: October 8, 2026.
+Last update: December 12, 2026.
 
 ## Where it stands
 
 | Part | Status |
 |---|---|
-| Version | 1.1.0 in the file. What came after is under "Unreleased" in the [changelog](CHANGELOG.md) |
-| Console and panel | Interface in five languages, a panel that adapts to the width, the picture of the item under the mouse and the box odds screen |
-| Server commands | 17 commands. Installer at version 4 |
-| Checked in the game | In the lobby, at 1600 by 900. Still to check inside a match and at scales 0.8 and 2.0 |
-| Published package | The 1.1.0 package predates everything under "Unreleased" |
+| Versions | V1 1.1.0 stable; DEV20 2.0.0-rc.3 pre-release. The manifest limits installation to builds with known hashes |
+| Console and panel | Interface in five languages; x86 and x64 targets compiled; automatic selection from `Game.exe` |
+| Server commands | V1: 17 commands. DEV20: 20 canonical help entries and 5 dispatch aliases |
+| Verification | DLL harness and installer suite passed. DEV20 in-game stability remains pending after the `cryaction.dll` crash |
+| Packages | V1 1.1.0 remains stable; universal V1/DEV20 package 2.0.0-rc.3 is published as a GitHub pre-release |
 
 ## What is missing
 
@@ -63,11 +63,11 @@ In the order the server owner asked for it.
 
 ## Open decisions
 
-| Decision | Whose |
+| Topic | Status |
 |---|---|
-| Publishing the new version: the number and the package | Server owner |
-| Making the repository public, and before that what to do with the files derived from the game's texts | Server owner |
-| How the staff gets the package while the repository is private | Server owner |
+| Validate DEV20 stability in-game | Pending: WER retained no dump or stack for the `cryaction.dll` crash |
+| Support another game build | Pending: requires that build's `Game.exe`, modules, and binary validation |
+| Make the repository public | It remains private; visibility is an owner decision |
 
 ## How to retake the documentation screenshots
 
