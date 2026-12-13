@@ -1,6 +1,6 @@
 # Proposta visual v01 do Console WarOne
 
-Situação: **integrada a pedido** de quem cuida do servidor, em 7 de outubro de 2026. A direção visual foi avaliada em jogo antes de comentar a proposta: a direção continua aberta a ajustes (as divergências estão no fim). As imagens desta pasta são **mockups especificados**
+Situação: **integrada** em 7 de outubro de 2026; os detalhes que ainda divergem estão listados ao fim. As imagens desta pasta são **mockups especificados**
 (HTML desenhado nas medidas do console), não são capturas do produto.
 
 - Commit analisado: `c318ba6` (7 de outubro de 2026). O código confere com a tabela de partida do pedido:

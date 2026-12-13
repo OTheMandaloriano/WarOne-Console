@@ -12,8 +12,7 @@ for aprovado vira documentação em `docs/`, nos cinco idiomas.
 
 ## Integrada, com a direção aberta a ajustes
 
-**[Proposta v01](propostas/proposta-v01.md)**, de 7 de outubro de 2026, sobre o commit `c318ba6`. Foi integrada à DLL
-no mesmo dia, a pedido de quem cuida do servidor. As capturas reais, tiradas dentro do jogo, estão em `docs/imagens/`.
+**[Proposta v01](propostas/proposta-v01.md)**, de 7 de outubro de 2026, registrada no commit `c318ba6`. A direção visual foi integrada à DLL; as capturas reais, tiradas dentro do jogo, estão em `docs/imagens/`.
 
 | Tela | Imagem |
 |---|---|

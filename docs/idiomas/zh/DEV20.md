@@ -24,7 +24,7 @@
 - “变量”页提供两个可搜索视图：通过 `IConsole::VisitVariables` 获取当前 CVar，以及当前 `IConsole` 树中的名称。`?文本` 会在 WarOne 中搜索名称；选择名称后点“原生帮助”，或输入 `名称 ?`，即可查询 IConsole，并在“控制台”页显示由 `IOutputPrintSink` 捕获的输出。
 - 默认面板有 13 个分组和 118 个控件，可按标签/名称/命令搜索，并标记未经确认的候选项。向专用服务器转发 `g_cheats` 不会关闭反作弊；DLL 保留游戏的 `CHEAT` 保护。
 - Cheats 页汇总已整理的操作和带 `CHEAT` 标记的 CVar；控制台树视图显示动态 `IConsole` 名称。Toast 会说明“已发送”和对应操作，在收到回复/读回前不会声称成功。
-- WarOne 默认使用引号/Ё 和 F1 打开；F2/F3 不是 overlay 热键。测试报告指出某个场景下 F1 也会切换镜头，但在已检查的 PAK 和 `online.cfg` 中没有找到该绑定。WndProc 会拦截已配置按键消息，并新增对 `WM_INPUT` 的保留。`GetAsyncKeyState` 路径未过滤；由于未加载 `DINPUT.dll`，DirectInput 拦截尚未确认。
+- WarOne 默认使用引号/Ё 和 F1 打开；F2/F3 不是 overlay 热键。有一条运行时反馈称，某个场景下 F1 也会切换镜头，但在已检查的 PAK 和 `online.cfg` 中没有找到该绑定。WndProc 会拦截已配置按键消息，并新增对 `WM_INPUT` 的保留。`GetAsyncKeyState` 路径未过滤；由于未加载 `DINPUT.dll`，DirectInput 拦截尚未确认。
 - D3D9 渲染、ImGui WndProc 处理器和 `Reset` 周期共用一个可重入临界区。Overlay 发生 SEH 异常时会记录地址和线程、停用后续 overlay 帧，并让 Game 继续运行。
 - 内存监视器会区分物理 RAM 空闲量（`ullAvailPhys`）与 Windows commit 余量（`ullAvailPageFile`）。`aviso_de_memoria` 检查 commit 余量而非物理 RAM；余量过低可能导致新分配失败。
 - 读取和执行使用 `ICVar::GetString` 与 `IConsole::ExecuteString`；同步引擎消息通过 `IConsole::AddOutputPrintSink` 捕获。WarOne 使用静默执行，避免在原生控制台重复回显输入。游戏自己的规则继续生效，包括 `CHEAT` 保护。
@@ -54,7 +54,7 @@
 
 先运行 `python servidor\instalar_ponte_dev20.py --workspace "<workspace>"` 查看计划。加上 `--aplicar` 会备份 PAK 和 Masterserver 文件，安装 `Scripts\admin_ponte.lua` 与 `Scripts\WarOneTweaks.lua`，创建请求目录并设置 `admin_ponte.pasta`。`--remover --backup <目录>` 会在安装文件未被修改时恢复原件。Game.exe 或 DedicatedServer.exe 打开 PAK 时，安装器会拒绝替换。
 
-PAK 的 CVar/testmode 预设中包含 CVar 名称和 `cl_ds_command`，但这不能证明它们已在正式客户端注册。运行截图中，`?hack` 列出 `cl_hack_sway`（不是 `cl_hack_sway_h`），且 `g_hack_magnet_offset` 当前为 10；面板采用截图中的名称、保留旧名称为未确认候选，并提供 4 和 10 两个距离值。对已检查的 PAK/config 文本搜索未发现 F1/F2/F3 绑定；F1 相机动作的来源尚未确认。`r_GetScreenShot` 仍是未确认候选。`test1` 和 `tu` 已加入面板与 `/remote help`。
+PAK 的 CVar/testmode 预设中包含 CVar 名称和 `cl_ds_command`，但这不能证明它们已在正式客户端注册。该 build 的运行时截图显示，`?hack` 列出 `cl_hack_sway`（不是 `cl_hack_sway_h`），且 `g_hack_magnet_offset` 为 10；面板采用观测到的名称、保留旧名称为未确认候选，并提供 4 和 10 两个距离值。对已检查的 PAK/config 文本搜索未发现 F1/F2/F3 绑定；F1 相机动作的来源尚未确认。`r_GetScreenShot` 仍是未确认候选。`test1` 和 `tu` 已加入面板与 `/remote help`。
 
 随包生成的 `XmppServer\Masterserver\scripts\admin_nomes_dev20.json` 避免 Masterserver 循环内扫描 PAK 和解析数千个 XML。
 

@@ -2,7 +2,7 @@
 
 O instalador universal detecta V1 x86 ou DEV20 x64 pela identidade do `Game.exe`. A escolha explícita usa `-Alvo Legado` ou `-Alvo DEV20`; cada alvo só instala na pasta com arquitetura e hashes correspondentes.
 
-Este alvo é separado do cliente legado de 2015. Ele compila uma DLL x64 para `GameClient\Bin64\Game.exe` e mantém a implementação antiga em `dll\compilar.bat`.
+Este alvo é separado do cliente legado de 2015. A build gera uma DLL x64 para `GameClient\Bin64\Game.exe`; a implementação antiga continua em `dll\compilar.bat`.
 
 ## Identidade validada
 
@@ -24,7 +24,7 @@ O resolver compara PE x64, tamanho de imagem e hash dos arquivos. Em `CrySystem.
 - A aba Variáveis tem duas vistas pesquisáveis: CVars atuais, enumeradas por `IConsole::VisitVariables`, e nomes da árvore atual do `IConsole`. `?texto` pesquisa nomes no WarOne; selecione um nome e peça **Ajuda nativa**, ou digite `nome ?`, para executar a consulta pela IConsole e exibir a saída capturada pelo `IOutputPrintSink` na aba Console.
 - O painel padrão tem 13 grupos e 118 controles, busca por rótulo/nome/comando e marca os candidatos não confirmados. `g_cheats` encaminhado ao dedicado não é um comando para desligar o anti-cheat; a DLL preserva as proteções `CHEAT` do jogo.
 - A aba Cheats reúne as ações curadas e as CVars marcadas `CHEAT`; a Árvore do console expõe os nomes dinâmicos do `IConsole`. Os toasts dizem “enviado” e mostram a ação, sem afirmar sucesso antes da resposta/readback.
-- O atalho padrão do WarOne é aspas/Ё e F1; F2/F3 não são atalhos do overlay. A origem de possíveis conflitos de F1 não foi encontrada nos PAKs ou em `online.cfg`. A WndProc consome as mensagens configuradas e agora também reserva essas teclas em `WM_INPUT`. O caminho `GetAsyncKeyState` ainda não é filtrado e DirectInput não está confirmado porque `DINPUT.dll` não carregou.
+- O atalho padrão do WarOne é aspas/Ё e F1; F2/F3 não são atalhos do overlay. Há um relato de que F1 também aciona a câmera em algum contexto, mas esse bind não apareceu nos PAKs ou em `online.cfg` examinados. A WndProc consome as mensagens configuradas e agora também reserva essas teclas em `WM_INPUT`. O caminho `GetAsyncKeyState` ainda não é filtrado e DirectInput não está confirmado porque `DINPUT.dll` não carregou.
 - O render D3D9, o WndProc ImGui e o ciclo `Reset` usam uma seção crítica recursiva compartilhada. Um erro SEH no overlay registra endereço e thread, desativa novos frames do overlay e deixa o Game seguir.
 - O monitor distingue RAM física livre (`ullAvailPhys`) da margem de commit (`ullAvailPageFile`). `aviso_de_memoria` compara a margem de commit, não a RAM física; um valor baixo nessa métrica pode impedir novas alocações.
 - A leitura e a execução usam `ICVar::GetString` e `IConsole::ExecuteString`; as mensagens síncronas do motor são capturadas por `IConsole::AddOutputPrintSink`. O WarOne usa execução silenciosa para não ecoar a linha na console nativa. O jogo mantém suas próprias regras, inclusive a proteção `CHEAT`.
@@ -38,7 +38,7 @@ Em 2026-12-12, o WER registrou crashes distintos: `0xc0000409` em `ucrtbase.dll`
 No crash de 11:22, havia 1,6 GB de RAM física livre e o `Game.exe` usava 1,5 GB de commit, sem evidência de esgotamento de memória. Antes do erro, o jogo mostrou `no_masterserver`, recusou `cl_ds_command g_cheats 1/0` por falta de dedicado e iniciou o mapa local. O relatório WER arquivado não reteve dump nem pilha. A DLL proxy D3D9 estava carregada, mas os registros não provam que ela causou a falha.
 
 ## Comandos administrativos
-O inventário completo das funções do painel, comandos administrativos, presets testmode e candidatos de CVars dos PAKs está no [catálogo da build DEV20](../catalogos/dev20/1.22400.5519.45100/catalogo.md). Ele separa nomes estáticos dos registros runtime; use a Árvore do console para a lista ativa da sessão.
+O inventário completo das funções do painel, comandos administrativos, presets testmode e candidatos de CVars dos PAKs está no [catálogo da build DEV20](../catalogos/dev20/1.22400.5519.45100/catalogo.md). O catálogo separa nomes estáticos de registros runtime; use a Árvore do console para ver a lista ativa da sessão.
 
 
 O cliente usa o handler XMPP `admin_cmd` de `CryGame.dll`; o servidor continua decidindo o acesso. O dispatcher ativo é `XmppServer\Masterserver\modules\admin_cmd.js`.
@@ -54,7 +54,7 @@ O cliente usa o handler XMPP `admin_cmd` de `CryGame.dll`; o servidor continua d
 
 Para simular a implantação, rode `python servidor\instalar_ponte_dev20.py --workspace <workspace>`. Use `--aplicar` para gravar com backup, ou `--remover --backup <pasta>` para restaurar. O workspace contém GameClient e XmppServer; a instalação recusa substituir arquivos se Game.exe ou DedicatedServer.exe mantiverem o PAK aberto.
 
-Os PAKs contêm nomes de CVar e `cl_ds_command` em presets de testmode, não prova de registro no cliente de produção. Na captura de runtime enviada en una prueba, `?hack` lista `cl_hack_sway` (não `cl_hack_sway_h`) e `g_hack_magnet_offset` aparece em 10; o painel agora oferece o nome observado, mantém o antigo como candidato e inclui 4 e 10 para a distância. A busca textual não encontrou binds F1/F2/F3 nos PAKs/configs consultados. A câmera em F1 segue sem origem identificada. `r_GetScreenShot` segue candidato sem confirmação runtime. `test1` e `tu` agora aparecem no painel e em `/remote help`.
+Os PAKs contêm nomes de CVar e `cl_ds_command` em presets de testmode, o que não prova registro no cliente de produção. Em capturas de runtime da build, `?hack` lista `cl_hack_sway` (não `cl_hack_sway_h`) e `g_hack_magnet_offset` aparece em 10; o painel usa o nome observado, mantém o antigo como candidato e inclui 4 e 10 para a distância. A busca textual não encontrou binds F1/F2/F3 nos PAKs/configs consultados. A câmera em F1 segue sem origem identificada. `r_GetScreenShot` segue candidato sem confirmação runtime. `test1` e `tu` agora aparecem no painel e em `/remote help`.
 
 O mapa `XmppServer\Masterserver\scripts\admin_nomes_dev20.json` é gerado junto do pacote para evitar varrer o PAK e milhares de XMLs dentro do loop do Masterserver.
 
