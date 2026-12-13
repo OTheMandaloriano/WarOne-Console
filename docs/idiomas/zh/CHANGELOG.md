@@ -15,6 +15,8 @@
 
 ## [Unreleased]
 
+## [2.0.0-rc.3] - 2026-12-12
+
 ### 修复
 
 - 远程开关清楚区分开启、关闭、等待和无回读状态；未确认的请求会退出等待状态，自动轮询也不再输出内部超时提示。
@@ -179,3 +181,4 @@
   `caixas`，从俄语翻译过来的命令回复，以及物品、成就和任务的葡萄牙语名称。
 
 [1.1.0]: https://github.com/OTheMandaloriano/WarOne-Console/releases/tag/v1.1.0
+[2.0.0-rc.3]: https://github.com/OTheMandaloriano/WarOne-Console/releases/tag/v2.0.0-rc.3

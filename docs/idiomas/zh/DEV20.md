@@ -77,4 +77,4 @@ python .\ferramentas\gerar_dados_dev20.py --workspace "<workspace>" --verbose
 
 列表生成器读取 `<workspace>\XmppServer\Masterserver\cache_json\items.json`；图片生成器直接把 `<workspace>\GameClient\Game\GameData.pak` 当作 ZIP 读取。预览覆盖此版本资源中存在的图标。
 
-截至 2026-12-12，WER 记录了两种不同崩溃：写入 cl_hack_recoil 后，ucrtbase.dll 出现 c0000409；随后进入 bw_hideout 时，cryaction.dll+0x5c4b8 出现 c0000005。最新 Game.log 显示 no_masterserver，并且在加载本地地图前 cl_ds_command g_cheats 1/0 发送失败。静态反汇编确认在 0x10 发生空指针读取；WER 没有保留转储，因此尚未找到调用方。崩溃时 D3D9 代理已加载，但这本身不能证明它导致崩溃。通用包 2.0.0-rc.3 仅在本地生成，尚未发布；远程 CVar 写入保护已安装，游戏稳定性仍需验证。
+截至 2026-12-12，WER 记录了两种不同崩溃：写入 cl_hack_recoil 后，ucrtbase.dll 出现 c0000409；随后进入 bw_hideout 时，cryaction.dll+0x5c4b8 出现 c0000005。最新 Game.log 显示 no_masterserver，并且在加载本地地图前 cl_ds_command g_cheats 1/0 发送失败。静态反汇编确认在 0x10 发生空指针读取；WER 没有保留转储，因此尚未找到调用方。崩溃时 D3D9 代理已加载，但这本身不能证明它导致崩溃。通用预发布版 2.0.0-rc.3 包含 V1 x86 和 DEV20 x64；游戏稳定性仍需在游戏内验证。

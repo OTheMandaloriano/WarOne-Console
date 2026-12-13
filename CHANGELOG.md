@@ -15,6 +15,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Unreleased]
 
+## [2.0.0-rc.3] - 2026-12-12
+
 ### Corrigido
 
 - Toggles remotos distinguem estado ligado, desligado, pendente e sem leitura; pedidos sem confirmação saem do estado pendente e a consulta automática não polui o console com timeouts internos.
@@ -188,3 +190,4 @@ Versão de trabalho, não publicada.
   itens, conquistas e missões.
 
 [1.1.0]: https://github.com/OTheMandaloriano/WarOne-Console/releases/tag/v1.1.0
+[2.0.0-rc.3]: https://github.com/OTheMandaloriano/WarOne-Console/releases/tag/v2.0.0-rc.3

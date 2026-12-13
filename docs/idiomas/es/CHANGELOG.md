@@ -15,6 +15,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 
 ## [Unreleased]
 
+## [2.0.0-rc.3] - 2026-12-12
+
 ### Corregido
 
 - Los interruptores remotos distinguen los estados activado, desactivado, pendiente y sin lectura; las solicitudes sin confirmación salen del estado pendiente y la consulta automática deja de emitir avisos internos de timeout.
@@ -195,3 +197,4 @@ Versión de trabajo, no publicada.
   nombres en portugués de objetos, logros y misiones.
 
 [1.1.0]: https://github.com/OTheMandaloriano/WarOne-Console/releases/tag/v1.1.0
+[2.0.0-rc.3]: https://github.com/OTheMandaloriano/WarOne-Console/releases/tag/v2.0.0-rc.3

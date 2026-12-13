@@ -80,6 +80,6 @@ O gerador de listas lê `<workspace>/XmppServer/Masterserver/cache_json/items.js
 
 ## Estado da verificação
 
-O release candidate universal `2.0.0-rc.3` contém as DLLs V1 x86 e DEV20 x64. A publicação final fica pendente enquanto o crash em `cryaction.dll` não tiver dump e validação dentro do jogo. O build e o pacote são locais; não foram publicados no GitHub.
+O pré-lançamento universal `2.0.0-rc.3` contém as DLLs V1 x86 e DEV20 x64. A estabilidade ainda precisa de validação dentro do jogo; o crash em `cryaction.dll` segue sem dump e sem chamador identificado.
 
 Os relatórios WER arquivados não conservaram os dumps temporários. Não há pilha no repositório; dumps de memória da máquina de desenvolvimento ficam fora do Git.

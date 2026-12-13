@@ -15,6 +15,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [2.0.0-rc.3] - 2026-12-12
+
 ### Fixed
 
 - Remote toggles distinguish on, off, pending, and unavailable readback states; unconfirmed requests leave the pending state and automatic polling no longer emits internal timeout noise.
@@ -191,3 +193,4 @@ Working version, not published.
   Portuguese names of items, achievements and missions.
 
 [1.1.0]: https://github.com/OTheMandaloriano/WarOne-Console/releases/tag/v1.1.0
+[2.0.0-rc.3]: https://github.com/OTheMandaloriano/WarOne-Console/releases/tag/v2.0.0-rc.3
