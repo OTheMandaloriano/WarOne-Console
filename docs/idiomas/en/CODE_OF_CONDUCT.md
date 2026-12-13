@@ -10,7 +10,7 @@
 
 # Code of conduct
 
-This is a small project, run by one team. The rules are few.
+WarOne is a community project maintained on GitHub. These rules apply to everyone who participates.
 
 ## What is expected
 
@@ -25,9 +25,9 @@ This is a small project, run by one team. The rules are few.
 - Insults, harassment, or exposing anyone's personal data.
 - Using the console or the admin commands against players: chasing them, punishing without reason or
   giving someone an advantage.
-- Publishing outside the team what belongs to the team: the DLL, passwords, addresses, conversations.
+- Publishing credentials, tokens, personal data, private server addresses or private conversations without consent. The code and releases in this repository are shared publicly.
 
 ## When something goes wrong
 
-Talk to whoever maintains the project, through the staff channel. The conversation is private, and anyone
-who reports in good faith faces no consequence for reporting.
+Contact the maintainers through a private channel available on the GitHub profile. For technical
+vulnerabilities, follow [SECURITY.md](SECURITY.md). Good-faith reports will not lead to retaliation.

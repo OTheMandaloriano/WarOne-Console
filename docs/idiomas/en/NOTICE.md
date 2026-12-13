@@ -62,5 +62,6 @@ Those names come from the game's own texts and belong to its owners. They are in
 | `docs/ITENS.md`, `docs/itens.csv`, `docs/WARBOX.md` | the guides generated from them |
 
 > [!IMPORTANT]
-> This repository is private. Before making it public, decide what to do with these files: they are
-> derived from game material, and the MIT license of the code does not extend to them.
+> The game names and data listed above are derived from Warface text and are not covered by the code's
+> MIT license. Publishing this repository does not claim rights to the game or grant a license to that
+> material; Warface belongs to its rights holders.

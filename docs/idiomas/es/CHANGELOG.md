@@ -19,6 +19,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 
 - El README y las guías describen V1 y DEV20, ofrecen páginas de consulta de objetos y Warbox en los cinco idiomas y explican que los nombres del juego se mantienen en portugués.
 - La documentación de seguridad distingue el control de cuentas de V1, la validación de build de DEV20 y la autorización del Masterserver; la licencia MIT tiene resúmenes informativos localizados.
+- El código de conducta y la política de seguridad ahora describen la distribución pública comunitaria y el canal privado para informar vulnerabilidades en los cinco idiomas.
 - Las páginas de compatibilidad y estado distinguen la V1 estable de DEV20 RC3 y explican por qué se rechazan las builds desconocidas.
 
 ## [2.0.0-rc.3] - 2026-12-12
@@ -73,7 +74,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 ### Limitaciones
 
 - `pausar` y `soltar` usan `admin_ponte.js` con confirmación Lua mediante `sys_AI`. El instalador reversible DEV20 cambia una constante Lua 5.1 del PAK para cargar `WarOneTweaks.lua`, que conserva el Tweaks original y después carga el puente. Dos logs de dedicados confirmaron el inicio de la puente; su efecto real en `sys_AI` aún requiere una prueba en partida. `screen` solo envía la solicitud y el backend no devuelve ni almacena la imagen.
-- Una validación de runtime confirmó que `/remote help` devuelve la lista y un toast de respuesta. Las acciones que cambian el estado aún requieren validación individual.
+- La validación runtime confirmó `admin_cmd listo` y que `/remote help` devuelve la lista con un toast de respuesta. Las acciones administrativas que modifican el estado aún requieren validación individual.
 - La lista PvE depende del documento `warface.cache` con `_id: "missions_pve"`; el Masterserver necesita esa lista para que `funmap` complete el menú. Los comandos de **En observación**, `?hack` y el apóstrofo de munición infinita siguen sin verificación independiente.
 
 ## [Sin publicar]

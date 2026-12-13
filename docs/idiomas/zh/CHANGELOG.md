@@ -19,6 +19,7 @@
 
 - README 与指南现在介绍 V1 和 DEV20，提供五种语言的物品及 Warbox 参考页，并说明游戏内名称仍保留葡萄牙语。
 - 安全文档区分 V1 账号检查、DEV20 build 验证和 Masterserver 命令授权；MIT 许可证新增了本地化说明摘要。
+- 行为准则和安全政策现已用五种语言说明社区公开分发方式及私密漏洞报告渠道。
 - 兼容性和状态页面现在区分稳定版 V1 与 DEV20 RC3，并说明拒绝未知 build 的原因。
 
 ## [2.0.0-rc.3] - 2026-12-12
@@ -73,7 +74,7 @@
 ### 限制
 
 - `pausar` 和 `soltar` 使用 `admin_ponte.js` 并通过 Lua 确认 `sys_AI`。可回滚的 DEV20 安装器只修改 PAK 中一个 Lua 5.1 字符串以加载 `WarOneTweaks.lua`；wrapper 保留原 Tweaks，再加载桥接。两个 dedicated 日志确认桥接已启动；`sys_AI` 的实际效果仍需在对局中验证。`screen` 只发送请求，backend 不会返回或保存图像。
-- 运行时验证确认 `/remote help` 会返回列表和回复 toast。会改变状态的操作仍需逐项验证。
+- 运行时验证确认 `admin_cmd pronto`，且 `/remote help` 会返回命令列表和回复 toast。会改变状态的管理员操作仍需逐项验证。
 - PvE 列表依赖 `_id: "missions_pve"` 的 `warface.cache` 文档；Masterserver 必须先收到列表，`funmap` 才能填充菜单。待确认分类中的命令、`?hack` 和无限弹药单引号尚未独立验证。
 
 ## [未发布]

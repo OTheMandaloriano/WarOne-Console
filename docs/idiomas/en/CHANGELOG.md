@@ -19,6 +19,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - The README and guides now describe V1 and DEV20, provide item and Warbox reference pages in all five languages, and explain that in-game names remain in Portuguese.
 - Security docs distinguish the V1 account gate, DEV20 build validation, and Masterserver command authorization; the MIT license has localized informational summaries.
+- The code of conduct and security policy now describe public community distribution and private vulnerability reporting in all five languages.
 - Compatibility and status pages now distinguish stable V1 from DEV20 RC3 and explain why unknown builds are refused.
 
 ## [2.0.0-rc.3] - 2026-12-12
@@ -73,7 +74,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 ### Limitations
 
 - `pausar` and `soltar` use `admin_ponte.js` with Lua confirmation through `sys_AI`. The reversible DEV20 installer patches one Lua 5.1 PAK string to load `WarOneTweaks.lua`, which preserves the original Tweaks script and then loads the bridge. Two dedicated logs confirmed bridge startup; the actual `sys_AI` effect still needs a match test. `screen` only sends the request, and the backend does not return or store the image.
-- Runtime validation confirmed that `/remote help` returns the list and a reply toast. State-changing actions still need individual validation.
+- Runtime validation confirmed `admin_cmd ready` and that `/remote help` returns the command list with a reply toast. State-changing admin actions still need individual validation.
 - The PvE list depends on the `warface.cache` document with `_id: "missions_pve"`; the Masterserver needs that list before `funmap` can populate the menu. Commands under **Under review**, `?hack`, and the infinite-ammo apostrophe remain independently unverified.
 
 ## [Unreleased]

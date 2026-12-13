@@ -27,7 +27,7 @@ Last update: December 12, 2026.
 
 ## What is missing
 
-In the order the server owner asked for it.
+Open items that remain in the project.
 
 ### 1. Pick the mission and start it from the panel
 
@@ -67,7 +67,7 @@ In the order the server owner asked for it.
 |---|---|
 | Validate DEV20 stability in-game | Pending: WER retained no dump or stack for the `cryaction.dll` crash |
 | Support another game build | Pending: requires that build's `Game.exe`, modules, and binary validation |
-| Make the repository public | It remains private; visibility is an owner decision |
+| Make the repository public | Requested; awaiting Git history cleanup and private vulnerability reporting setup |
 
 ## How to retake the documentation screenshots
 

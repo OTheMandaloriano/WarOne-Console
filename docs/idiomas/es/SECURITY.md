@@ -23,12 +23,12 @@ servidor, qué no lo protege y qué hacer si algo sale mal.
 | **Servidor** | `admin_cmd` decide qué perfiles pueden ejecutar comandos; la DLL no sustituye esa comprobación | `modules/admin_cmd.js`, en el Masterserver |
 | **DLL V1** | El overlay solo se activa en las cuentas incluidas como equipo | `CONTAS_DA_EQUIPE`, en `dll/src/comum.h` |
 | **DLL DEV20** | Valida la build y los hashes DEV20; los comandos siguen requiriendo autorización del Masterserver | `dll/src/dev20_build.h` y `modules/admin_cmd.js` |
-| **Distribución** | La DLL y la carpeta de la consola no entran en el manifiesto ni en el paquete de los jugadores | Bloques marcados en los guiones del kit |
+| **Distribución** | La versión pública incluye las builds administrativas; el paquete del cliente de los jugadores no | `ferramentas/empacotar.ps1` y bloques marcados en los guiones del kit |
 
 La protección de verdad es la primera. Las otras dos evitan ruido y errores, y no deben tratarse como una
 barrera: una DLL puede ser modificada por alguien con conocimientos técnicos.
 
-## Si `d3d9.dll` llega a un jugador
+## Si `d3d9.dll` se instala en el cliente de un jugador
 
 Para el servidor no cambia nada.
 
@@ -38,8 +38,8 @@ Para el servidor no cambia nada.
   cambiar una variable, y esa función rechaza las protegidas.
 - Las variables que la consola puede cambiar son las que el juego ya deja cambiar a cualquier jugador.
 
-Aun así, quita el archivo de donde se filtró y revisa los guiones del kit: `d3d9.dll` y la carpeta
-`ConsoleWarOne` tienen que estar en el bloque de lo que nunca va a los jugadores.
+La versión administrativa está separada del cliente que se distribuye a los jugadores. Revisa los guiones
+del kit para asegurarte de que `d3d9.dll` y `ConsoleWarOne` no se copien al paquete del cliente.
 
 ## Lo que nunca hay que hacer
 
@@ -47,7 +47,7 @@ Aun así, quita el archivo de donde se filtró y revisa los guiones del kit: `d3
 > - No expongas a internet el puerto de la API del juego. No tiene autenticación.
 > - No pongas contraseñas, tokens ni direcciones de servidor en este repositorio. La consola y los
 >   instaladores no necesitan ninguno.
-> - No distribuyas `d3d9.dll` junto con el cliente de los jugadores.
+> - Mantén el paquete administrativo separado del cliente distribuido a los jugadores.
 
 ## Qué escribe la consola en el equipo
 
@@ -61,8 +61,7 @@ ya usa para el chat.
 
 ## Informar de un problema
 
-Este repositorio es privado. Si encontraste un fallo, habla directamente con quien mantiene el proyecto,
-por el canal del equipo, y no abras una issue con los detalles.
+Informa de las vulnerabilidades mediante el [formulario privado de seguridad de GitHub](https://github.com/OTheMandaloriano/WarOne-Console/security/advisories/new), disponible cuando se habiliten los informes privados. No publiques detalles de explotación en las issues.
 
 Di qué pasa, cómo reproducirlo y la versión de la consola (aparece en la parte superior de la pestaña
 Console y en las propiedades de `d3d9.dll`). Si corresponde, envía el `registro.log`.

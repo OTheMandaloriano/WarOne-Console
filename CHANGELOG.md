@@ -19,6 +19,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 - README e guias agora apresentam V1 e DEV20, oferecem páginas de consulta de itens e Warbox nos cinco idiomas e explicam que os nomes do jogo continuam em português.
 - Segurança distingue a validação de conta da V1, a validação de build DEV20 e a autorização de comandos no Masterserver; a licença MIT recebeu resumos informativos localizados.
+- Código de conduta e política de segurança agora descrevem a distribuição comunitária pública e o canal privado de relato de vulnerabilidades nos cinco idiomas.
 - A matriz de compatibilidade e o estado do projeto agora distinguem a V1 estável do DEV20 RC3 e explicam por que builds desconhecidas são recusadas.
 
 ## [2.0.0-rc.3] - 2026-12-12
@@ -72,7 +73,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Limitações
 
-- Uma validação de runtime confirmou que `/remote help` retorna a lista com toast. Ações que alteram estado ainda precisam de validação individual.
+- Uma validação de runtime confirmou `admin_cmd pronto` e que `/remote help` retorna a lista com toast. Ações administrativas que alteram estado ainda precisam de validação individual.
 - `pausar` e `soltar` usam `admin_ponte.js` + Lua, com confirmação de `sys_AI`. O instalador reversível DEV20 altera uma constante Lua 5.1 no PAK para carregar `WarOneTweaks.lua`, que preserva o Tweaks original e depois carrega a ponte. Dois logs de dedicados confirmaram o carregamento; o efeito real de `sys_AI` ainda precisa de teste em partida. `screen` só envia o pedido e o backend não devolve nem armazena a imagem.
 - A lista PvE depende do documento `warface.cache` com `_id: "missions_pve"`; se o cache estiver vazio, o Masterserver precisa receber a lista antes de `funmap` preencher o menu. Os comandos em **Em observação**, `?hack` e o apóstrofo da munição infinita permanecem sem validação independente.
 

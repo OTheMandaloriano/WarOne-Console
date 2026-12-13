@@ -10,7 +10,7 @@
 
 # Código de conduta
 
-Este é um projeto pequeno, de uma equipe. As regras são poucas.
+O WarOne é um projeto comunitário mantido no GitHub. As regras valem para todas as pessoas que participam.
 
 ## O que se espera
 
@@ -24,9 +24,9 @@ Este é um projeto pequeno, de uma equipe. As regras são poucas.
 - Ofensa, assédio ou exposição de dado pessoal de qualquer pessoa.
 - Usar o console ou os comandos de administrador contra jogadores: perseguir, punir sem motivo ou dar
   vantagem a alguém.
-- Publicar fora da equipe o que é da equipe: a DLL, senhas, endereços, conversas.
+- Publicar credenciais, tokens, dados pessoais, endereços privados de servidor ou conversas privadas sem consentimento. O código e os releases deste repositório são compartilhados publicamente.
 
 ## Quando algo dá errado
 
-Fale com quem mantém o projeto, pelo canal da equipe. A conversa é reservada, e quem relata de boa-fé não
-sofre consequência por relatar.
+Fale com quem mantém o projeto por um canal privado disponível no perfil do GitHub. Para vulnerabilidades
+técnicas, siga as instruções de [SECURITY.md](SECURITY.md). Relatos feitos de boa-fé não geram retaliação.

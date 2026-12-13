@@ -27,7 +27,7 @@ no repositório para viajar com ele. Quando algo daqui for entregue ou decidido,
 
 ## O que falta
 
-Na ordem em que foi pedido por quem cuida do servidor.
+Pendências que continuam abertas no projeto.
 
 ### 1. Escolher a missão e iniciar pelo painel
 
@@ -67,7 +67,7 @@ Na ordem em que foi pedido por quem cuida do servidor.
 |---|---|
 | Validar a estabilidade DEV20 em jogo | Pendente: WER não reteve dump nem pilha do crash em `cryaction.dll` |
 | Suportar outra build do jogo | Pendente: requer `Game.exe`, módulos e validação binária daquela build |
-| Tornar o repositório público | Continua privado; a mudança de visibilidade é decisão do dono |
+| Tornar o repositório público | Solicitado; aguardando limpeza do histórico Git e ativação do relato privado de vulnerabilidades |
 
 ## Como refazer as imagens da documentação
 

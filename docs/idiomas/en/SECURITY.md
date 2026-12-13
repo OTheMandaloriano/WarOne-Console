@@ -23,12 +23,12 @@ to do if something goes wrong.
 | **Server** | `admin_cmd` decides which profiles may run commands; the DLL does not replace that check | `modules/admin_cmd.js`, in the Masterserver |
 | **V1 DLL** | The overlay only turns on for accounts listed as staff | `CONTAS_DA_EQUIPE`, in `dll/src/comum.h` |
 | **DEV20 DLL** | Validates the DEV20 build and hashes; commands still require Masterserver authorization | `dll/src/dev20_build.h` and `modules/admin_cmd.js` |
-| **Distribution** | The DLL and the console folder do not go into the manifest or into the players' package | Marked blocks in the kit scripts |
+| **Distribution** | The public release contains the admin builds; the players' client package does not | `ferramentas/empacotar.ps1` and marked blocks in the kit scripts |
 
 The real protection is the first one. The other two avoid noise and mistakes, and must not be treated as
 a barrier: a DLL can be modified by someone with technical knowledge.
 
-## If `d3d9.dll` reaches a player
+## If `d3d9.dll` is installed in a player's client
 
 Nothing changes for the server.
 
@@ -38,8 +38,8 @@ Nothing changes for the server.
   variable, and it refuses the protected ones.
 - The variables the console can change are the ones the game already lets any player change.
 
-Even so, remove the file from wherever it leaked and check the kit scripts: `d3d9.dll` and the
-`ConsoleWarOne` folder must be in the block of what never goes to the players.
+The admin release is separate from the client distributed to players. Check the kit scripts to make sure
+`d3d9.dll` and `ConsoleWarOne` are not copied into the client package.
 
 ## What never to do
 
@@ -47,7 +47,7 @@ Even so, remove the file from wherever it leaked and check the kit scripts: `d3d
 > - Do not expose the game's API port to the internet. It has no authentication.
 > - Do not put a password, token or server address in this repository. The console and the installers do
 >   not need any.
-> - Do not distribute `d3d9.dll` together with the players' client.
+> - Keep the admin package separate from the client distributed to players.
 
 ## What the console writes on the computer
 
@@ -61,8 +61,7 @@ uses for chat.
 
 ## Reporting a problem
 
-This repository is private. If you found a flaw, talk directly to whoever maintains the project, through
-the staff channel, and do not open an issue with the details.
+Report vulnerabilities through [GitHub's private security report form](https://github.com/OTheMandaloriano/WarOne-Console/security/advisories/new), available when private vulnerability reporting is enabled. Do not publish exploit details in issues.
 
 Say what happens, how to reproduce it and the console version (it shows at the top of the Console tab and
 in the properties of `d3d9.dll`). If it applies, send `registro.log`.

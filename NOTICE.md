@@ -62,5 +62,6 @@ missão. Esses nomes vêm dos textos do próprio jogo e pertencem aos donos dele
 | `docs/ITENS.md`, `docs/itens.csv`, `docs/WARBOX.md` | os guias gerados a partir deles |
 
 > [!IMPORTANT]
-> Este repositório é privado. Antes de torná-lo público, decida o que fazer com esses arquivos:
-> eles são derivados de material do jogo, e a licença MIT do código não se estende a eles.
+> Os nomes e dados de jogo listados acima são derivados de textos do Warface e não estão cobertos pela
+> licença MIT do código. A publicação deste repositório não reivindica direitos sobre o jogo nem concede
+> licença sobre esse material; Warface pertence aos seus titulares.
